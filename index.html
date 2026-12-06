@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 429차</title>
+<title>사진 강화 게임 430차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -105,7 +105,7 @@
   
   background-size:100% 100%!important;
   
-}.game-stats .editable-prob{cursor:pointer;user-select:none;}.game-stats .editable-prob:hover{filter:brightness(1.2);}.stage .frame-animated-border{inset:0!important;border-radius:inherit!important;}.stage .frame-animated-border:before{inset:0!important;padding:5px!important;}.stage.rank-1 .photo-stack{--sweep-color:#4b2e20;--sweep-glow:#321b12;}.stage.rank-2 .photo-stack{--sweep-color:#c58a55;--sweep-glow:#e5b986;}.stage.rank-3 .photo-stack{--sweep-color:#c7cbd1;--sweep-glow:#f1f3f6;}.stage.rank-4 .photo-stack{--sweep-color:#d4af37;--sweep-glow:#ffe58a;}.stage.rank-6 .photo-stack{--sweep-color:#50c878;--sweep-glow:#a5ffcf;}.stage.rank-7 .photo-stack{--sweep-color:#b9f2ff;--sweep-glow:#fff;}@keyframes tierShine{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}.stage.rank-1 .unlock-badge,.stage.rank-2 .unlock-badge{}.stage.rank-3 .unlock-badge,.stage.rank-4 .unlock-badge,.stage.rank-5 .unlock-badge,.stage.rank-6 .unlock-badge,.stage.rank-7 .unlock-badge{}.stage.rank-5 .unlock-badge span{animation:none!important;}.photo-stack.locked-silhouette .silhouette-clip{display:block!important;}.unlock-badge[data-rank="8"],.unlock-badge[data-rank="9"],.unlock-badge[data-rank="10"]{
+}.game-stats .editable-prob{cursor:pointer;user-select:none;}@media (hover:hover) and (pointer:fine){.game-stats .editable-prob:hover{filter:brightness(1.2);}}.stage .frame-animated-border{inset:0!important;border-radius:inherit!important;}.stage .frame-animated-border:before{inset:0!important;padding:5px!important;}.stage.rank-1 .photo-stack{--sweep-color:#4b2e20;--sweep-glow:#321b12;}.stage.rank-2 .photo-stack{--sweep-color:#c58a55;--sweep-glow:#e5b986;}.stage.rank-3 .photo-stack{--sweep-color:#c7cbd1;--sweep-glow:#f1f3f6;}.stage.rank-4 .photo-stack{--sweep-color:#d4af37;--sweep-glow:#ffe58a;}.stage.rank-6 .photo-stack{--sweep-color:#50c878;--sweep-glow:#a5ffcf;}.stage.rank-7 .photo-stack{--sweep-color:#b9f2ff;--sweep-glow:#fff;}@keyframes tierShine{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}.stage.rank-1 .unlock-badge,.stage.rank-2 .unlock-badge{}.stage.rank-3 .unlock-badge,.stage.rank-4 .unlock-badge,.stage.rank-5 .unlock-badge,.stage.rank-6 .unlock-badge,.stage.rank-7 .unlock-badge{}.stage.rank-5 .unlock-badge span{animation:none!important;}.photo-stack.locked-silhouette .silhouette-clip{display:block!important;}.unlock-badge[data-rank="8"],.unlock-badge[data-rank="9"],.unlock-badge[data-rank="10"]{
   background-size:700% 100%!important; background-position:0% 50%;
 }#gameActions #restart{flex:0 0 75%!important;width:75%!important;min-width:0!important;}#gameActions #skipStage{flex:1 1 0!important;width:auto!important;min-width:0!important;padding-left:5px!important;padding-right:5px!important;}
 /* Preserved source stylesheet: 148-consolidated-fixes */
@@ -1770,7 +1770,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 429차">
+<meta name="generator" content="사진 강화 게임 430차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -6371,8 +6371,9 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
   color:#2a1900!important;-webkit-text-fill-color:#2a1900!important;
   font-size:15px!important;font-weight:950!important;line-height:1.1!important;
   text-shadow:0 1px 0 #fff5!important;box-shadow:0 3px 0 #87540e,0 7px 13px #0006,inset 0 1px 0 #fff9!important;
-  opacity:1!important;filter:none!important;
+  opacity:1!important;
 }
+#modal .modalbox[data-game-type="card"] #hlBatchSubmit:not(.touch-pressed430){filter:none!important;}
 #modal .modalbox[data-game-type="card"] #hlBatchSubmit:disabled{
   background:linear-gradient(135deg,#65748a 0%,#4b5a72 100%)!important;
   border-color:#8290a5!important;color:#f1f5fb!important;-webkit-text-fill-color:#f1f5fb!important;
@@ -6533,15 +6534,22 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
 }
 
 
-/* 337차: PC 포인터 환경에서 모든 활성 버튼에 공통 은은한 밝기 hover 효과 적용.
-   버튼별 기존 색상·그라데이션·크기·배치는 유지하고 비활성 버튼과 터치 환경은 제외한다. */
+/* 공통 상호작용 밝기: 기존 PC hover와 터치 피드백에 같은 밝기 사용. */
 button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([aria-disabled="true"]) {
   transition: filter .16s ease;
+}
+@media (any-pointer: coarse) {
+  :where([role="button"],.game-stats .editable-prob,.config-saved-row,.config-export-item271):not([aria-disabled="true"]) {
+    transition: filter .16s ease;
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   button:not(:disabled):not([aria-disabled="true"]):hover,.game-stats .stage-stat:not([aria-disabled="true"]):hover {
     filter: brightness(1.12);
   }
+}
+.touch-pressed430:not(:disabled):not([aria-disabled="true"]) {
+  filter: brightness(1.12);
 }
 </style>
 <style id="341-preview-header-favorites-final">
@@ -6830,7 +6838,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   color:#ff9aa5!important;font-size:21px!important;font-weight:700!important;
 }
 #configlist .config-order-toggle:disabled{opacity:.28!important;cursor:not-allowed!important;}
-#configlist .config-order-toggle:hover,#configlist .config-delete-button328:hover{background:transparent!important;filter:brightness(1.15);}
+@media (hover:hover) and (pointer:fine){#configlist .config-order-toggle:hover,#configlist .config-delete-button328:hover{background:transparent!important;filter:brightness(1.15);}}
 .light-mode #configlist .config-order-toggle{background:transparent!important;border:0!important;color:#7058bf!important;box-shadow:none!important;}
 .light-mode #configlist .config-delete-button328{background:transparent!important;border:0!important;color:#c02c45!important;box-shadow:none!important;}
 
@@ -7417,12 +7425,18 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   text-align:center!important;
 }
 #editmodal .editrow .edit-label:active,
-#editmodal .editrow .photo-replace:active,
-#editmodal .editrow .edit-label:hover,
-#editmodal .editrow .photo-replace:hover{
+#editmodal .editrow .photo-replace:active{
   background:transparent!important;
   box-shadow:none!important;
   filter:brightness(1.12);
+}
+@media (hover:hover) and (pointer:fine){
+  #editmodal .editrow .edit-label:hover,
+  #editmodal .editrow .photo-replace:hover{
+    background:transparent!important;
+    box-shadow:none!important;
+    filter:brightness(1.12);
+  }
 }
 /* All row actions share the same flex-centering baseline, including X and reorder. */
 #editmodal .editrow,
@@ -7594,8 +7608,8 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 }
 :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418) .photo-preview-header-left-actions,
 :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418) .photo-preview-header-actions{position:relative!important;z-index:2!important;}
-#photoPreviewModal .photo-preview-action,
-:is(#photoPreviewModal #closePhotoPreview,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#batchBackgroundModal412 #batchBackgroundClose412,#challengeModeModal418 #challengeModeClose418,#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
+#photoPreviewModal .photo-preview-action:not(.touch-pressed430),
+:is(#photoPreviewModal #closePhotoPreview,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#batchBackgroundModal412 #batchBackgroundClose412,#challengeModeModal418 #challengeModeClose418,#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x):not(.touch-pressed430){
   filter:none!important;
 }
 #photoPreviewModal .photo-preview-action.delete{
@@ -24399,6 +24413,49 @@ offerChallengeResume394().then(restoreEditDraft404);
 
 <script id="395-initial-layout-complete">
 (()=>{const root=document.documentElement;try{syncHeaderHeight();window.fitHomeScroll?.();window.refreshSharedFixedPhotoActionSlot285?.();window.fitStagePhotoLayout?.();}catch(e){console.error('초기 레이아웃 계산 오류',e);}finally{root.removeAttribute('data-initial-layout395');}})();
+</script>
+<script id="430-touch-feedback">
+(()=>{
+  // Delegate to existing controls, including dynamically rendered preset and photo rows.
+  const targets='button,[role="button"],.game-stats .editable-prob,.config-saved-row,.config-export-item271';
+  const blocked=':disabled,[aria-disabled="true"],[inert]';
+  let active=null,timer=0;
+  function clear(){
+    if(timer){clearTimeout(timer);timer=0;}
+    if(active){active.el.classList.remove('touch-pressed430');active=null;}
+  }
+  function down(e){
+    if(e.pointerType!=='touch')return;
+    if(!e.isPrimary){clear();return;}
+    clear();
+    const node=e.target instanceof Element?e.target:null;
+    if(!node||node.closest(blocked))return;
+    const el=node.closest(targets);
+    if(!el||el.closest(blocked))return;
+    // Text fields, sliders and native select widgets should keep native behavior.
+    if(node.closest('textarea,select,input:not([type="checkbox"]):not([type="radio"]),[contenteditable="true"]'))return;
+    active={el,id:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now()};
+    el.classList.add('touch-pressed430');
+  }
+  function move(e){
+    if(active&&active.id===e.pointerId&&Math.hypot(e.clientX-active.x,e.clientY-active.y)>12)clear();
+  }
+  function up(e){
+    if(!active||active.id!==e.pointerId)return;
+    // A quick tap must still show a short response; holding releases immediately.
+    const remaining=Math.max(0,160-(performance.now()-active.start));
+    if(remaining)timer=setTimeout(clear,remaining);else clear();
+  }
+  function cancel(e){if(active&&active.id===e.pointerId)clear();}
+  const options={capture:true,passive:true};
+  document.addEventListener('pointerdown',down,options);
+  document.addEventListener('pointermove',move,options);
+  document.addEventListener('pointerup',up,options);
+  document.addEventListener('pointercancel',cancel,options);
+  document.addEventListener('scroll',clear,options);
+  window.addEventListener('blur',clear);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();});
+})();
 </script>
 </body>
 </html>
