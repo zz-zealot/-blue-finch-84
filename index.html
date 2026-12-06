@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 428차</title>
+<title>사진 강화 게임 429차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1770,7 +1770,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 428차">
+<meta name="generator" content="사진 강화 게임 429차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -9177,7 +9177,7 @@ function draw(){
     const safeDisplayedProb=Number.isFinite(Number(s?.prob))?Math.max(0,Math.min(100,Number(s.prob))):0;
     const initialTicketCardMarkup340=getInitialTicketCardMarkup340(attempts);
     const canOpenCatalog392=stages.some(hasRealPhoto);
-    stats.innerHTML=`<div class="prob-stat ${i===current&&i<stages.length-1?'editable-prob':''}" title="현재 단계 확률 수정"><span>성공 확률</span><strong>${i===current&&i<stages.length-1?safeDisplayedProb+'%':'—'}</strong></div><div class="stage-stat" role="button" tabindex="${canOpenCatalog392?0:-1}" aria-disabled="${!canOpenCatalog392}" title="${canOpenCatalog392?'이동할 등급 선택':''}" aria-label="${canOpenCatalog392?`현재 ${i+1}등급. 눌러서 다른 등급으로 이동`:'등급 0 / 0'}">등급<strong>${canOpenCatalog392?i+1:0} / ${canOpenCatalog392?stages.length:0}</strong></div>${initialTicketCardMarkup340}`;
+    stats.innerHTML=`<div class="prob-stat ${i===current&&i<stages.length-1?'editable-prob':''}" title="현재 단계 확률 수정"><span>성공 확률</span><strong>${i===current&&i<stages.length-1?safeDisplayedProb+'%':'—'}</strong></div><div class="stage-stat" role="button" tabindex="${canOpenCatalog392?0:-1}" aria-disabled="${!canOpenCatalog392}" title="${canOpenCatalog392?'이동할 단계 선택':''}" aria-label="${canOpenCatalog392?`현재 ${i+1}단계. 눌러서 다른 단계로 이동`:'단계 0 / 0'}">단계<strong>${canOpenCatalog392?i+1:0} / ${canOpenCatalog392?stages.length:0}</strong></div>${initialTicketCardMarkup340}`;
     const ps=stats.querySelector('.editable-prob');
     colorChallengeProbability394(ps?.querySelector('strong'),s?.prob);
     if(ps)ps.onclick=async()=>{if(viewed!==current||current>=stages.length-1||transitioning||challengeActive394())return;const originalStage=stages[current];const val=await showInputDialog({kind:'probability',title:'성공 확률 입력',description:'현재 단계의 성공 확률을 입력하세요 (0~100).',value:String(stages[current].prob),type:'number',inputMode:'numeric',min:0,max:100,step:1});if(val===null||String(val).trim()===''||challengeActive394()||stages[current]!==originalStage)return;const n=Number(val);if(!Number.isFinite(n))return toast('숫자를 입력해주세요.');stages[current].prob=Math.max(0,Math.min(100,n));draw();saveData();if($('editmodal')?.classList.contains('show'))renderEdit();};
