@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 432차</title>
+<title>사진 강화 게임 433차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1770,7 +1770,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 432차">
+<meta name="generator" content="사진 강화 게임 433차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -1797,8 +1797,8 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 #configlist .config-favorite-toggle328.is-favorite{color:#f2bf45!important;}
 #configlist .config-favorite-toggle328 svg{width:17px;height:17px;fill:none;}
 #configlist .config-favorite-toggle328.is-favorite svg{fill:currentColor;}
-#configlist .config-load-button328,#configlist .config-delete-button328{flex:0 0 auto;min-width:0;padding:8px 9px!important;border-radius:9px!important;font-size:12px!important;line-height:1.15;white-space:nowrap;}
-#configlist .config-load-button328{background:#283450!important;color:#fff!important;}
+#configlist :is(.config-load-button328,.config-export-button433),#configlist .config-delete-button328{flex:0 0 auto;min-width:0;padding:8px 9px!important;border-radius:9px!important;font-size:12px!important;line-height:1.15;white-space:nowrap;}
+#configlist :is(.config-load-button328,.config-export-button433){background:#283450!important;color:#fff!important;}
 #configlist .config-delete-button328{background:#7d3544!important;color:#fff!important;}
 #configlist .config-order-toggle{flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:34px!important;}
 #configlist .config-order-toggle:disabled{opacity:.28!important;cursor:not-allowed!important;}
@@ -1824,7 +1824,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
   #configlist .config-row-meta328>.config-meta-details427, .config-export-item271 .item-meta271>.config-meta-details427{display:block;}
   #configlist .config-favorite-toggle328{flex-basis:22px;width:22px;min-width:22px;height:30px;padding:1px!important;}
   #configlist .config-favorite-toggle328 svg{width:15px;height:15px;}
-  #configlist .config-load-button328{padding:7px 6px!important;font-size:11px!important;}
+  #configlist :is(.config-load-button328,.config-export-button433){padding:7px 6px!important;font-size:11px!important;}
   #configlist .config-delete-button328{flex-basis:28px;width:28px;height:30px;padding:0!important;font-size:0!important;}
   #configlist .config-delete-button328:after{content:'🗑';font-size:14px;}
   #configlist .config-order-toggle{flex-basis:29px!important;width:29px!important;min-width:29px!important;height:30px!important;font-size:17px!important;}
@@ -1833,7 +1833,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
   #configExportList271 .config-export-item271{gap:4px;}
   #configlist .config-saved-row>.config-thumb328{flex-basis:39px!important;width:39px!important;height:39px!important;aspect-ratio:1 / 1;}
   #configlist .config-saved-row{gap:3px!important;}
-  #configlist .config-load-button328{padding:6px 5px!important;font-size:10px!important;}
+  #configlist :is(.config-load-button328,.config-export-button433){padding:6px 5px!important;font-size:10px!important;}
   #configlist .config-delete-button328{flex-basis:25px;width:25px;height:28px;}
   #configlist .config-order-toggle{flex-basis:26px!important;width:26px!important;min-width:26px!important;height:28px!important;}
 }
@@ -5222,10 +5222,12 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 .config-export-item271 .item-info271{flex:1;min-width:0;}
 .config-export-item271 .item-name271{display:block;overflow-wrap:anywhere;font-size:13px;font-weight:800;}
 .config-export-item271 .item-meta271{display:block;margin-top:3px;font-size:11px;color:var(--muted);}
-.config-export-item271 .visibility-tag271{flex:0 0 auto;padding:4px 6px;border-radius:7px;background:#ffffff12;color:#cbd5f2;font-size:10px;font-weight:800;}
-.config-export-item271 .favorite-tag332{flex:0 0 auto;min-width:18px;text-align:center;color:#7e8aa7;font-size:14px;font-weight:900;}
+.config-export-item271 .visibility-tag271{flex:0 0 auto;padding:5px 7px;border-radius:7px;background:#ffffff12;color:#cbd5f2;font-size:12px;font-weight:800;}
+.config-export-item271 .favorite-tag332{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:#7e8aa7;line-height:1;}
+.config-export-item271 .favorite-tag332 svg{display:block;}
 .config-export-item271 .favorite-tag332[title="즐겨찾기 설정"]{color:#f2bf45;}
 .light-mode .config-export-item271 .favorite-tag332[title="즐겨찾기 설정"]{color:#d49b17;}
+.light-mode .config-export-item271 .visibility-tag271{background:#e5ebf4;color:#53617a;}
 .config-export-item271 .config-export-thumb425{position:relative;flex:0 0 48px;width:48px;height:48px;aspect-ratio:1 / 1;overflow:hidden;border-radius:8px;background:#10182b;border:1px solid #ffffff1e;display:flex;align-items:center;justify-content:center;color:#a5b0cc;}
 .config-export-item271 .config-export-thumb425 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
 .config-export-item271 .config-export-thumb425 [hidden]{display:none;}
@@ -6728,6 +6730,9 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 #configmodal #configlist{flex:0 0 auto!important;height:auto!important;max-height:none!important;overflow:visible!important;}
 #configmodal .modalbox>.modal-actions{flex:0 0 auto!important;width:100%!important;}
 #configmodal #closeconfigs{display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;}
+#configmodal .modalbox>.modal-actions{gap:8px!important;}
+#configmodal .modalbox>.modal-actions>button{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;padding-inline:8px!important;}
+#configmodal #configExportSelected433[hidden]{display:none!important;}
 
 /* 내보내기: 검색/필터/항목은 스크롤, 취소·내보내기는 하단 고정. */
 #configExportModal271 .config-export-box271{
@@ -6843,13 +6848,13 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 .light-mode #configlist .config-delete-button328{background:transparent!important;border:0!important;color:#c02c45!important;box-shadow:none!important;}
 
 /* 저장 설정 불러오기: 글자 대신 폴더-가져오기 아이콘만 표시한다. */
-#configlist .config-load-button328{
+#configlist :is(.config-load-button328,.config-export-button433){
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:34px!important;
   padding:0!important;font-size:0!important;line-height:1!important;
 }
-#configlist .config-load-button328 svg{display:block!important;width:19px!important;height:19px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
-#configlist .config-load-button328:disabled{opacity:.55!important;}
+#configlist :is(.config-load-button328,.config-export-button433) svg{display:block!important;width:19px!important;height:19px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+#configlist :is(.config-load-button328,.config-export-button433):disabled{opacity:.55!important;}
 
 /* 저장된 설정 제목은 기존보다 키우고, 우측 내보내기/가져오기는 다운로드/업로드 아이콘으로 통일한다. */
 #configmodal .config-modal-heading{
@@ -6882,7 +6887,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   #editmodal .edit-heading-actions346 #addstage,#editmodal .edit-heading-actions346 #resetPhotoSettings{padding:7px 7px!important;font-size:11px!important;}
   #configlist .config-saved-row{margin:4px 0!important;padding:7px 6px!important;gap:4px!important;}
   #configlist .config-order-toggle,#configlist .config-delete-button328{flex-basis:23px!important;width:23px!important;min-width:23px!important;height:30px!important;}
-  #configlist .config-load-button328{flex-basis:31px!important;width:31px!important;min-width:31px!important;height:32px!important;}
+  #configlist :is(.config-load-button328,.config-export-button433){flex-basis:31px!important;width:31px!important;min-width:31px!important;height:32px!important;}
   #configmodal .config-modal-heading{grid-template-columns:minmax(40px,1fr) auto minmax(84px,1fr)!important;gap:5px!important;}
   #configmodal .config-modal-heading>h2{}
   #configmodal .config-view-toggle{flex-basis:40px!important;width:40px!important;min-width:40px!important;height:40px!important;}
@@ -6897,7 +6902,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 #configmodal .config-view-toggle,
 #configmodal .config-heading-actions button,
 #configlist .config-visibility-toggle,
-#configlist .config-load-button328{
+#configlist :is(.config-load-button328,.config-export-button433){
   background:#283550!important;
   color:#edf2ff!important;
   border:1px solid #ffffff24!important;
@@ -6906,14 +6911,14 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 #configmodal .config-view-toggle svg,
 #configmodal .config-heading-actions button svg,
 #configlist .config-visibility-toggle svg,
-#configlist .config-load-button328 svg{
+#configlist :is(.config-load-button328,.config-export-button433) svg{
   color:inherit!important;
   stroke:currentColor!important;
 }
 .light-mode #configmodal .config-view-toggle,
 .light-mode #configmodal .config-heading-actions button,
 .light-mode #configlist .config-visibility-toggle,
-.light-mode #configlist .config-load-button328{
+.light-mode #configlist :is(.config-load-button328,.config-export-button433){
   background:#e5ebf4!important;
   color:#18213a!important;
   border-color:#cbd5e1!important;
@@ -6927,7 +6932,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 #configmodal .config-heading-actions button:first-child,
 #configmodal .config-view-toggle,
 #configlist .config-visibility-toggle,
-#configlist .config-load-button328{
+#configlist :is(.config-load-button328,.config-export-button433){
   background:#283550!important;
   color:#edf2ff!important;
   border:1px solid #ffffff24!important;
@@ -6937,7 +6942,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 .light-mode #configmodal .config-heading-actions button:first-child,
 .light-mode #configmodal .config-view-toggle,
 .light-mode #configlist .config-visibility-toggle,
-.light-mode #configlist .config-load-button328{
+.light-mode #configlist :is(.config-load-button328,.config-export-button433){
   background:#e5ebf4!important;
   color:#18213a!important;
   border-color:#cbd5e1!important;
@@ -7927,15 +7932,23 @@ header .header-icons #infoIcon svg{display:block;flex:none;}
 #configlist .config-saved-row{cursor:pointer;}
 #configlist .config-saved-row.config-selected391,.light-mode #configlist .config-saved-row.config-selected391{border-color:#22a861!important;box-shadow:inset 0 0 0 1px #22a861!important;}
 #configmodal #closeconfigs.config-load-selected391,.light-mode #configmodal #closeconfigs.config-load-selected391{background:#198754!important;border-color:#198754!important;color:#fff!important;font-weight:700!important;}
-#configlist .config-saved-row>:is(.config-favorite-toggle328,.config-load-button328,.config-delete-button328,.config-order-toggle){flex:0 0 36px!important;width:36px!important;min-width:36px!important;height:36px!important;padding:0!important;}
+#configmodal #configExportSelected433,.light-mode #configmodal #configExportSelected433{background:#b95c08!important;border-color:#b95c08!important;color:#fff!important;font-weight:700!important;}
+#configlist .config-saved-row>:is(.config-favorite-toggle328,.config-load-button328,.config-export-button433,.config-delete-button328,.config-order-toggle){flex:0 0 36px!important;width:36px!important;min-width:36px!important;height:36px!important;padding:0!important;}
 #configlist .config-saved-row>:is(.config-delete-button328,.config-order-toggle){font-size:23px!important;}
-#configlist .config-saved-row>:is(.config-favorite-toggle328,.config-load-button328) svg{width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;}
-#configlist .config-saved-row>.config-load-button328,.light-mode #configlist .config-saved-row>.config-load-button328{background:transparent!important;border:0!important;box-shadow:none!important;color:#22a861!important;}
+#configlist .config-saved-row>:is(.config-favorite-toggle328,.config-load-button328,.config-export-button433) svg,.config-export-item271 .favorite-tag332 svg{width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;}
+#configlist .config-saved-row>:is(.config-load-button328,.config-export-button433),.light-mode #configlist .config-saved-row>:is(.config-load-button328,.config-export-button433){background:transparent!important;border:0!important;box-shadow:none!important;color:#22a861!important;}
+#configlist .config-saved-row>.config-export-button433,.light-mode #configlist .config-saved-row>.config-export-button433{color:#f59e0b!important;}
+.light-mode #configlist .config-saved-row>.config-export-button433{color:#c56b13!important;}
 @media(max-width:600px){
-#configlist .config-saved-row>:is(.config-favorite-toggle328,.config-load-button328,.config-delete-button328,.config-order-toggle){flex-basis:30px!important;width:30px!important;min-width:30px!important;height:34px!important;}
-#configlist .config-saved-row>:is(.config-favorite-toggle328,.config-load-button328) svg{width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;}
+#configlist .config-saved-row>:is(.config-favorite-toggle328,.config-load-button328,.config-export-button433,.config-delete-button328,.config-order-toggle){flex-basis:30px!important;width:30px!important;min-width:30px!important;height:34px!important;}
+#configlist .config-saved-row>:is(.config-favorite-toggle328,.config-load-button328,.config-export-button433) svg,.config-export-item271 .favorite-tag332 svg{width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;}
 }
-@media(max-width:360px){#configlist .config-saved-row>:is(.config-favorite-toggle328,.config-load-button328,.config-delete-button328,.config-order-toggle){flex-basis:27px!important;width:27px!important;min-width:27px!important;}}
+@media(max-width:360px){#configlist .config-saved-row>:is(.config-favorite-toggle328,.config-load-button328,.config-export-button433,.config-delete-button328,.config-order-toggle){flex-basis:27px!important;width:27px!important;min-width:27px!important;}}
+@media(max-width:340px){
+#configlist .config-saved-row{gap:2px!important;}
+#configlist .config-saved-row>:is(.config-favorite-toggle328,.config-load-button328,.config-export-button433,.config-delete-button328,.config-order-toggle){flex-basis:22px!important;width:22px!important;min-width:22px!important;}
+#configlist .config-saved-row>.config-visibility-toggle{flex-basis:24px!important;width:24px!important;min-width:24px!important;}
+}
 :is(#photoPreviewModal #closePhotoPreview,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#batchBackgroundModal412 #batchBackgroundClose412,#challengeModeModal418 #challengeModeClose418,#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x) svg{display:block;flex:none;width:22px;height:22px;}
 #infoModal .info-icon391{display:grid;place-items:center;width:100%;height:100%;font-size:30px;line-height:1;}
 </style>
@@ -7973,7 +7986,7 @@ header .header-icons #infoIcon svg{display:block;flex:none;}
 }
 /* One standard footer size for ordinary dialogs; preserve semantic action colors. */
 .challenge-dialog394 .modal-actions button,
-:is(#configmodal #closeconfigs,#editmodal #closeEdit,#infoModal #closeInfoBottom,#gradeCatalog384 #gradeCatalogClose384,#optionmodal #closeOptions,#siteAlert #siteAlertOk),
+:is(#configmodal #closeconfigs,#configmodal #configExportSelected433,#editmodal #closeEdit,#infoModal #closeInfoBottom,#gradeCatalog384 #gradeCatalogClose384,#optionmodal #closeOptions,#siteAlert #siteAlertOk),
 :is(#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#photoEditor404,#shareCatalog403,#sharePreview403,#captionModal,#inputDialogModal,#configExportModal271,#demotionTicketDetail271,#tierApplyModal294,#batchPhotoModal294) .modal-actions button,
 #backgroundRemovalModal335 .background-removal-actions335 button,
 #editmodal .edit-bulk-footer405 button,
@@ -7986,7 +7999,7 @@ header .header-icons #infoIcon svg{display:block;flex:none;}
   padding-block:0!important;border-radius:var(--dialog-footer-radius392)!important;
   height:var(--dialog-footer-height392)!important;min-height:var(--dialog-footer-height392)!important;max-height:var(--dialog-footer-height392)!important;
 }
-.challenge-dialog394 .modal-actions button,#configmodal #closeconfigs,#editmodal #closeEdit,#infoModal #closeInfoBottom,#gradeCatalog384 #gradeCatalogClose384{border-width:0!important;}
+.challenge-dialog394 .modal-actions button,#configmodal #closeconfigs,#configmodal #configExportSelected433,#editmodal #closeEdit,#infoModal #closeInfoBottom,#gradeCatalog384 #gradeCatalogClose384{border-width:0!important;}
 #optionmodal #closeOptions{border-width:1px!important;}
 /* Equal columns for peer actions, including a full-width single action. */
 :is(#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#photoEditor404,#shareCatalog403,#sharePreview403,#captionModal,#inputDialogModal,#configExportModal271,#demotionTicketDetail271,#tierApplyModal294,#batchPhotoModal294,#challengeResumeModal394,#challengeResultModal394) .modal-actions{
@@ -8404,7 +8417,7 @@ html[data-initial-layout395="pending"] body *{visibility:hidden!important;}
           <svg class="pointer-flex" viewBox="0 0 28 30" aria-hidden="true" focusable="false">
             <path id="pointerBlade" d="M4 0 H24 C22 10 19 22 14 29 C9 22 6 10 4 0 Z" fill="#e52e3c" stroke="#86121d" stroke-width="1.1" stroke-linejoin="round"/>
           </svg>
-        </div><div class="wheel" id="wheel"><div class="rim-ticks" id="rimTicks"></div><i class="wheel-divider" id="wheelDividerStart" aria-hidden="true"></i><i class="wheel-divider" id="wheelDividerEnd" aria-hidden="true"></i><span class="wheel-label" id="successlabel">성공</span><span class="wheel-label" id="failLabel">실패</span></div></div><div class="slot-prob wheel-prob">현재 성공 확률 ${stages[current].prob}%</div><div class="result" id="result"></div><div class="modal-actions"><button id="closemodal">닫기</button><button class="spin" id="spin">룰렛 돌리기</button></div></div></div><div class="toast" id="toast"></div><div class="modal" id="configmodal"><div class="modalbox"><div class="config-scroll-content345"><div class="config-modal-heading"><button id="configViewToggle" type="button" class="config-view-toggle" aria-label="숨김 목록 보기" title="숨김 목록 보기"></button><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">📂</span><span>저장된 설정</span></h2><div class="config-heading-actions"><button id="configExportOpen" type="button" aria-label="설정 내보내기" title="설정 내보내기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 17v3h16v-3"/></svg></button><button id="configImportOpen" type="button" aria-label="설정 가져오기" title="설정 가져오기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></button></div></div><p id="configListDescription">브라우저에 저장된 설정 목록입니다.</p><p id="configStorageInfo" style="font-size:12px;opacity:.78;margin-top:-4px">저장 공간 확인 중…</p><div class="config-list-controls328" id="configListControls328"><input id="configSearch328" type="search" placeholder="프리셋 이름 검색…" aria-label="현재 목록에서 프리셋 검색"/><div class="config-list-control-row328"><select id="configFavoriteFilter328" aria-label="현재 목록 즐겨찾기 필터"><option value="all">전체 프리셋</option><option value="favorites">즐겨찾기만</option></select><select id="configSort328" aria-label="현재 목록 정렬"><option value="manual">사용자 순서</option><option value="saved">최근 저장순</option><option value="used">최근 사용순</option><option value="name">이름순</option></select></div></div><div id="configlist" style="text-align:left;max-height:55vh;overflow:auto"></div></div><div class="modal-actions"><button id="closeconfigs">닫기</button></div></div></div><div class="modal" id="inputDialogModal" role="dialog" aria-modal="true" aria-labelledby="inputDialogTitle"><div class="modalbox"><h2 id="inputDialogTitle">입력</h2><p id="inputDialogDescription">값을 입력하세요.</p><input id="inputDialogField" type="text" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:13px 14px;border-radius:12px;border:1px solid #ffffff30;background:#10182b;color:var(--text);font:inherit;text-align:center;font-size:16px"/><div class="modal-actions"><button id="inputDialogCancel" type="button">취소</button><button class="spin" id="inputDialogConfirm" type="button">확인</button></div></div></div><div class="modal" id="optionmodal"><div class="modalbox"><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">⚙️</span><span>옵션</span></h2><div class="options-row"><span>테마</span><button id="themeToggle" type="button" value="light" aria-label="테마 전환">라이트</button></div><div class="options-row audio-row"><span>효과음</span><input aria-label="효과음 볼륨" class="audio-slider" id="sfxVolume" max="100" min="0" type="range" value="100"/><span id="sfxVolumeLabel">100%</span><button id="sfxToggle">ON</button></div><div class="options-row audio-row"><span>배경음</span><input aria-label="배경음 볼륨" class="audio-slider" id="bgmVolume" max="100" min="0" type="range" value="100"/><span id="bgmVolumeLabel">100%</span><button id="bgmToggle">OFF</button></div><div class="options-row audio-row"><span>영상음</span><input aria-label="영상음 볼륨" class="audio-slider" id="videoVolume" max="100" min="0" type="range" value="100"/><span id="videoVolumeLabel">100%</span><button id="videoToggle">ON</button></div><div class="modal-actions"><button id="closeOptions">닫기</button></div></div></div>
+        </div><div class="wheel" id="wheel"><div class="rim-ticks" id="rimTicks"></div><i class="wheel-divider" id="wheelDividerStart" aria-hidden="true"></i><i class="wheel-divider" id="wheelDividerEnd" aria-hidden="true"></i><span class="wheel-label" id="successlabel">성공</span><span class="wheel-label" id="failLabel">실패</span></div></div><div class="slot-prob wheel-prob">현재 성공 확률 ${stages[current].prob}%</div><div class="result" id="result"></div><div class="modal-actions"><button id="closemodal">닫기</button><button class="spin" id="spin">룰렛 돌리기</button></div></div></div><div class="toast" id="toast"></div><div class="modal" id="configmodal"><div class="modalbox"><div class="config-scroll-content345"><div class="config-modal-heading"><button id="configViewToggle" type="button" class="config-view-toggle" aria-label="숨김 목록 보기" title="숨김 목록 보기"></button><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">📂</span><span>저장된 설정</span></h2><div class="config-heading-actions"><button id="configExportOpen" type="button" aria-label="설정 내보내기" title="설정 내보내기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 17v3h16v-3"/></svg></button><button id="configImportOpen" type="button" aria-label="설정 가져오기" title="설정 가져오기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></button></div></div><p id="configListDescription">브라우저에 저장된 설정 목록입니다.</p><p id="configStorageInfo" style="font-size:12px;opacity:.78;margin-top:-4px">저장 공간 확인 중…</p><div class="config-list-controls328" id="configListControls328"><input id="configSearch328" type="search" placeholder="프리셋 이름 검색…" aria-label="현재 목록에서 프리셋 검색"/><div class="config-list-control-row328"><select id="configFavoriteFilter328" aria-label="현재 목록 즐겨찾기 필터"><option value="all">전체 프리셋</option><option value="favorites">즐겨찾기만</option></select><select id="configSort328" aria-label="현재 목록 정렬"><option value="manual">사용자 순서</option><option value="saved">최근 저장순</option><option value="used">최근 사용순</option><option value="name">이름순</option></select></div></div><div id="configlist" style="text-align:left;max-height:55vh;overflow:auto"></div></div><div class="modal-actions"><button id="configExportSelected433" type="button" hidden>내보내기</button><button id="closeconfigs">닫기</button></div></div></div><div class="modal" id="inputDialogModal" role="dialog" aria-modal="true" aria-labelledby="inputDialogTitle"><div class="modalbox"><h2 id="inputDialogTitle">입력</h2><p id="inputDialogDescription">값을 입력하세요.</p><input id="inputDialogField" type="text" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:13px 14px;border-radius:12px;border:1px solid #ffffff30;background:#10182b;color:var(--text);font:inherit;text-align:center;font-size:16px"/><div class="modal-actions"><button id="inputDialogCancel" type="button">취소</button><button class="spin" id="inputDialogConfirm" type="button">확인</button></div></div></div><div class="modal" id="optionmodal"><div class="modalbox"><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">⚙️</span><span>옵션</span></h2><div class="options-row"><span>테마</span><button id="themeToggle" type="button" value="light" aria-label="테마 전환">라이트</button></div><div class="options-row audio-row"><span>효과음</span><input aria-label="효과음 볼륨" class="audio-slider" id="sfxVolume" max="100" min="0" type="range" value="100"/><span id="sfxVolumeLabel">100%</span><button id="sfxToggle">ON</button></div><div class="options-row audio-row"><span>배경음</span><input aria-label="배경음 볼륨" class="audio-slider" id="bgmVolume" max="100" min="0" type="range" value="100"/><span id="bgmVolumeLabel">100%</span><button id="bgmToggle">OFF</button></div><div class="options-row audio-row"><span>영상음</span><input aria-label="영상음 볼륨" class="audio-slider" id="videoVolume" max="100" min="0" type="range" value="100"/><span id="videoVolumeLabel">100%</span><button id="videoToggle">ON</button></div><div class="modal-actions"><button id="closeOptions">닫기</button></div></div></div>
 <div aria-labelledby="siteAlertTitle" aria-modal="true" class="modal" id="siteAlert" role="dialog"><div class="modalbox"><h2 id="siteAlertTitle">🔒 도전할 수 없습니다</h2><p id="siteAlertMessage">도전하려면 현재 단계와 다음 단계의 사진을 모두 추가하세요.</p><button id="siteAlertOk" type="button">확인</button></div></div>
 <input accept="image/*,.gif,video/*,.mp4,.webm,.mov,.m4v,.ogv" id="homePhotoPicker" type="file"/><input accept="image/*,.gif,video/*,.mp4,.webm,.mov,.m4v,.ogv" id="bulkPhotoPicker" type="file" multiple/>
 <script id="230-video-sound-settings-init">
@@ -14016,6 +14029,7 @@ async function saveConfig({replaceWindow=false}={}){
   }catch(error){console.error('설정 저장 실패',error);toast(error?.message||'저장에 실패했습니다. 브라우저 저장 공간을 확인해주세요.');}
 }
 $('closeconfigs').onclick=()=>activateSelectedConfig391();
+$('configExportSelected433').onclick=()=>activateSelectedExport433();
 $('configmodal').onclick=e=>{if(e.target===$('configmodal'))closeWindow('configmodal')};
 let showHiddenConfigs=false;
 const configEyeSvg266='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -14140,7 +14154,7 @@ function observeConfigThumb328(row,config,image,placeholder,sizeInfo){
   if(configThumbObserver328)configThumbObserver328.observe(row);else row._configThumbLoad328();
 }
 const configLoadSvg346 = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 10v6m-3-3 3 3 3-3"/></svg>';
-let selectedConfigId391=null,configLoadBusy391=false;
+let selectedConfigId391=null,configLoadBusy391=false,configSingleExportBusy433=false;
 function syncConfigSelection391(){
   const rows=Array.from($('configlist').querySelectorAll('.config-saved-row'));
   if(!rows.some(row=>row.dataset.configId===selectedConfigId391))selectedConfigId391=null;
@@ -14149,6 +14163,15 @@ function syncConfigSelection391(){
   button.textContent=selectedConfigId391===null?'닫기':'불러오기';
   button.classList.toggle('config-load-selected391',selectedConfigId391!==null);
   button.disabled=configLoadBusy391;
+  const exportButton=$('configExportSelected433');
+  exportButton.hidden=selectedConfigId391===null;
+  exportButton.disabled=configLoadBusy391||configSingleExportBusy433;
+}
+function activateSelectedExport433(){
+  if(configLoadBusy391||configSingleExportBusy433||selectedConfigId391===null)return;
+  const row=Array.from($('configlist').querySelectorAll('.config-saved-row')).find(row=>row.dataset.configId===selectedConfigId391);
+  if(row)row.querySelector('.config-export-button433')?.click();
+  else syncConfigSelection391();
 }
 function activateSelectedConfig391(){
   if(configLoadBusy391)return;
@@ -14228,6 +14251,8 @@ function renderConfigRows328(){
       try{const updated=readConfigs(),target=updated.find(item=>String(item.id)===String(c.id));if(!target)return;target.favorite=target.favorite!==true;localStorage.setItem(CONFIG_KEY,JSON.stringify(updated));c.favorite=target.favorite;if(configViewState328[configViewKey328()].favoriteFilter==='favorites')renderConfigRows328();else syncFavorite();}
       catch(error){console.error('즐겨찾기 저장 실패',error);toast('즐겨찾기 상태를 저장하지 못했습니다.');}
     });
+    const exportOne=document.createElement('button');exportOne.type='button';exportOne.className='config-export-button433';exportOne.innerHTML=configLoadSvg346.replace('M12 10v6m-3-3 3 3 3-3','M12 16v-6m-3 3 3-3 3 3');exportOne.title='설정 내보내기';exportOne.setAttribute('aria-label','설정 내보내기');
+    exportOne.addEventListener('click',()=>window.exportSingleConfig433?.(String(c.id),exportOne));
     const load=document.createElement('button');load.type='button';load.className='config-load-button328';load.innerHTML=configLoadSvg346;load.title='설정 불러오기';load.setAttribute('aria-label','설정 불러오기');
     load.addEventListener('click',async()=>{
       if(configLoadBusy391)return;
@@ -14254,7 +14279,7 @@ function renderConfigRows328(){
     });
     const orderHandle=document.createElement('button');orderHandle.type='button';orderHandle.className='config-order-toggle';orderHandle.textContent='☰';
     orderHandle.title=canDrag?'설정 순서 변경':'수동 순서에서만 순서를 변경할 수 있습니다.';orderHandle.setAttribute('aria-label','저장된 설정 순서 변경');orderHandle.disabled=!canDrag;
-    row.append(visibility,thumb,info,favorite,load,del,orderHandle);box.append(row);
+    row.append(visibility,thumb,info,favorite,exportOne,load,del,orderHandle);box.append(row);
     const rowBodyClick=event=>!event.target.closest('button,input,select,a,textarea,label');
     row.addEventListener('click',event=>{
       if(configLoadBusy391||!rowBodyClick(event)||event.detail>1)return;
@@ -19616,7 +19641,7 @@ function fitDesktopPreview384(){
         scheduleExportCount415();
       });
       info.append(name,meta);
-      const favoriteTag=document.createElement('span');favoriteTag.className='favorite-tag332';favoriteTag.textContent=config.favorite===true?'★':'☆';favoriteTag.title=config.favorite===true?'즐겨찾기 설정':'일반 설정';favoriteTag.setAttribute('aria-label',favoriteTag.title);
+      const favoriteTag=document.createElement('span');favoriteTag.className='favorite-tag332';favoriteTag.innerHTML=configStarSvg328;favoriteTag.title=config.favorite===true?'즐겨찾기 설정':'일반 설정';favoriteTag.setAttribute('aria-label',favoriteTag.title);
       const visibility=document.createElement('span');visibility.className='visibility-tag271';visibility.textContent=config.hidden===true?'숨김':'표시 중';
       label.append(checkbox,thumb,info,favoriteTag,visibility);list.append(label);
       loadConfigThumb328(config,image,placeholder);
@@ -19682,14 +19707,63 @@ function fitDesktopPreview384(){
     });
     renderExportRows332();
   });
+  const buildBackup433=async ids=>{
+    if(typeof migrateLegacyConfigs==='function'){
+      const migrated=await migrateLegacyConfigs();
+      if(!migrated&&readConfigs271().some(item=>Array.isArray(item?.stages)))throw new Error('기존 설정을 안전하게 변환하지 못했습니다.');
+    }
+    const metadata=readConfigs271(),selected=metadata.filter(item=>ids.includes(String(item.id)));
+    if(selected.length!==ids.length)throw new Error('선택한 저장 설정 중 일부를 찾을 수 없습니다. 저장 목록을 새로 열고 다시 시도해주세요.');
+    const mediaState={media:[],seen:new WeakMap(),nodes:0};
+    const configs=[];
+    const settings={};
+    for(let index=0;index<selected.length;index++){
+      const item=selected[index];
+      let record;
+      if(item.storageVersion===2||!Array.isArray(item.stages))record=await configDBRequest('readonly','get',String(item.id));
+      else record={id:item.id,name:item.name,savedAt:item.savedAt,setTitle403:item.setTitle403,setRatio410:item.setRatio410,stages:await packConfigImages(item.stages)};
+      if(!record||!Array.isArray(record.stages))throw new Error(`'${item.name||'이름 없는 설정'}'의 사진 데이터를 찾지 못했습니다.`);
+      configs.push({
+        name:String(item.name||record.name||'이름 없는 설정'),
+        savedAt:String(item.savedAt||record.savedAt||''),
+        stageCount:Number.isFinite(item.stageCount)?item.stageCount:record.stages.length,
+        hidden:item.hidden===true,
+        setTitle403:normalizeSetTitle403(record.setTitle403),
+        setRatio410:normalizeSetRatio410(record.setRatio410),
+        stages:await toPortableBinary333(await presetStages407(record.stages),mediaState),
+        globalTierTheme294:sanitizeGlobalTierTheme294(record.globalTierTheme294)
+      });
+    }
+    const manifest={format:'photo-breakthrough-binary-backup',schemaVersion:1,exportedAt:new Date().toISOString(),settings,media:mediaState.media.map(item=>({size:item.size,mimeType:item.mimeType})),configs};
+    const manifestBytes=new TextEncoder().encode(JSON.stringify(manifest));
+    const prefixParts=makeBackupBinaryPrefix333(manifestBytes);
+    const totalBytes=prefixParts.reduce((sum,part)=>sum+part.byteLength,0)+mediaState.media.reduce((sum,item)=>sum+item.size,0);
+    const MAX_BACKUP_OUTPUT_BYTES333=1024*1024*1024;
+    if(totalBytes>MAX_BACKUP_OUTPUT_BYTES333)throw new Error('백업 파일이 최대 허용 크기인 1GB를 초과합니다. 선택 항목을 줄여 다시 시도해주세요.');
+    return {selected,mediaState,prefixParts};
+  };
+  const downloadBackup433=(url,name)=>{
+    const link=document.createElement('a');link.href=url;link.download=name;link.style.display='none';
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  };
+  window.exportSingleConfig433=async(id,button)=>{
+    if(configSingleExportBusy433||configLoadBusy391)return;
+    configSingleExportBusy433=true;button.disabled=true;syncConfigSelection391();
+    try{
+      const {mediaState,prefixParts}=await buildBackup433([id]);
+      const blob=new Blob([...prefixParts,...mediaState.media.map(item=>item.blob)],{type:'application/octet-stream'});
+      downloadBackup433(URL.createObjectURL(blob),`사진강화_백업_${fileStamp271()}.pbbackup`);
+      toast('원본 미디어를 유지한 백업 파일 다운로드를 시작했습니다.');
+    }catch(error){console.error('설정 내보내기 실패',error);toast(error?.message||'백업 파일을 만들지 못했습니다.');}
+    finally{configSingleExportBusy433=false;button.disabled=false;syncConfigSelection391();}
+  };
   $('configExportConfirm271')?.addEventListener('click',async event=>{
     const button=event.currentTarget;
     if(button.dataset.downloadReady==='1'&&pendingExportUrl271){
       const url=pendingExportUrl271,name=pendingExportName271;
       pendingExportUrl271=null;pendingExportName271='';
-      const link=document.createElement('a');link.href=url;link.download=name;link.style.display='none';
-      document.body.append(link);link.click();link.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      downloadBackup433(url,name);
       closeExportModal271();
       toast('원본 미디어를 유지한 백업 파일 다운로드를 시작했습니다.');
       return;
@@ -19707,38 +19781,7 @@ function fitDesktopPreview384(){
         try{saveHandle=await window.showSaveFilePicker({suggestedName:fileName,types:[{description:'사진 강화 게임 백업',accept:{'application/octet-stream':['.pbbackup']}}]});}
         catch(error){if(error?.name==='AbortError'){toast('백업 파일 저장을 취소했습니다.');return;}console.warn('저장 위치 선택 창을 열지 못해 일반 다운로드 방식으로 전환합니다.',error);saveHandle=null;}
       }
-      if(typeof migrateLegacyConfigs==='function'){
-        const migrated=await migrateLegacyConfigs();
-        if(!migrated&&readConfigs271().some(item=>Array.isArray(item?.stages)))throw new Error('기존 설정을 안전하게 변환하지 못했습니다.');
-      }
-      const metadata=readConfigs271(),selected=metadata.filter(item=>ids.includes(String(item.id)));
-      if(selected.length!==ids.length)throw new Error('선택한 저장 설정 중 일부를 찾을 수 없습니다. 저장 목록을 새로 열고 다시 시도해주세요.');
-      const mediaState={media:[],seen:new WeakMap(),nodes:0};
-      const configs=[];
-      const settings={};
-      for(let index=0;index<selected.length;index++){
-        const item=selected[index];
-        let record;
-        if(item.storageVersion===2||!Array.isArray(item.stages))record=await configDBRequest('readonly','get',String(item.id));
-        else record={id:item.id,name:item.name,savedAt:item.savedAt,setTitle403:item.setTitle403,setRatio410:item.setRatio410,stages:await packConfigImages(item.stages)};
-        if(!record||!Array.isArray(record.stages))throw new Error(`'${item.name||'이름 없는 설정'}'의 사진 데이터를 찾지 못했습니다.`);
-        configs.push({
-          name:String(item.name||record.name||'이름 없는 설정'),
-          savedAt:String(item.savedAt||record.savedAt||''),
-          stageCount:Number.isFinite(item.stageCount)?item.stageCount:record.stages.length,
-          hidden:item.hidden===true,
-          setTitle403:normalizeSetTitle403(record.setTitle403),
-          setRatio410:normalizeSetRatio410(record.setRatio410),
-          stages:await toPortableBinary333(await presetStages407(record.stages),mediaState),
-          globalTierTheme294:sanitizeGlobalTierTheme294(record.globalTierTheme294)
-        });
-      }
-      const manifest={format:'photo-breakthrough-binary-backup',schemaVersion:1,exportedAt:new Date().toISOString(),settings,media:mediaState.media.map(item=>({size:item.size,mimeType:item.mimeType})),configs};
-      const manifestBytes=new TextEncoder().encode(JSON.stringify(manifest));
-      const prefixParts=makeBackupBinaryPrefix333(manifestBytes);
-      const totalBytes=prefixParts.reduce((sum,part)=>sum+part.byteLength,0)+mediaState.media.reduce((sum,item)=>sum+item.size,0);
-      const MAX_BACKUP_OUTPUT_BYTES333=1024*1024*1024;
-      if(totalBytes>MAX_BACKUP_OUTPUT_BYTES333)throw new Error('백업 파일이 최대 허용 크기인 1GB를 초과합니다. 선택 항목을 줄여 다시 시도해주세요.');
+      const {selected,mediaState,prefixParts}=await buildBackup433(ids);
       if(saveHandle&&typeof saveHandle.createWritable==='function'){
         const writable=await saveHandle.createWritable();
         try{
