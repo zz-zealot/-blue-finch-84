@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 431차</title>
+<title>사진 강화 게임 432차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1770,7 +1770,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 431차">
+<meta name="generator" content="사진 강화 게임 432차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -20668,13 +20668,6 @@ function fitDesktopPreview384(){
 
 
 <script id="285-shared-fixed-photo-action-slot">
-function desktopMainViewportHeight431(){
-  const vv=window.visualViewport;
-  const desktop=window.matchMedia?.('(pointer:fine) and (hover:hover)').matches && !(navigator.maxTouchPoints||0);
-  const unzoomed=!vv||Math.abs((Number(vv.scale)||1)-1)<0.001;
-  const h=Number(window.innerHeight);
-  return desktop&&unzoomed&&Number.isFinite(h)&&h>0?h:0;
-}
 (()=>{
   'use strict';
   const path=document.getElementById('path');
@@ -20684,12 +20677,14 @@ function desktopMainViewportHeight431(){
   let reserveQueued=false,lastSlot=0;
   const num=(value)=>{const n=parseFloat(value);return Number.isFinite(n)?n:0;};
   const reserveSlot=()=>{
+    const owner=window.refreshSharedFixedPhotoActionSlot285;
+    if(typeof owner==='function'&&owner!==reserveSlot)return owner();
     const nav=path.querySelector(':scope > .stage-nav');
     const view=nav?.querySelector(':scope > .stage-view');
     const actions=document.getElementById('gameActions');
     const wrap=path.closest('.wrap');
     if(!nav||!view||!actions||!wrap)return 0;
-    const viewportHeight=desktopMainViewportHeight431()||window.visualViewport?.height||window.innerHeight||640;
+    const viewportHeight=window.visualViewport?.height||window.innerHeight||640;
     const pathTop=path.getBoundingClientRect().top;
     const actionsHeight=actions.getBoundingClientRect().height;
     const actionMarginTop=num(getComputedStyle(actions).marginTop);
@@ -20729,7 +20724,7 @@ function desktopMainViewportHeight431(){
   const queueReserve=()=>{
     if(reserveQueued)return;
     reserveQueued=true;
-    requestAnimationFrame(()=>{reserveQueued=false;reserveSlot();});
+    requestAnimationFrame(()=>{reserveQueued=false;if(window.refreshSharedFixedPhotoActionSlot285!==reserveSlot)window.fitStagePhotoLayout?.();else reserveSlot();});
   };
   const wrapped=function(...args){
     // Reserve first so the original fit routine calculates photos against the shared viewport.
@@ -20760,7 +20755,7 @@ function desktopMainViewportHeight431(){
   if(typeof previousDraw==='function'&&!previousDraw.__sharedFixedPhotoActionSlot285){
     const wrappedDraw=function(...args){
       const value=previousDraw.apply(this,args);
-      requestAnimationFrame(()=>{reserveSlot();requestAnimationFrame(reserveSlot);});
+      requestAnimationFrame(()=>{if(window.refreshSharedFixedPhotoActionSlot285!==reserveSlot)window.fitStagePhotoLayout?.();else reserveSlot();});
       return value;
     };
     wrappedDraw.__sharedFixedPhotoActionSlot285=true;
@@ -21138,12 +21133,19 @@ function desktopMainViewportHeight431(){
   if(!wrap||!stats||!actions)return;
   const px=n=>`${Math.max(0,Number(n)||0)}px`;
   const isTouch=()=>((navigator.maxTouchPoints||0)>0)||!!window.matchMedia?.('(hover:none) and (pointer:coarse)').matches;
+  const desktopViewportProbe=document.createElement('div');
+  desktopViewportProbe.setAttribute('aria-hidden','true');
+  desktopViewportProbe.style.cssText='position:fixed;inset:0;pointer-events:none;visibility:hidden;contain:strict;margin:0;padding:0;border:0;';
+  document.body.append(desktopViewportProbe);
   const dims=()=>{
     const vv=window.visualViewport,root=document.documentElement;
+    if(!isTouch()&&window.matchMedia?.('(pointer:fine) and (hover:hover)').matches&&Math.abs((Number(vv?.scale)||1)-1)<.001){
+      const r=desktopViewportProbe.getBoundingClientRect();
+      if(r.width>0&&r.height>0)return {w:r.width,h:r.height,offsetTop:r.top};
+    }
     const widths=[vv?.width,root?.clientWidth,window.innerWidth].map(Number).filter(v=>Number.isFinite(v)&&v>0);
     const heights=[vv?.height,root?.clientHeight,window.innerHeight].map(Number).filter(v=>Number.isFinite(v)&&v>0);
-    const desktopHeight=desktopMainViewportHeight431();
-    return {w:widths.length?Math.min(...widths):0,h:desktopHeight||(heights.length?Math.min(...heights):0),offsetTop:desktopHeight?0:(Number(vv?.offsetTop)||0)};
+    return {w:widths.length?Math.min(...widths):0,h:heights.length?Math.min(...heights):0,offsetTop:Number(vv?.offsetTop)||0};
   };
   const landscape=()=>isTouch()&&((window.matchMedia?.('(orientation: landscape)').matches)||dims().w>dims().h);
   const setImportant=(el,name,value)=>el?.style.setProperty(name,value,'important');
@@ -21218,17 +21220,19 @@ function desktopMainViewportHeight431(){
   window.refreshSharedFixedPhotoActionSlot285=reserve;
   const previousFit=window.fitStagePhotoLayout;
   if(typeof previousFit==='function'&&!previousFit.__287LandscapeWrapped){
-    const wrappedFit=function(...args){reserve();const result=previousFit.apply(this,args);reserve();return result;};
+    const wrappedFit=function(...args){return previousFit.apply(this,args);};
     wrappedFit.__287LandscapeWrapped=true;window.fitStagePhotoLayout=wrappedFit;try{fitStagePhotoLayout=wrappedFit;}catch{}
   }
   const previousDraw=window.draw;
   if(typeof previousDraw==='function'&&!previousDraw.__287LandscapeWrapped){
-    const wrappedDraw=function(...args){const result=previousDraw.apply(this,args);requestAnimationFrame(()=>{reserve();requestAnimationFrame(reserve);});return result;};
+    const wrappedDraw=function(...args){const result=previousDraw.apply(this,args);window.fitStagePhotoLayout?.();return result;};
     wrappedDraw.__287LandscapeWrapped=true;window.draw=wrappedDraw;try{draw=wrappedDraw;}catch{}
   }
-  const queue=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{queued=false;reserve();try{window.fitStagePhotoLayout?.();}catch{}}));};
-  window.addEventListener('resize',queue,{passive:true});window.addEventListener('orientationchange',()=>setTimeout(queue,120),{passive:true});window.addEventListener('pageshow',queue,{passive:true});window.addEventListener('focus',queue,{passive:true});window.addEventListener('fullscreenchange',queue,{passive:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)queue();},{passive:true});window.visualViewport?.addEventListener('resize',queue,{passive:true});window.visualViewport?.addEventListener('scroll',queue,{passive:true});window.screen?.orientation?.addEventListener?.('change',queue);
-  reserve();requestAnimationFrame(()=>{reserve();try{window.fitStagePhotoLayout?.();}catch{}});
+  const queue=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{queued=false;try{window.fitStagePhotoLayout?.();}catch{}}));};
+  const onViewportResize=()=>{if(!isTouch()){try{window.fitStagePhotoLayout?.();}catch{}}queue();};
+  window.addEventListener('resize',onViewportResize,{passive:true});window.addEventListener('orientationchange',()=>setTimeout(queue,120),{passive:true});window.addEventListener('pageshow',queue,{passive:true});window.addEventListener('focus',queue,{passive:true});window.addEventListener('fullscreenchange',queue,{passive:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)queue();},{passive:true});window.visualViewport?.addEventListener('resize',onViewportResize,{passive:true});window.visualViewport?.addEventListener('scroll',queue,{passive:true});window.screen?.orientation?.addEventListener?.('change',queue);
+  if(typeof ResizeObserver==='function'&&!isTouch())new ResizeObserver(onViewportResize).observe(desktopViewportProbe);
+  reserve();requestAnimationFrame(()=>{try{window.fitStagePhotoLayout?.();}catch{}});
 
   const normalize=c=>{const v=String(c||'').trim();return /^#[0-9a-f]{6}$/i.test(v)?v:null;};
   const rgba=(hex,a)=>{const h=normalize(hex)||'#888888',n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;};
