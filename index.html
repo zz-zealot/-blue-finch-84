@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 430차</title>
+<title>사진 강화 게임 431차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1770,7 +1770,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 430차">
+<meta name="generator" content="사진 강화 게임 431차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -20668,6 +20668,13 @@ function fitDesktopPreview384(){
 
 
 <script id="285-shared-fixed-photo-action-slot">
+function desktopMainViewportHeight431(){
+  const vv=window.visualViewport;
+  const desktop=window.matchMedia?.('(pointer:fine) and (hover:hover)').matches && !(navigator.maxTouchPoints||0);
+  const unzoomed=!vv||Math.abs((Number(vv.scale)||1)-1)<0.001;
+  const h=Number(window.innerHeight);
+  return desktop&&unzoomed&&Number.isFinite(h)&&h>0?h:0;
+}
 (()=>{
   'use strict';
   const path=document.getElementById('path');
@@ -20682,7 +20689,7 @@ function fitDesktopPreview384(){
     const actions=document.getElementById('gameActions');
     const wrap=path.closest('.wrap');
     if(!nav||!view||!actions||!wrap)return 0;
-    const viewportHeight=window.visualViewport?.height||window.innerHeight||640;
+    const viewportHeight=desktopMainViewportHeight431()||window.visualViewport?.height||window.innerHeight||640;
     const pathTop=path.getBoundingClientRect().top;
     const actionsHeight=actions.getBoundingClientRect().height;
     const actionMarginTop=num(getComputedStyle(actions).marginTop);
@@ -21135,7 +21142,8 @@ function fitDesktopPreview384(){
     const vv=window.visualViewport,root=document.documentElement;
     const widths=[vv?.width,root?.clientWidth,window.innerWidth].map(Number).filter(v=>Number.isFinite(v)&&v>0);
     const heights=[vv?.height,root?.clientHeight,window.innerHeight].map(Number).filter(v=>Number.isFinite(v)&&v>0);
-    return {w:widths.length?Math.min(...widths):0,h:heights.length?Math.min(...heights):0,offsetTop:Number(vv?.offsetTop)||0};
+    const desktopHeight=desktopMainViewportHeight431();
+    return {w:widths.length?Math.min(...widths):0,h:desktopHeight||(heights.length?Math.min(...heights):0),offsetTop:desktopHeight?0:(Number(vv?.offsetTop)||0)};
   };
   const landscape=()=>isTouch()&&((window.matchMedia?.('(orientation: landscape)').matches)||dims().w>dims().h);
   const setImportant=(el,name,value)=>el?.style.setProperty(name,value,'important');
