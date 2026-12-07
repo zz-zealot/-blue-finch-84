@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 444차</title>
+<title>사진 강화 게임 445차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1751,7 +1751,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 444차">
+<meta name="generator" content="사진 강화 게임 445차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -8430,7 +8430,7 @@ header .header-icons{flex:0 0 auto;}
           <svg class="pointer-flex" viewBox="0 0 28 30" aria-hidden="true" focusable="false">
             <path id="pointerBlade" d="M4 0 H24 C22 10 19 22 14 29 C9 22 6 10 4 0 Z" fill="#e52e3c" stroke="#86121d" stroke-width="1.1" stroke-linejoin="round"/>
           </svg>
-        </div><div class="wheel" id="wheel"><div class="rim-ticks" id="rimTicks"></div><i class="wheel-divider" id="wheelDividerStart" aria-hidden="true"></i><i class="wheel-divider" id="wheelDividerEnd" aria-hidden="true"></i><span class="wheel-label" id="successlabel">성공</span><span class="wheel-label" id="failLabel">실패</span></div></div><div class="slot-prob wheel-prob">현재 성공 확률 ${stages[current].prob}%</div><div class="result" id="result"></div><div class="modal-actions"><button id="closemodal">닫기</button><button class="spin" id="spin">룰렛 돌리기</button></div></div></div><div class="toast" id="toast"></div><div class="modal" id="configmodal"><div class="modalbox"><div class="config-scroll-content345"><div class="config-modal-heading"><button id="configViewToggle" type="button" class="config-view-toggle" aria-label="숨김 목록 보기" title="숨김 목록 보기"></button><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">📂</span><span>저장된 설정</span></h2><div class="config-heading-actions"><button id="configExportOpen" type="button" aria-label="설정 내보내기" title="설정 내보내기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 17v3h16v-3"/></svg></button><button id="configImportOpen" type="button" aria-label="설정 가져오기" title="설정 가져오기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></button></div></div><p id="configListDescription">브라우저에 저장된 설정 목록입니다.</p><p id="configStorageInfo" style="font-size:12px;opacity:.78;margin-top:-4px">저장 공간 확인 중…</p><div class="config-list-controls328" id="configListControls328"><input id="configSearch328" type="search" placeholder="프리셋 이름 검색…" aria-label="현재 목록에서 프리셋 검색"/><div class="config-list-control-row328"><select id="configFavoriteFilter328" aria-label="현재 목록 즐겨찾기 필터"><option value="all">전체 프리셋</option><option value="favorites">즐겨찾기만</option></select><select id="configSort328" aria-label="현재 목록 정렬"><option value="manual">사용자 순서</option><option value="saved">최근 저장순</option><option value="used">최근 사용순</option><option value="name">이름순</option></select></div></div><div id="configlist" style="text-align:left;max-height:55vh;overflow:auto"></div></div><div class="modal-actions"><button id="configExportSelected433" type="button" hidden>내보내기</button><button id="closeconfigs">닫기</button></div></div></div><div class="modal" id="inputDialogModal" role="dialog" aria-modal="true" aria-labelledby="inputDialogTitle"><div class="modalbox"><h2 id="inputDialogTitle">입력</h2><p id="inputDialogDescription">값을 입력하세요.</p><input id="inputDialogField" type="text" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:13px 14px;border-radius:12px;border:1px solid #ffffff30;background:#10182b;color:var(--text);font:inherit;text-align:center;font-size:16px"/><div class="modal-actions"><button id="inputDialogCancel" type="button">취소</button><button class="spin" id="inputDialogConfirm" type="button">확인</button></div></div></div><div class="modal" id="optionmodal"><div class="modalbox"><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">⚙️</span><span>옵션</span></h2><div class="options-row"><span>테마</span><button id="themeToggle" type="button" value="light" aria-label="테마 전환">라이트</button></div><div class="options-row audio-row"><span>효과음</span><input aria-label="효과음 볼륨" class="audio-slider" id="sfxVolume" max="100" min="0" type="range" value="100"/><span id="sfxVolumeLabel">100%</span><button id="sfxToggle">ON</button></div><div class="options-row audio-row"><span>배경음</span><input aria-label="배경음 볼륨" class="audio-slider" id="bgmVolume" max="100" min="0" type="range" value="100"/><span id="bgmVolumeLabel">100%</span><button id="bgmToggle">OFF</button></div><div class="options-row audio-row"><span>영상음</span><input aria-label="영상음 볼륨" class="audio-slider" id="videoVolume" max="100" min="0" type="range" value="100"/><span id="videoVolumeLabel">100%</span><button id="videoToggle">ON</button></div><div class="options-row"><span>테두리 효과</span><button id="bgmGlow442" type="button">ON</button></div><div class="options-row"><span>흔들림 효과</span><button id="bgmShake442" type="button">ON</button></div><div class="modal-actions"><button id="closeOptions">닫기</button></div></div></div>
+        </div><div class="wheel" id="wheel"><div class="rim-ticks" id="rimTicks"></div><i class="wheel-divider" id="wheelDividerStart" aria-hidden="true"></i><i class="wheel-divider" id="wheelDividerEnd" aria-hidden="true"></i><span class="wheel-label" id="successlabel">성공</span><span class="wheel-label" id="failLabel">실패</span></div></div><div class="slot-prob wheel-prob">현재 성공 확률 ${stages[current].prob}%</div><div class="result" id="result"></div><div class="modal-actions"><button id="closemodal">닫기</button><button class="spin" id="spin">룰렛 돌리기</button></div></div></div><div class="toast" id="toast"></div><div class="modal" id="configmodal"><div class="modalbox"><div class="config-scroll-content345"><div class="config-modal-heading"><button id="configViewToggle" type="button" class="config-view-toggle" aria-label="숨김 목록 보기" title="숨김 목록 보기"></button><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">📂</span><span>저장된 설정</span></h2><div class="config-heading-actions"><button id="configExportOpen" type="button" aria-label="설정 내보내기" title="설정 내보내기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 17v3h16v-3"/></svg></button><button id="configImportOpen" type="button" aria-label="설정 가져오기" title="설정 가져오기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></button></div></div><p id="configListDescription">브라우저에 저장된 설정 목록입니다.</p><p id="configStorageInfo" style="font-size:12px;opacity:.78;margin-top:-4px">저장 공간 확인 중…</p><div class="config-list-controls328" id="configListControls328"><input id="configSearch328" type="search" placeholder="프리셋 이름 검색…" aria-label="현재 목록에서 프리셋 검색"/><div class="config-list-control-row328"><select id="configFavoriteFilter328" aria-label="현재 목록 즐겨찾기 필터"><option value="all">전체 프리셋</option><option value="favorites">즐겨찾기만</option></select><select id="configSort328" aria-label="현재 목록 정렬"><option value="manual">사용자 순서</option><option value="saved">최근 저장순</option><option value="used">최근 사용순</option><option value="name">이름순</option></select></div></div><div id="configlist" style="text-align:left;max-height:55vh;overflow:auto"></div></div><div class="modal-actions"><button id="configExportSelected433" type="button" hidden>내보내기</button><button id="closeconfigs">닫기</button></div></div></div><div class="modal" id="inputDialogModal" role="dialog" aria-modal="true" aria-labelledby="inputDialogTitle"><div class="modalbox"><h2 id="inputDialogTitle">입력</h2><p id="inputDialogDescription">값을 입력하세요.</p><input id="inputDialogField" type="text" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:13px 14px;border-radius:12px;border:1px solid #ffffff30;background:#10182b;color:var(--text);font:inherit;text-align:center;font-size:16px"/><div class="modal-actions"><button id="inputDialogCancel" type="button">취소</button><button class="spin" id="inputDialogConfirm" type="button">확인</button></div></div></div><div class="modal" id="optionmodal"><div class="modalbox"><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">⚙️</span><span>옵션</span></h2><div class="options-row"><span>테마</span><button id="themeToggle" type="button" value="light" aria-label="테마 전환">라이트</button></div><div class="options-row audio-row"><span>효과음</span><input aria-label="효과음 볼륨" class="audio-slider" id="sfxVolume" max="100" min="0" type="range" value="100"/><span id="sfxVolumeLabel">100%</span><button id="sfxToggle">ON</button></div><div class="options-row audio-row"><span>배경음</span><input aria-label="배경음 볼륨" class="audio-slider" id="bgmVolume" max="100" min="0" type="range" value="100"/><span id="bgmVolumeLabel">100%</span><button id="bgmToggle">ON</button></div><div class="options-row"><span>배경음 선택</span><button id="bgmSourceToggle445" type="button" disabled>기본 배경음</button></div><div class="options-row audio-row"><span>영상음</span><input aria-label="영상음 볼륨" class="audio-slider" id="videoVolume" max="100" min="0" type="range" value="100"/><span id="videoVolumeLabel">100%</span><button id="videoToggle">ON</button></div><div class="options-row"><span>테두리 효과</span><button id="bgmGlow442" type="button">ON</button></div><div class="options-row"><span>흔들림 효과</span><button id="bgmShake442" type="button">ON</button></div><div class="modal-actions"><button id="closeOptions">닫기</button></div></div></div>
 <div aria-labelledby="siteAlertTitle" aria-modal="true" class="modal" id="siteAlert" role="dialog"><div class="modalbox"><h2 id="siteAlertTitle">🔒 도전할 수 없습니다</h2><p id="siteAlertMessage">도전하려면 현재 단계와 다음 단계의 사진을 모두 추가하세요.</p><button id="siteAlertOk" type="button">확인</button></div></div>
 <input accept="image/*,.gif,video/*,.mp4,.webm,.mov,.m4v,.ogv" id="homePhotoPicker" type="file"/><input accept="image/*,.gif,video/*,.mp4,.webm,.mov,.m4v,.ogv" id="bulkPhotoPicker" type="file" multiple/>
 <script id="230-video-sound-settings-init">
@@ -8537,12 +8537,22 @@ function distributeProbability435(settings=probabilitySettings435){
 }
 function restoreProbability435(value){probabilitySettings435=normalizeProbabilitySettings435(value);if(probabilitySettings435.auto)distributeProbability435();}
 function resetProbability435(){probabilitySettings435={...DEFAULT_PROBABILITY435};tierColorAuto436=true;}
+// 445: The real destination can be rendered early, but the two main stat cells
+// remain on the outgoing grade until the landing animation completes.
+let successStatsIndex445=null;
+function refreshLandedStats445(){
+  successStatsIndex445=null;
+  updateProbabilityStats435();
+  const cell=$('gameStats')?.querySelector('.stage-stat');
+  if(cell){const has=stages.some(hasRealPhoto);const strong=cell.querySelector('strong');if(strong)strong.textContent=`${has?viewed+1:0} / ${has?stages.length:0}`;cell.setAttribute('aria-label',has?`현재 ${viewed+1}단계. 눌러서 다른 단계로 이동`:'단계 0 / 0');}
+}
 function updateProbabilityStats435(){
   const cell=$('gameStats')?.querySelector('.prob-stat');if(!cell)return;
-  const eligible=viewed===current&&current<stages.length-1;
+  const shown=successStatsIndex445??viewed;
+  const eligible=(successStatsIndex445!==null||viewed===current)&&shown<stages.length-1;
   cell.classList.toggle('editable-prob',eligible&&!probabilitySettings435.auto);
   cell.title=probabilitySettings435.auto?'자동 성공 확률':eligible?'현재 단계 확률 수정':'';
-  const strong=cell.querySelector('strong');if(strong){strong.textContent=eligible?stages[current].prob+'%':'—';if(eligible)colorChallengeProbability394(strong,stages[current]?.prob);else strong.style.removeProperty('color');}
+  const strong=cell.querySelector('strong');if(strong){strong.textContent=eligible?stages[shown].prob+'%':'—';if(eligible)colorChallengeProbability394(strong,stages[shown]?.prob);else strong.style.removeProperty('color');}
 }
 function probabilityStructureChanged435(){if(probabilitySettings435.auto)distributeProbability435();if(!tierColorAuto436)stages.forEach((stage,i)=>{if(hasRealPhoto(stage))stageColorTheme253(stage,i+1);});}
 let stages=Array.from({length:1},(_,i)=>createEmptyStage(i));let current=0,attempts=0,spinning=false,spinCount=0;
@@ -8582,7 +8592,7 @@ function normalizeSetRatio410(value){
   return {w:w/a,h:h/a,fit:value?.fit==='contain'?'contain':'cover'};
 }
 let setRatio410=null;
-let presetBgm442={mode:'none',audio:null,colors:['#9274df']};
+let presetBgm442={mode:'default',audio:null,colors:['#9274df']};
 const BGM_FX_PREFS_KEY444='photoBreakthrough.bgmEffects444';
 let bgmEffects444={glow:true,shake:true};
 try{const o=JSON.parse(localStorage.getItem(BGM_FX_PREFS_KEY444)||'null');if(o&&typeof o==='object')bgmEffects444={glow:o.glow!==false,shake:o.shake!==false};}catch{}
@@ -8590,7 +8600,7 @@ function normalizePresetBgm442(value){
  const o=value&&typeof value==='object'?value:{};
  const colors=Array.isArray(o.colors)?o.colors.filter(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)).slice(0,8):[];
  const audio=o.audio&&typeof o.audio.dataUrl==='string'&&/^data:audio\//i.test(o.audio.dataUrl)?{name:String(o.audio.name||'배경음').slice(0,256),dataUrl:o.audio.dataUrl}:null;
- return {mode:['none','default','custom'].includes(o.mode)?o.mode:'none',audio,colors:colors.length?colors:['#9274df']};
+ return {mode:o.mode==='custom'&&audio?'custom':'default',audio,colors:colors.length?colors:['#9274df']};
 }
 function setPresetBgm442(value){presetBgm442=normalizePresetBgm442(value);window.syncPresetBgm442?.();}
 
@@ -8747,7 +8757,7 @@ function checkpointChallenge394(stage=current){
   if(!challengeRun394)return;
   const {startedAt,...run}=challengeRun394;
   const saved={...run,elapsedMs:challengeTime394(),current:stage,highestReached,attempts,
-    ticket:window.challengeTicketState394?.(),theme:window.exportGlobalTierTheme294?.(),outline407:stageOutlineState407()};
+    ticket:window.challengeTicketState394?.(),theme:window.exportGlobalTierTheme294?.(),outline407:stageOutlineState407(),bgmMode445:presetBgm442.mode};
   try{localStorage.setItem(CHALLENGE_CHECKPOINT394,JSON.stringify(saved));}
   catch(error){warnChallengeStorage394(error);}
 }
@@ -8917,7 +8927,7 @@ async function resumeChallenge394(){
     const restoredStages=restorePersonalStageColorLibraries294(loaded);
     if(saved.theme&&!window.importGlobalTierTheme294?.(saved.theme))throw new Error('등급 테마가 손상되었습니다.');
     const {ticket,theme,outline407,current:savedCurrent,highestReached:savedHighest,attempts:savedAttempts,...run}=saved;
-    stages=restoredStages;setPresetBgm442(await unpackConfigImages(record.presetBgm442));ensurePhotoIdentities();restoreProbability435(saved.probabilitySettings435);setPhotoSetRatio410(saved.setRatio410);window.noteLoadedEditSet404?.();setPhotoSetTitle403(saved.setTitle403);
+    stages=restoredStages;const restoredBgm445=await unpackConfigImages(record.presetBgm442);setPresetBgm442({...restoredBgm445,mode:saved.bgmMode445??restoredBgm445?.mode});ensurePhotoIdentities();restoreProbability435(saved.probabilitySettings435);setPhotoSetRatio410(saved.setRatio410);window.noteLoadedEditSet404?.();setPhotoSetTitle403(saved.setTitle403);
     gameDifficulty=run.difficulty;chosenChallengeMode418=run.difficulty;
     current=savedCurrent;viewed=current;highestReached=savedHighest;attempts=savedAttempts;
     challengeRun394={...run,startedAt};
@@ -9245,10 +9255,12 @@ function draw(preparedOverride443=null){
   if(stats){
     // 291차 보안 보강: 예전 저장 데이터에 비정상 확률 문자열이 있더라도
     // stats.innerHTML에 원문이 삽입되지 않도록 숫자 범위로 정규화한다.
-    const safeDisplayedProb=Number.isFinite(Number(s?.prob))?Math.max(0,Math.min(100,Number(s.prob))):0;
+    const statIndex=successStatsIndex445??i,statStage=stages[statIndex];
+    const statEligible=(successStatsIndex445!==null||i===current)&&statIndex<stages.length-1;
+    const safeDisplayedProb=Number.isFinite(Number(statStage?.prob))?Math.max(0,Math.min(100,Number(statStage.prob))):0;
     const initialTicketCardMarkup340=getInitialTicketCardMarkup340(attempts);
     const canOpenCatalog392=stages.some(hasRealPhoto);
-    stats.innerHTML=`<div class="prob-stat ${i===current&&i<stages.length-1?'editable-prob':''}" title="현재 단계 확률 수정"><span>성공 확률</span><strong>${i===current&&i<stages.length-1?safeDisplayedProb+'%':'—'}</strong></div><div class="stage-stat" role="button" tabindex="${canOpenCatalog392?0:-1}" aria-disabled="${!canOpenCatalog392}" title="${canOpenCatalog392?'이동할 단계 선택':''}" aria-label="${canOpenCatalog392?`현재 ${i+1}단계. 눌러서 다른 단계로 이동`:'단계 0 / 0'}">단계<strong>${canOpenCatalog392?i+1:0} / ${canOpenCatalog392?stages.length:0}</strong></div>${initialTicketCardMarkup340}`;
+    stats.innerHTML=`<div class="prob-stat ${statEligible?'editable-prob':''}" title="현재 단계 확률 수정"><span>성공 확률</span><strong>${statEligible?safeDisplayedProb+'%':'—'}</strong></div><div class="stage-stat" role="button" tabindex="${canOpenCatalog392?0:-1}" aria-disabled="${!canOpenCatalog392}" title="${canOpenCatalog392?'이동할 단계 선택':''}" aria-label="${canOpenCatalog392?`현재 ${statIndex+1}단계. 눌러서 다른 단계로 이동`:'단계 0 / 0'}">단계<strong>${canOpenCatalog392?statIndex+1:0} / ${canOpenCatalog392?stages.length:0}</strong></div>${initialTicketCardMarkup340}`;
     const ps=stats.querySelector('.prob-stat');
     updateProbabilityStats435();
     if(ps)ps.onclick=async()=>{if(probabilitySettings435.auto||viewed!==current||current>=stages.length-1||transitioning||challengeActive394())return;const originalStage=stages[current];const val=await showInputDialog({kind:'probability',title:'성공 확률 입력',description:'현재 단계의 성공 확률을 입력하세요 (0~100).',value:String(stages[current].prob),type:'number',inputMode:'numeric',min:0,max:100,step:1});if(val===null||String(val).trim()===''||challengeActive394()||stages[current]!==originalStage)return;const n=Number(val);if(!Number.isFinite(n))return toast('숫자를 입력해주세요.');stages[current].prob=Math.max(0,Math.min(100,n));updateProbabilityStats435();saveData();if($('editmodal')?.classList.contains('show'))renderEdit();};
@@ -15134,7 +15146,7 @@ function animateBgmAura(timestamp=0){
   bgmRAF=requestAnimationFrame(animateBgmAura);
 }
 function selectBgmSource442(){
- const wanted=presetBgm442.mode==='default'?originalBgmSrc442:presetBgm442.mode==='custom'?presetBgm442.audio?.dataUrl:null;
+ const wanted=presetBgm442.mode==='custom'&&presetBgm442.audio?presetBgm442.audio.dataUrl:originalBgmSrc442;
  if(!wanted){if(!bgmAudio.paused||bgmRAF)stopBGM();return false;}
  if(bgmAudio.getAttribute('src')!==wanted){stopBGM();customBeatMean442=0;customBeatTime442=-1000;bgmAudio.src=wanted;bgmAudio.load();}
  return true;
@@ -15154,7 +15166,7 @@ function startBGM(quiet=false){
   const play=bgmAudio.paused?bgmAudio.play():Promise.resolve();
   Promise.resolve(play).then(()=>{
     if(bgmOn&&!bgmAudio.paused&&!bgmRAF){auraLastFrame=0;bgmRAF=requestAnimationFrame(animateBgmAura);}
-  }).catch(err=>{console.warn('배경음을 재생하지 못했습니다.',err);if(!quiet&&bgmOn)toast('브금 재생이 차단됐어요. 다시 ON을 눌러주세요.');});
+  }).catch(err=>{console.warn('배경음을 재생하지 못했습니다.',err);if(!quiet&&bgmOn)toast('배경음 재생이 차단됐어요. 다시 ON을 눌러주세요.');});
 }
 function stopBGM(){
   stopAudioImpacts();bgmAudio.pause();try{bgmAudio.currentTime=0}catch{}
@@ -16954,7 +16966,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       if(nextLayerImg)nextLayerImg.style.filter='blur(6px)';
       if(nextLayerSilhouette)nextLayerSilhouette.style.filter='blur(6px)';
 
-      if(!replay){path.classList.add('upgrade-destination-paint-lock444');current=nextIndex;viewed=current;settleChallengeSuccess394();draw();}
+      if(!replay){successStatsIndex445=previousIndex;path.classList.add('upgrade-destination-paint-lock444');current=nextIndex;viewed=current;settleChallengeSuccess394();draw();}
       // 286: #path / stage-view / action row keep their measured fixed slot.
       // Do not set or animate #path height during success; photo ratio changes happen inside the overlay only.
       window.__pathHeightAnimating252=false;
@@ -17094,6 +17106,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       landedVideo?.__revealLoadedVideo440?.(true);
       shell.remove();shell=null;path.classList.remove('upgrade-destination-paint-lock444');unhideTarget(destinationStack,wasTargetHidden);
       if(destinationCard&&!wasDestinationCardHidden)destinationCard.classList.remove('final-upgrade-destination-card-hidden');
+      if(!replay)refreshLandedStats445();
       if(replay&&typeof options.onLanding==='function'){
         try{options.onLanding(landedVideo);}catch(error){console.warn('착지 후 동영상 시작 콜백 실패',error);}
       }
@@ -17106,7 +17119,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       await wait(100);return true;
     }catch(error){
       console.error('252차 강화 전환 오류',error);
-      if(!replay){current=nextIndex;viewed=current;settleChallengeSuccess394();draw();}
+      if(!replay){successStatsIndex445=null;current=nextIndex;viewed=current;settleChallengeSuccess394();draw();}
       return false;
     }finally{
       pathAnimations.splice(0).forEach(a=>{try{a.cancel();}catch{}});
@@ -17116,6 +17129,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       if(destinationCard?.isConnected&&!wasDestinationCardHidden)destinationCard.classList.remove('final-upgrade-destination-card-hidden');
       window.__pathHeightAnimating252=false;
       try{fitStagePhotoLayout();}catch{}
+      if(!replay&&successStatsIndex445!==null)refreshLandedStats445();
       setTransitionLock(false);if(!replay)releaseMainVideoAfterTransition228();
     }
   };
@@ -20405,7 +20419,7 @@ function fitDesktopPreview384(){
     if(setTitle)payload.setTitle403=setTitle;
     const ratio=normalizeSetRatio410(setRatio);if(ratio)payload.setRatio410=ratio;
     const prob=normalizeProbabilitySettings435(probability);if(prob.auto||prob.start!==90||prob.end!==10)payload.probabilitySettings435=prob;
-    if(presetBgm&&presetBgm.mode!=='none'||presetBgm?.audio)payload.presetBgm442=presetBgm;
+    if(presetBgm?.audio)payload.presetBgm442={...presetBgm,mode:presetBgm.mode==='custom'?'custom':'default'};
     const canonical=await canonicalPresetValue334(payload);
     return digestText334(canonical);
   };
@@ -24719,7 +24733,7 @@ async function applyPhotoEditor404(){
     $('editApply404').textContent='적용';
   }
 }
-function noteLoadedEditSet404(){if(setRatio410||presetBgm442.mode!=='none'||presetBgm442.audio||stages.some(stage=>stage.editSettings404||hasComposition411(stage.composition411)||stage.specialDialogue442||stage.specialVoice442))editDraft404.enabled=true;}
+function noteLoadedEditSet404(){if(setRatio410||presetBgm442.audio||stages.some(stage=>stage.editSettings404||hasComposition411(stage.composition411)||stage.specialDialogue442||stage.specialVoice442))editDraft404.enabled=true;}
 function stageOutlineState407(){return stages.map(stage=>[String(stage.photoId||''),stage.showSilhouetteOutline===true]);}
 function applyStageOutlineState407(target,flags){
   if(!Array.isArray(flags))return;
@@ -24962,12 +24976,12 @@ offerChallengeResume394().then(restoreEditDraft404);
 #path .photo-stack>.downgrade-live-layer443{z-index:15!important;pointer-events:none!important;overflow:hidden!important;isolation:isolate;will-change:opacity}#path .photo-stack>.downgrade-live-layer443>.tier-transition-photo{opacity:1!important;visibility:visible!important}#path .photo-stack>.downgrade-live-layer443>.tier-transition-backdrop250{opacity:1!important}
 #editmodal #presetBgmControl442{--batch-align352:center;align-items:center!important;display:flex;gap:8px}#presetBgmControl442>strong,#presetBgmStatus442{align-self:center!important;margin-block:0!important;line-height:1.3!important}#presetBgmControl442>strong{font-size:13px;font-weight:750;white-space:nowrap}#presetBgmStatus442{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}
 #specialPanel442{display:flex;flex-direction:column;gap:8px;text-align:center}#specialPanel442 small{color:var(--muted);font-size:12px}
-.pb442-modal{inset:0!important;align-items:center!important;justify-content:center!important;z-index:11000!important}.pb442-modal .modalbox{height:auto!important;max-height:90dvh!important;width:min(480px,96vw);overflow:auto;padding:14px!important;display:flex;flex-direction:column;gap:10px}.pb442-head{position:relative;min-height:38px;display:flex;align-items:center;justify-content:center}.pb442-head h2{font-size:19px;margin:0!important}.pb442-head button{position:absolute;right:0;top:0;width:34px;height:34px;border-radius:9px;background:#344362;color:#fff;font-size:20px}.pb442-modal .preview-tool-panel295{width:100%;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--panel2);border:1px solid #9ca9c333;border-radius:13px}.pb442-modal strong{font-size:15px}.pb442-mode{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pb442-action,.pb442-mode button,.pb442-row button,.pb442-modal .success-audio-upload295,.pb442-modal .success-audio-row295 button{background:#344362;color:#fff;padding:8px;border-radius:9px;font-size:13px;font-weight:750;border:1px solid #95a5c333;cursor:pointer}.pb442-mode button.selected442,.pb442-row button.selected442{background:#6953a8;color:white}.pb442-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pb442-row button{min-width:62px}.pb442-modal button:disabled{opacity:.4;cursor:default}.pb442-modal .success-audio-row295{display:flex;align-items:center;gap:5px}.pb442-modal .success-audio-name295{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.pb442-modal .success-audio-upload295{white-space:nowrap;font-size:11px}.pb442-modal .success-audio-upload295 input{display:none}.pb442-modal .success-audio-row295 button{font-size:11px;white-space:nowrap}.pb442-modal textarea{width:100%;min-height:80px;border:1px solid #8796ba55;background:var(--panel);color:var(--text);border-radius:9px;padding:10px;resize:vertical;font:inherit;text-align:center}.pb442-modal [hidden]{display:none!important}.pb442-modal .preview-caption-heading422{display:grid;grid-template-columns:34px 1fr 34px;align-items:center}.pb442-modal .preview-caption-heading422 button{background:transparent;font-size:19px;color:inherit}.pb442-modal .preview-caption-heading422 button:first-child{color:#e56c7c}.pb442-modal .preview-caption-heading422 button:last-child{color:#4cbb87}.light-mode .pb442-modal .preview-tool-panel295{background:#f1f4fa}.light-mode .pb442-modal textarea{background:#fff;color:#18213a}.light-mode .pb442-action,.light-mode .pb442-mode button:not(.selected442),.light-mode .pb442-row button:not(.selected442),.light-mode .pb442-modal .success-audio-upload295,.light-mode .pb442-modal .success-audio-row295 button{background:#e0e6f1;color:#18213a}.pb442-modal #bgmColor442{width:100%;height:32px;border-radius:99px;border:1px solid #8796ba88}.pb442-modal #bgmCustom442{display:flex;flex-direction:column;gap:10px}#specialPreview442{background:#6953a8;color:white;padding:12px}
+.pb442-modal{inset:0!important;align-items:center!important;justify-content:center!important;z-index:11000!important}.pb442-modal .modalbox{height:auto!important;max-height:90dvh!important;width:min(480px,96vw);overflow:auto;padding:14px!important;display:flex;flex-direction:column;gap:10px}.pb442-head{position:relative;min-height:38px;display:flex;align-items:center;justify-content:center}.pb442-head h2{font-size:19px;margin:0!important}.pb442-head button{position:absolute;right:0;top:0;width:34px;height:34px;border-radius:9px;background:#344362;color:#fff;font-size:20px}.pb442-modal .preview-tool-panel295{width:100%;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--panel2);border:1px solid #9ca9c333;border-radius:13px}.pb442-modal strong{font-size:15px}.pb442-mode{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.pb442-action,.pb442-mode button,.pb442-row button,.pb442-modal .success-audio-upload295,.pb442-modal .success-audio-row295 button{background:#344362;color:#fff;padding:8px;border-radius:9px;font-size:13px;font-weight:750;border:1px solid #95a5c333;cursor:pointer}.pb442-mode button.selected442,.pb442-row button.selected442{background:#6953a8;color:white}.pb442-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pb442-row button{min-width:62px}.pb442-modal button:disabled{opacity:.4;cursor:default}.pb442-modal .success-audio-row295{display:flex;align-items:center;gap:5px}.pb442-modal .success-audio-name295{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.pb442-modal .success-audio-upload295{white-space:nowrap;font-size:11px}.pb442-modal .success-audio-upload295 input{display:none}.pb442-modal .success-audio-row295 button{font-size:11px;white-space:nowrap}.pb442-modal textarea{width:100%;min-height:80px;border:1px solid #8796ba55;background:var(--panel);color:var(--text);border-radius:9px;padding:10px;resize:vertical;font:inherit;text-align:center}.pb442-modal [hidden]{display:none!important}.pb442-modal .preview-caption-heading422{display:grid;grid-template-columns:34px 1fr 34px;align-items:center}.pb442-modal .preview-caption-heading422 button{background:transparent;font-size:19px;color:inherit}.pb442-modal .preview-caption-heading422 button:first-child{color:#e56c7c}.pb442-modal .preview-caption-heading422 button:last-child{color:#4cbb87}.light-mode .pb442-modal .preview-tool-panel295{background:#f1f4fa}.light-mode .pb442-modal textarea{background:#fff;color:#18213a}.light-mode .pb442-action,.light-mode .pb442-mode button:not(.selected442),.light-mode .pb442-row button:not(.selected442),.light-mode .pb442-modal .success-audio-upload295,.light-mode .pb442-modal .success-audio-row295 button{background:#e0e6f1;color:#18213a}.pb442-modal #bgmColor442{width:100%;height:32px;border-radius:99px;border:1px solid #8796ba88}.pb442-modal #bgmCustom442{display:flex;flex-direction:column;gap:10px}#specialPreview442{background:#6953a8;color:white;padding:12px}
 .special-dim442{position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:30001;pointer-events:none}.special-band442.stage{position:fixed!important;left:0!important;top:50%!important;width:100vw!important;height:auto!important;min-height:0!important;max-width:none!important;transform:translate(100%,-50%);padding:0!important;margin:0!important;z-index:30002!important;overflow:visible!important;pointer-events:none!important;filter:none!important;box-shadow:none!important;background:transparent!important;border:none!important;display:block!important;opacity:1!important}.special-band442 .special-band-paint442{position:absolute;inset:0;opacity:.6}.special-band442 .photo-stack{position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-width:none!important;transform:none!important;background:none!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;filter:none!important;overflow:visible!important}.special-band442 .photo-stack>:not(.stage-caption){display:none!important;visibility:hidden!important;opacity:0!important}.special-band442 .photo-stack:before,.special-band442 .photo-stack:after,.special-band442:before,.special-band442:after,.special-band442 .card-divider381,.special-band442 .photo-palette-underlay-255,.special-band442 .photo-caption-divider-254,.special-band442 .stage-caption:before,.special-band442 .stage-caption:after{display:none!important;content:none!important}.special-band442 .stage-caption{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:12px 20px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:center!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;max-height:86vh;overflow:hidden!important;min-height:clamp(112px,23svh,240px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;font-size:clamp(28px,min(8vw,7.5svh),76px)!important;line-height:1.3!important;padding:clamp(18px,3.5svh,48px) clamp(16px,4vw,64px)!important}.special-band442 .caption-text-227,.special-band442 .caption-fill-360,.special-band442 .caption-outline-360{font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
 #audioAura.custom-bgm442{background:radial-gradient(ellipse at center,transparent 66%,rgba(var(--bgm-rgb442),calc(var(--aura)*.045)) 86%,rgba(var(--bgm-last442),calc(var(--aura)*.12)) 100%);box-shadow:inset 0 0 28px rgba(var(--bgm-rgb442),calc(var(--aura)*.20)),inset 0 0 62px rgba(var(--bgm-last442),calc(var(--aura)*.16)),inset 0 0 105px rgba(var(--bgm-rgb442),calc(var(--aura)*.10));border:2px solid rgba(var(--bgm-rgb442),calc(.06 + var(--aura)*.28));}#audioAura.custom-bgm-gradient442{background:none;border-image:var(--bgm-border-paint442) 1}#audioAura.custom-bgm-gradient442::before{content:"";position:absolute;inset:0;background:var(--bgm-paint442);mask-image:radial-gradient(ellipse at center,transparent 66%,rgba(0,0,0,calc(var(--aura)*.045)) 86%,rgba(0,0,0,calc(var(--aura)*.12)) 100%);pointer-events:none}#audioImpactFlash.custom-bgm-gradient442{background:var(--bgm-paint442);mask-image:radial-gradient(ellipse at center,rgba(0,0,0,.045),rgba(0,0,0,.24))}#audioImpactFlash.custom-bgm442{background:radial-gradient(ellipse at center,rgba(255,255,255,.045),rgba(var(--bgm-last442),.24))}
 </style>
 <div id="specialSuccessModal442" class="modal pb442-modal"><div class="modalbox"><div class="pb442-head"><h2>특별 성공 연출</h2><button type="button" id="specialClose442" aria-label="닫기">×</button></div><section class="preview-tool-panel295"><div class="preview-caption-heading422"><button type="button" id="specialTextRemove442" aria-label="대사 삭제">⌫</button><strong>대사</strong><button type="button" id="specialTextConfirm442" aria-label="확인">✓</button></div><textarea id="specialText442" maxlength="4000" placeholder="특별 성공 연출에 표시할 대사를 입력하세요."></textarea></section><section class="preview-tool-panel295"><strong>캐릭터 음성</strong><div class="success-audio-row295"><span class="success-audio-name295" id="specialVoiceName442">등록된 음성 없음</span><label class="success-audio-upload295">음성 파일 선택<input type="file" id="specialVoiceFile442" accept="audio/*"></label><button type="button" id="specialVoiceListen442">미리 듣기</button><button type="button" id="specialVoiceRemove442" aria-label="음성 삭제">⌫</button></div></section><button type="button" class="pb442-action" id="specialPreview442">연출 미리 보기</button></div></div>
-<div id="presetBgmModal442" class="modal pb442-modal"><div class="modalbox"><div class="pb442-head"><h2>프리셋 BGM</h2><button type="button" id="presetBgmClose442" aria-label="닫기">×</button></div><div class="pb442-mode"><button data-bgm-mode442="none" type="button">미사용</button><button data-bgm-mode442="default" type="button">기본 BGM</button><button data-bgm-mode442="custom" type="button">직접 설정</button></div><small id="bgmInfo442"></small><div id="bgmCustom442" hidden><section class="preview-tool-panel295"><strong>배경음</strong><div class="success-audio-row295"><span class="success-audio-name295" id="customBgmName442"></span><label class="success-audio-upload295">음성 파일 선택<input type="file" accept="audio/*" id="customBgmFile442"></label><button type="button" id="customBgmListen442">미리 듣기</button><button type="button" id="customBgmRemove442" aria-label="음원 삭제">⌫</button></div></section><section class="preview-tool-panel295" id="bgmColorPanel442"><strong>효과 색상</strong><button type="button" id="bgmColor442" aria-label="효과 색상 편집"></button></section></div></div></div>
+<div id="presetBgmModal442" class="modal pb442-modal"><div class="modalbox"><div class="pb442-head"><h2>프리셋 배경음</h2><button type="button" id="presetBgmClose442" aria-label="닫기">×</button></div><div class="pb442-mode"><button data-bgm-mode442="default" type="button">기본 배경음</button><button data-bgm-mode442="custom" type="button">직접 설정</button></div><small id="bgmInfo442"></small><div id="bgmCustom442" hidden><section class="preview-tool-panel295"><strong>배경음</strong><div class="success-audio-row295"><span class="success-audio-name295" id="customBgmName442"></span><label class="success-audio-upload295">음성 파일 선택<input type="file" accept="audio/*" id="customBgmFile442"></label><button type="button" id="customBgmListen442">미리 듣기</button><button type="button" id="customBgmRemove442" aria-label="음원 삭제">⌫</button></div></section><section class="preview-tool-panel295" id="bgmColorPanel442"><strong>효과 색상</strong><button type="button" id="bgmColor442" aria-label="효과 색상 편집"></button></section></div></div></div>
 
 <style>body:has(#presetBgmModal442.show) #stageColorPickerModal{z-index:12000!important}</style>
 <script id="442-integrated-runtime">
@@ -24976,7 +24990,7 @@ async function importPresetBgm442(o,media,decode,mime){
  if(!o||typeof o!=='object'||Array.isArray(o))return null;
  if(o.audio&&(!/^audio\//i.test(mime(o.audio.dataUrl,media))))throw new Error('프리셋 배경음 파일 형식이 올바르지 않습니다.');
  const meta=normalizePresetBgm442({...o,audio:null});
- if(o.audio)meta.audio={name:String(o.audio.name||'배경음').slice(0,256),dataUrl:await decode(o.audio.dataUrl,0,{nodes:0,binaryMedia333:media})};
+ if(o.audio){meta.audio={name:String(o.audio.name||'배경음').slice(0,256),dataUrl:await decode(o.audio.dataUrl,0,{nodes:0,binaryMedia333:media})};meta.mode=o.mode==='custom'?'custom':'default';}
  return meta;
 }
 function paint442(colors){return colors.length>1?`linear-gradient(90deg,${colors.join(',')})`:colors[0];}
@@ -24989,12 +25003,12 @@ function applyBgmPaint442(){
  if(!bgmEffects444.glow)a.classList.remove('active');
 }
 window.syncPresetBgm442=()=>{
- applyBgmPaint442();renderBgm442();
- if(!bgmOn||presetBgm442.mode==='none'||(presetBgm442.mode==='custom'&&!presetBgm442.audio)){stopBGM();return;}
+ preparingCustomBgm445=false;applyBgmPaint442();renderBgm442();
+ if(!bgmOn){stopBGM();return;}
  startBGM(true);
 };
 // Retry on actual gestures, including a shared preset's first import.
-document.addEventListener('pointerup',()=>{if(bgmOn&&presetBgm442.mode!=='none'&&(bgmAudio.paused||audioCtx?.state!=='running'))startBGM(true);},{passive:true});
+document.addEventListener('pointerup',()=>{if(bgmOn&&(bgmAudio.paused||audioCtx?.state!=='running'))startBGM(true);},{passive:true});
 function wait442(ms){return new Promise(r=>setTimeout(r,ms));}
 async function anim442(node,frames,ms){if(!node)return;try{await node.animate(frames,{duration:ms,easing:'ease-in-out',fill:'forwards'}).finished;}catch{}}
 function validVoice442(stage){const v=stage?.specialVoice442;return v&&typeof v.dataUrl==='string'&&/^data:audio\//i.test(v.dataUrl)?v:null;}
@@ -25046,21 +25060,25 @@ function readAudio442(file){return new Promise((resolve,reject)=>{
  const reader=new FileReader();reader.onerror=()=>reject(Error('오디오 파일을 읽지 못했습니다.'));reader.onload=()=>{let data=String(reader.result);if(!/^data:audio\//i.test(data))data='data:'+mime+';base64,'+data.slice(data.indexOf(',')+1);resolve({name:file.name.slice(0,256),dataUrl:data});};reader.readAsDataURL(file);
 });}
 const ratio442=$('setRatioControl410');
-ratio442.insertAdjacentHTML('afterend',`<div class="probability-batch-control352" id="presetBgmControl442"><strong>프리셋 BGM</strong><span id="presetBgmStatus442">미사용</span><button type="button" id="presetBgmOpen442" class="probability-batch-apply352">설정</button></div>`);
+ratio442.insertAdjacentHTML('afterend',`<div class="probability-batch-control352" id="presetBgmControl442"><strong>프리셋 배경음</strong><span id="presetBgmStatus442">기본 배경음</span><button type="button" id="presetBgmOpen442" class="probability-batch-apply352">설정</button></div>`);
 $('successAudioSettings294').insertAdjacentHTML('afterend',`<section class="preview-tool-panel295" id="specialPanel442"><strong>특별 성공 연출</strong><button class="pb442-action" id="specialOpen442" type="button">특별 성공 연출 설정</button><small id="specialStatus442">등록된 특별 성공 연출 없음</small></section>`);
+let preparingCustomBgm445=false;
 function renderBgm442(){
  const mode=presetBgm442.mode;const status=$('presetBgmStatus442');if(!status)return;
- status.textContent=mode==='none'?'미사용':mode==='default'?'기본 BGM':presetBgm442.audio?.name||'직접 설정';status.title=status.textContent;
- $('presetBgmModal442').querySelectorAll('[data-bgm-mode442]').forEach(b=>{b.classList.toggle('selected442',b.dataset.bgmMode442===mode);b.setAttribute('aria-pressed',String(b.dataset.bgmMode442===mode));});
- $('bgmCustom442').hidden=mode!=='custom';$('bgmInfo442').hidden=mode==='custom';$('bgmInfo442').textContent=mode==='default'?'기본 BGM과 전용 화면 효과를 사용합니다.':'배경음을 사용하지 않습니다.';
- $('customBgmName442').textContent=presetBgm442.audio?.name||'등록된 BGM 없음';$('customBgmName442').title=$('customBgmName442').textContent;
+ const panelMode=preparingCustomBgm445&&!presetBgm442.audio?'custom':mode;
+ status.textContent=mode==='default'?'기본 배경음':presetBgm442.audio?.name||'프리셋 배경음';status.title=status.textContent;
+ const sourceButton=$('bgmSourceToggle445');sourceButton.textContent=mode==='custom'?'프리셋 배경음':'기본 배경음';sourceButton.disabled=!presetBgm442.audio;sourceButton.title=sourceButton.disabled?'프리셋에 배경음을 등록하면 전환할 수 있습니다.':'';
+ $('presetBgmModal442').querySelectorAll('[data-bgm-mode442]').forEach(b=>{b.classList.toggle('selected442',b.dataset.bgmMode442===panelMode);b.setAttribute('aria-pressed',String(b.dataset.bgmMode442===panelMode));});
+ $('bgmCustom442').hidden=panelMode!=='custom';$('bgmInfo442').hidden=panelMode==='custom';$('bgmInfo442').textContent='기본 배경음과 전용 화면 효과를 사용합니다.';
+ $('customBgmName442').textContent=presetBgm442.audio?.name||'등록된 배경음 없음';$('customBgmName442').title=$('customBgmName442').textContent;
  $('customBgmRemove442').disabled=!presetBgm442.audio;$('customBgmListen442').disabled=!presetBgm442.audio;
  $('bgmColor442').style.background=paint442(presetBgm442.colors);
 }
-function updatePreset442(change){setPresetBgm442({...presetBgm442,...change});editDraft404.enabled=true;saveData();}
-$('presetBgmOpen442').onclick=()=>{if(challengeActive394())return;renderBgm442();openWindow('presetBgmModal442');};
-$('presetBgmClose442').onclick=()=>closeWindow('presetBgmModal442');
-$('presetBgmModal442').querySelectorAll('[data-bgm-mode442]').forEach(b=>b.onclick=()=>updatePreset442({mode:b.dataset.bgmMode442}));
+function updatePreset442(change){preparingCustomBgm445=false;setPresetBgm442({...presetBgm442,...change});editDraft404.enabled=true;saveData();}
+$('presetBgmOpen442').onclick=()=>{if(challengeActive394())return;preparingCustomBgm445=false;renderBgm442();openWindow('presetBgmModal442');};
+$('presetBgmClose442').onclick=()=>{preparingCustomBgm445=false;renderBgm442();closeWindow('presetBgmModal442');};
+$('presetBgmModal442').querySelectorAll('[data-bgm-mode442]').forEach(b=>b.onclick=()=>{const mode=b.dataset.bgmMode442;if(mode==='custom'&&!presetBgm442.audio){preparingCustomBgm445=true;renderBgm442();return;}updatePreset442({mode});});
+$('bgmSourceToggle445').onclick=()=>{if(!presetBgm442.audio)return;updatePreset442({mode:presetBgm442.mode==='custom'?'default':'custom'});};
 function refreshBgmEffects444(){
  for(const [id,key] of [['bgmGlow442','glow'],['bgmShake442','shake']]){const el=$(id);el.textContent=bgmEffects444[key]?'ON':'OFF';el.setAttribute('aria-pressed',String(bgmEffects444[key]));}
  if(!bgmEffects444.glow){audioAura.classList.remove('active');audioAura.style.setProperty('--aura','0');}
@@ -25068,9 +25086,9 @@ function refreshBgmEffects444(){
 }
 function toggleBgmEffect444(key){bgmEffects444={...bgmEffects444,[key]:!bgmEffects444[key]};try{localStorage.setItem(BGM_FX_PREFS_KEY444,JSON.stringify(bgmEffects444));}catch{}refreshBgmEffects444();}
 $('bgmGlow442').onclick=()=>toggleBgmEffect444('glow');$('bgmShake442').onclick=()=>toggleBgmEffect444('shake');refreshBgmEffects444();
-$('bgmColor442').onclick=()=>window.openBgmColorPicker442?.(presetBgm442.colors,colors=>updatePreset442({colors}));
+$('bgmColor442').onclick=()=>window.openBgmColorPicker442?.(presetBgm442.colors,colors=>{const pending=preparingCustomBgm445;updatePreset442({colors});if(pending){preparingCustomBgm445=true;renderBgm442();}});
 $('customBgmFile442').onchange=async e=>{const file=e.target.files?.[0],owner=stages;if(!file)return;try{const audio=await readAudio442(file);if(owner===stages)updatePreset442({audio,mode:'custom'});}catch(err){toast(err.message);}e.target.value='';};
-$('customBgmRemove442').onclick=()=>updatePreset442({audio:null});
+$('customBgmRemove442').onclick=()=>updatePreset442({audio:null,mode:'default'});
 $('customBgmListen442').onclick=()=>{if(!presetBgm442.audio)return;if(!bgmOn){toast('배경음 설정을 ON으로 변경해주세요.');return;}try{bgmAudio.currentTime=0;}catch{}startBGM();};
 let specialCard442=null,specialIndex442=-1;
 window.refreshSpecialUI442=()=>{const st=stages[photoPreviewCurrentIndex];const label=$('specialStatus442');if(!label)return;label.textContent=[st?.specialDialogue442?'대사 등록됨':'',validVoice442(st)?'음성 등록됨':''].filter(Boolean).join(' · ')||'등록된 특별 성공 연출 없음';};
