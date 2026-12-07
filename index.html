@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 440차</title>
+<title>사진 강화 게임 441차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1747,7 +1747,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 440차">
+<meta name="generator" content="사진 강화 게임 441차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -6176,7 +6176,9 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
   overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
   border-radius:0!important;
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412).show{display:block!important;}
+:is(#photoPreviewModal,#photoEditor404,#batchBackgroundModal412).show{display:block!important;}
+/* 비율 설정은 짧은 설정 대화상자이므로 헤더 아래 가용 영역 중앙에 배치한다. */
+#setRatioModal410.show{display:flex!important;align-items:center!important;justify-content:center!important;}
 :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418) .photo-preview-box{
   display:flex!important;position:relative!important;flex:0 0 auto!important;
   flex-direction:column!important;align-items:stretch!important;
@@ -10730,12 +10732,21 @@ async function animateTierFrameSwap(oldState,newStack,duration=2000){
 }
 
 
+async function closeGameBeforeCardTransition441(){
+  const game=$('modal');
+  if(!game?.classList.contains('show'))return;
+  await closeWindow('modal',{force:true});
+  // Commit the closed dialog to the compositor before any card overlay is mounted.
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+}
 async function advanceWithFade(oldSrc){
   // 모든 성공 단계 상승은 동일한 전체 카드 확대·공중 체류·착지 연출을 사용한다.
   // 게임 판정과 미니게임 선택·실행 로직은 그대로 두고 전환 후 연출만 공통 처리한다.
   transitioning=true;setTransitionLock(true);
   normalizeStageState();
-  closeWindow('modal',{force:true});
+  // All minigames share this handoff. The result fade is asynchronous; do not
+  // mount the high-z transition shell while the result dialog is still visible.
+  await closeGameBeforeCardTransition441();
   await finalUpgradeTransition(oldSrc);
   transitioning=false;setTransitionLock(false);
   // finalUpgradeTransition 내부에서 다음 카드를 실제 크기로 렌더링·정렬했다.
@@ -10754,7 +10765,7 @@ async function retreatWithFade(oldSrc,failureProb=50){
     try{video.pause();video.muted=true;video.defaultMuted=true;video.volume=0;}
     catch{}
   });
-  closeWindow('modal',{force:true});
+  await closeGameBeforeCardTransition441();
   try{
     normalizeStageState();
     const oldStack=document.querySelector(':is(#path, #photoPreviewModal) .stage-view .photo-stack');
@@ -15963,7 +15974,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
 (()=>{
   const modal=document.getElementById('modal');
   const nativeClose=window.closeWindow;
-  let closingTimer=null;
+  let closingTimer=null,closingPromise=null;
   if(typeof nativeClose==='function'){
     window.closeWindow=function(id,options={}){
       if(id==='modal'&&modal?.classList.contains('show')){
@@ -15972,13 +15983,16 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
           modal.dataset.outcomeClosePending='1';
           modal.classList.add('outcome-closing');popup.classList.add('outcome-fading');
           if(closingTimer)clearTimeout(closingTimer);
-          closingTimer=window.setTimeout(()=>{
-            modal.classList.remove('outcome-closing');delete modal.dataset.outcomeClosePending;
-            closingTimer=null;nativeClose.call(window,id,options);
-          },230);
-          return;
+          closingPromise=new Promise(resolve=>{
+            closingTimer=window.setTimeout(()=>{
+              // Close synchronously before restoring opacity, so no result-window frame can reappear.
+              try{nativeClose.call(window,id,options);}
+              finally{modal.classList.remove('outcome-closing');delete modal.dataset.outcomeClosePending;closingTimer=null;closingPromise=null;resolve();}
+            },230);
+          });
+          return closingPromise;
         }
-        if(modal.dataset.outcomeClosePending)return;
+        if(modal.dataset.outcomeClosePending)return closingPromise;
       }
       return nativeClose.call(window,id,options);
     };
