@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 469차</title>
+<title>사진 강화 게임 470차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1771,7 +1771,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 469차">
+<meta name="generator" content="사진 강화 게임 470차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -12978,9 +12978,17 @@ async function startPlinko452(prob){
 
 // 455: an independent, lightweight SVG claw cabinet. Its presentation never changes the configured odds.
 function clawPile455(){
-  const palette=['#c69a70','#d69bb9','#91b9d9','#9bc6a7','#b5a0d9','#e1ba88','#d6a098'];
   const bears=[];const rand=(a,b)=>a+Math.random()*(b-a);
-  const add=(x,y,r,scale)=>bears.push({x,y,r,scale,c:palette[Math.floor(Math.random()*palette.length)],id:bears.length});
+  // 470: fresh, evenly spaced hues with varied vivid/pastel tones per cabinet.
+  // Shuffle without replacement so adjacent bears do not follow a rainbow order.
+  const hueOffset=rand(0,360);
+  const palette=Array.from({length:12},(_,i)=>{
+    const hue=(Math.round(hueOffset+i*30+rand(-6,6))+360)%360;
+    const saturation=Math.round(rand(56,89)),lightness=Math.round(rand(52,77));
+    return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+  });
+  for(let i=palette.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[palette[i],palette[j]]=[palette[j],palette[i]];}
+  const add=(x,y,r,scale)=>bears.push({x,y,r,scale,c:palette[bears.length],id:bears.length});
   // Each successive row rests against the previous one; no loose objects above the pile.
   for(let i=0;i<5;i++)add(112+i*45+rand(-5,5),238+rand(-4,4),rand(-34,34),rand(.83,.91));
   for(let i=0;i<4;i++)add(131+i*48+rand(-8,8),201+rand(-7,7),rand(-43,43),rand(.86,.96));
@@ -13065,7 +13073,7 @@ function miniMusicBuffer459(ctx,type){
   const pending=synthMiniAsync467(spec,ctx.sampleRate).then(samples=>{const buf=ctx.createBuffer(1,samples.length,ctx.sampleRate);buf.getChannelData(0).set(samples);miniBuffers459.set(key,buf);return buf;}).finally(()=>miniPending467.delete(key));
   miniPending467.set(key,pending);return pending;
 }
-function mainBgmGain459(){return bgmVolume*.5*(bgmAudio===defaultBgmAudio449 ? .5 : 1)*(window.specialDuck442||1)*miniDuck459;}
+function mainBgmGain459(){return bgmVolume*.5*(bgmAudio===defaultBgmAudio449 ? .75 : 1)*(window.specialDuck442||1)*miniDuck459;}
 function updateMiniDuck459(target){
   if(miniDuckRAF459)cancelAnimationFrame(miniDuckRAF459);miniDuckRAF459=0;
   const from=miniDuck459;if(Math.abs(from-target)<.001){miniDuck459=target;if(bgmAudio)bgmAudio.volume=mainBgmGain459();return;}
