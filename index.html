@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 470차</title>
+<title>사진 강화 게임 478차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1771,7 +1771,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 470차">
+<meta name="generator" content="사진 강화 게임 478차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -6117,12 +6117,12 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
 #photoPreviewModal .photo-color-candidates-295{display:flex;flex-direction:column;gap:7px;}
 #photoPreviewModal .photo-color-candidates-295[hidden]{display:none!important;}
 #photoPreviewModal .preview-color-action295{align-self:flex-start;padding:8px 11px;border-radius:9px;background:var(--panel);border:1px solid color-mix(in srgb,var(--muted) 35%,transparent);color:var(--text);font-size:12px;font-weight:750;}
-#photoPreviewModal .preview-caption-heading422{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;width:100%;}
-:is(#photoPreviewModal .preview-caption-heading422,#editmodal .set-title-actions436) button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:32px;padding:6px 10px;margin:0;background:transparent!important;border:0!important;box-shadow:none!important;line-height:1;cursor:pointer;}
-:is(#photoPreviewModal .preview-caption-heading422,#editmodal .set-title-actions436) button svg{display:block;width:20px;height:20px;flex:none;}
-:is(#photoPreviewModal .preview-caption-heading422,#editmodal .set-title-actions436) button:first-child{justify-self:start;color:#ef9292!important;}
+:is(#photoPreviewModal,#specialSuccessModal442) .preview-caption-heading422{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;width:100%;}
+:is(#photoPreviewModal .preview-caption-heading422 button,#editmodal .set-title-actions436 button,#specialTextRemove442){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:32px;padding:6px 10px;margin:0;background:transparent!important;border:0!important;box-shadow:none!important;line-height:1;cursor:pointer;}
+:is(#photoPreviewModal .preview-caption-heading422 button,#editmodal .set-title-actions436 button,#specialTextRemove442) svg{display:block;width:20px;height:20px;flex:none;}
+:is(#photoPreviewModal .preview-caption-heading422 button:first-child,#editmodal .set-title-actions436 button:first-child,#specialTextRemove442){justify-self:start;color:#ef9292!important;}
 :is(#photoPreviewModal .preview-caption-heading422,#editmodal .set-title-actions436) button:last-child{justify-self:end;color:#8ddbb0!important;}
-.light-mode :is(#photoPreviewModal .preview-caption-heading422,#editmodal .set-title-actions436) button:first-child{color:#b83b49!important;}
+.light-mode :is(#photoPreviewModal .preview-caption-heading422 button:first-child,#editmodal .set-title-actions436 button:first-child,#specialTextRemove442){color:#b83b49!important;}
 .light-mode :is(#photoPreviewModal .preview-caption-heading422,#editmodal .set-title-actions436) button:last-child{color:#207747!important;}
 #photoPreviewModal .preview-caption-heading422>label{display:block;width:100%;margin:0;font-size:14px!important;font-weight:850!important;line-height:1.25!important;color:var(--text)!important;text-align:center!important;}
 #photoPreviewModal #photoPreviewCaption{width:100%!important;box-sizing:border-box!important;resize:vertical!important;background:var(--panel2)!important;color:var(--text)!important;border:1px solid color-mix(in srgb,var(--muted) 35%,transparent)!important;border-radius:10px!important;padding:10px 12px!important;font:inherit!important;}
@@ -6641,6 +6641,17 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 #configmodal .config-modal-heading{margin:0 0 1px!important;}
 #configmodal #configListDescription{margin:2px 0 4px!important;line-height:1.3!important;}
 #configmodal #configStorageInfo{margin:0 0 5px!important;line-height:1.25!important;}
+/* 478차: 저장 공간 정보와 보호 요청을 같은 안내 영역에 통합. */
+#configmodal #configStorageInfo{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0;font-size:12px;color:var(--muted);}
+#configmodal #configStorageInfo .config-storage-usage478{opacity:.78;overflow-wrap:anywhere;}
+#configmodal #configStorageInfo .config-storage-protection478{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 7px;max-width:100%;}
+#configmodal #configStorageStatus478{opacity:.78;}
+#configmodal #configStorageStatus478[data-protected="true"]{color:#35c77a;opacity:1;}
+.light-mode #configmodal #configStorageStatus478[data-protected="true"]{color:#167343;}
+#configmodal #configStorageRequest478{font:inherit;font-size:11px;font-weight:700;line-height:1.2;padding:5px 9px;min-height:26px;border:1px solid #ffffff24;border-radius:7px;background:#283550;color:#edf2ff;white-space:nowrap;}
+.light-mode #configmodal #configStorageRequest478{background:#e5ebf4;color:#18213a;border-color:#cbd5e1;}
+#configmodal #configStorageRequest478:disabled{opacity:.55;cursor:default;}
+#configmodal #configStorageRequest478[hidden],#configmodal .config-storage-protection478[hidden]{display:none!important;}
 #configmodal .config-list-controls328{margin:3px 0 6px!important;}
 #configmodal #configlist{
   flex:0 0 auto!important;
@@ -8543,7 +8554,7 @@ header .header-icons{flex:0 0 auto;}
           <svg class="pointer-flex" viewBox="0 0 28 30" aria-hidden="true" focusable="false">
             <path id="pointerBlade" d="M4 0 H24 C22 10 19 22 14 29 C9 22 6 10 4 0 Z" fill="#e52e3c" stroke="#86121d" stroke-width="1.1" stroke-linejoin="round"/>
           </svg>
-        </div><div class="wheel" id="wheel"><div class="rim-ticks" id="rimTicks"></div><i class="wheel-divider" id="wheelDividerStart" aria-hidden="true"></i><i class="wheel-divider" id="wheelDividerEnd" aria-hidden="true"></i><span class="wheel-label" id="successlabel">성공</span><span class="wheel-label" id="failLabel">실패</span></div></div><div class="slot-prob wheel-prob">현재 성공 확률 ${stages[current].prob}%</div><div class="result" id="result"></div><div class="modal-actions"><button id="closemodal">닫기</button><button class="spin" id="spin">룰렛 돌리기</button></div></div></div><div class="toast" id="toast"></div><div class="modal" id="configmodal"><div class="modalbox"><div class="config-scroll-content345"><div class="config-modal-heading"><button id="configViewToggle" type="button" class="config-view-toggle" aria-label="숨김 목록 보기" title="숨김 목록 보기"></button><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">📂</span><span>저장된 설정</span></h2><div class="config-heading-actions"><button id="configExportOpen" type="button" aria-label="설정 내보내기" title="설정 내보내기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 17v3h16v-3"/></svg></button><button id="configImportOpen" type="button" aria-label="설정 가져오기" title="설정 가져오기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></button></div></div><p id="configListDescription">브라우저에 저장된 설정 목록입니다.</p><p id="configStorageInfo" style="font-size:12px;opacity:.78;margin-top:-4px">저장 공간 확인 중…</p><div class="config-list-controls328" id="configListControls328"><input id="configSearch328" type="search" placeholder="프리셋 이름 검색…" aria-label="현재 목록에서 프리셋 검색"/><div class="config-list-control-row328"><select id="configFavoriteFilter328" aria-label="현재 목록 즐겨찾기 필터"><option value="all">전체 프리셋</option><option value="favorites">즐겨찾기만</option></select><select id="configSort328" aria-label="현재 목록 정렬"><option value="manual">사용자 순서</option><option value="saved">최근 저장순</option><option value="used">최근 사용순</option><option value="name">이름순</option></select></div></div><div id="configlist" style="text-align:left;max-height:55vh;overflow:auto"></div></div><div class="modal-actions"><button id="configExportSelected433" type="button" hidden>내보내기</button><button id="closeconfigs">닫기</button></div></div></div><div class="modal" id="inputDialogModal" role="dialog" aria-modal="true" aria-labelledby="inputDialogTitle"><div class="modalbox"><h2 id="inputDialogTitle">입력</h2><p id="inputDialogDescription">값을 입력하세요.</p><input id="inputDialogField" type="text" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:13px 14px;border-radius:12px;border:1px solid #ffffff30;background:#10182b;color:var(--text);font:inherit;text-align:center;font-size:16px"/><div class="modal-actions"><button id="inputDialogCancel" type="button">취소</button><button class="spin" id="inputDialogConfirm" type="button">확인</button></div></div></div><div class="modal" id="optionmodal"><div class="modalbox"><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">⚙️</span><span>옵션</span></h2><div class="options-row"><span>테마</span><button id="themeToggle" type="button" value="light" aria-label="테마 전환">라이트</button></div><div class="options-row audio-row"><span>효과음</span><input aria-label="효과음 볼륨" class="audio-slider" id="sfxVolume" max="100" min="0" type="range" value="100"/><span id="sfxVolumeLabel">100%</span><button id="sfxToggle">ON</button></div><div class="options-row audio-row"><span>배경음</span><input aria-label="배경음 볼륨" class="audio-slider" id="bgmVolume" max="100" min="0" type="range" value="100"/><span id="bgmVolumeLabel">100%</span><button id="bgmToggle">ON</button></div><div class="options-row"><span>배경음 선택</span><button id="bgmSourceToggle445" type="button" disabled>기본 배경음</button></div><div class="options-row audio-row"><span>미니게임 배경음</span><input aria-label="미니게임 배경음 볼륨" class="audio-slider" id="miniMusicVolume459" max="100" min="0" type="range" value="100"/><span id="miniMusicLabel459">100%</span><button id="miniMusicToggle459" type="button">ON</button></div><div class="options-row audio-row"><span>영상음</span><input aria-label="영상음 볼륨" class="audio-slider" id="videoVolume" max="100" min="0" type="range" value="100"/><span id="videoVolumeLabel">100%</span><button id="videoToggle">ON</button></div><div class="options-row"><span>테두리 효과</span><button id="bgmGlow442" type="button">ON</button></div><div class="options-row"><span>흔들림 효과</span><button id="bgmShake442" type="button">ON</button></div><div class="modal-actions"><button id="closeOptions">닫기</button></div></div></div>
+        </div><div class="wheel" id="wheel"><div class="rim-ticks" id="rimTicks"></div><i class="wheel-divider" id="wheelDividerStart" aria-hidden="true"></i><i class="wheel-divider" id="wheelDividerEnd" aria-hidden="true"></i><span class="wheel-label" id="successlabel">성공</span><span class="wheel-label" id="failLabel">실패</span></div></div><div class="slot-prob wheel-prob">현재 성공 확률 ${stages[current].prob}%</div><div class="result" id="result"></div><div class="modal-actions"><button id="closemodal">닫기</button><button class="spin" id="spin">룰렛 돌리기</button></div></div></div><div class="toast" id="toast"></div><div class="modal" id="configmodal"><div class="modalbox"><div class="config-scroll-content345"><div class="config-modal-heading"><button id="configViewToggle" type="button" class="config-view-toggle" aria-label="숨김 목록 보기" title="숨김 목록 보기"></button><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">📂</span><span>저장된 설정</span></h2><div class="config-heading-actions"><button id="configExportOpen" type="button" aria-label="설정 내보내기" title="설정 내보내기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 17v3h16v-3"/></svg></button><button id="configImportOpen" type="button" aria-label="설정 가져오기" title="설정 가져오기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></button></div></div><p id="configListDescription">브라우저에 저장된 설정 목록입니다.</p><p id="configStorageInfo" style="margin-top:-4px"><span id="configStorageUsage478" class="config-storage-usage478">저장 공간 확인 중…</span><span id="configStorageProtection478" class="config-storage-protection478" hidden><span id="configStorageStatus478" aria-live="polite"></span><button id="configStorageRequest478" type="button" onclick="void requestConfigStorageProtection478()" hidden>보호 요청</button></span></p><div class="config-list-controls328" id="configListControls328"><input id="configSearch328" type="search" placeholder="프리셋 이름 검색…" aria-label="현재 목록에서 프리셋 검색"/><div class="config-list-control-row328"><select id="configFavoriteFilter328" aria-label="현재 목록 즐겨찾기 필터"><option value="all">전체 프리셋</option><option value="favorites">즐겨찾기만</option></select><select id="configSort328" aria-label="현재 목록 정렬"><option value="manual">사용자 순서</option><option value="saved">최근 저장순</option><option value="used">최근 사용순</option><option value="name">이름순</option></select></div></div><div id="configlist" style="text-align:left;max-height:55vh;overflow:auto"></div></div><div class="modal-actions"><button id="configExportSelected433" type="button" hidden>내보내기</button><button id="closeconfigs">닫기</button></div></div></div><div class="modal" id="inputDialogModal" role="dialog" aria-modal="true" aria-labelledby="inputDialogTitle"><div class="modalbox"><h2 id="inputDialogTitle">입력</h2><p id="inputDialogDescription">값을 입력하세요.</p><input id="inputDialogField" type="text" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:13px 14px;border-radius:12px;border:1px solid #ffffff30;background:#10182b;color:var(--text);font:inherit;text-align:center;font-size:16px"/><div class="modal-actions"><button id="inputDialogCancel" type="button">취소</button><button class="spin" id="inputDialogConfirm" type="button">확인</button></div></div></div><div class="modal" id="optionmodal"><div class="modalbox"><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">⚙️</span><span>옵션</span></h2><div class="options-row"><span>테마</span><button id="themeToggle" type="button" value="light" aria-label="테마 전환">라이트</button></div><div class="options-row audio-row"><span>효과음</span><input aria-label="효과음 볼륨" class="audio-slider" id="sfxVolume" max="100" min="0" type="range" value="100"/><span id="sfxVolumeLabel">100%</span><button id="sfxToggle">ON</button></div><div class="options-row audio-row"><span>배경음</span><input aria-label="배경음 볼륨" class="audio-slider" id="bgmVolume" max="100" min="0" type="range" value="100"/><span id="bgmVolumeLabel">100%</span><button id="bgmToggle">ON</button></div><div class="options-row"><span>배경음 선택</span><button id="bgmSourceToggle445" type="button" disabled>기본 배경음</button></div><div class="options-row audio-row"><span>미니게임 배경음</span><input aria-label="미니게임 배경음 볼륨" class="audio-slider" id="miniMusicVolume459" max="100" min="0" type="range" value="100"/><span id="miniMusicLabel459">100%</span><button id="miniMusicToggle459" type="button">ON</button></div><div class="options-row audio-row"><span>영상음</span><input aria-label="영상음 볼륨" class="audio-slider" id="videoVolume" max="100" min="0" type="range" value="100"/><span id="videoVolumeLabel">100%</span><button id="videoToggle">ON</button></div><div class="options-row"><span>테두리 효과</span><button id="bgmGlow442" type="button">ON</button></div><div class="options-row"><span>흔들림 효과</span><button id="bgmShake442" type="button">ON</button></div><div class="modal-actions"><button id="closeOptions">닫기</button></div></div></div>
 <div aria-labelledby="siteAlertTitle" aria-modal="true" class="modal" id="siteAlert" role="dialog"><div class="modalbox"><h2 id="siteAlertTitle">🔒 도전할 수 없습니다</h2><p id="siteAlertMessage">도전하려면 현재 단계와 다음 단계의 사진을 모두 추가하세요.</p><button id="siteAlertOk" type="button">확인</button></div></div>
 <input accept="image/*,.gif,video/*,.mp4,.webm,.mov,.m4v,.ogv" id="homePhotoPicker" type="file"/><input accept="image/*,.gif,video/*,.mp4,.webm,.mov,.m4v,.ogv" id="bulkPhotoPicker" type="file" multiple/>
 <script id="230-video-sound-settings-init">
@@ -8662,14 +8673,19 @@ function refreshLandedStats445(){
 function updateProbabilityStats435(){
   const cell=$('gameStats')?.querySelector('.prob-stat');if(!cell)return;
   const shown=successStatsIndex445??viewed;
+  const initial=shown===0&&viewed===current&&(firstUnlockPending476()||firstUnlockAnimating476);
   const eligible=(successStatsIndex445!==null||viewed===current)&&shown<stages.length-1;
-  cell.classList.toggle('editable-prob',eligible&&!probabilitySettings435.auto);
-  cell.title=probabilitySettings435.auto?'자동 성공 확률':eligible?'현재 단계 확률 수정':'';
-  const strong=cell.querySelector('strong');if(strong){if(eligible){strong.innerHTML=luckyProbabilityMarkup466(baseProbability466(shown),luckyBonus466(shown));colorChallengeProbability394(strong,stages[shown]?.prob);}else{strong.textContent='—';strong.style.removeProperty('color');}}
+  cell.classList.toggle('editable-prob',eligible&&!initial&&!probabilitySettings435.auto);
+  cell.title=initial?'첫 카드 확정 해금':probabilitySettings435.auto?'자동 성공 확률':eligible?'현재 단계 확률 수정':'';
+  const strong=cell.querySelector('strong');if(strong){if(initial){strong.textContent='100%';colorChallengeProbability394(strong,100);}else if(eligible){strong.innerHTML=luckyProbabilityMarkup466(baseProbability466(shown),luckyBonus466(shown));colorChallengeProbability394(strong,stages[shown]?.prob);}else{strong.textContent='—';strong.style.removeProperty('color');}}
   queueLuckyButton466();
 }
 function probabilityStructureChanged435(){if(probabilitySettings435.auto)distributeProbability435();if(!tierColorAuto436)stages.forEach((stage,i)=>{if(hasRealPhoto(stage))stageColorTheme253(stage,i+1);});}
 let stages=Array.from({length:1},(_,i)=>createEmptyStage(i));let current=0,attempts=0,spinning=false,spinCount=0;
+// 476: first card is stage 1 throughout; unlock state is independent of stage index.
+let firstCardUnlocked476=false,firstUnlockAnimating476=false;
+function firstUnlockPending476(){return !firstCardUnlocked476&&current===0&&hasRealPhoto(stages[0]);}
+function stageLocked476(index){return index>highestReached||(index===0&&!firstCardUnlocked476);}
 const $=id=>document.getElementById(id);
 const CHALLENGE_CHECKPOINT394='photoBreakthrough.challengeCheckpoint394';
 const CHALLENGE_MEDIA394='challenge:394:media';
@@ -8761,18 +8777,18 @@ function openLucky466(){
 function saveFreeRun466(){
  const run=challengeRun394;if(!run?.freeMode465||!stages[0]?.photoId)return;
  // The existing edit draft stores media; store only the play state, never another media copy.
- const {startedAt,...record}=run;try{localStorage.setItem(FREE_RUN_KEY466,JSON.stringify({ids:stages.map(s=>s.photoId),current:run.pending?.stage??current,highestReached,attempts,record:{...record,elapsedMs:challengeTime394()},ticket:window.challengeTicketState394?.()}));}catch{}
+ const {startedAt,...record}=run;try{localStorage.setItem(FREE_RUN_KEY466,JSON.stringify({ids:stages.map(s=>s.photoId),current:run.pending?.stage??current,highestReached,attempts,firstCardUnlocked476,record:{...record,elapsedMs:challengeTime394()},ticket:window.challengeTicketState394?.()}));}catch{}
 }
 function restoreFreeRun466(){
  try{const s=JSON.parse(localStorage.getItem(FREE_RUN_KEY466)||'null');if(!s?.record?.freeMode465||JSON.stringify(s.ids)!==JSON.stringify(stages.map(x=>x.photoId))||!['easy','normal','hard'].includes(s.record.difficulty)||!Number.isInteger(s.current)||s.current<0||s.current>=stages.length-1||!Number.isSafeInteger(s.attempts)||s.attempts<0)return;
-  current=s.current;viewed=current;highestReached=Math.max(current,Math.min(stages.length-1,Number(s.highestReached)||0));attempts=s.attempts;enterFreePlay418(s.record.difficulty);challengeRun394={...s.record,startedAt:challengeClockStart468()};if(s.ticket)window.restoreChallengeTickets394?.(s.ticket);
+  firstCardUnlocked476=s.firstCardUnlocked476!==false;current=s.current;viewed=current;highestReached=Math.max(current,Math.min(stages.length-1,Number(s.highestReached)||0));attempts=s.attempts;enterFreePlay418(s.record.difficulty);challengeRun394={...s.record,startedAt:challengeClockStart468()};if(s.ticket)window.restoreChallengeTickets394?.(s.ticket);
   if(challengeRun394.pending?.won){current=Math.min(stages.length-1,challengeRun394.pending.stage+(challengeRun394.pending.advanceCount452||1));viewed=current;highestReached=Math.max(highestReached,current);settleChallengeSuccess394();}else if(challengeRun394.pending){const demote=shouldRetreatOnFailure(),{state,used}=ticketFailureOutcome394(s.ticket,gameDifficulty,demote);window.restoreChallengeTickets394?.(state);if(demote&&!used){current=Math.max(0,current-1);viewed=current;}settleChallengeFailure394(demote&&!used,used);}
  }catch(e){console.warn('자유 모드 기록 복원 실패',e);}
 }
 
 let challengeStatsPage394=0,challengeStorageQueue394=Promise.resolve(),challengeStorageWarned394=false;
 function challengeActive394(){return challengeRun394!==null&&!challengeRun394.freeMode465;}
-function canStartChallenge394(){return !challengeGeneral394&&!challengeRun394&&!challengeResult394&&!challengeResume394&&current===0&&stages.length>1;}
+function canStartChallenge394(){return !challengeGeneral394&&!challengeRun394&&!challengeResult394&&!challengeResume394&&current===0&&(stages.length>1||firstUnlockPending476());}
 // Measure only visible, focused play time; keep the existing elapsedMs save format.
 let challengePageActive468=true,challengePageFrozen468=false;
 function challengeClockActive468(){
@@ -8985,7 +9001,7 @@ function checkpointChallenge394(stage=current){
   if(challengeRun394.freeMode465){saveFreeRun466();return;}
   if(challengeRun394.pending?.advanceCount452>1)stage=challengeRun394.pending.stage;
   const {startedAt,...run}=challengeRun394;
-  const saved={...run,elapsedMs:challengeTime394(),current:stage,highestReached,attempts,
+  const saved={...run,elapsedMs:challengeTime394(),current:stage,highestReached,attempts,firstCardUnlocked476,
     ticket:window.challengeTicketState394?.(),theme:window.exportGlobalTierTheme294?.(),outline407:stageOutlineState407(),bgmMode445:presetBgm442.mode};
   try{localStorage.setItem(CHALLENGE_CHECKPOINT394,JSON.stringify(saved));}
   catch(error){warnChallengeStorage394(error);}
@@ -9009,6 +9025,7 @@ function clearChallengeSave394(){
   queueChallengeStorage394(()=>configDBRequest('readwrite','delete',CHALLENGE_MEDIA394)).catch(error=>console.warn(error));
 }
 function resetChallenge394({preserveSave=false}={}){
+  firstCardUnlocked476=false;
   clearTimeout(luckyButtonTimer466);luckyActiveBonus466=null;try{localStorage.removeItem(FREE_RUN_KEY466);}catch{}
   const hadSave=(challengeRun394&&!challengeRun394.freeMode465)||challengeResume394||(challengeResult394&&!challengeResult394.freeMode465);
   challengeRun394=null;challengeResume394=null;challengeResult394=null;
@@ -9018,7 +9035,7 @@ function resetChallenge394({preserveSave=false}={}){
 }
 function startChallengeRecord465(){
   if(challengeRun394||challengeResult394)return false;
-  if(!challengeGeneral394&&!canStartChallenge394())return false;
+  if(!challengeGeneral394&&!canStartChallenge394()&&!firstUnlockAnimating476)return false;
   challengeRun394={id:crypto.randomUUID?.()||String(Date.now())+'-'+Math.random(),
     startedAt:challengeClockStart468(),elapsedMs:0,difficulty:gameDifficulty,freeMode465:challengeGeneral394,total:stages.length,
     trials:0,wins:0,losses:0,demotions:0,ticketsUsed:0,pending:null,setTitle403,setRatio410,probabilitySettings435:{...probabilitySettings435}};
@@ -9110,7 +9127,7 @@ function validateChallengeCheckpoint394(saved,record){
     if(!Number.isSafeInteger(saved[key])||saved[key]<0)return false;
   }
   const ticket=saved.ticket;
-  return Number.isFinite(saved.elapsedMs)&&saved.elapsedMs>=0&&saved.trials>0&&
+  return Number.isFinite(saved.elapsedMs)&&saved.elapsedMs>=0&&(saved.trials>0||saved.firstCardUnlocked476===true)&&
     saved.current<saved.total-1&&saved.highestReached>=saved.current&&saved.highestReached<saved.total&&
     saved.trials===saved.wins+saved.losses+Number(saved.pending!=null)&&saved.attempts>=saved.trials&&
     saved.demotions+saved.ticketsUsed<=saved.losses&&
@@ -9191,7 +9208,7 @@ async function resumeChallenge394(){
     const {ticket,theme,outline407,current:savedCurrent,highestReached:savedHighest,attempts:savedAttempts,...run}=saved;
     stages=restoredStages;const restoredBgm445=await unpackConfigImages(record.presetBgm442);setPresetBgm442({...restoredBgm445,mode:saved.bgmMode445??restoredBgm445?.mode});ensurePhotoIdentities();restoreProbability435(saved.probabilitySettings435);setPhotoSetRatio410(saved.setRatio410);window.noteLoadedEditSet404?.();setPhotoSetTitle403(saved.setTitle403);
     gameDifficulty=run.difficulty;chosenChallengeMode418=run.difficulty;
-    current=savedCurrent;viewed=current;highestReached=savedHighest;attempts=savedAttempts;
+    firstCardUnlocked476=saved.firstCardUnlocked476!==false;current=savedCurrent;viewed=current;highestReached=savedHighest;attempts=savedAttempts;
     challengeRun394={...run,startedAt:challengeClockStart468()};
     challengeResume394=null;
     window.restoreChallengeTickets394?.(ticket);
@@ -9507,7 +9524,7 @@ function draw(preparedOverride443=null){
   syncFreeChallengeRecord465();
   highestReached=Math.max(highestReached,current);
   const drawRequest=++stageDrawRequest228;
-  const s=stages[viewed],i=viewed;const hasPhoto=hasRealPhoto(s);const motionPhoto=isMotionMediaSource(s?.src);const locked=hasPhoto&&i>highestReached;const hasCaption=typeof s.caption==='string'&&s.caption.trim().length>0;
+  const s=stages[viewed],i=viewed;const hasPhoto=hasRealPhoto(s);const motionPhoto=isMotionMediaSource(s?.src);const locked=hasPhoto&&stageLocked476(i);const hasCaption=typeof s.caption==='string'&&s.caption.trim().length>0;
   const source=safeStageMediaUrl290(s?.src);
   let preparedPhoto=null;
   const visibleCard=$('path')?.querySelector('.stage-view>.stage');
@@ -9544,16 +9561,16 @@ function draw(preparedOverride443=null){
     stats.innerHTML=`<div class="prob-stat ${statEligible?'editable-prob':''}" title="현재 단계 확률 수정"><span>성공 확률</span><strong>${statEligible?safeDisplayedProb+'%':'—'}</strong></div><div class="stage-stat" role="button" tabindex="${canOpenCatalog392?0:-1}" aria-disabled="${!canOpenCatalog392}" title="${canOpenCatalog392?'이동할 단계 선택':''}" aria-label="${canOpenCatalog392?`현재 ${statIndex+1}단계. 눌러서 다른 단계로 이동`:'단계 0 / 0'}">단계<strong>${canOpenCatalog392?statIndex+1:0} / ${canOpenCatalog392?stages.length:0}</strong></div>${initialTicketCardMarkup340}`;
     const ps=stats.querySelector('.prob-stat');
     updateProbabilityStats435();
-    if(ps)ps.onclick=async()=>{if(probabilitySettings435.auto||viewed!==current||current>=stages.length-1||transitioning||challengeActive394())return;const originalStage=stages[current];const val=await showInputDialog({kind:'probability',title:'성공 확률 입력',description:'현재 단계의 성공 확률을 입력하세요 (0~100).',value:String(stages[current].prob),type:'number',inputMode:'numeric',min:0,max:100,step:1});if(val===null||String(val).trim()===''||challengeActive394()||stages[current]!==originalStage)return;const n=Number(val);if(!Number.isFinite(n))return toast('숫자를 입력해주세요.');stages[current].prob=Math.max(0,Math.min(100,n));updateProbabilityStats435();saveData();if($('editmodal')?.classList.contains('show'))renderEdit();};
+    if(ps)ps.onclick=async()=>{if(firstUnlockPending476()||firstUnlockAnimating476||probabilitySettings435.auto||viewed!==current||current>=stages.length-1||transitioning||challengeActive394())return;const originalStage=stages[current];const val=await showInputDialog({kind:'probability',title:'성공 확률 입력',description:'현재 단계의 성공 확률을 입력하세요 (0~100).',value:String(stages[current].prob),type:'number',inputMode:'numeric',min:0,max:100,step:1});if(val===null||String(val).trim()===''||challengeActive394()||stages[current]!==originalStage)return;const n=Number(val);if(!Number.isFinite(n))return toast('숫자를 입력해주세요.');stages[current].prob=Math.max(0,Math.min(100,n));updateProbabilityStats435();saveData();if($('editmodal')?.classList.contains('show'))renderEdit();};
     const stageStat=stats.querySelector('.stage-stat');
     const moveToStage=()=>openGradeCatalog384();
     if(stageStat&&canOpenCatalog392){stageStat.addEventListener('click',moveToStage);stageStat.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();moveToStage();}});}
   }
   const actions=$('gameActions');
   if(actions){
-    const canChallenge=current<stages.length-1&&hasRealPhoto(stages[current])&&hasRealPhoto(stages[current+1]);
+    const canChallenge=firstUnlockPending476()||(current<stages.length-1&&hasRealPhoto(stages[current])&&hasRealPhoto(stages[current+1]));
     const currentHasPhoto=hasRealPhoto(stages[current]);
-    actions.innerHTML=`<button class="primary ${i===current&&(!currentHasPhoto||(current<stages.length-1&&!canChallenge))?'needs-photo':''}" id="challenge">${i!==current?'현재 단계로':!currentHasPhoto?'📷 사진을 추가하세요':current===stages.length-1?(challengeResult394?'결과 보기':'🏆 최종 목표 달성'):(!canChallenge?'🔒 다음 단계 도전':canStartChallenge394()&&!chosenChallengeMode418?'도전 시작':'🎰 다음 단계 도전')}</button><div class="retry-skip-slot"><button class="secondary" id="restart">↻ 리셋</button><button class="secondary" id="skipStage">⏭ 스킵</button></div>`;
+    actions.innerHTML=`<button class="primary ${i===current&&(!currentHasPhoto||(current<stages.length-1&&!canChallenge))?'needs-photo':''}" id="challenge">${i!==current?'현재 단계로':!currentHasPhoto?'📷 사진을 추가하세요':firstUnlockPending476()?(canStartChallenge394()&&!chosenChallengeMode418?'도전 시작':'첫 카드 해금'):current===stages.length-1?(challengeResult394?'결과 보기':'🏆 최종 목표 달성'):(!canChallenge?'🔒 다음 단계 도전':canStartChallenge394()&&!chosenChallengeMode418?'도전 시작':'🎰 다음 단계 도전')}</button><div class="retry-skip-slot"><button class="secondary" id="restart">↻ 리셋</button><button class="secondary" id="skipStage">⏭ 스킵</button></div>`;
   }
   const path=$('path');
   if(!path)return;
@@ -9655,7 +9672,7 @@ function draw(preparedOverride443=null){
     }
   }
   if(s.silhouetteStatus==='pending'&&hasPhoto){const st=document.createElement('div');st.className='silhouette-status silhouette-progress-overlay335';st.innerHTML=`<div class="status-line"><span>실루엣 생성 중...</span><strong>${Math.round(s.silhouetteProgress||0)}%</strong></div><div class="status-track"><div class="status-fill" style="width:${Math.max(0,Math.min(100,s.silhouetteProgress||0))}%"></div></div>`;stack.append(st)}else if(hasPhoto&&s.silhouetteFailed){const st=document.createElement('div');st.className='silhouette-status failed silhouette-progress-overlay335';st.textContent='실루엣 생성 실패';stack.append(st)}
-  if(i>0&&i<=highestReached&&hasRealPhoto(stages[i-1])&&hasRealPhoto(stages[i])){
+  if(!stageLocked476(i)&&hasRealPhoto(stages[i])&&(i===0||hasRealPhoto(stages[i-1]))){
     let replayTimer=null,replayTriggered=false,pressX=0,pressY=0;
     const cancelReplayPress=()=>{if(replayTimer){clearTimeout(replayTimer);replayTimer=null}};
     card.addEventListener('pointerdown',e=>{
@@ -9664,8 +9681,8 @@ function draw(preparedOverride443=null){
       replayTriggered=false;pressX=e.clientX;pressY=e.clientY;
       replayTimer=setTimeout(async()=>{
         replayTimer=null;replayTriggered=true;
-        if(transitioning||viewed!==i||!hasRealPhoto(stages[i-1])||!hasRealPhoto(stages[i]))return;
-        const targetIndex=i,previousSrc=stages[targetIndex-1].src;
+        if(transitioning||viewed!==i||stageLocked476(i)||(i>0&&!hasRealPhoto(stages[i-1]))||!hasRealPhoto(stages[i]))return;
+        const targetIndex=i,previousSrc=stages[Math.max(0,targetIndex-1)].src;
         transitioning=true;setTransitionLock(true);window.__mediaTransitionHold228=true;
         let replayPlayback=null,replaySucceeded=false;
         const startReplayVideoAtLanding=(landedVideo)=>{
@@ -9689,12 +9706,12 @@ function draw(preparedOverride443=null){
         try{
           // 이전 단계의 이미지/ GIF/동영상 메타데이터와 실제 레이아웃이 준비된 뒤 캡처한다.
           // draw()로 현재 단계를 잠시 복원할 때도 원래 동영상 재생 위치를 보존한다.
-          const replaySource=await captureReplayTransitionSource(targetIndex-1);
+          const replaySource=await captureReplayTransitionSource(Math.max(0,targetIndex-1),{first:targetIndex===0});
           replayPlayback=replaySource?.playback||null;
           if(replaySource?.stack&&replaySource.rect){
             replaySucceeded=(await finalUpgradeTransition(previousSrc,{
-              replay:true,
-              previousIndex:targetIndex-1,
+              replay:true,firstUnlock476:targetIndex===0,
+              previousIndex:Math.max(0,targetIndex-1),
               nextIndex:targetIndex,
               sourceStackSnapshot:replaySource.stack,
               sourceRect:replaySource.rect,
@@ -9793,7 +9810,7 @@ function draw(preparedOverride443=null){
   fitStagePhotoLayout();
 
   const challenge=$('challenge');
-  if(challenge){challenge.disabled=transitioning||(viewed===current&&current===stages.length-1&&hasRealPhoto(stages[current])&&(!challengeResult394||challengeCelebrating394));challenge.onclick=e=>{e.preventDefault();e.stopPropagation();if(spinning||transitioning)return;if(viewed!==current){viewed=current;draw();return;}if(challengeResult394&&current===stages.length-1){showChallengeResult394();return;}if(challengeResume394||challengeResumeBusy394)return;if(!hasRealPhoto(stages[current])){pickBulkPhotos(stages.length===1?0:current);return;}if(!hasRealPhoto(stages[current+1])){showSiteAlert('다음 단계 사진을 먼저 추가하세요.');return;}if(canStartChallenge394()&&!chosenChallengeMode418){openChallengeMode418();return;}launchChallengeGame418();}}
+  if(challenge){challenge.disabled=transitioning||(viewed===current&&!firstUnlockPending476()&&current===stages.length-1&&hasRealPhoto(stages[current])&&(!challengeResult394||challengeCelebrating394));challenge.onclick=e=>{e.preventDefault();e.stopPropagation();if(spinning||transitioning)return;if(viewed!==current){viewed=current;draw();return;}if(challengeResult394&&current===stages.length-1){showChallengeResult394();return;}if(challengeResume394||challengeResumeBusy394)return;if(!hasRealPhoto(stages[current])){pickBulkPhotos(stages.length===1?0:current);return;}if(!firstUnlockPending476()&&!hasRealPhoto(stages[current+1])){showSiteAlert('다음 단계 사진을 먼저 추가하세요.');return;}if(canStartChallenge394()&&!chosenChallengeMode418){openChallengeMode418();return;}launchChallengeGame418();}}
   const restart=$('restart');if(restart)restart.onclick=e=>{e.preventDefault();e.stopPropagation();restartAction()};
   const skipStage=$('skipStage');
   if(skipStage)skipStage.onclick=async e=>{
@@ -9803,6 +9820,8 @@ function draw(preparedOverride443=null){
     let targetIndex=-1;
     if(viewed>highestReached&&hasRealPhoto(stages[viewed])){
       targetIndex=viewed;
+    }else if(viewed===current&&firstUnlockPending476()){
+      targetIndex=0;
     }else{
       if(viewed!==current||current>=stages.length-1)return;
       targetIndex=current+1;
@@ -10100,7 +10119,7 @@ function transitionBlock(e){if(transitioning){e.preventDefault();e.stopPropagati
 window.addEventListener('touchmove',transitionBlock,{passive:false});window.addEventListener('wheel',transitionBlock,{passive:false});window.addEventListener('keydown',e=>{if(transitioning&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))e.preventDefault();});
 function triggerPhotoSweep(stack,index){
   const previewing=!!stack?.closest?.('#photoPreviewModal');
-  if(transitioning||!stack||!Number.isInteger(index)||(!previewing&&index>highestReached)||index<0)return;
+  if(transitioning||!stack||!Number.isInteger(index)||(!previewing&&stageLocked476(index))||index<0)return;
   const photo=stack.querySelector('.photo:not(.silhouette-photo)');
   const sheen=stack.querySelector('.photo-sheen');
   if(!photo||!sheen)return;
@@ -10149,7 +10168,7 @@ async function waitReplayMediaReady234(stack,timeout=10000){
 async function waitReplayFrames234(count=2){
   for(let i=0;i<count;i++)await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
 }
-async function captureReplayTransitionSource(index){
+async function captureReplayTransitionSource(index,{first=false}={}){
   // 이전 단계 미디어는 먼저 별도로 준비한다. 이 단계에서는 실제 화면 DOM을 건드리지 않는다.
   const sourceStage=stages[index];
   if(!sourceStage||!hasRealPhoto(sourceStage))throw new Error('재확인용 이전 단계 사진을 찾지 못했습니다.');
@@ -10165,7 +10184,7 @@ async function captureReplayTransitionSource(index){
   }
   try{if(typeof preloader.decode==='function')await preloader.decode();}catch{}
 
-  const saved={current,viewed,highestReached};
+  const saved={current,viewed,highestReached,firstCardUnlocked476};
   const livePath=$('path');
   const liveWrap=livePath?.closest('.wrap');
   if(!livePath||!liveWrap||!document.body)throw new Error('재확인용 임시 렌더링 영역을 만들지 못했습니다.');
@@ -10209,6 +10228,7 @@ async function captureReplayTransitionSource(index){
   try{
     document.body.insertBefore(measureWrap,document.body.firstChild);
     sourceStage.src=captureSource;
+    if(first)firstCardUnlocked476=true;
     tempSourceApplied=true;
     current=Math.max(0,Math.min(stages.length-1,index));
     viewed=current;
@@ -10245,7 +10265,7 @@ async function captureReplayTransitionSource(index){
     if(tempSourceApplied)sourceStage.src=originalSource;
     current=saved.current;
     viewed=saved.viewed;
-    highestReached=saved.highestReached;
+    highestReached=saved.highestReached;firstCardUnlocked476=saved.firstCardUnlocked476;
     measureWrap.remove();
     // 실제 화면 DOM은 손대지 않았으므로 원본 동영상만 재생 위치를 복구하고,
     // 재생/정지 여부는 재확인 호출부의 기존 처리에 맡긴다.
@@ -10382,7 +10402,7 @@ function warmAdjacentPhotos439(index,preview=false){
       if(preview&&visibleWindow()!=='photoPreviewModal')return;
       if(!preview&&visibleWindow())return;
       const stage=stages[i];if(!stage||!hasRealPhoto(stage))continue;
-      const locked=!preview&&i>highestReached;
+      const locked=!preview&&stageLocked476(i);
       const urls=locked&&i===current+1?[stage.src,stage.silhouetteFill]:[locked?stage.silhouetteFill:stage.src];
       for(const candidate of urls){
         if(generation!==photoWarmGeneration439)return;
@@ -11027,6 +11047,26 @@ async function closeGameBeforeCardTransition441(){
   // Commit the closed dialog to the compositor before any card overlay is mounted.
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 }
+async function unlockFirstCard476(){
+  if(!firstUnlockPending476()||spinning||transitioning)return;
+  const card=stages[0];firstUnlockAnimating476=true;transitioning=true;setGameBusy(true);setTransitionLock(true);window.__mediaTransitionHold228=true;
+  try{
+    if(visibleWindow()==='challengeModeModal418')await closeWindow('challengeModeModal418',{force:true});
+    await waitReplayFrames234(2);
+    const source=await captureReplayTransitionSource(0,{first:true});
+    if(!source?.stack||stages[0]!==card)throw Error('첫 카드 준비 실패');
+    const success=await finalUpgradeTransition(card.src,{firstUnlock476:true,previousIndex:0,nextIndex:0,sourceStackSnapshot:source.stack,sourceRect:source.rect,sourceVars:source.vars,sourcePathHeight:source.pathHeight});
+    if(!success)throw Error('첫 카드 연출 실패');
+    firstCardUnlocked476=true;
+    // The guaranteed initial unlock is not a random challenge attempt.
+    const newRun=startChallengeRecord465();
+    if(stages.length===1){completeChallengeRecord465(true);}
+    else if(newRun){checkpointChallenge394();persistChallengeMedia394(challengeRun394,stages);}
+    playStageSuccessEffects(1);
+    if(stages.length===1)celebrateFinal();
+  }catch(error){console.error('첫 카드 해금 실패',error);firstCardUnlocked476=false;toast('첫 카드 연출을 준비하지 못했습니다. 다시 시도해 주세요.');}
+  finally{firstUnlockAnimating476=false;transitioning=false;setTransitionLock(false);setGameBusy(false);draw();saveData();releaseMainVideoAfterTransition228();}
+}
 async function advanceWithFade(oldSrc,advanceCount452=1){
   // 모든 성공 단계 상승은 동일한 전체 카드 확대·공중 체류·착지 연출을 사용한다.
   // 게임 판정과 미니게임 선택·실행 로직은 그대로 두고 전환 후 연출만 공통 처리한다.
@@ -11463,6 +11503,7 @@ function renderEdit(){
 }
 const editSelection405=new Set();
 let editDragCancel405=null;
+let editSwipeLayout475=null;
 function selectionToggleLabel405(count,total){return count===0?'전체 선택':count===total?'전체 해제':'해제';}
 function updateEditSelection405(){
   const list=$('editlist'),all=$('editSelectAll405'),close=$('closeEdit'),footer=$('editBulkFooter405');
@@ -11480,7 +11521,7 @@ function updateEditSelection405(){
   const text=selectionToggleLabel405(editSelection405.size,rows.length);
   if(all.textContent!==text)all.textContent=text;
   all.disabled=rows.length===0;all.setAttribute('aria-pressed',String(full));
-  const selected=editSelection405.size>0;
+  const selected=editSwipeLayout475??(editSelection405.size>0);
   close.hidden=selected;footer.hidden=!selected;
   const ordered=new Map(Array.from(editSelection405,(stage,i)=>[stage,i+1]));
   for(const row of rows){const thumb=row.querySelector('.thumb-toggle');let badge=thumb.querySelector('.selection-order435');const order=ordered.get(row.__editRow386.stage);if(order){if(!badge){badge=document.createElement('span');badge.className='selection-order435';thumb.append(badge);}badge.textContent=String(order);}else badge?.remove();}
@@ -11509,6 +11550,154 @@ function bindEditRowSelection405(row){
     if(event.target.closest('button,input,select,textarea,a,.thumb-toggle,[contenteditable]'))return;
     toggleEditRow405(row.__editRow386.stage);
   });
+}
+// 475차: 터치는 선택 여부와 관계없이 길게 누른 뒤에만 쓸어 선택/해제한다.
+function initEditSwipeSelection475(){
+  const list=$('editlist');
+  const scroll=list.closest('.edit-scroll-content345')||list;
+  const excluded='button,input,select,textarea,a,.thumb-toggle,[contenteditable],.prob-wrap';
+  const holdDelay=350, threshold=7;
+  let drag=null, suppressClickUntil=0;
+  const rows=()=>Array.from(list.children).filter(row=>row.__editRow386);
+  function allowed(){return visibleWindow()==='editmodal'&&!challengeActive394();}
+  function valid(current){return drag&&allowed()&&current.length===drag.order.length&&current.every((row,i)=>row.__editRow386.stage===drag.order[i]);}
+  function stop(){
+    if(!drag)return;
+    if(drag.active)suppressClickUntil=performance.now()+500;
+    clearTimeout(drag.timer);cancelAnimationFrame(drag.frame);
+    drag=null;
+    if(editDragCancel405===stop)editDragCancel405=null;
+    if(editSwipeLayout475!==null){editSwipeLayout475=null;updateEditSelection405();}
+  }
+  function activate(){
+    if(!drag||drag.active)return;
+    if(!valid(rows())){stop();return;}
+    clearTimeout(drag.timer);drag.timer=0;
+    drag.active=true;
+    // 선택 표시만 즉시 갱신하고, 도구 영역의 높이는 손을 뗄 때까지 고정한다.
+    editSwipeLayout475=drag.hadSelection;
+    const first=drag.order[drag.first];
+    if(drag.select)editSelection405.add(first);else editSelection405.delete(first);
+    updateEditSelection405();
+  }
+  function begin(target,x,y,id,kind){
+    if(drag||!allowed()||!(target instanceof Element)||target.closest(excluded))return false;
+    const row=target.closest('#editlist .editrow');
+    if(!row?.__editRow386)return false;
+    editDragCancel405?.();
+    const order=rows().map(row=>row.__editRow386.stage);
+    const first=order.indexOf(row.__editRow386.stage);
+    if(first<0)return false;
+    suppressClickUntil=0;
+    const hadSelection=editSelection405.size>0;
+    drag={id,kind,startX:x,startY:y,x,y,first,last:first,order,hadSelection,select:!editSelection405.has(order[first]),active:false,frame:0,timer:0,scrollStart:scroll.scrollTop};
+    editDragCancel405=stop;
+    // 터치 스크롤은 선택 여부와 무관하게 허용한다. 마우스의 기존 조작은 유지한다.
+    if(kind==='touch'||!hadSelection)drag.timer=setTimeout(()=>{
+      if(drag&&Math.abs(scroll.scrollTop-drag.scrollStart)<2)activate();else stop();
+    },holdDelay);
+    return true;
+  }
+  function paint(){
+    if(!drag?.active)return;
+    const current=rows();if(!valid(current)){stop();return;}
+    const bounds=scroll.getBoundingClientRect();
+    const y=Math.max(bounds.top+1,Math.min(bounds.bottom-1,drag.y));
+    let hit=current.findIndex(row=>y<=row.getBoundingClientRect().bottom);
+    if(hit<0)hit=current.length-1;
+    if(hit<0)return;
+    const from=drag.last,step=hit>=from?1:-1;
+    let changed=false;
+    for(let i=from;;i+=step){
+      const stage=current[i].__editRow386.stage;
+      if(drag.select){if(!editSelection405.has(stage)){editSelection405.add(stage);changed=true;}}
+      else if(editSelection405.delete(stage))changed=true;
+      if(i===hit)break;
+    }
+    drag.last=hit;
+    if(changed)updateEditSelection405();
+  }
+  function tick(){
+    if(!drag?.active)return;
+    drag.frame=0;
+    if(!allowed()){stop();return;}
+    const bounds=scroll.getBoundingClientRect(),edge=Math.min(56,bounds.height/4),y=drag.y;
+    if(edge<=0)return;
+    const before=scroll.scrollTop;
+    if(y<bounds.top+edge)scroll.scrollTop-=Math.min(22,(bounds.top+edge-y)*.35);
+    else if(y>bounds.bottom-edge)scroll.scrollTop+=Math.min(22,(y-bounds.bottom+edge)*.35);
+    if(scroll.scrollTop!==before){paint();if(drag?.active)drag.frame=requestAnimationFrame(tick);}
+  }
+  function move(x,y,event){
+    if(!drag)return;
+    if(!allowed()){stop();return;}
+    drag.x=x;drag.y=y;
+    const distance=Math.hypot(x-drag.startX,y-drag.startY);
+    if(!drag.active){
+      if(distance<threshold)return;
+      if(drag.kind==='touch'||!drag.hadSelection){stop();return;} // 길게 누르기 전에는 일반 스크롤
+      activate();
+    }
+    if(!drag?.active)return;
+    if(event.cancelable)event.preventDefault();
+    // 움직이지 않고 길게만 눌러도 최초 항목 하나만 선택된다.
+    if(distance>=threshold||drag.last!==drag.first){paint();if(drag?.active&&!drag.frame)drag.frame=requestAnimationFrame(tick);}
+  }
+  list.addEventListener('touchstart',event=>{
+    if(event.touches.length!==1){stop();return;}
+    if(!drag)suppressClickUntil=0;
+    const t=event.changedTouches[0];
+    begin(event.target,t.clientX,t.clientY,t.identifier,'touch');
+  },{capture:true,passive:false});
+  document.addEventListener('touchmove',event=>{
+    if(drag?.kind!=='touch')return;
+    if(event.touches.length!==1){stop();return;}
+    const t=Array.from(event.changedTouches).find(t=>t.identifier===drag.id);
+    if(!t)return;
+    // 브라우저가 이미 스크롤을 시작한 경우 이 제스처를 선택에 사용하지 않는다.
+    if(!event.cancelable){stop();return;}
+    if(drag.active)event.preventDefault();
+    move(t.clientX,t.clientY,event);
+  },{capture:true,passive:false});
+  document.addEventListener('touchend',event=>{
+    if(drag?.kind!=='touch')return;
+    const t=Array.from(event.changedTouches).find(t=>t.identifier===drag.id);if(!t)return;
+    // 선택 여부와 무관하게 짧은 탭은 기존 click으로 처리한다.
+    if(!drag.active){stop();return;}
+    if(event.cancelable)event.preventDefault();
+    if(drag.active||Math.hypot(t.clientX-drag.startX,t.clientY-drag.startY)>=threshold)move(t.clientX,t.clientY,event);
+    if(!drag)return;
+    stop();
+    suppressClickUntil=performance.now()+500;
+  },{capture:true,passive:false});
+  document.addEventListener('touchcancel',event=>{
+    if(drag?.kind==='touch'&&Array.from(event.changedTouches).some(t=>t.identifier===drag.id))stop();
+  },{capture:true,passive:true});
+  list.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch')return;
+    if(event.button!==0||!event.isPrimary)return;
+    if(!drag)suppressClickUntil=0;
+    if(begin(event.target,event.clientX,event.clientY,event.pointerId,'pointer'))event.preventDefault();
+  });
+  document.addEventListener('pointermove',event=>{
+    if(drag?.kind==='pointer'&&event.pointerId===drag.id)move(event.clientX,event.clientY,event);
+  },{passive:false});
+  document.addEventListener('pointerup',event=>{
+    if(drag?.kind!=='pointer'||event.pointerId!==drag.id)return;
+    if(drag.active||Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)>=threshold)move(event.clientX,event.clientY,event);
+    stop();
+  });
+  document.addEventListener('pointercancel',event=>{if(drag?.kind==='pointer'&&event.pointerId===drag.id)stop();});
+  scroll.addEventListener('scroll',()=>{if(drag&&!drag.active&&(drag.kind==='touch'||!drag.hadSelection)&&Math.abs(scroll.scrollTop-drag.scrollStart)>=2)stop();},{passive:true});
+  list.addEventListener('contextmenu',event=>{
+    if(event.target instanceof Element&&event.target.closest('.editrow')&&!event.target.closest(excluded))event.preventDefault();
+  },true);
+  window.addEventListener('blur',stop);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  list.addEventListener('click',event=>{
+    if(event.detail===0||performance.now()>=suppressClickUntil)return;
+    suppressClickUntil=0;event.preventDefault();event.stopImmediatePropagation();
+  },true);
 }
 function orderEditRows405(picked,boundary,count){
   const group=new Set(picked);
@@ -11657,6 +11846,7 @@ function queueEditThumb405(image,source){
   }else{editThumbQueue405.push(image);queueMicrotask(pumpEditThumb405);}
 }
 function initEditSelection405(){
+  initEditSwipeSelection475();
   $('editSelectAll405').onclick=()=>{
     const rows=Array.from($('editlist').children).filter(row=>row.__editRow386);
     if(challengeActive394()||!rows.length)return;
@@ -12409,7 +12599,7 @@ function removeStages405(indexes){
     if(stages.length===1&&!hasRealPhoto(stages[0])){toast('최소 1단계는 유지해야 합니다.');return;}
     const first=stages[0];first.src=placeholderSVG('START');
     for(const key of PHOTO_STAGE_FIELDS)if(key!=='src')delete first[key];
-    stages=[first];current=viewed=highestReached=0;
+    stages=[first];firstCardUnlocked476=false;current=viewed=highestReached=0;
   }else{
     stages=stages.filter((_,index)=>!removing.has(index));
     current=Math.min(current,stages.length-1);viewed=Math.min(viewed,stages.length-1);highestReached=Math.min(highestReached,stages.length-1);
@@ -14599,16 +14789,42 @@ async function migrateLegacyConfigs(){
   }catch(error){console.warn('기존 세이브의 IndexedDB 이전을 완료하지 못했습니다. 원본 목록은 유지합니다.',error);return false;}
 }
 function formatStorageBytes(bytes){if(!Number.isFinite(bytes)||bytes<0)return '확인 불가';if(bytes<1024)return `${Math.round(bytes)}B`;const units=['KB','MB','GB','TB'];let value=bytes/1024,index=0;while(value>=1024&&index<units.length-1){value/=1024;index++;}return `${value.toFixed(value>=100?0:value>=10?1:2)}${units[index]}`;}
+let configStorageRefresh478=0,configStorageRequestBusy478=false;
 async function updateStorageInfo(){
-  const node=$('configStorageInfo');if(!node)return;
+  const usage=$('configStorageUsage478'),protection=$('configStorageProtection478'),status=$('configStorageStatus478'),button=$('configStorageRequest478');
+  if(!usage||!protection||!status||!button)return;
+  const revision=++configStorageRefresh478;
+  let usageText='이 브라우저는 저장 공간 정보를 제공하지 않습니다.';
   try{
-    if(!navigator.storage?.estimate){node.textContent='이 브라우저는 저장 공간 정보를 제공하지 않습니다.';return;}
-    const estimate=await navigator.storage.estimate();
-    const used=formatStorageBytes(estimate.usage||0),quota=formatStorageBytes(estimate.quota||0);
-    let persistent='영구 저장 상태 확인 불가';
-    if(navigator.storage.persisted){try{persistent=await navigator.storage.persisted()?'자동 정리 보호됨':'자동 정리 보호 미승인';}catch{}}
-    node.textContent=`사이트 저장 공간 사용량: ${used} / ${quota} · ${persistent}`;
-  }catch{node.textContent='저장 공간 정보를 확인하지 못했습니다.';}
+    if(typeof navigator.storage?.estimate==='function'){
+      const estimate=await navigator.storage.estimate();
+      usageText=`사이트 저장 공간 사용량: ${formatStorageBytes(estimate.usage||0)} / ${formatStorageBytes(estimate.quota||0)}`;
+    }
+  }catch{usageText='저장 공간 정보를 확인하지 못했습니다.';}
+  let persisted=null;
+  try{if(typeof navigator.storage?.persisted==='function')persisted=await navigator.storage.persisted();}catch{}
+  if(revision!==configStorageRefresh478)return;
+  usage.textContent=usageText;
+  protection.hidden=false;
+  status.textContent=persisted===true?'자동 정리 보호됨':persisted===false?'자동 정리 보호 미승인':'영구 저장 상태 확인 불가';
+  status.dataset.protected=String(persisted===true);
+  button.hidden=!(persisted===false&&typeof navigator.storage?.persist==='function');
+  button.disabled=configStorageRequestBusy478;
+  button.textContent=configStorageRequestBusy478?'요청 중…':'보호 요청';
+}
+async function requestConfigStorageProtection478(){
+  const button=$('configStorageRequest478');
+  if(!button||button.hidden||configStorageRequestBusy478)return;
+  configStorageRequestBusy478=true;
+  button.disabled=true;button.textContent='요청 중…';
+  let granted=false;
+  try{granted=await requestPersistentStorage();}
+  finally{
+    configStorageRequestBusy478=false;
+    button.disabled=false;button.textContent='보호 요청';
+    await updateStorageInfo();
+  }
+  toast(granted?'저장 공간 자동 정리 보호가 승인되었습니다.':'브라우저가 보호 요청을 승인하지 않았습니다. 기존 데이터는 유지됩니다.');
 }
 async function requestPersistentStorage(){
   try{if(navigator.storage?.persist){const already=await navigator.storage.persisted?.();if(already)return true;return await navigator.storage.persist();}}catch(error){console.warn('영구 저장 권한 요청 실패',error);}
@@ -15575,14 +15791,17 @@ function showSiteAlert(message){$('siteAlertMessage').textContent=message;openWi
 function enterFreePlay418(difficulty='normal'){challengeGeneral394=true;chosenChallengeMode418=difficulty;gameDifficulty=difficulty;}
 function applyFreeSkip465(targetIndex){
   if(!challengeGeneral394)enterFreePlay418(chosenChallengeMode418||'normal');
+  const initialUnlock=firstUnlockPending476();
+  if(initialUnlock)firstCardUnlocked476=true;
   startChallengeRecord465();
   current=targetIndex;viewed=targetIndex;highestReached=Math.max(highestReached,current);
+  if(initialUnlock&&stages.length===1)completeChallengeRecord465(false);
   syncFreeChallengeRecord465();draw();saveData();
   if(challengeResult394?.freeMode465&&current===stages.length-1)showChallengeResult394();
 }
 function launchChallengeGame418(){
   try{audioStart()}catch{}
-  try{challengeAction()}catch(err){console.error('도전 초기화 오류',err);closeWindow('modal',{force:true});toast('도전 게임 오류: '+(err.message||'초기화 실패'));}
+  try{if(firstUnlockPending476()){void unlockFirstCard476();return;}challengeAction()}catch(err){console.error('도전 초기화 오류',err);closeWindow('modal',{force:true});toast('도전 게임 오류: '+(err.message||'초기화 실패'));}
 }
 let pendingChallengeMode418='normal',pendingFreeMode465=false;
 function setPendingFreeMode465(free){
@@ -15613,7 +15832,7 @@ $('challengeModeModal418').querySelectorAll('.mode-choice418').forEach(row=>row.
 $('challengeModeClose418').onclick=()=>closeWindow('challengeModeModal418');
 $('challengeModeModal418').addEventListener('click',event=>{if(event.target===$('challengeModeModal418'))closeWindow('challengeModeModal418');});
 $('challengeModeStart418').onclick=()=>{
-  if(visibleWindow()!=='challengeModeModal418'||!canStartChallenge394()||chosenChallengeMode418||spinning||transitioning||viewed!==current||!hasRealPhoto(stages[current])||!hasRealPhoto(stages[current+1]))return;
+  if(visibleWindow()!=='challengeModeModal418'||!canStartChallenge394()||chosenChallengeMode418||spinning||transitioning||viewed!==current||!hasRealPhoto(stages[current])||(!firstUnlockPending476()&&!hasRealPhoto(stages[current+1])))return;
   const mode=pendingChallengeMode418;
   if(pendingFreeMode465)enterFreePlay418(mode);else{chosenChallengeMode418=mode;gameDifficulty=mode;}
   // Difficulty changes only the controls/ticket status, not the displayed card or editor.
@@ -15681,7 +15900,7 @@ $('photoPreviewCaption').addEventListener('input',()=>{
         if(host)host.append(label);else card.append(label);
       }
       if(card)card.classList.add('has-caption');
-      if(label)label.textContent=stages[index]&&index>highestReached?'???':value.trim();
+      if(label)label.textContent=stages[index]&&stageLocked476(index)?'???':value.trim();
       if(typeof window.refreshBadgeCaption188==='function')window.refreshBadgeCaption188();
       requestAnimationFrame(()=>{if(typeof fitStagePhotoLayout==='function')fitStagePhotoLayout();if(typeof fitHomeScroll==='function')fitHomeScroll();});
     }else{if(label)label.remove();card?.classList.remove('has-caption');requestAnimationFrame(()=>{if(typeof fitStagePhotoLayout==='function')fitStagePhotoLayout();if(typeof fitHomeScroll==='function')fitHomeScroll();});}
@@ -17615,20 +17834,20 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
   };
 
   window.finalUpgradeTransition=async function(oldSrc,options={}){
-    const replay=!!options.replay,path=document.getElementById('path');
+    const replay=!!options.replay,first=!!options.firstUnlock476,path=document.getElementById('path');
     const originalPathHeight=path?.style.getPropertyValue('height')||'';
     const originalPathHeightPriority=path?.style.getPropertyPriority('height')||'';
     const sourcePathHeight=Math.max(1,Number(options.sourcePathHeight)||naturalPathHeight(path));
     const pathAnimations=[];
-    const previousIndex=Math.max(0,Math.min(stages.length-2,Number.isInteger(options.previousIndex)?options.previousIndex:current));
-    const nextIndex=Math.max(previousIndex+1,Math.min(stages.length-1,Number.isInteger(options.nextIndex)?options.nextIndex:previousIndex+1));
-    const repeatSuccess451=!replay&&nextIndex<=highestReached;
+    const previousIndex=first?0:Math.max(0,Math.min(stages.length-2,Number.isInteger(options.previousIndex)?options.previousIndex:current));
+    const nextIndex=first?0:Math.max(previousIndex+1,Math.min(stages.length-1,Number.isInteger(options.nextIndex)?options.nextIndex:previousIndex+1));
+    const repeatSuccess451=!first&&!replay&&nextIndex<=highestReached;
     const previousRank=previousIndex+1,sourceCard=path?.querySelector('.stage-view .stage');
     const sourceStack=options.sourceStackSnapshot||sourceCard?.querySelector('.photo-stack:not(.empty-photo)');
     const liveSourcePhoto=mediaOf(sourceStack);
     const previousSrc=stages[previousIndex]?.src||oldSrc||liveSourcePhoto?.currentSrc||liveSourcePhoto?.src;
     const nextSrc=stages[nextIndex]?.src;
-    if(!path||!sourceStack||!liveSourcePhoto||!previousSrc||!nextSrc){if(!replay){current=nextIndex;viewed=current;settleChallengeSuccess394();draw();}return false;}
+    if(!path||!sourceStack||!liveSourcePhoto||!previousSrc||!nextSrc){if(!replay&&!first){current=nextIndex;viewed=current;settleChallengeSuccess394();draw();}return false;}
     // Preload the destination card's custom success sound before the landing moment.
     try{window.prepareCardSuccessAudio294?.(nextIndex);}catch(error){console.warn('커스텀 성공 효과음 사전 준비 실패',error);}
 
@@ -17677,7 +17896,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       // displays the destination card. Keep the snapshot hidden until decoded, then
       // swap visibility atomically so the destination's ratio-dependent whitespace
       // can never leak from behind the source card.
-      if(replay)shell.style.setProperty('visibility','hidden','important');
+      if(replay||first)shell.style.setProperty('visibility','hidden','important');
       document.body.append(shell);
       // The replay shell is a real stage clone: resolve its theme, glow, badge and
       // caption through the same live engines instead of applying replay-only colors.
@@ -17693,11 +17912,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         destinationCard=destinationStack?.closest('.stage');
         wasTargetHidden=destinationStack?.classList.contains('final-upgrade-destination-hidden')||false;
         wasDestinationCardHidden=destinationCard?.classList.contains('final-upgrade-destination-card-hidden')||false;
-        path.classList.add('upgrade-destination-paint-lock444');
-        hideTarget(destinationStack);
-        destinationCard?.classList.add('final-upgrade-destination-card-hidden');
-        shell.style.removeProperty('visibility');
-        await frames(1);
+        if(!first){path.classList.add('upgrade-destination-paint-lock444');hideTarget(destinationStack);destinationCard?.classList.add('final-upgrade-destination-card-hidden');shell.style.removeProperty('visibility');await frames(1);}
       }
       const sourceBox=mediaBoxInStack(previousStack,flowPhoto);
       setFlowMediaGeometry(flowPhoto,sourceBox);
@@ -17705,20 +17920,21 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       // Keep its reference: it must share the same crop frame and landing geometry as the media layers,
       // otherwise a portrait-to-landscape change exposes the old backing plate at the sides.
       const transitionBacking=window.createOpaqueMediaBacking268?.(previousStack,sourceBox,stages[nextIndex],nextIndex+1)||null;
-      const previousLayer=createLayer(previousVisualSrc,stages[previousIndex],previousRank,previousStack,sourceBox);
+      const previousLayer=first?null:createLayer(previousVisualSrc,stages[previousIndex],previousRank,previousStack,sourceBox);
       const nextLayer=createLayer(nextVisualSrc,stages[nextIndex],nextIndex+1,previousStack,sourceBox);
       // Rear/next media is present from the first ascent frame; only the foreground layer fades.
       nextLayer.style.setProperty('opacity','1','important');
-      previousLayer.style.setProperty('opacity','1');
+      previousLayer?.style.setProperty('opacity','1');
       nextLayer.style.setProperty('visibility','visible','important');
-      previousLayer.style.setProperty('visibility','visible','important');
-      previousStack.append(nextLayer,previousLayer);
-      const previousLayerImg=previousLayer.querySelector('.tier-transition-photo'),nextLayerImg=nextLayer.querySelector('.tier-transition-photo');
+      previousLayer?.style.setProperty('visibility','visible','important');
+      previousStack.append(nextLayer);if(previousLayer)previousStack.append(previousLayer);
+      const previousLayerImg=previousLayer?.querySelector('.tier-transition-photo'),nextLayerImg=nextLayer.querySelector('.tier-transition-photo');
       const nextLayerSilhouette=nextLayer.querySelector('.tier-transition-silhouette-host250');
       if(nextLayerImg)nextLayerImg.style.filter='blur(6px)';
       if(nextLayerSilhouette)nextLayerSilhouette.style.filter='blur(6px)';
 
-      if(!replay){successStatsIndex445=previousIndex;path.classList.add('upgrade-destination-paint-lock444');current=nextIndex;viewed=current;settleChallengeSuccess394();draw();}
+      if(first){if(!await waitImage(nextLayerImg,4000))throw new Error('첫 카드 사진을 준비하지 못했습니다.');shell.style.removeProperty('visibility');if(replay){path.classList.add('upgrade-destination-paint-lock444');hideTarget(destinationStack);destinationCard?.classList.add('final-upgrade-destination-card-hidden');}}
+      if(!replay){successStatsIndex445=previousIndex;path.classList.add('upgrade-destination-paint-lock444');current=nextIndex;viewed=current;if(first)firstCardUnlocked476=true;else settleChallengeSuccess394();draw();}
       // 286: #path / stage-view / action row keep their measured fixed slot.
       // Do not set or animate #path height during success; photo ratio changes happen inside the overlay only.
       window.__pathHeightAnimating252=false;
@@ -17766,7 +17982,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       // the lower half of that stack's actual height expansion, not by scaling
       // the entire path (which unnecessarily enlarges the card-to-button gap).
       const liftedPathHeight=sourcePathHeight+Math.max(0,sourceRect.height*(scale-1)/2);
-      const ready=Promise.all([waitImage(previousLayerImg,2600),waitImage(nextLayerImg,4000)]);
+      const ready=Promise.all([first?Promise.resolve(true):waitImage(previousLayerImg,2600),waitImage(nextLayerImg,4000)]);
       // Start the ascent and outgoing fade from the same frame after both media layers are ready.
       const readyResult=await ready;
       if(!readyResult[0]||!readyResult[1])throw new Error('전환 사진 레이어를 준비하지 못했습니다.');
@@ -17775,10 +17991,10 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       const pathLift=null; // Keep the fixed photo slot and action row unchanged.
       // Only the foreground/current photo and its silhouette fade during ascent.
       // The rear/next photo and silhouette remain visible at blur(6px) through the hold.
-      const outgoingFade=previousLayer.animate([{opacity:1},{opacity:0}],{duration:liftDuration,easing:'linear',fill:'forwards'});
+      const outgoingFade=previousLayer?.animate([{opacity:1},{opacity:0}],{duration:liftDuration,easing:'linear',fill:'forwards'});
       audioStart();upgradeWhoosh(tierPitchScale(nextIndex+1));
-      await Promise.all([lift.finished.catch(()=>{}),outgoingFade.finished.catch(()=>{}),pathLift?.finished.catch(()=>{})]);
-      previousLayer.remove();
+      await Promise.all([lift.finished.catch(()=>{}),outgoingFade?.finished.catch(()=>{}),pathLift?.finished.catch(()=>{})]);
+      previousLayer?.remove();
       if(!repeatSuccess451){
         await wait(holdDuration);
         await runSpecialSuccess442(stages[nextIndex],nextIndex+1,destinationStack);
@@ -17873,7 +18089,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       await wait(100);return true;
     }catch(error){
       console.error('252차 강화 전환 오류',error);
-      if(!replay){successStatsIndex445=null;current=nextIndex;viewed=current;settleChallengeSuccess394();draw();}
+      if(!replay){successStatsIndex445=null;current=nextIndex;viewed=current;if(first)firstCardUnlocked476=false;else settleChallengeSuccess394();draw();}
       return false;
     }finally{
       pathAnimations.splice(0).forEach(a=>{try{a.cancel();}catch{}});
@@ -19841,7 +20057,7 @@ function openGradeCatalog384(){
   }
   let focused=null,unlockedCount=0;
   stages.forEach((stage,index)=>{
-    const hasPhoto=hasRealPhoto(stage),locked=hasPhoto&&index>highestReached;
+    const hasPhoto=hasRealPhoto(stage),locked=hasPhoto&&stageLocked476(index);
     if(hasPhoto&&!locked)unlockedCount++;
     const tile=document.createElement('button');
     tile.type='button';tile.className='grade-catalog-tile384';
@@ -25019,7 +25235,7 @@ function initShare403(){
     if(share403.busy||visibleWindow()!=='gradeCatalog384')return;
     try{
       const info=catalogShareHeader403();
-      const all=stages.map((stage,index)=>({stage,index,locked:index>highestReached&&hasRealPhoto(stage)}));
+      const all=stages.map((stage,index)=>({stage,index,locked:stageLocked476(index)&&hasRealPhoto(stage)}));
       share403.visible={info,all,unlocked:all.filter(item=>!item.locked&&hasRealPhoto(item.stage))};
       share403.scroll=info.list.scrollTop;
       openWindow('shareCatalog403');
@@ -25745,12 +25961,12 @@ offerChallengeResume394().then(restoreEditDraft404);
 #path .photo-stack>.downgrade-live-layer443{z-index:15!important;pointer-events:none!important;overflow:hidden!important;isolation:isolate;will-change:opacity}#path .photo-stack>.downgrade-live-layer443>.tier-transition-photo{opacity:1!important;visibility:visible!important}#path .photo-stack>.downgrade-live-layer443>.tier-transition-backdrop250{opacity:1!important}
 #editmodal #presetBgmControl442{--batch-align352:center;align-items:center!important;display:flex;gap:8px}#presetBgmControl442>strong,#presetBgmStatus442{align-self:center!important;margin-block:0!important;line-height:1.3!important}#presetBgmControl442>strong{font-size:13px;font-weight:750;white-space:nowrap}#presetBgmStatus442{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}
 #specialPanel442{display:flex;flex-direction:column;gap:8px;text-align:center}#specialPanel442 small{color:var(--muted);font-size:12px}
-.pb442-modal{inset:0!important;align-items:center!important;justify-content:center!important;z-index:11000!important}.pb442-modal .modalbox{height:auto!important;max-height:90dvh!important;width:min(480px,96vw);overflow:auto;padding:14px!important;display:flex;flex-direction:column;gap:10px}.pb442-head{position:relative;min-height:38px;display:flex;align-items:center;justify-content:center}.pb442-head h2{font-size:19px;margin:0!important}.pb442-head button{position:absolute;right:0;top:0;width:34px;height:34px;border-radius:9px;background:#344362;color:#fff;font-size:20px}.pb442-modal .preview-tool-panel295{width:100%;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--panel2);border:1px solid #9ca9c333;border-radius:13px}.pb442-modal strong{font-size:15px}.pb442-mode{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.pb442-action,.pb442-mode button,.pb442-row button,.pb442-modal .success-audio-upload295,.pb442-modal .success-audio-row295 button{background:#344362;color:#fff;padding:8px;border-radius:9px;font-size:13px;font-weight:750;border:1px solid #95a5c333;cursor:pointer}.pb442-mode button.selected442,.pb442-row button.selected442{background:#6953a8;color:white}.pb442-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pb442-row button{min-width:62px}.pb442-modal button:disabled{opacity:.4;cursor:default}.pb442-modal .success-audio-row295{display:flex;align-items:center;gap:5px}.pb442-modal .success-audio-name295{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.pb442-modal .success-audio-upload295{white-space:nowrap;font-size:11px}.pb442-modal .success-audio-upload295 input{display:none}.pb442-modal .success-audio-row295 button{font-size:11px;white-space:nowrap}.pb442-modal textarea{width:100%;min-height:80px;border:1px solid #8796ba55;background:var(--panel);color:var(--text);border-radius:9px;padding:10px;resize:vertical;font:inherit;text-align:center}.pb442-modal [hidden]{display:none!important}.pb442-modal .preview-caption-heading422{display:grid;grid-template-columns:34px 1fr 34px;align-items:center}.pb442-modal .preview-caption-heading422 button{background:transparent;font-size:19px;color:inherit}.pb442-modal .preview-caption-heading422 button:first-child{color:#e56c7c}.pb442-modal .preview-caption-heading422 button:last-child{color:#4cbb87}.light-mode .pb442-modal .preview-tool-panel295{background:#f1f4fa}.light-mode .pb442-modal textarea{background:#fff;color:#18213a}.light-mode .pb442-action,.light-mode .pb442-mode button:not(.selected442),.light-mode .pb442-row button:not(.selected442),.light-mode .pb442-modal .success-audio-upload295,.light-mode .pb442-modal .success-audio-row295 button{background:#e0e6f1;color:#18213a}.pb442-modal #bgmColor442{width:100%;height:32px;border-radius:99px;border:1px solid #8796ba88}.pb442-modal #bgmCustom442{display:flex;flex-direction:column;gap:10px}#specialPreview442{background:#6953a8;color:white;padding:12px}
+.pb442-modal{inset:0!important;align-items:center!important;justify-content:center!important;z-index:11000!important}.pb442-modal .modalbox{height:auto!important;max-height:90dvh!important;width:min(480px,96vw);overflow:auto;padding:14px!important;display:flex;flex-direction:column;gap:10px}.pb442-head{position:relative;min-height:38px;display:flex;align-items:center;justify-content:center}.pb442-head h2{font-size:19px;margin:0!important}.pb442-head button{position:absolute;right:0;top:0;width:34px;height:34px;border-radius:9px;background:#344362;color:#fff;font-size:20px}.pb442-modal .preview-tool-panel295{width:100%;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--panel2);border:1px solid #9ca9c333;border-radius:13px}.pb442-modal strong{font-size:15px}.pb442-mode{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.pb442-action,.pb442-mode button,.pb442-row button,.pb442-modal .success-audio-upload295,.pb442-modal .success-audio-row295 button{background:#344362;color:#fff;padding:8px;border-radius:9px;font-size:13px;font-weight:750;border:1px solid #95a5c333;cursor:pointer}.pb442-mode button.selected442,.pb442-row button.selected442{background:#6953a8;color:white}.pb442-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pb442-row button{min-width:62px}.pb442-modal button:disabled{opacity:.4;cursor:default}.pb442-modal .success-audio-row295{display:flex;align-items:center;gap:5px}.pb442-modal .success-audio-name295{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.pb442-modal .success-audio-upload295{white-space:nowrap;font-size:11px}.pb442-modal .success-audio-upload295 input{display:none}.pb442-modal .success-audio-row295 button{font-size:11px;white-space:nowrap}.pb442-modal textarea{width:100%;min-height:80px;border:1px solid #8796ba55;background:var(--panel);color:var(--text);border-radius:9px;padding:10px;resize:vertical;font:inherit;text-align:center}.pb442-modal [hidden]{display:none!important}.pb442-modal .preview-caption-heading422>strong{text-align:center}.pb442-modal .preview-caption-heading422 button:last-child{justify-self:end}.pb442-modal .preview-caption-heading422 button{background:transparent;font-size:19px;color:inherit}.pb442-modal .preview-caption-heading422 button:first-child{color:#e56c7c}.pb442-modal .preview-caption-heading422 button:last-child{color:#4cbb87}.light-mode .pb442-modal .preview-tool-panel295{background:#f1f4fa}.light-mode .pb442-modal textarea{background:#fff;color:#18213a}.light-mode .pb442-action,.light-mode .pb442-mode button:not(.selected442),.light-mode .pb442-row button:not(.selected442),.light-mode .pb442-modal .success-audio-upload295,.light-mode .pb442-modal .success-audio-row295 button{background:#e0e6f1;color:#18213a}.pb442-modal #bgmColor442{width:100%;height:32px;border-radius:99px;border:1px solid #8796ba88}.pb442-modal #bgmCustom442{display:flex;flex-direction:column;gap:10px}#specialPreview442{background:#6953a8;color:white;padding:12px}
 .special-dim442{position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:30001;pointer-events:none}.special-band442.stage{position:fixed!important;left:0!important;top:50%!important;width:100vw!important;height:auto!important;min-height:0!important;max-width:none!important;transform:translate(100%,-50%);padding:0!important;margin:0!important;z-index:30002!important;overflow:visible!important;pointer-events:none!important;filter:none!important;box-shadow:none!important;background:transparent!important;border:none!important;display:block!important;opacity:1!important}.special-band442 .special-band-paint442{position:absolute;inset:0;opacity:.6}.special-band442 .photo-stack{position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-width:none!important;transform:none!important;background:none!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;filter:none!important;overflow:visible!important}.special-band442 .photo-stack>:not(.stage-caption){display:none!important;visibility:hidden!important;opacity:0!important}.special-band442 .photo-stack:before,.special-band442 .photo-stack:after,.special-band442:before,.special-band442:after,.special-band442 .card-divider381,.special-band442 .photo-palette-underlay-255,.special-band442 .photo-caption-divider-254,.special-band442 .stage-caption:before,.special-band442 .stage-caption:after{display:none!important;content:none!important}.special-band442 .stage-caption{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:12px 20px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:center!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;max-height:86vh;overflow:hidden!important;min-height:clamp(112px,23svh,240px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;font-size:clamp(28px,min(8vw,7.5svh),76px)!important;line-height:1.3!important;padding:clamp(18px,3.5svh,48px) clamp(16px,4vw,64px)!important}.special-band442 .caption-text-227,.special-band442 .caption-fill-360,.special-band442 .caption-outline-360{font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
 /* 451: reuse the original edge/impact alpha. No full-screen persistent tint. */
 #audioAura.custom-bgm-gradient442,#audioImpactFlash.custom-bgm-gradient442{filter:url(#bgmEffectGradient446)}
 </style>
-<div id="specialSuccessModal442" class="modal pb442-modal"><div class="modalbox"><div class="pb442-head"><h2>특별 성공 연출</h2><button type="button" id="specialClose442" aria-label="닫기">×</button></div><section class="preview-tool-panel295"><div class="preview-caption-heading422"><button type="button" id="specialTextRemove442" aria-label="대사 삭제">⌫</button><strong>대사</strong><button type="button" id="specialTextConfirm442" aria-label="확인">✓</button></div><textarea id="specialText442" maxlength="4000" placeholder="특별 성공 연출에 표시할 대사를 입력하세요."></textarea></section><section class="preview-tool-panel295"><strong>캐릭터 음성</strong><div class="success-audio-row295"><span class="success-audio-name295" id="specialVoiceName442">등록된 음성 없음</span><label class="success-audio-upload295">음성 파일 선택<input type="file" id="specialVoiceFile442" accept="audio/*"></label><button type="button" id="specialVoiceListen442">미리 듣기</button><button type="button" id="specialVoiceRemove442" aria-label="음성 삭제">⌫</button></div></section><button type="button" class="pb442-action" id="specialPreview442">연출 미리 보기</button></div></div>
+<div id="specialSuccessModal442" class="modal pb442-modal"><div class="modalbox"><div class="pb442-head"><h2>특별 성공 연출</h2><button type="button" id="specialClose442" aria-label="닫기">×</button></div><section class="preview-tool-panel295"><div class="preview-caption-heading422"><button type="button" id="specialTextRemove442" title="제거" aria-label="대사 삭제"></button><strong>대사</strong><button type="button" id="specialTextConfirm442" aria-label="확인">✓</button></div><textarea id="specialText442" maxlength="4000" placeholder="특별 성공 연출에 표시할 대사를 입력하세요."></textarea></section><section class="preview-tool-panel295"><strong>캐릭터 음성</strong><div class="success-audio-row295"><span class="success-audio-name295" id="specialVoiceName442">등록된 음성 없음</span><label class="success-audio-upload295">음성 파일 선택<input type="file" id="specialVoiceFile442" accept="audio/*"></label><button type="button" id="specialVoiceListen442">미리 듣기</button><button type="button" id="specialVoiceRemove442" aria-label="음성 삭제">⌫</button></div></section><button type="button" class="pb442-action" id="specialPreview442">연출 미리 보기</button></div></div>
 <div id="presetBgmModal442" class="modal pb442-modal"><div class="modalbox"><div class="pb442-head"><h2>프리셋 배경음</h2><button type="button" id="presetBgmClose442" aria-label="닫기">×</button></div><div class="pb442-mode"><button data-bgm-mode442="default" type="button">기본 배경음</button><button data-bgm-mode442="custom" type="button">직접 설정</button></div><small id="bgmInfo442"></small><div id="bgmCustom442" hidden><section class="preview-tool-panel295"><strong>배경음</strong><div class="success-audio-row295"><span class="success-audio-name295" id="customBgmName442"></span><label class="success-audio-upload295">음성 파일 선택<input type="file" accept="audio/*" id="customBgmFile442"></label><button type="button" id="customBgmListen442">미리 듣기</button><button type="button" id="customBgmRemove442" aria-label="음원 삭제">⌫</button></div></section><section class="preview-tool-panel295" id="bgmColorPanel442"><strong>효과 색상</strong><button type="button" id="bgmColor442" aria-label="효과 색상 편집"></button></section></div></div></div>
 
 <style>body:has(#presetBgmModal442.show) #stageColorPickerModal{z-index:12000!important}</style>
@@ -25873,26 +26089,27 @@ $('customBgmRemove442').onclick=()=>updatePreset442({audio:null,mode:'default'})
 $('customBgmListen442').onclick=()=>{if(!presetBgm442.audio)return;if(!bgmOn){toast('배경음 설정을 ON으로 변경해주세요.');return;}try{bgmAudio.currentTime=0;}catch{}startBGM();};
 let specialCard442=null,specialIndex442=-1;
 window.refreshSpecialUI442=()=>{const st=stages[photoPreviewCurrentIndex];const label=$('specialStatus442');if(!label)return;label.textContent=[st?.specialDialogue442?'대사 등록됨':'',validVoice442(st)?'음성 등록됨':''].filter(Boolean).join(' · ')||'등록된 특별 성공 연출 없음';};
-function syncSpecial442(){const st=specialCard442;if(!st)return;$('specialVoiceName442').textContent=validVoice442(st)?.name||'등록된 음성 없음';$('specialVoiceListen442').disabled=!validVoice442(st);$('specialVoiceRemove442').disabled=!validVoice442(st);$('specialPreview442').disabled=specialIndex442<1||!hasRealPhoto(stages[specialIndex442-1])||(!st.specialDialogue442&&!validVoice442(st));window.refreshSpecialUI442();}
+function syncSpecial442(){const st=specialCard442;if(!st)return;$('specialVoiceName442').textContent=validVoice442(st)?.name||'등록된 음성 없음';$('specialVoiceListen442').disabled=!validVoice442(st);$('specialVoiceRemove442').disabled=!validVoice442(st);$('specialPreview442').disabled=specialIndex442<0||(specialIndex442>0&&!hasRealPhoto(stages[specialIndex442-1]))||(!st.specialDialogue442&&!validVoice442(st));window.refreshSpecialUI442();}
 function saveSpecial442(){if(!specialCard442)return;editDraft404.enabled=true;saveData();syncSpecial442();}
 $('specialOpen442').onclick=()=>{specialIndex442=photoPreviewCurrentIndex;specialCard442=stages[specialIndex442];if(!specialCard442)return;$('specialText442').value=String(specialCard442.specialDialogue442||'');syncSpecial442();openWindow('specialSuccessModal442');};
 $('specialClose442').onclick=()=>{releaseVoice442();closeWindow('specialSuccessModal442');};
 $('specialText442').oninput=e=>{if(!specialCard442)return;specialCard442.specialDialogue442=e.target.value.slice(0,4000);saveSpecial442();};
+$('specialTextRemove442').innerHTML=configTrashSvg329;
 $('specialTextRemove442').onclick=()=>{$('specialText442').value='';$('specialText442').dispatchEvent(new Event('input'));};
 $('specialTextConfirm442').onclick=()=>{$('specialText442').blur();saveSpecial442();};
 $('specialVoiceFile442').onchange=async e=>{const card=specialCard442,file=e.target.files?.[0];if(!card||!file)return;try{card.specialVoice442=await readAudio442(file);saveSpecial442();}catch(err){toast(err.message);}e.target.value='';};
 $('specialVoiceRemove442').onclick=()=>{releaseVoice442();if(specialCard442)delete specialCard442.specialVoice442;saveSpecial442();};
 $('specialVoiceListen442').onclick=()=>{void playVoice442(validVoice442(specialCard442),false);};
 $('specialPreview442').onclick=async()=>{
- const index=specialIndex442;if(transitioning||index<1||!hasRealPhoto(stages[index-1])||!hasRealPhoto(stages[index]))return;
- releaseVoice442();const saved={current,viewed,highestReached,attempts};const modal=$('specialSuccessModal442');transitioning=true;setTransitionLock(true);window.__mediaTransitionHold228=true;modal.style.setProperty('visibility','hidden','important');
+ const index=specialIndex442;if(transitioning||index<0||(index>0&&!hasRealPhoto(stages[index-1]))||!hasRealPhoto(stages[index]))return;
+ releaseVoice442();const saved={current,viewed,highestReached,attempts,firstCardUnlocked476};const modal=$('specialSuccessModal442');transitioning=true;setTransitionLock(true);window.__mediaTransitionHold228=true;modal.style.setProperty('visibility','hidden','important');
  try{
-   highestReached=Math.max(highestReached,index);current=index;viewed=index;draw();await prepareStageForFirstSkip324(index);await waitReplayFrames234(2);
-   const source=await captureReplayTransitionSource(index-1);if(!source?.stack)throw Error('이전 카드 준비 실패');
-   await finalUpgradeTransition(stages[index-1].src,{replay:true,previousIndex:index-1,nextIndex:index,sourceStackSnapshot:source.stack,sourceRect:source.rect,sourceVars:source.vars,sourcePathHeight:source.pathHeight});
+   firstCardUnlocked476=true;highestReached=Math.max(highestReached,index);current=index;viewed=index;draw();await prepareStageForFirstSkip324(index);await waitReplayFrames234(2);
+   const source=await captureReplayTransitionSource(Math.max(0,index-1),{first:index===0});if(!source?.stack)throw Error('이전 카드 준비 실패');
+   await finalUpgradeTransition(stages[Math.max(0,index-1)].src,{replay:true,firstUnlock476:index===0,previousIndex:Math.max(0,index-1),nextIndex:index,sourceStackSnapshot:source.stack,sourceRect:source.rect,sourceVars:source.vars,sourcePathHeight:source.pathHeight});
    playStageSuccessEffects(index+1);await wait442(Math.round(1330+tierProgressForRank(index+1)*1350));
  }catch(e){console.warn('특별 연출 미리 보기 실패',e);toast('연출 미리 보기를 준비하지 못했습니다.');}
- finally{current=saved.current;viewed=saved.viewed;highestReached=saved.highestReached;attempts=saved.attempts;transitioning=false;setTransitionLock(false);window.__mediaTransitionHold228=false;draw();releaseMainVideoAfterTransition228();modal.style.removeProperty('visibility');syncSpecial442();}
+ finally{current=saved.current;viewed=saved.viewed;highestReached=saved.highestReached;attempts=saved.attempts;firstCardUnlocked476=saved.firstCardUnlocked476;transitioning=false;setTransitionLock(false);window.__mediaTransitionHold228=false;draw();releaseMainVideoAfterTransition228();modal.style.removeProperty('visibility');syncSpecial442();}
 };
 window.syncPresetBgm442();window.refreshSpecialUI442();
 
