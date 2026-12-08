@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 484차</title>
+<title>사진 강화 게임 485차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1771,7 +1771,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 484차">
+<meta name="generator" content="사진 강화 게임 485차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -12481,7 +12481,7 @@ async function replaceSelectedPhotos435(targets,files){
   }
   if(!jobs.length){if(skipped)toast('교체할 수 있는 사진이 없습니다.');return;}
   if(selectionToken===previewImportSelectionToken314&&$('photoPreviewModal')?.classList.contains('show'))setPhotoPreviewStage(stages.indexOf(targets[0]));
-  draw();saveData();
+  draw();saveData();scheduleEditDraft404(true);
   await enqueueSilhouette(async()=>{for(const job of jobs)await processSilhouetteJob(job);});
   draw();saveData();toast(`${jobs.length}장 교체 완료${skipped?' · '+skipped+'장 건너뜀':''}`);
 }
@@ -12490,7 +12490,7 @@ async function prepareStagePhotoData(photoId,file,{selectInOpenPreview=true,sele
   const data=await compressUpload(file);
   const live=findStageByPhotoIdentity(photoId);
   if(!live)return null;
-  live.src=data;
+  live.src=data;pendingUploadFallback485.delete(photoId);
   if(!tierColorAuto436)stageColorTheme253(live,stages.indexOf(live)+1);
   live.silhouette=null;live.silhouetteFill=null;live.silhouetteFailed=false;
   live.silhouetteStatus='pending';live.silhouetteProgress=0;live.silhouetteVersion=0;
@@ -12500,6 +12500,7 @@ async function prepareStagePhotoData(photoId,file,{selectInOpenPreview=true,sele
   if(selectInOpenPreview&&selectionToken===previewImportSelectionToken314&&liveIndex>=0&&$('photoPreviewModal')?.classList.contains('show')){
     setPhotoPreviewStage(liveIndex);
   }
+  scheduleEditDraft404();
   return {photoId,src:data};
 }
 function markStagePhotoLoadFailed(photoId,error){
@@ -12514,13 +12515,14 @@ async function setStagePhoto(index,file){
   while(index>=stages.length)stages.push(createEmptyStage(stages.length));
   const target=stages[index],photoId=createPhotoIdentity();
   const selectionToken=++previewImportSelectionToken314;
+  pendingUploadFallback485.set(photoId,{...target});
   resetPhotoSilhouette(target,photoId);target.src=placeholderSVG('사진 불러오는 중');
   probabilityStructureChanged435();draw();saveData();
   let result=null;
   try{
     const prepared=await prepareStagePhotoData(photoId,file,{selectionToken});
     if(prepared){
-      draw();saveData();
+      draw();saveData();scheduleEditDraft404(true);
       result=await enqueueSilhouette(()=>processSilhouetteJob(prepared));
     }
   }catch(error){markStagePhotoLoadFailed(photoId,error);result={success:false,error};}
@@ -12556,7 +12558,8 @@ async function addFiles(files,startIndex=0){
     const idx=baseIndex+k;
     while(idx>=stages.length)stages.push(createEmptyStage(stages.length));
     const target=stages[idx],photoId=createPhotoIdentity();
-    resetPhotoSilhouette(target,photoId);target.src=placeholderSVG('사진 불러오는 중');
+    pendingUploadFallback485.set(photoId,{...target});
+  resetPhotoSilhouette(target,photoId);target.src=placeholderSVG('사진 불러오는 중');
     batch.push({photoId,file:valid[k],index:idx});
   }
   probabilityStructureChanged435();draw();saveData();
@@ -12571,7 +12574,7 @@ async function addFiles(files,startIndex=0){
       if(item){prepared.push(item);previewSelectionDone=true;}else skipped++;
     }catch(error){failed++;markStagePhotoLoadFailed(job.photoId,error);}
   }
-  draw();saveData();
+  draw();saveData();scheduleEditDraft404(true);
   if(challengeRun394)persistChallengeMedia394(challengeRun394,stages);
   await enqueueSilhouette(async()=>{
     let done=0,silhouetteFailed=0;
@@ -25282,6 +25285,8 @@ const EDIT_RATIOS404={
 };
 const EDIT_DRAFT_KEY404='edit:404:current-set';
 const editDraft404={enabled:false,timer:0,generation:0,last:null,queue:Promise.resolve(),warned:false,revision:null};
+let draftReady485=false,pendingEditor485=null;
+const pendingUploadFallback485=new Map();
 const EDIT_OUTLINE_KEY407=EDIT_DRAFT_KEY404+':outline';
 let editor404=null;
 function clampEdit404(value,min,max){return Math.min(max,Math.max(min,value));}
@@ -25460,6 +25465,7 @@ function refreshPhotoEditor404({immediate=false}={}){
   const session=editor404;
   if(!session)return;
   const s=session.settings;
+  rememberPendingEditor485(session);
   $('editRatio404').value=s.ratio;$('editFilter404').value=s.filter;
   $('editFlipX404').setAttribute('aria-pressed',String(s.flipX));$('editFlipY404').setAttribute('aria-pressed',String(s.flipY));
   $('editUndo404').disabled=session.busy||session.cursor===0;
@@ -25524,7 +25530,7 @@ function positionEditCrop404(event){
     if(r){w=Math.min(Math.max(w,h*r),limitX,limitY*r);h=w/r;}
     if(w>=.02&&h>=.02)session.settings.crop={x:anchor.x+(signX<0?-w:0),y:anchor.y+(signY<0?-h:0),w,h};
   }
-  paintEditCropOverlay404();
+  paintEditCropOverlay404();rememberPendingEditor485(session);
 }
 function bindPhotoCrop404(){
   const overlay=$('editCropOverlay404'),rect=$('editCropRect404');
@@ -25591,6 +25597,13 @@ async function openPhotoEditor404(){
   const pane='crop';
   const session={stage,source,base,settings,displayImage:photo,initialSettings411:JSON.stringify(settings),composition:normalizeComposition411(stage.composition411),geometry,photoId:stage.photoId,history:[],cursor:0,pane,busy:true,frame:0,drag:null};
   session.history=[editHistorySnapshot411(session)];
+  session.initialComposition485=JSON.stringify(session.composition);
+  const recovered=pendingEditor485;
+  if(recovered?.photoId===session.photoId&&recovered.sourceKey===autoThemeKey407(stage)){
+    session.settings=normEdit404(recovered.settings);session.composition=normalizeComposition411(recovered.composition);
+    session.pane=recovered.pane==='composition'&&!setRatio410?'crop':(['crop','geometry','tone','filter','composition'].includes(recovered.pane)?recovered.pane:'crop');
+    rememberEdit404(session);session.recovered485=true;
+  }
   $('editTabs404').querySelector('[data-pane="composition"]').hidden=!setRatio410;
   editor404=session;
   try{
@@ -25599,11 +25612,13 @@ async function openPhotoEditor404(){
     session.busy=false;
     openWindow('photoEditor404');
     $('photoEditor404').querySelector('.edit-scroll404').scrollTop=0;
-    switchPhotoEditPane404(pane);refreshPhotoEditor404({immediate:true});
+    switchPhotoEditPane404(session.pane);refreshPhotoEditor404({immediate:true});
+    if(session.recovered485)toast('저장되지 않은 사진 편집을 복원했습니다.');
   }catch(error){editor404=null;toast(error.message);}
 }
 function photoEditorBusy404(){return editor404?.busy===true;}
 function closePhotoEditorState404(){
+  if(editor404&&pendingEditor485?.photoId===editor404.photoId){pendingEditor485=null;scheduleEditDraft404(true);}
   if(editor404?.frame)cancelAnimationFrame(editor404.frame);
   if(editor404?.compositionCanvas)editor404.compositionCanvas.width=editor404.compositionCanvas.height=0;
   editor404=null;
@@ -25645,6 +25660,7 @@ async function applyPhotoEditor404(){
     else{delete stage.editBase404;delete stage.editSettings404;}
     if(setRatio410){const composition=normalizeComposition411(session.composition);if(hasComposition411(composition))stage.composition411=composition;else delete stage.composition411;}
     editMediaChanged404(stage,edited);
+    if(pendingEditor485?.photoId===photoId)pendingEditor485=null;
     editDraft404.enabled=true;scheduleEditDraft404(true);
     await editDraft404.queue;
     if(editor404!==session)return;
@@ -25658,62 +25674,68 @@ async function applyPhotoEditor404(){
     $('editApply404').textContent='적용';
   }
 }
-function noteLoadedEditSet404(){editDraft404.enabled=true;}
+function noteLoadedEditSet404(){pendingEditor485=null;pendingUploadFallback485.clear();editDraft404.enabled=true;}
 function stageOutlineState407(){return stages.map(stage=>[String(stage.photoId||''),stage.showSilhouetteOutline===true]);}
 function applyStageOutlineState407(target,flags){
   if(!Array.isArray(flags))return;
   const state=new Map(flags.filter(item=>Array.isArray(item)&&typeof item[0]==='string'&&item[0]&&typeof item[1]==='boolean'));
   for(const stage of target)if(state.has(String(stage.photoId||'')))stage.showSilhouetteOutline=state.get(String(stage.photoId||''));
 }
-function persistDraftOutline407(){
-  if(!editDraft404.enabled||challengeActive394()||!silhouettesReadyForSave469())return;
-  const generation=editDraft404.generation,flags=stageOutlineState407();
-  // Coalesce rapid toggles; queued full saves still own actual media changes.
-  editDraft404.pendingOutline407={generation,flags};
-  if(editDraft404.outlineQueued407)return;
-  editDraft404.outlineQueued407=true;
-  editDraft404.queue=editDraft404.queue.catch(()=>{}).then(async()=>{
-    const pending=editDraft404.pendingOutline407;editDraft404.outlineQueued407=false;
-    if(!pending||pending.generation!==editDraft404.generation||editDraft404.revision===null||!silhouettesReadyForSave469())return;
-    await configDBRequest('readwrite','put',{id:EDIT_OUTLINE_KEY407,revision:editDraft404.revision,flags:pending.flags});
-  }).catch(error=>console.warn('실루엣 표시 상태 자동 저장 실패',error));
+function persistDraftOutline407(){scheduleEditDraft404();}
+function rememberPendingEditor485(session){
+  if(!session||session.busy||!stages.includes(session.stage))return;
+  const changed=JSON.stringify(session.settings)!==session.initialSettings411||JSON.stringify(session.composition)!==session.initialComposition485;
+  const next=changed?{photoId:session.photoId,sourceKey:autoThemeKey407(session.stage),settings:normEdit404(session.settings),composition:normalizeComposition411(session.composition),pane:session.pane}:null;
+  if(!next&&pendingEditor485?.photoId!==session.photoId)return;
+  if(JSON.stringify(next)===JSON.stringify(pendingEditor485))return;
+  pendingEditor485=next;editDraft404.enabled=true;scheduleEditDraft404();
 }
-function draftSignature404(){
-  // Exclude transient progress and the play position from draft persistence.
-  const ignored=new Set(['silhouetteProgress','silhouetteStatus','silhouetteFailed','showSilhouetteOutline']);
+function draftStages485(){
+  const liveIds=new Set(stages.map(stage=>stage.photoId));
+  for(const id of pendingUploadFallback485.keys())if(!liveIds.has(id))pendingUploadFallback485.delete(id);
+  return stages.map((stage,index)=>{
+    if(hasRealPhoto(stage))return stage;
+    if(stage.silhouetteStatus==='pending'||stage.silhouetteStatus==='failed')return pendingUploadFallback485.get(stage.photoId)||{...stage,...createEmptyStage(index),silhouetteStatus:undefined,silhouetteFailed:false,silhouetteProgress:0};
+    return stage;
+  });
+}
+function draftSignature404(source=draftStages485()){
+  // The complete photo is saved even if its silhouette is unfinished. Progress alone is transient.
+  const ignored=new Set(['silhouetteProgress','silhouetteStatus','silhouetteFailed']);
   return [setTitle403,presetBgm442,JSON.stringify(setRatio410),JSON.stringify(probabilitySettings435),JSON.stringify(window.exportGlobalTierTheme294?.()||null),
-    ...stages.flatMap(stage=>Object.entries(stage).filter(([key])=>!ignored.has(key)).flat()),stages.length,loadedPresetName440];
+    ...source.flatMap(stage=>Object.entries(stage).filter(([key])=>!ignored.has(key)).flat()),source.length,loadedPresetName440,JSON.stringify(pendingEditor485)];
 }
 let draftMediaCache412=new Map(),draftPackedSnapshot449=null;
 function scheduleEditDraft404(now=false){
-  if(!editDraft404.enabled||challengeActive394())return;
+  if(!draftReady485||challengeActive394())return;
+  if(!editDraft404.enabled){
+    if(!stages.some(stage=>hasRealPhoto(stage)||stage.silhouetteStatus==='pending')&&!setTitle403&&!setRatio410)return;
+    editDraft404.enabled=true;
+  }
   clearTimeout(editDraft404.timer);
-  if(!silhouettesReadyForSave469())return;
   const flush=()=>{
-    if(!silhouettesReadyForSave469())return;
-    // The full snapshot includes media. Never pack it on the active text/number input path.
-    if(!now&&document.activeElement?.matches('#setTitleInput403,#probabilityBatchStart352,#probabilityBatchEnd352,#editlist .prob')){
-      editDraft404.timer=setTimeout(flush,500);return;
-    }
-    const signature=draftSignature404();
+    if(!editDraft404.enabled||challengeActive394())return;
+    const source=draftStages485().map(stage=>({...stage}));
+    if(pendingEditor485&&!source.some(stage=>stage.photoId===pendingEditor485.photoId))pendingEditor485=null;
+    const signature=draftSignature404(source);
     if(signature.length===editDraft404.last?.length&&signature.every((value,i)=>value===editDraft404.last[i]))return;
     const generation=editDraft404.generation;
-    const bgm442=presetBgm442,title=setTitle403,presetName=loadedPresetName440,ratio=setRatio410,probability={...probabilitySettings435},theme=window.exportGlobalTierTheme294?.(),source=stages.map(stage=>({...stage}));
+    const bgm442=presetBgm442,title=setTitle403,presetName=loadedPresetName440,ratio=setRatio410,probability={...probabilitySettings435},theme=window.exportGlobalTierTheme294?.(),editorPending485=pendingEditor485;
     editDraft404.queue=editDraft404.queue.catch(()=>{}).then(async()=>{
-      if(generation!==editDraft404.generation||!silhouettesReadyForSave469()||!silhouettesReadyForSave469(source))return;
+      if(generation!==editDraft404.generation)return;
       if(signature.length===editDraft404.last?.length&&signature.every((value,i)=>value===editDraft404.last[i]))return;
       const cached=draftPackedSnapshot449,previous=editDraft404.last;
-      const sameCards=!!cached&&!!previous&&signature.length===previous.length&&signature.every((value,i)=>i===1||value===previous[i]);
+      const sameCards=!!cached&&!!previous&&signature.length===previous.length&&signature.every((value,i)=>i===1||i===signature.length-1||value===previous[i]);
       const sameAudio=sameCards&&!!cached.presetBgm442&&(!bgm442.audio||!!cached.presetBgm442.audio)&&bgm442.audio?.dataUrl===previous[1]?.audio?.dataUrl;
       const mediaReuse={previous:draftMediaCache412,next:new Map(),bytes:0};
       const packed=sameCards?cached.stages:await packConfigImages(stripPersonalStageColorLibraries294(source),mediaReuse);
       if(generation!==editDraft404.generation)return;
       const revision=crypto.randomUUID?.()||String(Date.now())+'-'+Math.random();
       const packedBgm=sameAudio?{...cached.presetBgm442,mode:bgm442.mode,colors:bgm442.colors,audio:bgm442.audio?{...cached.presetBgm442.audio,name:bgm442.audio.name}:null}:await packConfigImages(bgm442,mediaReuse);
-      const record={id:EDIT_DRAFT_KEY404,stages:packed,title,presetName,theme,revision,setRatio410:ratio,probabilitySettings435:probability,presetBgm442:packedBgm};
-      if(generation!==editDraft404.generation||!silhouettesReadyForSave469())return;
+      const record={id:EDIT_DRAFT_KEY404,stages:packed,title,presetName,theme,revision,setRatio410:ratio,probabilitySettings435:probability,presetBgm442:packedBgm,editorPending485};
+      if(generation!==editDraft404.generation)return;
       await configDBRequest('readwrite','put',record);
-      if(generation===editDraft404.generation){editDraft404.revision=revision;editDraft404.last=signature;draftPackedSnapshot449=record;if(!sameCards)draftMediaCache412=mediaReuse.next;}
+      if(generation===editDraft404.generation){editDraft404.revision=revision;editDraft404.last=signature;editDraft404.warned=false;draftPackedSnapshot449=record;if(!sameCards)draftMediaCache412=mediaReuse.next;}
 
     }).catch(error=>{
       console.warn('사진 편집 자동 저장 실패',error);
@@ -25723,7 +25745,7 @@ function scheduleEditDraft404(now=false){
   if(now)flush();else editDraft404.timer=setTimeout(flush,260);
 }
 function clearEditDraft404(){
-  draftMediaCache412.clear();draftPackedSnapshot449=null;
+  draftMediaCache412.clear();draftPackedSnapshot449=null;pendingEditor485=null;pendingUploadFallback485.clear();
   clearTimeout(editDraft404.timer);editDraft404.enabled=false;editDraft404.last=null;editDraft404.revision=null;editDraft404.pendingOutline407=null;editDraft404.generation++;
   editDraft404.queue=editDraft404.queue.catch(()=>{}).then(async()=>{await configDBRequest('readwrite','delete',EDIT_DRAFT_KEY404);await configDBRequest('readwrite','delete',EDIT_OUTLINE_KEY407);}).catch(error=>console.warn('사진 편집 자동 저장 초기화 실패',error));
 }
@@ -25739,10 +25761,17 @@ async function restoreEditDraft404(){
     if(record.theme)window.importGlobalTierTheme294?.(record.theme);
     stages=restorePersonalStageColorLibraries294(loaded);loadedPresetName440=String(record.presetName||'').slice(0,120);ensurePhotoIdentities();setPhotoSetTitle403(record.title);setPhotoSetRatio410(record.setRatio410);setPresetBgm442(await unpackConfigImages(record.presetBgm442));restoreProbability435(record.probabilitySettings435);
     current=0;viewed=0;highestReached=0;attempts=0;restoreFreeRun466();
-    for(const stage of stages)if(stage.silhouetteStatus==='pending'&&!stage.silhouette)stage.silhouetteStatus='failed';
+    for(const stage of stages){
+      if(hasRealPhoto(stage)&&(!stage.silhouette||!stage.silhouetteFill||stage.silhouetteVersion!==14)){stage.silhouetteStatus='failed';stage.silhouetteFailed=true;}
+      else if(hasRealPhoto(stage)){stage.silhouetteStatus='done';stage.silhouetteFailed=false;}
+    }
+    const pending=record.editorPending485,owner=pending&&findStageByPhotoIdentity(pending.photoId);
+    if(owner&&pending.sourceKey===autoThemeKey407(owner))pendingEditor485=pending;
     editDraft404.enabled=true;editDraft404.revision=record.revision||'legacy';editDraft404.last=draftSignature404();draftPackedSnapshot449=record;
     draw();prepareMissingSilhouettes();
-  }catch(error){console.warn('사진 편집 자동 저장 불러오기 실패',error);}
+    if(pendingEditor485)toast('이전 사진 편집이 임시 저장되어 있습니다. 해당 사진의 편집 창에서 이어서 작업할 수 있습니다.');
+  }catch(error){console.warn('사진 편집 자동 저장 불러오기 실패',error);toast('이전 작업을 복원하지 못했습니다. 저장소를 확인해주세요.');}
+  finally{draftReady485=true;if(stages.some(hasRealPhoto))scheduleEditDraft404();}
 }
 function paintCompositionEditor411(session,canvas){
   const key=JSON.stringify(session.settings);
@@ -25835,7 +25864,11 @@ function initPhotoEditor404(){
       refreshPhotoEditor404();
     }
   },{passive:true});
-  window.addEventListener('pagehide',()=>scheduleEditDraft404(true));
+  const flushDraft485=()=>scheduleEditDraft404(true);
+  window.addEventListener('pagehide',flushDraft485);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)flushDraft485();});
+  document.addEventListener('freeze',flushDraft485);
+  window.addEventListener('focus',()=>scheduleEditDraft404());
 }
 initPhotoEditor404();
 
