@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 486차</title>
+<title>사진 강화 게임 487차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1774,7 +1774,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 486차">
+<meta name="generator" content="사진 강화 게임 487차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -13796,17 +13796,99 @@ async function flipCoin(choice){
   stopCoinSound();activeCoinFlipSkip=null;coinFlipRunning=false;
   saveData();setGameBusy(false);closeWindow('modal',{force:true});
 }
-const HORSE_STORY_NOTES395={
-    dominant:['선택한 말이 초반부터 선두로 치고 나갑니다!','격차를 더 벌립니다! 압도적인 질주!'],
-    comeback:['경쟁마가 앞서갑니다. 아직 추격할 시간이 있습니다!','선택한 말이 속도를 끌어올립니다! 역전 직전!'],
-    photo:['선두권이 나란히 달립니다. 결승선까지 접전!','한 걸음 차이! 마지막 스퍼트!'],
-    retake:['선두를 내줬지만 다시 페이스를 끌어올립니다!','선택한 말이 재역전을 노립니다!'],
-    dominated:['경쟁마가 초반부터 크게 앞서갑니다.','격차가 좀처럼 좁혀지지 않습니다.'],
-    'late-pass':['선택한 말이 선두를 달립니다! 경쟁마가 따라붙습니다!','마지막 직선에서 경쟁마가 추월을 시도합니다!'],
-    'photo-loss':['선두권이 거의 나란히 달립니다!','결승선 바로 앞, 손에 땀을 쥐는 접전!'],
-    'lead-lost':['선택한 말이 앞서지만 경쟁마가 추격합니다!','경쟁마가 마지막 스퍼트를 시작합니다!']
+// Race stories only affect the presentation; the probability draw is unchanged.
+// gap: selected horse minus its primary rival at six intermediate race points.
+const HORSE_STORIES487={
+  dominant:{win:true,margin:[.65,1.15],gap:[.07,.12,.16,.18,.19,.17],notes:['선택한 말이 초반부터 선두로 치고 나갑니다!','격차를 더 벌립니다! 압도적인 질주!']},
+  comeback:{win:true,margin:[.22,.48],gap:[-.10,-.18,-.15,-.10,-.04,.025],notes:['경쟁마가 앞서갑니다. 아직 추격할 시간이 있습니다!','선택한 말이 속도를 끌어올립니다! 역전 직전!']},
+  photo:{win:true,margin:[.07,.15],gap:[-.012,.016,-.018,.012,-.013,.004],pack:true,notes:['선두권이 나란히 달립니다. 결승선까지 접전!','한 걸음 차이! 마지막 스퍼트!']},
+  retake:{win:true,margin:[.25,.48],gap:[.07,.10,-.035,-.09,-.035,.035],notes:['선택한 말이 초반에 치고 나갑니다!','경쟁마와 선두 자리를 다툽니다!']},
+  'late-kick':{win:true,margin:[.09,.23],gap:[-.04,-.07,-.08,-.07,-.055,-.027],notes:['선택한 말이 선두권을 뒤따릅니다!','결승 직선에서 마지막 스퍼트를 노립니다!']},
+  'mid-burst':{win:true,margin:[.35,.65],gap:[-.09,-.11,.015,.115,.13,.10],notes:['초반 경쟁마가 먼저 앞서갑니다!','중반 승부를 가를 가속을 준비합니다!']},
+  'pack-win':{win:true,margin:[.10,.25],gap:[-.025,.025,-.035,.025,-.025,.018],pack:true,notes:['여러 마리가 선두권을 형성합니다!','선두 경쟁이 치열하게 이어집니다!']},
+  'double-kick':{win:true,margin:[.20,.40],gap:[-.07,.055,.09,-.055,-.035,.045],notes:['초반부터 추월 경쟁이 펼쳐집니다!','경쟁마도 반격하며 다시 승부가 시작됩니다!']},
+  'lead-swap':{win:true,margin:[.14,.35],gap:[.045,-.05,.06,-.045,.035,-.012],pack:true,notes:['선두 자리가 계속 바뀌는 경주입니다!','어느 말이든 앞서 나갈 수 있는 접전!']},
+  'slow-start':{win:true,margin:[.28,.55],gap:[-.12,-.13,-.09,-.025,.05,.08],notes:['선택한 말의 출발이 다소 늦습니다!','조금씩 격차를 좁혀 가는 선택한 말!']},
+  dominated:{win:false,margin:[1.0,1.55],gap:[-.08,-.13,-.17,-.18,-.20,-.19],notes:['경쟁마가 초반부터 크게 앞서갑니다.','격차가 좀처럼 좁혀지지 않습니다.']},
+  'late-pass':{win:false,margin:[.20,.42],gap:[.05,.085,.09,.07,.045,.012],notes:['선택한 말이 선두를 달립니다! 경쟁마가 따라붙습니다!','마지막 직선에서 경쟁마가 추월을 시도합니다!']},
+  'photo-loss':{win:false,margin:[.07,.16],gap:[.012,-.012,.018,-.013,.01,-.004],pack:true,notes:['선두권이 거의 나란히 달립니다!','결승선 바로 앞, 손에 땀을 쥐는 접전!']},
+  'lead-lost':{win:false,margin:[.32,.52],gap:[.08,.09,.025,-.035,-.09,-.075],notes:['선택한 말이 앞서지만 경쟁마가 추격합니다!','경쟁마가 마지막 스퍼트를 시작합니다!']},
+  'near-comeback':{win:false,margin:[.08,.20],gap:[-.12,-.16,-.12,-.08,-.036,-.014],notes:['선택한 말이 뒤에서 추격을 시작합니다!','격차를 좁혀 가는 선택한 말!']},
+  'pace-collapse':{win:false,margin:[.95,1.50],gap:[.08,.10,.07,-.045,-.14,-.20],notes:['선택한 말이 초반 선두권을 이끕니다!','경쟁마들이 속도를 끌어올립니다!']},
+  'partial-recovery':{win:false,margin:[.48,.85],gap:[-.10,-.17,-.14,-.09,-.07,-.09],notes:['출발 후 경쟁마들이 앞서갑니다!','선택한 말이 페이스를 다시 끌어올립니다!']},
+  'mid-fade':{win:false,margin:[.42,.75],gap:[-.07,-.025,.075,.045,-.05,-.08],notes:['초반부터 추월 기회를 엿봅니다!','중반에 승부수를 던지는 선택한 말!']},
+  'pack-loss':{win:false,margin:[.16,.35],gap:[.025,-.035,.02,-.045,.012,-.018],pack:true,notes:['여러 마리가 치열하게 경쟁합니다!','선두권에서 쉽게 승부가 나지 않습니다!']},
+  'countered':{win:false,margin:[.23,.45],gap:[-.07,.06,-.055,.07,-.035,-.04],notes:['앞서거니 뒤서거니 추월이 이어집니다!','경쟁마도 가속하며 치열하게 맞섭니다!']}
+};
+const HORSE_RACE_NOTES395=[...Object.values(HORSE_STORIES487).flatMap(({notes:[a,b]})=>['🏁 '+a,'🏇 '+b]),'🔥 결승 직선! 마지막 승부입니다!'];
+const horseLastStory487={true:null,false:null};
+function horseCurve487(times,values){
+  const sec=values.slice(1).map((v,i)=>(v-values[i])/(times[i+1]-times[i]));
+  const slopes=[sec[0],...sec.slice(1).map((s,i)=>{const a=sec[i];return a*s<=0?0:2*a*s/(a+s);}),sec[sec.length-1]];
+  // Limit tangent lengths so every segment stays monotone without a flat stop at each anchor.
+  for(let i=0;i<sec.length;i++){
+    if(sec[i]<=0){slopes[i]=slopes[i+1]=0;continue;}
+    const a=slopes[i]/sec[i],b=slopes[i+1]/sec[i],norm=Math.hypot(a,b);
+    if(norm>3){const scale=3/norm;slopes[i]*=scale;slopes[i+1]*=scale;}
+  }
+  return {times,values,slopes};
+}
+function horseProgress487(curve,u){
+  const {times,values,slopes}=curve;
+  if(u<=0)return 0;if(u>=1)return values[values.length-1];
+  let i=0;while(i<times.length-2&&u>times[i+1])i++;
+  const h=times[i+1]-times[i],t=(u-times[i])/h,t2=t*t,t3=t2*t;
+  return Math.min(values[i+1],Math.max(values[i],(2*t3-3*t2+1)*values[i]+(t3-2*t2+t)*h*slopes[i]+(-2*t3+3*t2)*values[i+1]+(t3-t2)*h*slopes[i+1]));
+}
+function createHorseRace487(won,selected,forcedStory){
+  const rand=(min,max)=>min+Math.random()*(max-min),pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+  const others=Array.from({length:6},(_,i)=>i).filter(i=>i!==selected);
+  const winnerIndex=won?selected:pick(others),rival=won?pick(others):winnerIndex;
+  const keys=Object.keys(HORSE_STORIES487).filter(k=>HORSE_STORIES487[k].win===won);
+  const story=forcedStory&&keys.includes(forcedStory)?forcedStory:pick(keys.filter(k=>k!==horseLastStory487[won]));
+  horseLastStory487[won]=story;
+  const spec=HORSE_STORIES487[story];
+  const winnerTime=story==='dominant'||story==='dominated'?rand(6.35,6.8):rand(6.85,7.35);
+  const finishTimes=Array(6).fill(winnerTime);
+  const pairMargin=rand(...spec.margin);
+  finishTimes[won?rival:selected]=winnerTime+pairMargin;
+  for(let i=0;i<6;i++)if(i!==selected&&i!==rival){
+    const near=spec.pack&&Math.random()<.65;
+    const minimum=won?Math.max(.28,pairMargin+.035):.28;
+    finishTimes[i]=winnerTime+rand(near?Math.max(won?pairMargin+.025:.10,.10):minimum,near?Math.max(won?pairMargin+.10:.27,.45):Math.max(minimum+.12,1.55));
+  }
+  const end=finishTimes.map(t=>winnerTime/t);
+  const times=[0,...[.16,.32,.48,.64,.80,.92].map(t=>t+rand(-.022,.022)),1];
+  const selectedValues=[0],rivalValues=[0];
+  const gapScale=rand(.83,1.15),phase=rand(0,Math.PI*2);
+  for(let j=1;j<times.length-1;j++){
+    const u=times[j],gap=spec.gap[j-1]*gapScale*rand(.87,1.13);
+    const center=u*(end[selected]+end[rival])/2+Math.sin(u*Math.PI)*(.023*Math.sin(u*7+phase)+rand(-.009,.009));
+    selectedValues.push(center+gap/2);rivalValues.push(center-gap/2);
+  }
+  selectedValues.push(end[selected]);rivalValues.push(end[rival]);
+  const normalize=(v,last)=>{
+    v[0]=0;v[v.length-1]=last;
+    for(let j=1;j<v.length-1;j++)v[j]=Math.min(last-(v.length-1-j)*.009,Math.max(v[j-1]+.009,v[j]));
+    return v;
   };
-const HORSE_RACE_NOTES395=[...Object.values(HORSE_STORY_NOTES395).flatMap(([a,b])=>['🏁 '+a,'🏇 '+b]),'🔥 결승 직선! 마지막 승부입니다!'];
+  normalize(selectedValues,end[selected]);normalize(rivalValues,end[rival]);
+  const profiles=Array.from({length:6},(_,i)=>{
+    const phase=rand(0,Math.PI*2),amp=rand(.025,.085),drift=rand(-.055,.055);
+    let values=i===selected?selectedValues:i===rival?rivalValues:[0,...times.slice(1,-1).map((u,j)=>{
+      const a=selectedValues[j+1],b=rivalValues[j+1];
+      let v=u*end[i]+Math.sin(Math.PI*u)*(drift+amp*Math.sin(u*rand(7,12)+phase)+rand(-.018,.018));
+      if(spec.pack&&Math.random()<.8)v=.55*v+.45*Math.min(a,b)+rand(-.012,.015);
+      // Preserve the intended solo lead or late duel without fixing the rest of the pack's order.
+      if(story==='dominant')v=Math.min(v,a-rand(.025,.065));
+      if(story==='dominated')v=Math.min(v,b-rand(.025,.065));
+      if(!spec.pack&&story!=='pace-collapse')v=Math.min(v,Math.max(a,b)-rand(.009,.035));
+      return v;
+    }),end[i]];
+    return {phase,lastProgress:0,curve:horseCurve487(times,normalize(values,end[i]))};
+  });
+  return {story,winnerTime,finishTimes,profiles,winnerIndex,rival};
+}
 let horseRaceTimer=null,horseRaceHoof=null,horseRaceCrowd=null,horseRaceCancel=false,horseRaceRAF=null;function stopHorseRace(){horseRaceCancel=true;if(horseRaceTimer)clearTimeout(horseRaceTimer);if(horseRaceHoof)clearInterval(horseRaceHoof);if(horseRaceCrowd)clearInterval(horseRaceCrowd);if(horseRaceRAF)cancelAnimationFrame(horseRaceRAF);horseRaceTimer=horseRaceHoof=horseRaceCrowd=horseRaceRAF=null;setGameBusy(false);}function startHorseRace(prob,selected){
   if(spinning||selected<0||selected>5)return;
   audioStart();if(audioCtx?.state==='suspended')audioCtx.resume();
@@ -13815,70 +13897,17 @@ let horseRaceTimer=null,horseRaceHoof=null,horseRaceCrowd=null,horseRaceCancel=f
   const won=prob>=100?true:prob<=0?false:Math.random()*100<prob;
   beginChallengeAttempt394(won);
   const race=$('horseRace');race.classList.add('running');
-  const rand=(min,max)=>min+Math.random()*(max-min);
-  const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
-  const otherIndices=Array.from({length:6},(_,i)=>i).filter(i=>i!==selected);
-  const winnerIndex=won?selected:pick(otherIndices);
-  const story=won?pick(['dominant','comeback','photo','retake']):pick(['dominated','late-pass','photo-loss','lead-lost']);
-  const winnerTime=story==='dominant'||story==='dominated'?rand(6.35,6.8):rand(6.85,7.35);
-  const finishTimes=Array(6).fill(0);
-  const profiles=Array.from({length:6},()=>({kind:pick(['steady','early','late','mid','erratic']),phase:rand(0,Math.PI*2),lastProgress:0}));
-  const setProfile=(index,kind)=>{profiles[index].kind=kind;};
-  finishTimes[winnerIndex]=winnerTime;
-
-  if(won){
-    const selectedTime=winnerTime;
-    const closeRival=pick(otherIndices);
-    for(const i of otherIndices)finishTimes[i]=rand(selectedTime+.42,selectedTime+1.55);
-    if(story==='dominant'){
-      setProfile(selected,'early');
-      finishTimes[closeRival]=Math.max(finishTimes[closeRival],selectedTime+.58);
-    }else if(story==='comeback'){
-      const earlyLeader=pick(otherIndices);
-      finishTimes[earlyLeader]=selectedTime+rand(.28,.48);
-      setProfile(earlyLeader,'early');setProfile(selected,'late');
-    }else if(story==='photo'){
-      finishTimes[closeRival]=selectedTime+rand(.07,.15);
-      setProfile(selected,'steady');setProfile(closeRival,'steady');
-    }else{
-      const temporaryLeader=pick(otherIndices);
-      finishTimes[temporaryLeader]=selectedTime+rand(.3,.5);
-      setProfile(temporaryLeader,'early');setProfile(selected,'mid');
-    }
-  }else{
-    const selectedTime=story==='dominated'?winnerTime+rand(1.0,1.55):story==='late-pass'?winnerTime+rand(.24,.42):story==='photo-loss'?winnerTime+rand(.07,.16):winnerTime+rand(.32,.52);
-    finishTimes[selected]=selectedTime;
-    for(let i=0;i<6;i++)if(i!==winnerIndex&&i!==selected)finishTimes[i]=rand(winnerTime+.28,winnerTime+1.5);
-    if(story==='dominated'){
-      setProfile(winnerIndex,'early');setProfile(selected,'late');
-    }else if(story==='late-pass'){
-      setProfile(selected,'early');setProfile(winnerIndex,'late');
-    }else if(story==='photo-loss'){
-      setProfile(selected,'steady');setProfile(winnerIndex,'steady');
-    }else{
-      setProfile(selected,'early');setProfile(winnerIndex,'mid');
-    }
-  }
-  // The final order is already determined above; scale the whole race uniformly.
-  /* 275차 원래 경주 시간 유지: finishTimes 축소 배율 제거 */
-
-  const profileParams={
-    early:{exponent:.72,kickAt:.2,kick:.04,amplitude:.007},
-    steady:{exponent:1.0,kickAt:.42,kick:.09,amplitude:.009},
-    late:{exponent:1.34,kickAt:.48,kick:.24,amplitude:.008},
-    mid:{exponent:1.04,kickAt:.34,kick:.29,amplitude:.01},
-    erratic:{exponent:.91,kickAt:.62,kick:.2,amplitude:.018}
-  };
+  const {story,winnerTime,finishTimes,profiles}=createHorseRace487(won,selected);
   const runners=[];
   for(let i=0;i<6;i++){
     const h=$('horse'+i);if(!h)continue;
     h.style.left='8%';h.style.transform='scaleX(-1)';h.style.animation='none';
     h.getAnimations().forEach(a=>a.cancel());
     if(i===selected)h.classList.add('selected-runner');else h.classList.remove('selected-runner');
-    runners.push({el:h,index:i,pos:8,finishTime:finishTimes[i],...profiles[i],...profileParams[profiles[i].kind]});
+    runners.push({el:h,index:i,pos:8,finishTime:finishTimes[i],...profiles[i]});
   }
 
-  const notes=HORSE_STORY_NOTES395[story];
+  const notes=HORSE_STORIES487[story].notes;
   $('modaltext').textContent=horseLaunchMessage401(selected+1);
   $('raceNote').textContent='🏁 '+notes[0];
   horseRaceHoof=setInterval(gallopBeat,260);
@@ -13924,12 +13953,7 @@ let horseRaceTimer=null,horseRaceHoof=null,horseRaceCrowd=null,horseRaceCancel=f
     const elapsed=(now-raceStart)/1000;
     horseCrowdIntensity=.28+.62*Math.max(0,Math.min(1,(elapsed-2.0)/3.8));
     for(const r of runners){
-      const t=Math.max(0,Math.min(1,elapsed/r.finishTime));
-      const kickT=t<=r.kickAt?0:Math.pow((t-r.kickAt)/(1-r.kickAt),1.25);
-      const base=Math.pow(t,r.exponent);
-      let progress=(base+r.kick*kickT)/(1+r.kick);
-      progress+=Math.sin(t*10+r.phase)*r.amplitude*Math.sin(Math.PI*t);
-      progress=Math.max(r.lastProgress,Math.min(1,Math.max(0,progress)));
+      const progress=Math.max(r.lastProgress,horseProgress487(r.curve,elapsed/winnerTime));
       r.lastProgress=progress;
       r.pos=8+86*progress;
       r.el.style.left=r.pos+'%';
