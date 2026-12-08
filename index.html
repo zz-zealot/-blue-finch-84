@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 485차</title>
+<title>사진 강화 게임 486차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1282,9 +1282,12 @@ html > .tier-transition-overlay.stage > .photo-stack {
 
 /* Preserved source stylesheet: roulette-dice-finish-194 */
 
-/* Remove only the browser's blue pointer/touch highlight; keep keyboard focus-visible cues. */
+/* Game UI: suppress touch highlight and non-editable text carets/selection.
+   Keep native text editing and keyboard focus-visible cues. */
 html,body,body *{-webkit-tap-highlight-color:transparent!important;}
-button,a,input,textarea,select,[role="button"]{-webkit-tap-highlight-color:transparent!important;}
+html,body{-webkit-user-select:none;user-select:none;caret-color:transparent;}
+button,a,[role="button"],button *,a *,[role="button"] *{-webkit-user-select:none;user-select:none;caret-color:transparent;}
+input,textarea,[contenteditable]:not([contenteditable="false"]){-webkit-user-select:text;user-select:text;caret-color:auto;}
 button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!important;}
 
 /* Clean, thin glyph outlines: paint the fill over the stroke and avoid the blocky stacked shadows. */
@@ -1771,7 +1774,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 485차">
+<meta name="generator" content="사진 강화 게임 486차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
