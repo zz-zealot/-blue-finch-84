@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 500차</title>
+<title>사진 강화 게임 501차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 500차">
+<meta name="generator" content="사진 강화 게임 501차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -5243,6 +5243,14 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 #sharedColorPickerModal269 .shared-color-photo269{margin-top:12px;width:100%;box-sizing:border-box;border:1px solid #ffffff28;border-radius:14px;overflow:hidden;background:#080d1a;padding:8px;}
 #sharedColorPickerModal269 .shared-color-photo269[hidden]{display:none!important;}
 #sharedColorPickerModal269 .shared-color-photo269 img,#sharedColorPickerModal269 .shared-color-photo269 video{display:block;width:100%;max-width:100%;height:auto;max-height:min(54dvh,460px);margin:0 auto;object-fit:contain;object-position:center;background:#080d1a;border-radius:9px;touch-action:pan-y;cursor:crosshair;}
+#sharedColorPickerModal269 .shared-color-loupe501{position:fixed;z-index:5;display:flex;flex-direction:column;align-items:center;gap:5px;width:116px;pointer-events:none;user-select:none;filter:drop-shadow(0 3px 7px #0009);}
+#sharedColorPickerModal269 .shared-color-loupe501[hidden]{display:none!important;}
+#sharedColorPickerModal269 .shared-color-loupe-window501{position:relative;width:110px;height:110px;box-sizing:content-box;border:2px solid #fff;border-radius:50%;overflow:hidden;background:#20242b;}
+#sharedColorPickerModal269 .shared-color-loupe-window501 canvas{display:block;width:110px;height:110px;image-rendering:pixelated;}
+#sharedColorPickerModal269 .shared-color-loupe-window501::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%);box-sizing:border-box;border:1px solid #fff;outline:1px solid #111;pointer-events:none;}
+#sharedColorPickerModal269 .shared-color-loupe-label501{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;background:#141821;color:#fff!important;padding:6px 9px;border:1px solid #ffffff60;border-radius:9px;font:700 12px ui-monospace,monospace;line-height:16px;}
+#sharedColorPickerModal269 .shared-color-loupe-swatch501{width:14px;height:14px;border:1px solid #fff9;border-radius:3px;}
+#sharedColorPickerModal269 .shared-color-photo269[data-sample-drag501="1"] :is(img,video){touch-action:none;}
 /* A hidden sibling must not keep an empty media-sized slot in the eyedropper panel. */
 #sharedColorPickerModal269 .shared-color-photo269 img[hidden],#sharedColorPickerModal269 .shared-color-photo269 video[hidden]{display:none!important;}
 
@@ -8545,11 +8553,11 @@ header .header-icons{flex:0 0 auto;}
   <div class="probability-batch-fields352" id="probabilityBatchFields352" hidden>
     <label class="probability-batch-field352" for="probabilityBatchStart352">
       <span>시작 확률 (%)</span>
-      <input id="probabilityBatchStart352" class="probability-batch-input352" type="number" inputmode="numeric" autocomplete="off" min="0" max="100" step="1" value="90" aria-label="시작 확률">
+      <input id="probabilityBatchStart352" class="probability-batch-input352" type="number" inputmode="decimal" autocomplete="off" min="0" max="100" step="1" value="90" aria-label="시작 확률">
     </label>
     <label class="probability-batch-field352" for="probabilityBatchEnd352">
       <span>끝 확률 (%)</span>
-      <input id="probabilityBatchEnd352" class="probability-batch-input352" type="number" inputmode="numeric" autocomplete="off" min="0" max="100" step="1" value="10" aria-label="끝 확률">
+      <input id="probabilityBatchEnd352" class="probability-batch-input352" type="number" inputmode="decimal" autocomplete="off" min="0" max="100" step="1" value="10" aria-label="끝 확률">
     </label>
   </div>
   <button id="applyProbabilityBatch352" class="probability-batch-apply352" type="button">적용</button>
@@ -8733,8 +8741,12 @@ function syncTierThemePanel436(){
 }
 const DEFAULT_PROBABILITY435={auto:true,start:90,end:10};
 let probabilitySettings435={...DEFAULT_PROBABILITY435};
+function normalizeProbabilityInput501(value){
+  if(value==null||String(value).trim()==='')return null;
+  const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):null;
+}
 function normalizeProbabilitySettings435(value){
-  const valid=(n,fallback)=>Number.isInteger(n)&&n>=0&&n<=100?n:fallback;
+  const valid=(n,fallback)=>normalizeProbabilityInput501(n)??fallback;
   return {auto:value?.auto===true,start:valid(value?.start,90),end:valid(value?.end,10)};
 }
 function distributeProbability435(settings=probabilitySettings435){
@@ -9668,7 +9680,7 @@ function draw(preparedOverride443=null){
     stats.innerHTML=`<div class="prob-stat ${statEligible?'editable-prob':''}" title="현재 단계 확률 수정"><span>성공 확률</span><strong>${statEligible?safeDisplayedProb+'%':'—'}</strong></div><div class="stage-stat" role="button" tabindex="${canOpenCatalog392?0:-1}" aria-disabled="${!canOpenCatalog392}" title="${canOpenCatalog392?'이동할 단계 선택':''}" aria-label="${canOpenCatalog392?`현재 ${statIndex+1}단계. 눌러서 다른 단계로 이동`:'단계 0 / 0'}">단계<strong>${canOpenCatalog392?statIndex+1:0} / ${canOpenCatalog392?stages.length:0}</strong></div>${initialTicketCardMarkup340}`;
     const ps=stats.querySelector('.prob-stat');
     updateProbabilityStats435();
-    if(ps)ps.onclick=async()=>{if(firstUnlockPending476()||firstUnlockAnimating476||probabilitySettings435.auto||viewed!==current||current>=stages.length-1||transitioning||challengeActive394())return;const originalStage=stages[current];const val=await showInputDialog({kind:'probability',title:'성공 확률 입력',description:'현재 단계의 성공 확률을 입력하세요 (0~100).',value:String(stages[current].prob),type:'number',inputMode:'numeric',min:0,max:100,step:1});if(val===null||String(val).trim()===''||challengeActive394()||stages[current]!==originalStage)return;const n=Number(val);if(!Number.isFinite(n))return toast('숫자를 입력해주세요.');stages[current].prob=Math.max(0,Math.min(100,n));updateProbabilityStats435();saveData();if($('editmodal')?.classList.contains('show'))renderEdit();};
+    if(ps)ps.onclick=async()=>{if(firstUnlockPending476()||firstUnlockAnimating476||probabilitySettings435.auto||viewed!==current||current>=stages.length-1||transitioning||challengeActive394())return;const originalStage=stages[current];const val=await showInputDialog({kind:'probability',title:'성공 확률 입력',description:'현재 단계의 성공 확률을 입력하세요 (0~100).',value:String(stages[current].prob),type:'number',inputMode:'decimal',min:0,max:100,step:1});if(val===null||String(val).trim()===''||challengeActive394()||stages[current]!==originalStage)return;const n=normalizeProbabilityInput501(val);if(n===null)return toast('숫자를 입력해주세요.');stages[current].prob=n;updateProbabilityStats435();saveData();if($('editmodal')?.classList.contains('show'))renderEdit();};
     const stageStat=stats.querySelector('.stage-stat');
     const moveToStage=()=>openGradeCatalog384();
     if(stageStat&&canOpenCatalog392){stageStat.addEventListener('click',moveToStage);stageStat.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();moveToStage();}});}
@@ -11537,7 +11549,7 @@ function updateEditThumbnail386(row,s,real,i){
 function createEditRow386(s,i,real,isFinalStage){
   const probabilityControl=isFinalStage
     ? `<div class="prob-wrap prob-final" aria-label="마지막 단계에는 적용되지 않음"><span>—</span></div>`
-    : `<div class="prob-wrap"><input class="prob" type="number" inputmode="numeric" step="1" autocomplete="off" min="0" max="100" value="${Math.max(0,Math.min(100,Number(s.prob)||0))}" aria-label="성공 확률"></div>`;
+    : `<div class="prob-wrap"><input class="prob" type="number" inputmode="decimal" step="1" autocomplete="off" min="0" max="100" value="${Math.max(0,Math.min(100,Number(s.prob)||0))}" aria-label="성공 확률"></div>`;
   let row=document.createElement('div');row.className='editrow edit-columns435';row.dataset.index=i;row.draggable=false;
   row.innerHTML=`<div class="stage-number" aria-label="${i+1}단계">${i+1}</div><div class="thumb-toggle ${real?'has-photo':'empty'}" role="button" tabindex="0" aria-label="${real?'사진 미리보기':'사진 추가'}">${real?'':'사진 추가'}</div>${probabilityControl}<button class="stage-color-button" type="button" title="단계 색상 편집" aria-label="${i+1}단계 색상 편집"></button><button class="order-toggle" type="button" title="길게 눌러 사진 순서 변경" aria-label="길게 눌러 사진 순서 변경">☰</button>`;
   const thumb=row.querySelector('.thumb-toggle');
@@ -11548,11 +11560,12 @@ function createEditRow386(s,i,real,isFinalStage){
   row.querySelector('.stage-color-button').onclick=()=>openStageColorEditor253(i);
   const prob=row.querySelector('.prob');
   if(prob){
-    const updateProb=()=>{if(probabilitySettings435.auto||prob.value==='')return;const n=Number(prob.value);if(!Number.isFinite(n))return;const live=row.__editRow386.stage;live.prob=Math.max(0,Math.min(100,n));const stats=$('gameStats');if(stats&&viewed===i&&current===i&&i<stages.length-1){const strong=stats.querySelector('div:first-child strong');if(strong){strong.textContent=live.prob+'%';colorChallengeProbability394(strong,live.prob);}}};
+    const updateProb=()=>{if(probabilitySettings435.auto)return;const n=normalizeProbabilityInput501(prob.value);if(n===null)return;const live=row.__editRow386.stage;live.prob=n;const stats=$('gameStats');if(stats&&viewed===i&&current===i&&i<stages.length-1){const strong=stats.querySelector('div:first-child strong');if(strong){strong.textContent=live.prob+'%';colorChallengeProbability394(strong,live.prob);}}};
     prob.addEventListener('input',()=>{updateProb();window.scheduleEditDraft404?.();});
-    prob.addEventListener('change',()=>{updateProb();saveData();});
-    prob.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();updateProb();saveData();prob.blur();}});
-    prob.addEventListener('blur',()=>{if(prob.value==='')prob.value=row.__editRow386.stage.prob;updateProb();saveData();});
+    const commitProb=()=>{if(probabilitySettings435.auto)return;updateProb();prob.value=String(row.__editRow386.stage.prob);saveData();};
+    prob.addEventListener('change',commitProb);
+    prob.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();commitProb();prob.blur();}});
+    prob.addEventListener('blur',commitProb);
   }
   const orderHandle=row.querySelector('.order-toggle');bindStageDrag(row,orderHandle);
   row.__editRow386={stage:s,real,isFinalStage,source:null};
@@ -12671,8 +12684,8 @@ async function addFiles(files,startIndex=0){
 }
 $('addstage').onclick=()=>pickBulkPhotos(stages.length===1&&!hasRealPhoto(stages[0])?0:stages.length);
 function readProbabilityRange435(){
-  const a=$('probabilityBatchStart352').value.trim(),b=$('probabilityBatchEnd352').value.trim(),start=Number(a),end=Number(b);
-  return a!==''&&b!==''&&Number.isInteger(start)&&Number.isInteger(end)&&start>=0&&start<=100&&end>=0&&end<=100?{start,end}:null;
+  const start=normalizeProbabilityInput501($('probabilityBatchStart352').value),end=normalizeProbabilityInput501($('probabilityBatchEnd352').value);
+  return start!==null&&end!==null?{start,end}:null;
 }
 function commitProbability435(){editDraft404.enabled=true;updateProbabilityStats435();renderEdit();saveData();}
 function refreshProbabilityInputs448(){
@@ -12686,7 +12699,10 @@ function refreshProbabilityInputs448(){
 }
 for(const id of ['probabilityBatchStart352','probabilityBatchEnd352']){
   $(id).addEventListener('input',()=>{const values=readProbabilityRange435();if(!values||challengeActive394())return;Object.assign(probabilitySettings435,values);if(probabilitySettings435.auto){distributeProbability435();refreshProbabilityInputs448();}editDraft404.enabled=true;saveData();});
-  $(id).addEventListener('blur',()=>{const values=readProbabilityRange435();if(!values){$('probabilityBatchStart352').value=String(probabilitySettings435.start);$('probabilityBatchEnd352').value=String(probabilitySettings435.end);}});
+  const commitRange=()=>{const field=$(id),key=id==='probabilityBatchStart352'?'start':'end';field.value=String(normalizeProbabilityInput501(field.value)??probabilitySettings435[key]);const values=readProbabilityRange435();if(!values||challengeActive394())return;Object.assign(probabilitySettings435,values);if(probabilitySettings435.auto){distributeProbability435();refreshProbabilityInputs448();}editDraft404.enabled=true;saveData();};
+  $(id).addEventListener('change',commitRange);
+  $(id).addEventListener('blur',commitRange);
+  $(id).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();commitRange();$(id).blur();}});
 }
 $('tierColorAuto436').onclick=()=>{if(!challengeActive394())setTierColorAuto436(!tierColorAuto436);};
 $('tierThemePreview436').onclick=()=>$('openGlobalTierTheme283').click();
@@ -16008,6 +16024,9 @@ function showInputDialog({kind='' ,title='입력',description='값을 입력하�
     field.inputMode=inputMode|| (type==='number'?'numeric':'text');
     field.value=String(value??'');
     field.hidden=kind==='challenge-preset';
+    const normalizeField=()=>{if(kind==='probability'){const n=normalizeProbabilityInput501(field.value);if(n!==null)field.value=String(n);}return field.value;};
+    field.onchange=kind==='probability'?normalizeField:null;
+    field.onblur=kind==='probability'?normalizeField:null;
     if(min===null)field.removeAttribute('min');else field.min=String(min);
     if(max===null)field.removeAttribute('max');else field.max=String(max);
     if(step===null)field.removeAttribute('step');else field.step=String(step);
@@ -16026,7 +16045,7 @@ function showInputDialog({kind='' ,title='입력',description='값을 입력하�
         $(previousWindow)?.classList.add('show');
         if(fromPopstate){history.pushState({gameWindow:true},'');windowHistoryActive=true;}
       }else closeWindow('inputDialogModal',{fromPopstate});
-      field.onkeydown=null;
+      field.onkeydown=field.onchange=field.onblur=null;
       modal.onclick=null;
       $('inputDialogConfirm').onclick=null;
       $('inputDialogCancel').onclick=null;
@@ -16034,11 +16053,11 @@ function showInputDialog({kind='' ,title='입력',description='값을 입력하�
       resolve(result);
     };
     activeInputDialogFinish=finish;
-    $('inputDialogConfirm').onclick=()=>finish(field.value);
+    $('inputDialogConfirm').onclick=()=>finish(normalizeField());
     $('inputDialogCancel').onclick=()=>finish(null);
     modal.onclick=event=>{if(event.target===modal)finish(null)};
     field.onkeydown=event=>{
-      if(event.key==='Enter'){event.preventDefault();finish(field.value);}
+      if(event.key==='Enter'){event.preventDefault();finish(normalizeField());}
       else if(event.key==='Escape'){event.preventDefault();finish(null);}
     };
     if(previousWindow)modal.classList.add('show');else openWindow('inputDialogModal',{replace:replacePrevious});
@@ -20543,6 +20562,7 @@ function fitDesktopPreview384(){
     return 0;
   };
   const hidePhotoPanel269=()=>{
+    hideLoupe501();
     const panel=$269('sharedColorPhotoPanel269');if(panel)panel.hidden=true;
     const img=$269('sharedColorPhoto269'),video=$269('sharedColorVideo269');
     if(img){img.removeAttribute('src');img.hidden=true;img.onclick=null;}
@@ -20645,10 +20665,13 @@ function fitDesktopPreview384(){
   };
   const isVideoSource269=src=>/^data:video\//i.test(src)||/\.(mp4|webm|mov|m4v|ogv)(?:$|[?#])/i.test(src);
   const loadPhotoAtIndex269=index=>{
+    hideLoupe501();
     const list=stageList269(),stage=list[index],src=String(stage?.src||'');
     const panel=$269('sharedColorPhotoPanel269'),img=$269('sharedColorPhoto269'),video=$269('sharedColorVideo269');
     if(!stage)return false;
     activePhotoIndex269=index;
+    // Preserve existing horizontal stage navigation; standalone photos allow touch drag sampling.
+    if(panel)panel.dataset.sampleDrag501=Array.isArray(tierPhotoIndices269)&&tierPhotoIndices269.length>1?'0':'1';
     if(!src||/^data:image\/svg\+xml/i.test(src)){
       if(tierPhotoNavigationMode269!=='all')return false;
       if(img){img.removeAttribute('src');img.hidden=true;img.onclick=null;}
@@ -20664,7 +20687,7 @@ function fitDesktopPreview384(){
       if(img){img.hidden=false;img.crossOrigin='anonymous';img.onerror=()=>{$269('sharedColorPhotoHelp269').textContent='사진을 불러오지 못했거나 색상 추출이 제한된 파일입니다.';};img.onclick=event=>sampleAt269(img,event);img.src=src;}
     }
     const tier=Number(tierPhotoTier269)-1;
-    $269('sharedColorPhotoHelp269').textContent=tierPhotoNavigationMode269==='all'?`${index+1}단계 사진 · ${tierPhotoPosition269+1}/${tierPhotoIndices269.length} · 사진에서 원하는 지점을 누르면 색상을 추출합니다.`:Array.isArray(tierPhotoIndices269)?`${tier+1}등급 사진 ${tierPhotoPosition269+1}/${tierPhotoIndices269.length} · 사진에서 원하는 지점을 누르면 색상을 추출합니다.`:'사진에서 원하는 지점을 누르면 해당 픽셀의 색상을 추출합니다.';
+    $269('sharedColorPhotoHelp269').textContent=tierPhotoNavigationMode269==='all'?`${index+1}단계 사진 · ${tierPhotoPosition269+1}/${tierPhotoIndices269.length} · 사진에서 원하는 지점을 누르면 색상을 추출합니다.`:Array.isArray(tierPhotoIndices269)?`${tier+1}등급 사진 ${tierPhotoPosition269+1}/${tierPhotoIndices269.length} · 사진에서 원하는 지점을 누르면 색상을 추출합니다.`:'마우스를 올리거나 터치하여 색상을 미리 확인하고 원하는 지점을 선택하세요.';
     updateTierPhotoNav269();
     panel.hidden=false;return true;
   };
@@ -20703,21 +20726,73 @@ function fitDesktopPreview384(){
     if(key==='a'||key==='arrowleft'){event.preventDefault();moveTierPhoto269(-1);}
     else if(key==='d'||key==='arrowright'){event.preventDefault();moveTierPhoto269(1);}
   });
+  // The same source-coordinate calculation is used by preview and selection.
+  const loupe501=document.createElement('div');loupe501.className='shared-color-loupe501';loupe501.hidden=true;loupe501.setAttribute('aria-hidden','true');
+  loupe501.innerHTML='<div class="shared-color-loupe-window501"><canvas width="11" height="11"></canvas></div><div class="shared-color-loupe-label501"><i class="shared-color-loupe-swatch501"></i><span></span></div>';
+  $269('sharedColorPickerModal269').append(loupe501);
+  const loupeCanvas501=loupe501.querySelector('canvas'),loupeCtx501=loupeCanvas501.getContext('2d',{willReadFrequently:true});
+  const swatch501=loupe501.querySelector('i'),hex501=loupe501.querySelector('span');
+  let loupeFrame501=0,loupePending501=null,touchSample501=null,lastTouchCommit501=0;
+  function hideLoupe501(){if(loupeFrame501)cancelAnimationFrame(loupeFrame501);loupeFrame501=0;loupePending501=null;loupe501.hidden=true;}
+  function photoPixel501(element,event){
+    if(element.hidden||!$269('sharedColorPickerModal269').classList.contains('show')||$269('sharedColorPhotoPanel269').hidden)return null;
+    const rect=element.getBoundingClientRect(),nw=element.videoWidth||element.naturalWidth,nh=element.videoHeight||element.naturalHeight;
+    if(!(rect.width>0&&rect.height>0&&nw>0&&nh>0)||element.tagName==='VIDEO'&&element.readyState<2)return null;
+    const scale=Math.min(rect.width/nw,rect.height/nh),drawW=nw*scale,drawH=nh*scale;
+    const localX=event.clientX-rect.left-(rect.width-drawW)/2,localY=event.clientY-rect.top-(rect.height-drawH)/2;
+    if(localX<0||localY<0||localX>=drawW||localY>=drawH)return null;
+    return {x:Math.min(nw-1,Math.floor(localX/scale)),y:Math.min(nh-1,Math.floor(localY/scale)),nw,nh};
+  }
+  function readPhotoPixel501(element,pixel){
+    const {x,y,nw,nh}=pixel,sx=Math.max(0,x-5),sy=Math.max(0,y-5),ex=Math.min(nw,x+6),ey=Math.min(nh,y+6);
+    // Reset the buffer (including origin-clean state), so a blocked source does not poison later picks.
+    loupeCanvas501.width=11;loupeCtx501.imageSmoothingEnabled=false;
+    loupeCtx501.drawImage(element,sx,sy,ex-sx,ey-sy,sx-x+5,sy-y+5,ex-sx,ey-sy);
+    const [r,g,b]=loupeCtx501.getImageData(5,5,1,1).data;
+    return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+  }
+  function previewPhotoPixel501(element,event){
+    loupePending501={element,clientX:event.clientX,clientY:event.clientY,pointerType:event.pointerType};
+    if(loupeFrame501)return;
+    loupeFrame501=requestAnimationFrame(()=>{
+      loupeFrame501=0;const e=loupePending501;loupePending501=null;if(!e)return;
+      try{
+        const pixel=photoPixel501(e.element,e);if(!pixel){hideLoupe501();return;}
+        const color=readPhotoPixel501(e.element,pixel);swatch501.style.background=color;hex501.textContent=color.toUpperCase();
+        const width=116,height=147,margin=8,vw=document.documentElement.clientWidth,vh=window.visualViewport?.height||innerHeight;
+        let left=e.clientX+18,top=e.clientY-height-16;
+        if(left+width>vw-margin)left=e.clientX-width-18;
+        if(e.pointerType!=='mouse')left=e.clientX-width/2;
+        if(top<margin)top=e.clientY+20;
+        loupe501.style.left=Math.max(margin,Math.min(vw-width-margin,left))+'px';
+        loupe501.style.top=Math.max(margin,Math.min(vh-height-margin,top))+'px';loupe501.hidden=false;
+      }catch{hideLoupe501();}
+    });
+  }
   const sampleAt269=(element,event)=>{
     try{
       if(Date.now()<skipPhotoSampleUntil269)return;
-      const rect=element.getBoundingClientRect();if(!rect.width||!rect.height)return;
-      const nw=element.videoWidth||element.naturalWidth,nh=element.videoHeight||element.naturalHeight;if(!(nw>0&&nh>0))return;
-      const scale=Math.min(rect.width/nw,rect.height/nh),drawW=nw*scale,drawH=nh*scale;
-      const offsetX=(rect.width-drawW)/2,offsetY=(rect.height-drawH)/2;
-      const localX=event.clientX-rect.left-offsetX,localY=event.clientY-rect.top-offsetY;
-      if(localX<0||localY<0||localX>drawW||localY>drawH)return;
-      const x=Math.max(0,Math.min(nw-1,Math.floor(localX/scale))),y=Math.max(0,Math.min(nh-1,Math.floor(localY/scale)));
-      const canvas=document.createElement('canvas');canvas.width=canvas.height=1;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(element,x,y,1,1,0,0,1,1);
-      const [r,g,b]=ctx.getImageData(0,0,1,1).data;const color='#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');updateWorking269(color);
+      if(event.type==='click'&&event.pointerType!=='mouse'&&Date.now()-lastTouchCommit501<500)return;
+      const pixel=photoPixel501(element,event);if(!pixel)return;
+      const color=readPhotoPixel501(element,pixel);updateWorking269(color);
       $269('sharedColorPhotoHelp269').textContent=`추출한 색상: ${color.toUpperCase()} · 다른 지점을 누르면 다시 추출할 수 있습니다.`;
     }catch(error){$269('sharedColorPhotoHelp269').textContent='이 사진은 보안 제한으로 색상을 추출할 수 없습니다. 다른 사진이나 저장된 파일을 사용해 주세요.';}
   };
+  for(const element of [$269('sharedColorPhoto269'),$269('sharedColorVideo269')]){
+    if(!element)continue;
+    element.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')previewPhotoPixel501(element,e);});
+    element.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||touchSample501?.id===e.pointerId)previewPhotoPixel501(element,e);});
+    element.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hideLoupe501();});
+    element.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;touchSample501={id:e.pointerId,element};previewPhotoPixel501(element,e);});
+    element.addEventListener('pointerup',e=>{
+      if(touchSample501?.id!==e.pointerId)return;touchSample501=null;
+      if($269('sharedColorPhotoPanel269').dataset.sampleDrag501==='1'){sampleAt269(element,e);lastTouchCommit501=Date.now();}
+      hideLoupe501();
+    });
+    element.addEventListener('pointercancel',e=>{if(touchSample501?.id===e.pointerId)touchSample501=null;hideLoupe501();});
+  }
+  $269('sharedColorPickerModal269').querySelector('.shared-color-dialog269').addEventListener('scroll',hideLoupe501,{passive:true});
+  window.addEventListener('resize',hideLoupe501,{passive:true});
   $269('sharedColorEyedropper269')?.addEventListener('click',()=>{
     hidePhotoPanel269();const panel=$269('sharedColorPhotoPanel269');panel.hidden=false;
     if(Array.isArray(tierPhotoIndices269)){
