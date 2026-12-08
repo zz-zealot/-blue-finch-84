@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 516차</title>
+<title>사진 강화 게임 517차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 516차">
+<meta name="generator" content="사진 강화 게임 517차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -8306,7 +8306,7 @@ html[data-initial-layout395="pending"] body *{visibility:hidden!important;}
 #editmodal .edit-bulk-head507{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--border,#ffffff25);padding:0 2px 5px;}
 #editmodal #editClear507{display:inline-flex;align-items:center;gap:3px;width:auto!important;height:26px!important;min-height:26px!important;max-height:26px!important;margin:0!important;padding:0 3px!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;font-size:12px!important;line-height:1!important;}
 #editmodal #editClear507 svg{width:14px;height:14px;}
-#editmodal .edit-bulk-tools507{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;}
+#editmodal .edit-bulk-tools507{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;}
 #editmodal .edit-bulk-tools507 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0!important;width:100%!important;max-width:none!important;height:54px!important;min-height:54px!important;max-height:54px!important;margin:0!important;padding:4px 1px!important;border-radius:9px!important;background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--border,#ffffff25)!important;box-shadow:none!important;font-size:11px!important;line-height:1.15!important;font-weight:700!important;white-space:nowrap;}
 #editmodal .edit-bulk-tools507 button svg{display:block;width:20px;height:20px;flex:none;}
 /* 516: order tools use the existing editor palette and bulk button style. */
@@ -8438,23 +8438,25 @@ header .header-icons{flex:0 0 auto;}
 @media(max-width:360px){#editmodal .auto-toggle436{height:32px!important;min-width:80px!important;padding-inline:10px!important;font-size:11px!important;}#editmodal .set-title-actions436 button{height:32px!important;}#editmodal .probability-toolbar435>strong,#editmodal .probability-toolbar435>label{font-size:12px!important;}}
 #editmodal .probability-fields-row435{display:flex;align-items:flex-end;gap:7px;min-width:0;}
 #editmodal #applyProbabilityBatch352:disabled,#editmodal .editrow .prob:disabled{opacity:.6;cursor:default;}
-#editmodal .edit-columns435{--edit-edge438:34px;--edit-thumb435:56px;--edit-gap435:8px;--edit-pad435:8px;display:grid!important;grid-template-columns:var(--edit-edge438) minmax(var(--edit-thumb435),1fr) minmax(0,120px) minmax(var(--edit-thumb435),1fr) var(--edit-edge438);gap:var(--edit-gap435)!important;align-items:center!important;justify-items:center;box-sizing:border-box;width:100%;padding-inline:var(--edit-pad435)!important;}
+#editmodal .edit-columns435{--edit-number517:32px;--edit-edge438:30px;--edit-thumb435:56px;--edit-prob517:60px;--edit-color517:34px;--edit-gap435:6px;--edit-pad435:6px;display:grid!important;grid-template-columns:var(--edit-number517) var(--edit-thumb435) minmax(0,1fr) var(--edit-prob517) var(--edit-color517) var(--edit-edge438);gap:var(--edit-gap435)!important;align-items:center!important;justify-items:center;box-sizing:border-box;width:100%;padding-inline:var(--edit-pad435)!important;}
 #editmodal .edit-list-header435{border:2px solid transparent;font-size:12px;font-weight:750;color:var(--muted);margin:8px 0 6px;line-height:1.25;text-align:center;}
 #editmodal .edit-list-header435[hidden]{display:none!important;}
-#editmodal #editlist .editrow.edit-columns435{grid-template-columns:var(--edit-edge438) minmax(var(--edit-thumb435),1fr) minmax(0,120px) minmax(var(--edit-thumb435),1fr) var(--edit-edge438);gap:var(--edit-gap435)!important;padding-inline:var(--edit-pad435)!important;}
+#editmodal #editlist .editrow.edit-columns435{grid-template-columns:var(--edit-number517) var(--edit-thumb435) minmax(0,1fr) var(--edit-prob517) var(--edit-color517) var(--edit-edge438);gap:var(--edit-gap435)!important;padding-inline:var(--edit-pad435)!important;}
 #editmodal #editlist .editrow.edit-columns435 > .stage-number{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;text-align:center;font-size:17px!important;line-height:1.15!important;}
 #editmodal #editlist .editrow.edit-columns435 > .thumb-toggle{width:var(--edit-thumb435)!important;height:var(--edit-thumb435)!important;min-width:0!important;max-width:none!important;margin:0!important;position:relative;}
 #editmodal #editlist .editrow.edit-columns435 > .prob-wrap{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;}
-#editmodal #editlist .editrow.edit-columns435 > .stage-color-button{width:34px!important;height:34px!important;min-width:0!important;max-width:none!important;margin:0!important;}
+#editmodal #editlist .editrow.edit-columns435 > .stage-color-button{width:var(--edit-color517)!important;height:var(--edit-color517)!important;min-width:0!important;max-width:none!important;margin:0!important;border:1px solid #ffffff33!important;border-radius:6px!important;box-shadow:none!important;}
+.light-mode #editmodal #editlist .editrow.edit-columns435 > .stage-color-button{border-color:#0002!important;}
 #editmodal #editlist .editrow.edit-columns435 > .order-toggle{width:var(--edit-edge438)!important;min-width:0!important;max-width:none!important;margin:0!important;}
-#editmodal .edit-thumb-header438{position:relative;white-space:nowrap;}
-#editmodal #editThumbToggle438{position:absolute;left:100%;top:50%;transform:translateY(-50%);display:grid!important;place-items:center;width:19px!important;height:24px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;}
+#editmodal .edit-thumb-header438{grid-column:2/4;justify-self:start;display:flex;align-items:center;gap:4px;white-space:nowrap;}
+#editmodal #editThumbToggle438{position:static;transform:none;display:grid!important;place-items:center;width:22px!important;height:24px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;}
 #editmodal #editThumbToggle438 svg{width:13px;height:13px;display:block;}
-#editmodal #editlist.thumbs-hidden438 .thumb-toggle.has-photo .thumb-image{visibility:hidden!important;}
-#editmodal #editlist.thumbs-hidden438 .thumb-toggle.has-photo::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:20px!important;height:20px!important;margin:auto!important;opacity:.85!important;background:var(--muted)!important;mask:var(--edit-eye-off438) center/contain no-repeat;pointer-events:none!important;}
+#editmodal #editlist.thumbs-hidden438 .thumb-toggle{display:none!important;}
+#editmodal #editlist.thumbs-hidden438 .editrow.edit-columns435,#editmodal .edit-list-header435.thumbs-hidden438{grid-template-columns:var(--edit-number517) minmax(0,1fr) var(--edit-prob517) var(--edit-color517) var(--edit-edge438);}
+#editmodal .edit-list-header435.thumbs-hidden438 .edit-thumb-header438{grid-column:2/3;}
 #editmodal .selection-order435{position:absolute;right:2px;top:2px;z-index:4;display:grid;place-items:center;min-width:18px;height:18px;padding:0 3px;border-radius:999px;background:#785cdb;color:#fff;font:700 11px/1 system-ui;pointer-events:none;box-shadow:0 0 0 1px #fff8;}
-@media(max-width:600px){#editmodal .edit-columns435{--edit-edge438:30px;--edit-thumb435:52px;--edit-gap435:5px;--edit-pad435:5px;}#editmodal .edit-list-header435{font-size:11px;}#editmodal .probability-fields-row435{gap:5px;}}
-@media(max-width:360px){#editmodal .edit-columns435{--edit-edge438:28px;--edit-thumb435:46px;--edit-gap435:4px;--edit-pad435:4px;}#editmodal .edit-list-header435{font-size:10px;}#editmodal #editlist .editrow.edit-columns435 > .stage-number{font-size:15px!important;}}
+@media(max-width:600px){#editmodal .edit-columns435{--edit-number517:25px;--edit-edge438:24px;--edit-thumb435:44px;--edit-prob517:49px;--edit-color517:28px;--edit-gap435:4px;--edit-pad435:4px;}#editmodal .edit-list-header435{font-size:11px;}#editmodal .probability-fields-row435{gap:5px;}}
+@media(max-width:360px){#editmodal .edit-columns435{--edit-number517:23px;--edit-edge438:22px;--edit-thumb435:38px;--edit-prob517:45px;--edit-color517:25px;--edit-gap435:3px;--edit-pad435:3px;}#editmodal .edit-list-header435{font-size:10px;}#editmodal #editlist .editrow.edit-columns435 > .stage-number{font-size:15px!important;}}
 @media(max-width:767px),(pointer:coarse){
 #inputDialogModal:is([data-dialog-kind="probability"],[data-dialog-kind="save-name"]){top:var(--prob-dialog-top435,0px)!important;bottom:auto!important;height:var(--prob-dialog-height435,100dvh)!important;max-height:none!important;align-items:center!important;justify-content:center!important;padding:8px!important;overflow:hidden!important;}
 #inputDialogModal:is([data-dialog-kind="probability"],[data-dialog-kind="save-name"])>.modalbox{max-height:100%!important;overflow:auto!important;overscroll-behavior:contain;}
@@ -8586,7 +8588,8 @@ header .header-icons{flex:0 0 auto;}
   <button id="applyProbabilityBatch352" class="probability-batch-apply352" type="button">적용</button>
   </div>
 </div>
-<div id="editSortBar516" hidden><span id="editSortCount516" aria-live="polite">사진 0개</span><div class="edit-sort-actions516"><button type="button" id="editSortUndo516" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><span>정렬 취소</span></button><button type="button" id="editSortAll516" aria-expanded="false" aria-controls="editSortMenu516"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>정렬</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div id="editListHeader435" class="edit-columns435 edit-list-header435" hidden><span>단계</span><span class="edit-thumb-header438">사진<button id="editThumbToggle438" type="button" aria-pressed="false" aria-label="사진 썸네일 숨기기" title="사진 썸네일 숨기기"></button></span><span>성공 확률</span><span>색상</span><span></span></div><div class="editlist" id="editlist"></div><div id="photoImportTools505" class="photo-import-tools505"><button type="button" id="editUrl505" class="probability-batch-apply352">🔗 이미지 주소로 추가</button><button type="button" id="autoCaption505" class="auto-toggle436" aria-pressed="false">파일명 자동 입력 OFF</button></div></div><button id="closeEdit">닫기</button><div id="editBulkFooter405" class="edit-bulk-footer405" hidden><div class="edit-bulk-head507"><span id="editBulkCount507" aria-live="polite">0개 선택됨</span><button id="editClear507" type="button">선택 해제 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="edit-bulk-tools507"><button type="button" id="editReplace435"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6M15 7h.01"/></svg><span>교체</span></button><button type="button" id="editDuplicate435"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>복제</span></button><button type="button" id="batchBackgroundOpen412" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg><span>배경 제거</span></button><button type="button" id="editAudio505" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg><span>효과음</span></button><button type="button" id="editDeleteSelected405"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>삭제</span></button></div><div class="edit-bulk-tools507 edit-bulk-move516"><button type="button" id="editMoveFirst516" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16M12 20V8m-6 6 6-6 6 6"/></svg><span>맨 앞으로</span></button><button type="button" id="editMoveLast516" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M12 4v12m-6-6 6 6 6-6"/></svg><span>맨 뒤로</span></button><button type="button" id="editMovePosition516" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 4h1v5M3 9h2M3 13h2l-2 3h2v2H3"/></svg><span>위치 지정</span></button><button type="button" id="editMoveSort516" aria-expanded="false" aria-controls="editSortMenu516"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>선택 정렬</span></button></div></div><div id="editSortMenu516" role="group" aria-label="정렬 방식" hidden><button type="button" data-sort516="file-asc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l3-3 3 3M7 4v16M14 10l3-6 3 6m-5-2h4m-5 6h6l-6 6h6"/></svg><span>파일명 오름차순</span></button><button type="button" data-sort516="file-desc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l3 3 3-3M7 20V4M14 10l3-6 3 6m-5-2h4m-5 6h6l-6 6h6"/></svg><span>파일명 내림차순</span></button><button type="button" data-sort516="caption-asc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l3-3 3 3M7 4v16M13 5h8m-8 7h6m-6 7h4"/></svg><span>문구 오름차순</span></button><button type="button" data-sort516="caption-desc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l3 3 3-3M7 20V4M13 5h4m-4 7h6m-6 7h8"/></svg><span>문구 내림차순</span></button><button type="button" data-sort516="reverse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>현재 순서 뒤집기</span></button><button type="button" data-sort516="random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 7 14 14 14h2m-4-4 4 4-4 4M3 19h2c2 0 4-2 6-6m2-3c2-4 4-5 6-5h2m-4-4 4 4-4 4"/></svg><span>무작위 정렬</span></button></div></div></div></div>
+<div id="editSearch517" hidden><div class="edit-search-row517"><div class="edit-search-field517"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="editQuery517" type="search" placeholder="파일명 또는 문구 검색" autocomplete="off" aria-label="파일명 또는 문구 검색"><button id="editQueryClear517" type="button" title="검색어 지우기" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><button id="editFilter517" type="button" aria-expanded="false" aria-controls="editFilterMenu517"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg><span>필터</span></button></div><div id="editFilterMenu517" hidden><button type="button" data-filter517="all" aria-pressed="true"><span>전체 사진</span><span class="filter-check517">✓</span></button><button type="button" data-filter517="audioMissing" aria-pressed="false"><span>성공 효과음 없음</span><span class="filter-check517"></span></button><button type="button" data-filter517="audioReady" aria-pressed="false"><span>성공 효과음 있음</span><span class="filter-check517"></span></button><button type="button" data-filter517="specialMissing" aria-pressed="false"><span>특별 연출 음성 없음</span><span class="filter-check517"></span></button><button type="button" data-filter517="specialReady" aria-pressed="false"><span>특별 연출 음성 있음</span><span class="filter-check517"></span></button><button type="button" data-filter517="captionMissing" aria-pressed="false"><span>문구 없음</span><span class="filter-check517"></span></button><button type="button" data-filter517="captionReady" aria-pressed="false"><span>문구 있음</span><span class="filter-check517"></span></button></div></div><div id="editSortBar516" hidden><span id="editSortCount516" aria-live="polite">사진 0개</span><div class="edit-sort-actions516"><button type="button" id="editSortUndo516" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><span>정렬 취소</span></button><button type="button" id="editSortAll516" aria-expanded="false" aria-controls="editSortMenu516"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>정렬</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div id="editListHeader435" class="edit-columns435 edit-list-header435" hidden><span>단계</span><span class="edit-thumb-header438"><span id="editThumbLabel517">사진 및 문구</span><button id="editThumbToggle438" type="button" aria-pressed="false" aria-label="사진 썸네일 숨기기" title="사진 썸네일 숨기기"></button></span><span>확률</span><span>색상</span><span></span></div><div class="editlist" id="editlist"></div><div id="editEmpty517" hidden>검색 조건에 맞는 사진이 없습니다.</div><div id="photoImportTools505" class="photo-import-tools505"><button type="button" id="editUrl505" class="probability-batch-apply352">🔗 이미지 주소로 추가</button><button type="button" id="autoCaption505" class="auto-toggle436" aria-pressed="false">파일명 자동 입력 OFF</button></div></div><button id="closeEdit">닫기</button><div id="editBulkFooter405" class="edit-bulk-footer405" hidden><div class="edit-bulk-head507"><span id="editBulkCount507" aria-live="polite">0개 선택됨</span><button id="editClear507" type="button">선택 해제 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="edit-bulk-tools507"><button type="button" id="editReplace435"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6M15 7h.01"/></svg><span>교체</span></button><button type="button" id="editDuplicate435"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>복제</span></button><button type="button" id="editCaptionBatch517" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M12 6v13m-4 0h8M4 6v3m16-3v3"/></svg><span>문구</span></button><button type="button" id="batchBackgroundOpen412" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg><span>배경 제거</span></button><button type="button" id="editAudio505" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg><span>효과음</span></button><button type="button" id="editDeleteSelected405"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>삭제</span></button></div><div class="edit-bulk-tools507 edit-bulk-move516"><button type="button" id="editMoveFirst516" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16M12 20V8m-6 6 6-6 6 6"/></svg><span>맨 앞으로</span></button><button type="button" id="editMoveLast516" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M12 4v12m-6-6 6 6 6-6"/></svg><span>맨 뒤로</span></button><button type="button" id="editMovePosition516" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 4h1v5M3 9h2M3 13h2l-2 3h2v2H3"/></svg><span>위치 지정</span></button><button type="button" id="editMoveSort516" aria-expanded="false" aria-controls="editSortMenu516"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>선택 정렬</span></button></div></div><div id="editSortMenu516" role="group" aria-label="정렬 방식" hidden><button type="button" data-sort516="file-asc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l3-3 3 3M7 4v16M14 10l3-6 3 6m-5-2h4m-5 6h6l-6 6h6"/></svg><span>파일명 오름차순</span></button><button type="button" data-sort516="file-desc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l3 3 3-3M7 20V4M14 10l3-6 3 6m-5-2h4m-5 6h6l-6 6h6"/></svg><span>파일명 내림차순</span></button><button type="button" data-sort516="caption-asc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l3-3 3 3M7 4v16M13 5h8m-8 7h6m-6 7h4"/></svg><span>문구 오름차순</span></button><button type="button" data-sort516="caption-desc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l3 3 3-3M7 20V4M13 5h4m-4 7h6m-6 7h8"/></svg><span>문구 내림차순</span></button><button type="button" data-sort516="reverse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>현재 순서 뒤집기</span></button><button type="button" data-sort516="random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 7 14 14 14h2m-4-4 4 4-4 4M3 19h2c2 0 4-2 6-6m2-3c2-4 4-5 6-5h2m-4-4 4 4-4 4"/></svg><span>무작위 정렬</span></button></div></div></div></div>
+<div class="modal photo-preview-modal" id="captionBatch517" role="dialog" aria-modal="true" aria-labelledby="captionBatchTitle517"><div class="modalbox photo-preview-box"><div class="photo-preview-header"><div class="photo-preview-header-left-actions"><button id="captionUndo517" type="button" title="직전 문구 편집 취소" aria-label="직전 문구 편집 취소">↶</button></div><strong id="captionBatchTitle517" class="common-modal-title392">문구 일괄 편집</strong><div class="photo-preview-header-actions"><button id="captionClose517" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="caption-content517"><div class="caption-tabs517" role="group" aria-label="편집 방식"><button type="button" data-mode517="template" aria-pressed="true">양식 적용</button><button type="button" data-mode517="replace" aria-pressed="false">찾아 바꾸기</button><button type="button" data-mode517="paste" aria-pressed="false">일괄 입력</button></div><div id="captionTemplatePanel517"><label for="captionPattern517">문구 양식</label><textarea id="captionPattern517" rows="3" maxlength="4000">{문구}</textarea><div class="caption-tokens517"><button type="button" data-token517="번호">+ 번호</button><button type="button" data-token517="문구">+ 문구</button><button type="button" data-token517="파일명">+ 파일명</button><button type="button" data-token517="단계">+ 단계</button></div><div class="caption-number517"><label>시작 번호<input id="captionStart517" type="number" inputmode="numeric" step="1" value="1"></label><label>번호 방향<select id="captionDirection517"><option value="asc">오름차순</option><option value="desc">내림차순</option></select></label><label>최소 자릿수<select id="captionDigits517"><option value="1">1자리</option><option value="2">2자리</option><option value="3">3자리</option></select></label></div></div><div id="captionReplacePanel517" hidden><label for="captionFind517">찾을 문구</label><textarea id="captionFind517" rows="2"></textarea><label for="captionReplace517">바꿀 문구</label><textarea id="captionReplace517" rows="2" placeholder="비워두면 해당 문구 삭제"></textarea></div><div id="captionPastePanel517" hidden><label for="captionPaste517">사진 순서에 맞춰 한 줄씩 입력</label><textarea id="captionPaste517" rows="5" placeholder="한 줄에 사진 한 장의 문구"></textarea><small>선택한 사진의 실제 리스트 순서로 적용합니다. 빈 줄은 빈 문구로 처리합니다.</small></div><div class="caption-preview-head517"><strong>변경 미리보기</strong><span id="captionTargetCount517"></span></div><div id="captionPreview517" aria-label="변경 미리보기"></div><small id="captionNotice517" role="status"></small></div><div class="caption-actions517"><button id="captionCancel517" type="button">취소</button><button id="captionReset517" type="button">초기화</button><button id="captionApply517" type="button">적용</button></div></div></div>
 <div class="modal photo-preview-modal" id="setRatioModal410" role="dialog" aria-modal="true" aria-labelledby="setRatioTitle410">
   <div class="modalbox photo-preview-box">
     <div class="photo-preview-header"><div class="photo-preview-header-left-actions"></div><strong id="setRatioTitle410" class="common-modal-title392">사진 비율 설정</strong><div class="photo-preview-header-actions"><button type="button" id="setRatioClose410" aria-label="닫기" title="닫기"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
@@ -11586,7 +11589,7 @@ function createEditRow386(s,i,real,isFinalStage){
     ? `<div class="prob-wrap prob-final" aria-label="마지막 단계에는 적용되지 않음"><span>—</span></div>`
     : `<div class="prob-wrap"><input class="prob" type="number" inputmode="decimal" step="1" autocomplete="off" min="0" max="100" value="${Math.max(0,Math.min(100,Number(s.prob)||0))}" aria-label="성공 확률"></div>`;
   let row=document.createElement('div');row.className='editrow edit-columns435';row.dataset.index=i;row.draggable=false;
-  row.innerHTML=`<div class="stage-number" aria-label="${i+1}단계">${i+1}</div><div class="thumb-toggle ${real?'has-photo':'empty'}" role="button" tabindex="0" aria-label="${real?'사진 미리보기':'사진 추가'}">${real?'':'사진 추가'}</div>${probabilityControl}<button class="stage-color-button" type="button" title="단계 색상 편집" aria-label="${i+1}단계 색상 편집"></button><button class="order-toggle" type="button" title="길게 눌러 사진 순서 변경" aria-label="길게 눌러 사진 순서 변경">☰</button>${real?`<input type="text" class="edit-caption507" maxlength="4000" placeholder="사진 문구 입력" aria-label="${i+1}단계 사진 문구" autocomplete="off">`:``}`;
+  row.innerHTML=`<div class="stage-number" aria-label="${i+1}단계">${i+1}</div><div class="thumb-toggle ${real?'has-photo':'empty'}" role="button" tabindex="0" aria-label="${real?'사진 미리보기':'사진 추가'}">${real?'':'사진 추가'}</div><div class="edit-photo-info517">${real?`<input type="text" class="edit-caption507" maxlength="4000" placeholder="사진 문구 입력" aria-label="${i+1}단계 사진 문구" autocomplete="off">`:``}<div class="edit-status517"><span class="edit-audio517" role="img" aria-label="성공 효과음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span><span class="edit-special517" role="img" aria-label="특별 성공 연출"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg></span></div></div>${probabilityControl}<button class="stage-color-button" type="button" title="단계 색상 편집" aria-label="${i+1}단계 색상 편집"></button><button class="order-toggle" type="button" title="길게 눌러 사진 순서 변경" aria-label="길게 눌러 사진 순서 변경">☰</button>`;
   const thumb=row.querySelector('.thumb-toggle');
   const warm=()=>{const source=safeStageMediaUrl290(stages[i]?.src);if(source&&!isMotionMediaSource(source)&&!editThumbsHidden438)requestPreparedPhoto439(source);};
   thumb.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')warm();});
@@ -11607,7 +11610,7 @@ function createEditRow386(s,i,real,isFinalStage){
   const captionInput=row.querySelector('.edit-caption507');if(captionInput){
     captionInput.value=oneLineCaption507(s.caption);
     captionInput.addEventListener('input',()=>{const live=row.__editRow386.stage;if(!stages.includes(live)||editThumbsHidden438)return;const value=editOneLineCaption507(live.caption,captionInput.value);updateCardCaption507(stages.indexOf(live),value);if(photoPreviewCurrentIndex===stages.indexOf(live)&&$('photoPreviewModal').classList.contains('show'))$('photoPreviewCaption').value=value;});
-    captionInput.addEventListener('blur',flushPhotoPreviewCaptionSave422);
+    captionInput.addEventListener('blur',()=>{flushPhotoPreviewCaptionSave422();if(editQuery517||editFilter517!=='all')updateEditSelection405();});
     // Enter and Shift+Enter use the shared 508 text commit handler.
   }
   bindEditRowSelection405(row);
@@ -11676,7 +11679,8 @@ function updateEditSelection405(){
   const list=$('editlist'),all=$('editSelectAll405'),close=$('closeEdit'),footer=$('editBulkFooter405');
   if(!list||!all||!close||!footer)return;
   const rows=Array.from(list.children).filter(row=>row.__editRow386);
-  const live=new Set(rows.map(row=>row.__editRow386.stage));
+  refreshEditFilter517(rows);
+  const live=new Set(rows.filter(row=>!row.hidden).map(row=>row.__editRow386.stage));
   for(const stage of editSelection405)if(!live.has(stage))editSelection405.delete(stage);
   for(const row of rows){
     const selected=editSelection405.has(row.__editRow386.stage);
@@ -11684,20 +11688,22 @@ function updateEditSelection405(){
     const number=row.querySelector('.stage-number');
     if(number.getAttribute('aria-pressed')!==String(selected))number.setAttribute('aria-pressed',String(selected));
   }
-  const full=rows.length>0&&rows.length===editSelection405.size;
-  const text=selectionToggleLabel405(editSelection405.size,rows.length);
+  const shown=visibleEditRows517();
+  const full=shown.length>0&&shown.length===editSelection405.size;
+  const text=selectionToggleLabel405(editSelection405.size,shown.length);
   if(all.textContent!==text)all.textContent=text;
-  if(all.disabled!==(rows.length===0))all.disabled=rows.length===0;
+  if(all.disabled!==(shown.length===0))all.disabled=shown.length===0;
   if(all.getAttribute('aria-pressed')!==String(full))all.setAttribute('aria-pressed',String(full));
   const selected=editSwipeLayout475??(editSelection405.size>0);
   if(close.hidden!==selected)close.hidden=selected;
   if(footer.hidden===selected)footer.hidden=!selected;
   const batchAudio=$('editAudio505'),importTools=$('photoImportTools505');if(batchAudio){batchAudio.disabled=!editSelection405.size||challengeActive394();}if(importTools&&importTools.hidden!==selected)importTools.hidden=selected;
   const ordered=new Map(Array.from(editSelection405,(stage,i)=>[stage,i+1]));
-  for(const row of rows){const thumb=row.querySelector('.thumb-toggle');let badge=thumb.querySelector('.selection-order435');const order=ordered.get(row.__editRow386.stage);if(order){if(!badge){badge=document.createElement('span');badge.className='selection-order435';thumb.append(badge);}if(badge.textContent!==String(order))badge.textContent=String(order);}else badge?.remove();}
+  for(const row of rows){const thumb=row.querySelector('.thumb-toggle');let badge=thumb.querySelector('.selection-order435');const order=ordered.get(row.__editRow386.stage);if(order){row.querySelector('.stage-number').dataset.selection517=String(order);if(!badge){badge=document.createElement('span');badge.className='selection-order435';thumb.append(badge);}if(badge.textContent!==String(order))badge.textContent=String(order);}else{badge?.remove();delete row.querySelector('.stage-number').dataset.selection517;}}
   const count=$('editBulkCount507'),label=`${editSelection405.size}개 선택됨`;if(count.textContent!==label)count.textContent=label;
-  for(const [id,label] of [['editReplace435','교체'],['editDuplicate435','복제'],['batchBackgroundOpen412','일괄 배경 제거'],['editAudio505','효과음 일괄 등록'],['editDeleteSelected405','삭제']]){const button=$(id),aria=editSelection405.size+'개 항목 '+label;if(button.getAttribute('aria-label')!==aria)button.setAttribute('aria-label',aria);}
+  for(const [id,label] of [['editReplace435','교체'],['editDuplicate435','복제'],['editCaptionBatch517','문구 일괄 편집'],['batchBackgroundOpen412','일괄 배경 제거'],['editAudio505','효과음 일괄 등록'],['editDeleteSelected405','삭제']]){const button=$(id),aria=editSelection405.size+'개 항목 '+label;if(button.getAttribute('aria-label')!==aria)button.setAttribute('aria-label',aria);}
   const open=$('batchBackgroundOpen412'),disabled=!editSelection405.size||challengeActive394();if(open.disabled!==disabled)open.disabled=disabled;
+  $('editCaptionBatch517').disabled=disabled;
   syncEditSort516(rows.length);
 }
 function clearEditSelection405(){
@@ -11725,7 +11731,7 @@ function bindEditRowSelection405(row){
     const stage=row.__editRow386.stage;
     if(event.pointerType==='touch'||(!event.pointerType&&!window.matchMedia('(hover: hover) and (pointer: fine)').matches)){toggleEditRow405(stage);return;}
     if(visibleWindow()!=='editmodal'||challengeActive394()||!stages.includes(stage))return;
-    if(event.shiftKey){const anchor=stages.includes(editAnchor506)?editAnchor506:(Array.from(editSelection405).at(-1)||stage);const a=stages.indexOf(anchor),b=stages.indexOf(stage);const step=b>=a?1:-1;for(let i=a;;i+=step){editSelection405.add(stages[i]);if(i===b)break;}editAnchor506=anchor;updateEditSelection405();}
+    if(event.shiftKey){const anchor=stages.includes(editAnchor506)?editAnchor506:(Array.from(editSelection405).at(-1)||stage);const a=stages.indexOf(anchor),b=stages.indexOf(stage);const step=b>=a?1:-1;for(let i=a;;i+=step){if(!$('editlist').children[i]?.hidden)editSelection405.add(stages[i]);if(i===b)break;}editAnchor506=anchor;updateEditSelection405();}
     else toggleEditRow405(stage);
   });
 }
@@ -11736,7 +11742,7 @@ function initEditSwipeSelection475(){
   const excluded='button,input,select,textarea,a,.thumb-toggle,[contenteditable],.prob-wrap';
   const holdDelay=350, threshold=7;
   let drag=null, suppressClickUntil=0;
-  const rows=()=>Array.from(list.children).filter(row=>row.__editRow386);
+  const rows=()=>visibleEditRows517();
   function allowed(){return visibleWindow()==='editmodal'&&!challengeActive394();}
   function valid(current){return drag&&allowed()&&current.length===drag.order.length&&current.every((row,i)=>row.__editRow386.stage===drag.order[i]);}
   function stop(){
@@ -12041,7 +12047,7 @@ function syncEditSort516(rowCount){
   const bar=$('editSortBar516');if(!bar)return;
   const total=rowCount??(stages.some(hasRealPhoto)?stages.length:0),selected=editSelection405.size,locked=challengeActive394();
   if(editOrderUndo516&&!validEditOrderUndo516())editOrderUndo516=null;
-  bar.hidden=!total;$('editSortCount516').textContent=`사진 ${total}개`;
+  bar.hidden=!total;const shown=visibleEditRows517().length;$('editSortCount516').textContent=editQuery517||editFilter517!=='all'?`사진 ${shown} / ${total}개`:`사진 ${total}개`;
   $('editSortUndo516').disabled=locked||!validEditOrderUndo516();$('editSortAll516').disabled=locked||total<2;
   for(const id of ['editMoveFirst516','editMoveLast516','editMovePosition516'])$(id).disabled=locked||!selected||selected===total;
   $('editMoveSort516').disabled=locked||selected<2;
@@ -12128,11 +12134,68 @@ function initEditSort516(){
   syncEditSort516();
 }
 
+let editQuery517='',editFilter517='all',captionTargets517=[],captionMode517='template',captionUndoRecord517=null;
+function visibleEditRows517(){return Array.from($('editlist').children).filter(row=>row.__editRow386&&!row.hidden);}
+function captionSearchKey517(value){return String(value??'').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,' ').trim();}
+function editStatus517(stage){return {audio:!!(stage?.successAudio294?.dataUrl&&(!stage.successAudioCardId294||stage.successAudioCardId294===stage.photoId)&&(!stage.successAudio294.cardId||stage.successAudio294.cardId===stage.photoId)),voice:!!validVoice442(stage),caption:!!String(stage?.caption??'').trim(),special:!!(String(stage?.specialDialogue442??'').trim()||validVoice442(stage))};}
+function refreshEditFilter517(rows){
+  const query=captionSearchKey517(editQuery517),search=$('editSearch517');search.hidden=!rows.length;
+  $('editQueryClear517').hidden=!editQuery517;
+  for(const row of rows){const stage=row.__editRow386.stage,st=editStatus517(stage);const match=!query||[stage.caption,stage.originalFileName505].some(v=>captionSearchKey517(v).includes(query));
+    const ok=editFilter517==='all'||editFilter517==='audioMissing'&&!st.audio||editFilter517==='audioReady'&&st.audio||editFilter517==='specialMissing'&&!st.voice||editFilter517==='specialReady'&&st.voice||editFilter517==='captionMissing'&&!st.caption||editFilter517==='captionReady'&&st.caption;
+    row.hidden=!(match&&ok);
+    for(const [el,ready,label] of [[row.querySelector('.edit-audio517'),st.audio,'성공 효과음'],[row.querySelector('.edit-special517'),st.special,'특별 성공 연출']]){el.dataset.ready=String(ready);el.title=label+(ready?' 등록됨':' 미등록');el.setAttribute('aria-label',el.title);}
+  }
+  $('editEmpty517').hidden=!rows.length||rows.some(row=>!row.hidden);
+}
+function closeEditFilter517(){const menu=$('editFilterMenu517');menu.hidden=true;$('editFilter517').setAttribute('aria-expanded','false');}
+function changeEditFilter517(){editDragCancel405?.();editSelection405.clear();editAnchor506=null;updateEditSelection405();}
+function initEditFilter517(){
+  $('editQuery517').addEventListener('input',e=>{editQuery517=e.target.value;changeEditFilter517();});
+  $('editQueryClear517').onclick=()=>{$('editQuery517').value=editQuery517='';changeEditFilter517();$('editQuery517').focus();};
+  $('editFilter517').onclick=()=>{closeEditSortMenu516();const menu=$('editFilterMenu517');menu.hidden=!menu.hidden;$('editFilter517').setAttribute('aria-expanded',String(!menu.hidden));};
+  $('editFilterMenu517').onclick=e=>{const button=e.target.closest('[data-filter517]');if(!button)return;editFilter517=button.dataset.filter517;for(const b of $('editFilterMenu517').querySelectorAll('button')){const active=b===button;b.setAttribute('aria-pressed',String(active));b.lastElementChild.textContent=active?'✓':'';}$('editFilter517').dataset.active=String(editFilter517!=='all');$('editFilter517').title=button.firstElementChild.textContent;closeEditFilter517();changeEditFilter517();};
+  document.addEventListener('pointerdown',e=>{if(!$('editFilterMenu517').hidden&&!e.target.closest('#editFilterMenu517,#editFilter517'))closeEditFilter517();},true);
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing&&visibleWindow()==='editmodal'&&!$('editFilterMenu517').hidden){e.preventDefault();e.stopImmediatePropagation();closeEditFilter517();$('editFilter517').focus({preventScroll:true});}},true);
+}
+function captionPlan517(){
+  const targets=captionTargets517.filter(stage=>stages.includes(stage)),mode=captionMode517;
+  const pattern=$('captionPattern517').value,rawStart=$('captionStart517').value,start=Number(rawStart),direction=$('captionDirection517').value==='asc'?1:-1,digits=Number($('captionDigits517').value)||1;
+  const find=$('captionFind517').value,replace=$('captionReplace517').value,rawPaste=$('captionPaste517').value.replace(/\r\n?/g,'\n');
+  let lines=rawPaste.split('\n');if(lines.length===targets.length+1&&lines.at(-1)==='')lines.pop();
+  let issue='';if(mode==='template'&&pattern.includes('{번호}')&&(!rawStart.trim()||!Number.isSafeInteger(start)||!Number.isSafeInteger(start+direction*(targets.length-1))))issue='시작 번호를 정수로 입력해주세요.';
+  if(mode==='replace'&&!find)issue='찾을 문구를 입력해주세요.';
+  if(mode==='paste'&&lines.length!==targets.length)issue=`입력 ${lines.length}줄 / 선택 ${targets.length}장 — 줄 수를 맞춰주세요.`;
+  if(targets.length!==captionTargets517.length||!targets.length)issue='편집 대상이 변경되었습니다.';
+  const values=targets.map((stage,i)=>{const original=String(stage.caption??'');let value=original;if(mode==='template'){const n=start+direction*i;const number=(n<0?'-':'')+String(Math.abs(n)).padStart(digits,'0');const vars={'번호':number,'문구':original,'파일명':photoFileParts507(stage).base,'단계':String(stages.indexOf(stage)+1)};value=pattern.replace(/\{(번호|문구|파일명|단계)\}/g,(_,key)=>vars[key]);}else if(mode==='replace'&&find)value=original.split(find).join(replace);else if(mode==='paste')value=lines[i]??original;return {stage,original,value};});
+  if(values.some(v=>v.value.length>4000))issue='문구는 사진당 4,000자까지 입력할 수 있습니다.';
+  return {values,issue};
+}
+function validCaptionUndo517(){return !!captionUndoRecord517&&captionUndoRecord517.every(v=>stages.includes(v.stage)&&String(v.stage.caption??'')===v.after);}
+function syncCaptionBatch517(){
+  const {values,issue}=captionPlan517(),host=$('captionPreview517'),frag=document.createDocumentFragment();
+  for(const v of values){const row=document.createElement('div');row.className='caption-preview-row517';const index=stages.indexOf(v.stage),photo=document.createElement('div');photo.className='caption-photo517';const thumb=$('editlist').children[index]?.querySelector('.thumb-image');if(thumb?.getAttribute('src')&&thumb.complete&&thumb.naturalWidth){const img=document.createElement('img');img.src=thumb.src;img.alt='';photo.append(img);}const num=document.createElement('span');num.textContent=String(index+1);photo.append(num);row.append(photo);for(const val of [v.original||'—','→',v.value||'—']){const span=document.createElement('span');span.textContent=val;row.append(span);}frag.append(row);}
+  host.replaceChildren(frag);$('captionTargetCount517').textContent=`${values.length}개 대상`;$('captionNotice517').textContent=issue||`${values.filter(v=>v.original!==v.value).length}개 문구 변경 예정`;$('captionApply517').disabled=!!issue||!values.some(v=>v.original!==v.value);$('captionUndo517').disabled=!validCaptionUndo517();
+}
+function setCaptionMode517(mode){captionMode517=mode;for(const b of $('captionBatch517').querySelectorAll('[data-mode517]'))b.setAttribute('aria-pressed',String(b.dataset.mode517===mode));for(const [id,key] of [['captionTemplatePanel517','template'],['captionReplacePanel517','replace'],['captionPastePanel517','paste']])$(id).hidden=mode!==key;syncCaptionBatch517();}
+function resetCaptionFields517(){ $('captionPattern517').value='{문구}';$('captionStart517').value='1';$('captionDirection517').value='asc';$('captionDigits517').value='1';$('captionFind517').value='';$('captionReplace517').value='';$('captionPaste517').value='';syncCaptionBatch517();}
+function openCaptionBatch517(){if(!editOrderAllowed516())return;captionTargets517=stages.filter(stage=>editSelection405.has(stage)&&hasRealPhoto(stage));if(!captionTargets517.length)return;openWindow('captionBatch517');resetCaptionFields517();setCaptionMode517('template');}
+function applyCaptionBatch517(){if(visibleWindow()!=='captionBatch517'||challengeActive394())return;const {values,issue}=captionPlan517();if(issue)return;const changed=values.filter(v=>v.original!==v.value);if(!changed.length)return;captionUndoRecord517=changed.map(v=>({stage:v.stage,before:v.original,after:v.value.trim()?v.value:''}));for(const v of changed)updateCardCaption507(stages.indexOf(v.stage),v.value);editDraft404.enabled=true;flushPhotoPreviewCaptionSave422();closeWindow('captionBatch517');clearEditSelection405();renderEdit();toast(`${changed.length}개 문구를 변경했습니다.`);}
+function undoCaptionBatch517(){if(visibleWindow()!=='captionBatch517'||challengeActive394()||!validCaptionUndo517())return;const record=captionUndoRecord517;captionUndoRecord517=null;for(const v of record)updateCardCaption507(stages.indexOf(v.stage),v.before);editDraft404.enabled=true;flushPhotoPreviewCaptionSave422();syncCaptionBatch517();toast('직전 일괄 문구 편집을 취소했습니다.');}
+function initCaptionBatch517(){
+  $('editCaptionBatch517').onclick=openCaptionBatch517;$('captionClose517').onclick=$('captionCancel517').onclick=()=>closeWindow('captionBatch517');$('captionReset517').onclick=resetCaptionFields517;$('captionApply517').onclick=applyCaptionBatch517;$('captionUndo517').onclick=undoCaptionBatch517;
+  $('captionBatch517').addEventListener('click',e=>{const b=e.target.closest('[data-mode517],[data-token517]');if(b?.dataset.mode517)setCaptionMode517(b.dataset.mode517);else if(b?.dataset.token517){const field=$('captionPattern517'),from=field.selectionStart,to=field.selectionEnd,token='{'+b.dataset.token517+'}';if(field.value.length-(to-from)+token.length<=4000)field.setRangeText(token,from,to,'end');field.focus();syncCaptionBatch517();}else if(e.target===$('captionBatch517'))closeWindow('captionBatch517');});
+  $('captionBatch517').addEventListener('input',syncCaptionBatch517);$('captionBatch517').addEventListener('change',syncCaptionBatch517);
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing&&e.keyCode!==229&&visibleWindow()==='captionBatch517'){e.preventDefault();e.stopImmediatePropagation();closeWindow('captionBatch517');}},true);
+}
+
 function initEditSelection405(){
   initEditSwipeSelection475();
+  initEditFilter517();
+  initCaptionBatch517();
   initEditSort516();
   $('editSelectAll405').onclick=()=>{
-    const rows=Array.from($('editlist').children).filter(row=>row.__editRow386);
+    const rows=visibleEditRows517();
     if(challengeActive394()||!rows.length)return;
     if(editSelection405.size>0)clearEditSelection405();
     else{for(const row of rows)editSelection405.add(row.__editRow386.stage);editAnchor506=rows[0].__editRow386.stage;updateEditSelection405();}
@@ -15689,11 +15752,12 @@ let editThumbsHidden438=false;
 function setEditThumbsHidden438(hidden){
   editThumbsHidden438=!!hidden;
   $('editlist').classList.toggle('thumbs-hidden438',editThumbsHidden438);
-  $('editlist').style.setProperty('--edit-eye-off438',`url("data:image/svg+xml,${encodeURIComponent(configEyeOffSvg266.replace('currentColor','black').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}")`);
+  $('editListHeader435').classList.toggle('thumbs-hidden438',editThumbsHidden438);
+  $('editThumbLabel517').textContent=editThumbsHidden438?'사진':'사진 및 문구';
   const button=$('editThumbToggle438');
   button.innerHTML=editThumbsHidden438?configEyeOffSvg266:configEyeSvg266;
   button.setAttribute('aria-pressed',String(editThumbsHidden438));
-  button.title=editThumbsHidden438?'사진 썸네일 표시':'사진 썸네일 숨기기';
+  button.title=editThumbsHidden438?'사진 및 문구 표시':'사진 및 문구 숨기기';
   button.setAttribute('aria-label',button.title);
 }
 $('editThumbToggle438').onclick=()=>setEditThumbsHidden438(!editThumbsHidden438);
@@ -16048,14 +16112,14 @@ function bindConfigDrag(row,handle){
 }
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // 76차: 모든 창을 단일 관리합니다. 창 전환 시 겹치지 않고, 뒤로가기는 열린 창만 닫습니다.
-const WINDOW_IDS=['audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
+const WINDOW_IDS=['captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
 let windowHistoryActive=false,suppressWindowPop=false;
 function visibleWindow(){return WINDOW_IDS.find(id=>$(id)?.classList.contains('show'))||null}
 let activeInputDialogFinish=null;
 let managementKeyboard436=null;
 function probabilityLayoutLocked435(){return !!probabilityDialogLock435||!!managementKeyboard436;}
 const managedInputSelector436='input:not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]),textarea,[contenteditable="true"]';
-const managedRootSelector437='#editmodal,#configmodal,#configExportModal271,#photoPreviewModal,#photoEditor404,#optionmodal,#globalTierThemeModal283';
+const managedRootSelector437='#captionBatch517,#editmodal,#configmodal,#configExportModal271,#photoPreviewModal,#photoEditor404,#optionmodal,#globalTierThemeModal283';
 function managementViewport437(){const vv=window.visualViewport;return {width:vv?.width||innerWidth,height:vv?.height||innerHeight,top:vv?.offsetTop||0,left:vv?.offsetLeft||0};}
 function managementVisible437(root){return root.classList.contains('show')||root.classList.contains('edit-parent-visible436');}
 function pinManagementStyle437(element,values){
@@ -16307,7 +16371,7 @@ function openWindow(id,{replace=false}={}){
   if(!WINDOW_IDS.includes(id))return;
   const parent=visibleWindow();
   if(parent===id){if(replace)modalParentStack294.length=0;return;}
-  if(parent==='editmodal')closeEditSortMenu516();
+  if(parent==='editmodal'){closeEditSortMenu516();closeEditFilter517();}
   if(parent==='photoPreviewModal'&&window.previewColorViewOpen511?.()&&replace){window.hidePreviewColor511?.();}
   stopAudioPreview508();
   if(replace){
@@ -16349,7 +16413,7 @@ function closeWindow(id=visibleWindow(),{fromPopstate=false,force=false}={}){
     stopPreviewVideo228();
   }
   if(id==='gradeCatalog384')clearGradeCatalog384();
-  if(id==='editmodal'){closeEditSortMenu516();if(editSelection405.size&&!force){clearEditSelection405();if(fromPopstate){history.pushState({gameWindow:true,nested:!!modalParentStack294.length,windowId:id},'');windowHistoryActive=true;}return;}clearEditSelection405();}
+  if(id==='editmodal'){closeEditSortMenu516();closeEditFilter517();if(editSelection405.size&&!force){clearEditSelection405();if(fromPopstate){history.pushState({gameWindow:true,nested:!!modalParentStack294.length,windowId:id},'');windowHistoryActive=true;}return;}clearEditSelection405();}
   if(id==='batchBackgroundModal412'&&window.requestBatchBackgroundClose412?.()===false){if(fromPopstate)history.pushState({gameWindow:true,nested:true,windowId:id},'');return;}
   closeShareChild403(id);
   if(id==='photoEditor404'){
@@ -16366,6 +16430,7 @@ function closeWindow(id=visibleWindow(),{fromPopstate=false,force=false}={}){
     modalParentStack294.pop();
     if(top.parent==='editmodal'){clearRetainedEditParent436();syncTierThemePanel436();}
     $(top.parent)?.classList.add('show');
+    if(top.parent==='editmodal')renderEdit();
     if(id==='specialSuccessModal442'&&top.parent==='photoPreviewModal'&&specialIndex442>=0){setPhotoPreviewStage(specialIndex442);scheduleDesktopPreviewFit384();}
     if(!fromPopstate&&windowHistoryActive){suppressWindowPop=true;history.back();}
     return;
@@ -26469,8 +26534,70 @@ offerChallengeResume394().then(restoreEditDraft404);
 </style>
 <style>
 #editmodal #photoImportTools505{display:flex;gap:6px;align-items:center;justify-content:space-between;width:100%;margin:8px 0;}#editmodal #photoImportTools505>button{flex:0 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;white-space:normal;font-size:12px;margin:0!important;}#editmodal #photoImportTools505 #editUrl505{margin-right:auto!important;text-align:left;}#editmodal #photoImportTools505 #autoCaption505{margin-left:auto!important;}#photoImportTools505[hidden],#editAudio505[hidden]{display:none!important;}
-#editmodal #editlist .editrow.edit-columns435>.edit-caption507{grid-column:1/-1;justify-self:stretch;box-sizing:border-box;width:100%!important;min-width:0!important;max-width:none!important;min-height:29px!important;height:29px!important;margin:0!important;padding:4px 8px!important;background:var(--panel)!important;border:1px solid var(--border,#ffffff25)!important;border-radius:7px!important;color:var(--text)!important;font:inherit;font-size:13px!important;line-height:19px!important;text-align:left!important;text-overflow:ellipsis;}
+#editmodal #editlist .editrow.edit-columns435 .edit-caption507{justify-self:stretch;box-sizing:border-box;width:100%!important;min-width:0!important;max-width:none!important;min-height:29px!important;height:29px!important;margin:0!important;padding:4px 8px!important;background:var(--panel)!important;border:1px solid var(--border,#ffffff25)!important;border-radius:7px!important;color:var(--text)!important;font:inherit;font-size:13px!important;line-height:19px!important;text-align:left!important;text-overflow:ellipsis;}
 #editmodal #editlist.thumbs-hidden438 .edit-caption507{display:none!important;}
+#captionBatch517>.modalbox{width:min(100%,680px)!important;max-width:680px!important;max-height:100%!important;display:flex!important;flex-direction:column!important;gap:10px!important;overflow:hidden!important;padding:12px!important;background:var(--panel)!important;}
+#captionBatch517 .photo-preview-header{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:40px;flex:none;border-bottom:1px solid var(--border,#ffffff25);padding-bottom:6px;}
+#captionBatch517 .photo-preview-header strong{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:18px;}
+#captionBatch517 .photo-preview-header button{width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;display:grid;place-items:center;}
+#captionBatch517 .photo-preview-header svg{width:18px;height:18px;}
+#captionBatch517 .caption-content517{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;}
+#captionBatch517 .caption-tabs517,#captionBatch517 .caption-actions517,#captionBatch517 .caption-number517{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+#captionBatch517 .caption-tokens517{display:flex;flex-wrap:wrap;gap:5px;}
+#captionBatch517 button{min-width:0!important;max-width:none!important;margin:0!important;padding:7px 5px!important;min-height:34px!important;border-radius:8px!important;border:1px solid var(--border,#ffffff25)!important;background:var(--panel2)!important;color:var(--text)!important;box-shadow:none!important;font-size:13px!important;}
+#captionBatch517 :is(.caption-tabs517 button[aria-pressed="true"],#captionApply517){background:#6350a9!important;color:white!important;}
+#captionBatch517 button:disabled{opacity:.45!important;cursor:default;}
+#captionBatch517 .caption-content517>div[id$="Panel517"]{display:flex;flex-direction:column;gap:6px;}
+#captionBatch517 [hidden]{display:none!important;}
+#captionBatch517 label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);text-align:left;}
+#captionBatch517 :is(input,textarea,select){width:100%!important;min-width:0!important;max-width:none!important;border:1px solid var(--border,#ffffff25)!important;border-radius:8px!important;padding:8px!important;background:var(--bg)!important;color:var(--text)!important;margin:0!important;box-sizing:border-box;font-size:14px!important;}
+#captionBatch517 textarea{resize:vertical;min-height:48px;max-height:180px;text-align:left;}
+#captionBatch517 .caption-preview-head517{display:flex;justify-content:space-between;align-items:center;font-size:13px;border-top:1px solid var(--border,#ffffff25);padding-top:8px;}
+#captionBatch517 #captionPreview517{display:flex;flex-direction:column;gap:4px;max-height:240px;overflow:auto;min-height:46px;}
+#captionBatch517 .caption-preview-row517{display:grid;grid-template-columns:36px minmax(0,1fr) 16px minmax(0,1fr);align-items:center;gap:5px;background:var(--panel2);border-radius:7px;padding:6px;text-align:left;font-size:12px;}
+#captionBatch517 .caption-preview-row517 span{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;}
+#captionBatch517 .caption-preview-row517 span:last-child{font-weight:650;}
+#captionBatch517 .caption-photo517{display:grid;justify-items:center;gap:2px;color:var(--muted);font-size:10px;}
+#captionBatch517 .caption-photo517 img{width:30px;height:30px;object-fit:cover;border-radius:4px;}
+#captionBatch517 small,#captionTargetCount517{color:var(--muted);font-size:12px;text-align:left;}
+#captionBatch517 .caption-actions517{flex:none;}
+
+#editmodal #editlist .editrow[hidden],#editmodal #editSearch517[hidden],#editmodal #editFilterMenu517[hidden],#editmodal #editEmpty517[hidden]{display:none!important;}
+#editmodal #editlist .editrow.edit-columns435{min-height:0!important;height:auto!important;padding-block:5px!important;}
+#editmodal #editlist .editrow.edit-columns435 .prob{width:100%!important;min-width:0!important;padding-inline:2px 12px!important;text-align:center!important;appearance:textfield!important;-moz-appearance:textfield!important;font-variant-numeric:tabular-nums;}
+#editmodal #editlist .editrow.edit-columns435 .prob::-webkit-inner-spin-button,#editmodal #editlist .editrow.edit-columns435 .prob::-webkit-outer-spin-button{-webkit-appearance:none!important;margin:0!important;}
+#editmodal #editlist .editrow.edit-columns435 .prob-wrap:after{right:4px!important;font-size:10px!important;}
+#editmodal #editlist .editrow.edit-columns435 .order-toggle{height:30px!important;}
+#editmodal .edit-photo-info517{display:flex;flex-direction:column;gap:3px;width:100%;min-width:0;align-items:stretch;}
+#editmodal .edit-status517{display:flex;align-items:center;gap:7px;color:var(--muted);min-height:14px;}
+#editmodal .edit-status517 span{display:inline-flex;align-items:center;opacity:.55;}
+#editmodal .edit-status517 svg{width:13px;height:13px;display:block;}
+#editmodal .edit-status517 [data-ready="true"]{opacity:1;}
+#editmodal .edit-status517 .edit-audio517[data-ready="true"]{color:#83cda4;}
+#editmodal .edit-status517 .edit-special517[data-ready="true"]{color:#c3a0f4;}
+.light-mode #editmodal .edit-status517 .edit-audio517[data-ready="true"]{color:#21734c;}
+.light-mode #editmodal .edit-status517 .edit-special517[data-ready="true"]{color:#7842ac;}
+#editmodal #editlist.thumbs-hidden438 .edit-status517 svg{width:16px;height:16px;}
+#editmodal #editlist.thumbs-hidden438 .editrow{padding-block:3px!important;}
+#editmodal #editlist.thumbs-hidden438 .stage-number{position:relative;}
+#editmodal #editlist.thumbs-hidden438 .stage-number[data-selection517]:after{content:attr(data-selection517);position:absolute;top:-6px;right:-2px;font-size:9px;color:#fff;background:#785cdb;border-radius:9px;padding:1px 3px;}
+#editmodal #editSearch517{display:flex;flex-direction:column;gap:5px;margin:6px 0;}
+#editmodal .edit-search-row517{display:flex;gap:5px;align-items:center;min-width:0;}
+#editmodal .edit-search-field517{display:flex;align-items:center;flex:1;min-width:0;gap:5px;border:1px solid var(--border,#ffffff25);border-radius:8px;background:var(--panel);padding:0 7px;}
+#editmodal .edit-search-field517>svg{width:15px;height:15px;flex:none;color:var(--muted);}
+#editmodal #editQuery517{flex:1;width:0!important;min-width:0!important;max-width:none!important;height:36px!important;border:0!important;background:transparent!important;margin:0!important;padding:0!important;color:var(--text)!important;box-shadow:none!important;font-size:13px!important;}
+#editmodal :is(#editFilter517,#editQueryClear517,#editFilterMenu517 button){display:flex;align-items:center;justify-content:center;gap:5px;width:auto!important;min-width:0!important;max-width:none!important;min-height:36px!important;margin:0!important;padding:6px 9px!important;border:1px solid var(--border,#ffffff25)!important;border-radius:8px!important;background:var(--panel2)!important;color:var(--text)!important;box-shadow:none!important;font-size:12px!important;}
+#editmodal #editQueryClear517{min-height:28px!important;padding:2px!important;background:transparent!important;border:0!important;}
+#editmodal #editQueryClear517[hidden]{display:none!important;}
+#editmodal #editFilter517 svg,#editmodal #editQueryClear517 svg{width:16px;height:16px;}
+#editmodal #editFilter517[data-active="true"]{background:#6350a9!important;color:#fff!important;}
+#editmodal #editFilterMenu517{display:grid;gap:3px;background:var(--panel);border:1px solid var(--border,#ffffff25);border-radius:9px;padding:5px;}
+#editmodal #editFilterMenu517 button{justify-content:space-between;background:transparent!important;border:0!important;}
+#editmodal #editFilterMenu517 button[aria-pressed="true"]{background:var(--panel2)!important;}
+#editmodal #editEmpty517{padding:12px;text-align:center;color:var(--muted);font-size:13px;}
+@media(max-width:600px){#editmodal #editlist .editrow.edit-columns435 .edit-caption507{font-size:12px!important;padding-inline:5px!important;}#editmodal .edit-bulk-tools507:not(.edit-bulk-move516){gap:3px;}#editmodal .edit-bulk-tools507:not(.edit-bulk-move516) button{font-size:10px!important;}#editmodal .edit-bulk-tools507:not(.edit-bulk-move516) button svg{width:18px;height:18px;}}
+@media(max-width:360px){#editmodal .edit-bulk-tools507:not(.edit-bulk-move516){grid-template-columns:repeat(3,minmax(0,1fr));}}
+
 #photoPreviewModal .preview-filename507{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;min-width:0;width:100%;margin:0;}
 #photoPreviewModal .preview-filename507>svg{width:15px;height:15px;flex:none;}
 #photoPreviewModal #previewFileText507{min-width:0;max-width:calc(100% - 76px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -26862,7 +26989,7 @@ function isTextEntry505(target){return !!(target?.isContentEditable||target?.clo
 document.addEventListener('keydown',e=>{
  if(!editShortcutContext506(e)||e.defaultPrevented||e.altKey)return;
  const key=String(e.key||'').toLowerCase();
- if((e.ctrlKey||e.metaKey)&&key==='a'){e.preventDefault();e.stopPropagation();editDragCancel405?.();editSelection405.clear();const rows=Array.from($('editlist').children).filter(row=>row.__editRow386);for(const row of rows)editSelection405.add(row.__editRow386.stage);editAnchor506=rows[0]?.__editRow386.stage||null;updateEditSelection405();}
+ if((e.ctrlKey||e.metaKey)&&key==='a'){e.preventDefault();e.stopPropagation();editDragCancel405?.();editSelection405.clear();const rows=visibleEditRows517();for(const row of rows)editSelection405.add(row.__editRow386.stage);editAnchor506=rows[0]?.__editRow386.stage||null;updateEditSelection405();}
  else if(!e.ctrlKey&&!e.metaKey&&key==='delete'&&editSelection405.size){e.preventDefault();e.stopPropagation();if(!e.repeat)$('editDeleteSelected405').click();}
  else if(key==='escape'&&editSelection405.size){e.preventDefault();e.stopPropagation();clearEditSelection405();}
 },true);
