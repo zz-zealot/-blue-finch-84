@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 483차</title>
+<title>사진 강화 게임 484차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1771,7 +1771,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 483차">
+<meta name="generator" content="사진 강화 게임 484차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -21940,23 +21940,21 @@ function fitDesktopPreview384(){
         }
         // One shared badge/frame layer across the live card, preview and replay clone.
         setImportantIfChanged(liveBadge,'z-index','21');
-        let pulseLayer=stack.querySelector(':scope > .badge-outer-pulse319');
+        // The halo belongs to the badge, not to the independently resized card.
+        stack.querySelector(':scope > .badge-outer-pulse319')?.remove();
+        let pulseLayer=liveBadge.querySelector(':scope > .badge-outer-pulse319');
         if(isGradient&&effectActive&&tier>=8&&(card.dataset.catalogStatic386!=='1'||card.dataset.catalogHover390==='1')){
           // The badge's own box-shadow is an important design declaration, so CSS
-          // keyframes cannot animate it. Use a separate, transparent sibling glow
-          // layer instead; this leaves the badge face/rim untouched and allows the
-          // actual blur radius to pulse even in WebViews without @property support.
+          // keyframes cannot animate it. A transparent child follows the badge's
+          // border box automatically through caption changes and animated transforms.
+          // Rank 8-10 badges already allow overflow for their external gradient rim.
           if(!pulseLayer){
-            pulseLayer=document.createElement('span');
+            pulseLayer=document.createElement('div');
             pulseLayer.className='badge-outer-pulse319';
             pulseLayer.setAttribute('aria-hidden','true');
-            pulseLayer.style.cssText='position:absolute;display:block;z-index:20;pointer-events:none;background:transparent;margin:0;padding:0;border:0;transform:none;';
-            stack.insertBefore(pulseLayer,liveBadge);
+            pulseLayer.style.cssText='position:absolute;display:block;z-index:-1;pointer-events:none;background:transparent;margin:0;padding:0;border:0;transform:none;box-sizing:border-box;';
+            liveBadge.prepend(pulseLayer);
           }
-          const badgeRect=liveBadge.getBoundingClientRect(),stackRect=stack.getBoundingClientRect();
-          const scale=card.dataset.catalogStatic386==='1'?(stackRect.width/Math.max(1,stack.offsetWidth)||1):1;
-          const left=(badgeRect.left-stackRect.left)/scale-stack.clientLeft+stack.scrollLeft;
-          const top=(badgeRect.top-stackRect.top)/scale-stack.clientTop+stack.scrollTop;
           const badgeStyle=getComputedStyle(liveBadge);
           const fallbackA=hexToRgba(normalize(theme.glow)||primary,.84);
           const fallbackB=hexToRgba(primary,.62);
@@ -21965,10 +21963,9 @@ function fitDesktopPreview384(){
             if(pulseLayer.style.getPropertyValue(name)!==next||pulseLayer.style.getPropertyPriority(name)==='important')pulseLayer.style.setProperty(name,next);
           };
           const glowSize=Number.parseFloat(stack.style.getPropertyValue('--theme-outer-glow-size-256'))||0;
-          setPulseStyle('left',`${left.toFixed(2)}px`);
-          setPulseStyle('top',`${top.toFixed(2)}px`);
-          setPulseStyle('width',`${(badgeRect.width/scale).toFixed(2)}px`);
-          setPulseStyle('height',`${(badgeRect.height/scale).toFixed(2)}px`);
+          for(const edge of ['top','right','bottom','left']){
+            setPulseStyle(edge,`${-(Number.parseFloat(badgeStyle.getPropertyValue(`border-${edge}-width`))||0)}px`);
+          }
           setPulseStyle('border-radius',badgeStyle.borderRadius);
           setPulseStyle('box-shadow',`0 0 ${glowSize.toFixed(2)}px ${fallbackA},0 0 ${(glowSize*2.1).toFixed(2)}px ${fallbackB}`);
           setPulseStyle('animation',`outerGlowShadowPulseFallback319 ${stack.style.getPropertyValue('--theme-outer-pulse-duration-319').trim()||'2.6s'} ease-in-out infinite`);
