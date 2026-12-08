@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 524차</title>
+<title>사진 강화 게임 525차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 524차">
+<meta name="generator" content="사진 강화 게임 525차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -8597,7 +8597,16 @@ header .header-icons{flex:0 0 auto;}
 .light-mode .result-top524,.light-mode .result-game524,.light-mode .result-tabs524 button:not([aria-selected=true]),.light-mode .result-toolbar524 select{border-color:#cbd5e1;}.light-mode .result-row524{border-color:#cbd5e1;}.light-mode .result-pane524 .good394{color:#16724a;}.light-mode .result-pane524 .bad394{color:#bd2740;}
 @media(max-height:650px){.result-pane524{height:clamp(180px,41dvh,300px);}}
 </style>
-</head><body><script>document.body.classList.toggle("light-mode",document.documentElement.dataset.initialTheme395==="light");</script>
+<style id="difficulty-analysis-style525">
+#analysisOpen525{margin:0 0 0 auto!important;white-space:nowrap;padding:6px 9px!important;min-width:0!important;width:auto!important;background:var(--panel2);color:var(--text);border:1px solid #8895b54a;border-radius:8px;}
+#analysis525 .modalbox{width:min(540px,95vw);max-height:90dvh;overflow:auto;display:flex;flex-direction:column;gap:10px;text-align:left;padding:14px;background:var(--panel);color:var(--text);}
+#analysis525 .analysis-head525{display:grid;grid-template-columns:30px 1fr 30px;align-items:center;text-align:center;border-bottom:1px solid #8895b54a;padding-bottom:8px;}
+#analysis525 button,#analysis525 select{margin:0;min-width:0;min-height:32px;padding:6px 9px;border:1px solid #8895b54a;border-radius:8px;background:var(--panel2);color:var(--text);font:inherit;cursor:pointer;}
+#analysis525 button:disabled{opacity:.45;cursor:default;}#analysis525 button[aria-pressed=true],#analysis525 #analysisStart525{background:#6552a9;color:white;}
+#analysis525 .analysis-tabs525,#analysis525 .analysis-row525{display:flex;align-items:center;gap:6px;}#analysis525 .analysis-tabs525 button{flex:1;}#analysis525 .analysis-row525{justify-content:space-between;}#analysis525 .analysis-note525{font-size:12px;color:var(--muted);line-height:1.5;margin:0;}
+#analysis525 .analysis-grid525{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}#analysis525 .analysis-card525{background:var(--panel2);border:1px solid #8895b533;border-radius:10px;padding:10px;text-align:center;min-width:0;}#analysis525 .analysis-card525 small{display:block;color:var(--muted);font-size:12px;}#analysis525 .analysis-card525 strong{font-size:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}#analysis525 .analysis-main525 strong{font-size:25px;color:#ffd166;}.light-mode #analysis525 .analysis-main525 strong{color:#95620b;}
+#analysis525 .analysis-bars525{max-height:220px;overflow:auto;display:grid;gap:6px;}#analysis525 .analysis-bar525{display:grid;grid-template-columns:55px minmax(0,1fr) 85px;gap:8px;align-items:center;font-size:12px;}#analysis525 .analysis-track525{height:8px;border-radius:8px;background:#8895b533;overflow:hidden;}#analysis525 .analysis-track525 i{display:block;height:100%;border-radius:8px;background:#947fe0;}#analysis525 [hidden]{display:none!important;}#analysis525 #analysisProgress525{padding:8px;background:var(--panel2);border-radius:8px;}#analysis525 #analysisResult525{display:grid;gap:8px;}#analysis525 .analysis-note525.error525{color:var(--red);}
+</style></head><body><script>document.body.classList.toggle("light-mode",document.documentElement.dataset.initialTheme395==="light");</script>
 <div aria-live="polite" id="silhouetteProgress">
 <div class="sp-card">
 <div class="sp-title" id="spTitle">실루엣 곡선 정밀 분석 중...</div>
@@ -8616,7 +8625,7 @@ header .header-icons{flex:0 0 auto;}
 <div class="probability-batch-control352" id="setRatioControl410"><strong>사진 비율</strong><button type="button" id="setRatioOpen410" class="probability-batch-apply352" aria-haspopup="dialog">원본 비율 유지 ▾</button></div>
 <section class="probability-batch-control352 edit-settings-panel436" id="tierThemeControl436"><div class="probability-toolbar435"><strong>등급 색상 테마</strong><div class="tier-theme-actions436"><button type="button" class="auto-toggle436" id="tierColorAuto436" aria-pressed="true">자동 ON</button><button type="button" id="openGlobalTierTheme283" class="probability-batch-apply352" aria-haspopup="dialog">편집</button></div></div><button type="button" id="tierThemePreview436" aria-label="현재 10개 등급 색상 테마 편집"></button></section>
 <div class="probability-batch-control352" id="probabilityBatchControl352" aria-label="성공 확률 일괄 설정">
-  <div class="tier-palette-toolbar294 probability-toolbar435"><strong>성공 확률 일괄 설정</strong><button id="probabilityAuto435" class="auto-toggle436" type="button" aria-pressed="true">자동 ON</button></div>
+  <div class="tier-palette-toolbar294 probability-toolbar435"><strong>성공 확률 일괄 설정</strong><button id="analysisOpen525" type="button">▥ 난이도 분석</button><button id="probabilityAuto435" class="auto-toggle436" type="button" aria-pressed="true">자동 ON</button></div>
   <div class="probability-fields-row435">
   <div class="probability-batch-fields352" id="probabilityBatchFields352" hidden>
     <label class="probability-batch-field352" for="probabilityBatchStart352">
@@ -16204,7 +16213,7 @@ function bindConfigDrag(row,handle){
 }
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // 76차: 모든 창을 단일 관리합니다. 창 전환 시 겹치지 않고, 뒤로가기는 열린 창만 닫습니다.
-const WINDOW_IDS=['captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
+const WINDOW_IDS=['analysis525','captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
 let windowHistoryActive=false,suppressWindowPop=false;
 function visibleWindow(){return WINDOW_IDS.find(id=>$(id)?.classList.contains('show'))||null}
 let activeInputDialogFinish=null;
@@ -27453,5 +27462,65 @@ document.addEventListener('keydown',e=>{
 })();
 
 </script>
-</body>
+<div class="modal" id="analysis525" role="dialog" aria-modal="true" aria-labelledby="analysisTitle525"><div class="modalbox"><div class="analysis-head525"><span></span><strong id="analysisTitle525">난이도 분석</strong><button id="analysisClose525" aria-label="닫기">×</button></div><p id="analysisSet525" class="analysis-note525" style="text-align:center"></p><div class="analysis-tabs525"><button data-difficulty525="easy" aria-pressed="false">쉬움</button><button data-difficulty525="normal" aria-pressed="true">보통</button><button data-difficulty525="hard" aria-pressed="false">어려움</button></div><div class="analysis-row525"><label for="analysisRuns525">시뮬레이션 횟수</label><select id="analysisRuns525"><option value="1000">1,000회</option><option value="10000" selected>10,000회</option><option value="100000">100,000회</option></select></div><p class="analysis-note525">새 게임 기준 · 방어권 0장, 자동 사용 ON · 행운의 휠 항상 참여 · 미니게임은 표시 성공 확률을 따르는 것으로 가정합니다.</p><button id="analysisStart525">▶ 분석 시작</button><div id="analysisProgress525" hidden></div><p class="analysis-note525" id="analysisStatus525" role="status"></p><div id="analysisResult525" hidden></div><button id="analysisBottom525">닫기</button></div></div><script>
+function difficultySimulation525(){
+ self.onmessage=({data:d})=>{
+ try{
+ const {probs,difficulty,runs,rewards,maxTickets,failures,demotionStart}=d,n=probs.length;
+ const sum=new Float64Array(n),samples=[],allSum=new Float64Array(n);let done=0,total=0,completedSum=0,steps=0;
+ const cap=100000, budget=30000000;
+ while(done<runs&&steps<budget){
+ let stage=0,tickets=0,progress=0,attempts=0;const counts=new Uint32Array(n);
+ while(stage<n&&attempts<cap&&steps<budget){
+ let p=probs[stage],jump=1,jackpot=false;
+ if(attempts>0&&attempts%10===7&&p<100){let roll=Math.random()*100,r=rewards[rewards.length-1];for(const x of rewards){roll-=x.p;if(roll<0){r=x;break;}}if(r.jackpot)jackpot=true;else if(r.shield){if(difficulty==='easy'||tickets>=maxTickets)p=Math.min(100,p+6);else tickets++;}else p=Math.min(100,p+(r.bonus||0));}
+ const plinko=!jackpot&&stage<n-1&&Math.random()<.05;
+ counts[stage]++;attempts++;steps++;
+ if(jackpot||Math.random()*100<p){if(plinko){const b=Math.random();jump=b<.6?1:b<.9?2:3;}stage=Math.min(n,stage+jump);}
+ else if(difficulty!=='easy'){
+ const demote=stage+1>=demotionStart&&(difficulty==='hard'||Math.random()<.5);let used=false;if(demote&&tickets>0){tickets--;used=true;}if(tickets<maxTickets&&++progress===failures){progress=0;tickets++;}if(demote&&!used)stage=Math.max(0,stage-1);
+ }
+ }
+ if(steps>=budget&&stage<n&&attempts<cap)break;
+ done++;total+=attempts;for(let i=0;i<n;i++)allSum[i]+=counts[i];if(stage===n){samples.push(attempts);completedSum+=attempts;for(let i=0;i<n;i++)sum[i]+=counts[i];}
+ if(done%Math.max(1,Math.floor(runs/100))===0)self.postMessage({progress:done,runs,completed:samples.length});
+ }
+ samples.sort((a,b)=>a-b);const count=samples.length,q=p=>count?samples[Math.floor((count-1)*p)]:null;
+ self.postMessage({result:{done,runs,count,cap,budget,mean:count?completedSum/count:null,median:q(.5),p10:q(.1),p90:q(.9),stageMeans:Array.from(sum,x=>count?x/count:0),allStageMeans:Array.from(allSum,x=>done?x/done:0),steps}});
+ }catch(e){self.postMessage({error:String(e.message||e)});}
+ };
+}
+(function initAnalysis525(){
+ const modal=$('analysis525'),start=$('analysisStart525'),progress=$('analysisProgress525'),status=$('analysisStatus525'),result=$('analysisResult525'),runs=$('analysisRuns525'),tabs=[...modal.querySelectorAll('[data-difficulty525]')];
+ let difficulty='normal',worker=null,url=null,runToken=0;
+ const fmt=x=>x==null?'—':Math.round(x).toLocaleString('ko-KR')+'회';
+ const duration=s=>{s=Math.round(s);return `${Math.floor(s/3600)?Math.floor(s/3600)+'시간 ':''}${Math.floor(s%3600/60)}분 ${s%60}초`;};
+ function stop(){runToken++;if(worker){worker.terminate();worker=null;}if(url){URL.revokeObjectURL(url);url=null;}start.textContent='▶ 분석 시작';runs.disabled=false;tabs.forEach(b=>b.disabled=false);progress.hidden=true;}
+ function reset(){stop();result.hidden=true;result.replaceChildren();status.textContent='';status.classList.remove('error525');}
+ function choose(value){difficulty=value;tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.difficulty525===value)));reset();}
+ function close(){stop();closeWindow('analysis525');}
+ $('analysisClose525').onclick=close;$('analysisBottom525').onclick=close;tabs.forEach(b=>b.onclick=()=>choose(b.dataset.difficulty525));runs.onchange=reset;
+ $('analysisOpen525').onclick=()=>{reset();choose(['easy','normal','hard'].includes(gameDifficulty)?gameDifficulty:'normal');$('analysisSet525').textContent=`${stages.length}단계 · 현재 적용된 성공 확률 기준`;openWindow('analysis525');};
+ function render(r){
+ const card=(label,value,main=false)=>`<div class="analysis-card525${main?' analysis-main525':''}"><small>${label}</small><strong>${value}</strong></div>`;
+ const values=r.count?r.stageMeans:r.allStageMeans;const max=Math.max(0,...values);const hardest=values.indexOf(max)+1;
+ result.innerHTML=card('평균 클리어 도전 횟수 (완료 표본)',fmt(r.mean),true)+`<div class="analysis-grid525">${card('중앙값',fmt(r.median))}${card('상위 10% 기준',fmt(r.p10))}${card('하위 10% 기준',fmt(r.p90))}${card('최다 도전 단계',max>0?hardest+'단계 · '+fmt(max):'—')}</div><div class="analysis-card525" style="text-align:left"><strong style="font-size:14px">단계별 평균 도전 횟수</strong><p class="analysis-note525">${r.count?'완료 표본 기준':'실행된 미완료 표본 기준'}</p><div class="analysis-bars525">${values.map((x,i)=>`<div class="analysis-bar525"><span>${i+1}단계</span><div class="analysis-track525"><i style="width:${max?100*x/max:0}%"></i></div><span style="text-align:right">${x.toLocaleString('ko-KR',{maximumFractionDigits:1})}회</span></div>`).join('')}</div></div><div class="analysis-card525" style="text-align:left"><strong style="font-size:14px">예상 클리어 시간 (완료 표본 평균)</strong>${[3,5,10].map(s=>`<div class="analysis-row525"><span class="analysis-note525">도전당 ${s}초</span><span>${r.mean==null?'—':duration(r.mean*s)}</span></div>`).join('')}</div><p class="analysis-note525">시간은 도전당 고정 시간을 곱한 추정치이며 실제 연출·보너스 시간은 별도입니다. 미완료 표본이 있으면 완료 표본 평균은 전체 난이도를 낮게 추정할 수 있습니다.</p>`;
+ result.hidden=false;
+ status.textContent=`완료 ${r.count.toLocaleString()} / ${r.done.toLocaleString()}회 · 미완료 ${(r.done-r.count).toLocaleString()}회 (${r.done?((r.done-r.count)/r.done*100).toFixed(1):'0'}%)${r.done<r.runs?' · 계산 한도 도달: 요청 '+r.runs.toLocaleString()+'회 중 일부만 실행':''} · 1회당 최대 ${r.cap.toLocaleString()}도전`;
+ }
+ start.onclick=()=>{
+ if(worker){stop();status.textContent='분석을 취소했습니다.';return;}
+ reset();if(stages.length<2||stages.some(s=>!hasRealPhoto(s))){status.textContent='모든 단계에 사진을 추가한 후 분석할 수 있습니다.';status.classList.add('error525');return;}
+ const probs=stages.slice(0,-1).map(s=>Math.max(0,Math.min(100,Number(s.prob)||0)));
+ const count=Number(runs.value),token=runToken;
+ try{url=URL.createObjectURL(new Blob(['('+difficultySimulation525.toString()+')()'],{type:'text/javascript'}));worker=new Worker(url);}
+ catch(e){stop();status.textContent='이 브라우저에서는 분석 작업을 시작할 수 없습니다.';return;}
+ progress.innerHTML=progressMarkup520();progress.hidden=false;updateProgress520(progress,'난이도 분석 중',0,count,'0 / '+count.toLocaleString()+'회');start.textContent='분석 취소';runs.disabled=true;tabs.forEach(b=>b.disabled=true);
+ worker.onmessage=({data})=>{if(token!==runToken)return;if(data.progress!==undefined){updateProgress520(progress,'난이도 분석 중',data.progress,count,`${data.progress.toLocaleString()} / ${count.toLocaleString()}회 · 클리어 ${data.completed.toLocaleString()}회`);return;}stop();if(data.error){status.textContent='분석 실패: '+data.error;return;}render(data.result);};
+ worker.onerror=()=>{if(token===runToken){stop();status.textContent='분석 중 오류가 발생했습니다.';}};
+ worker.postMessage({probs,difficulty,runs:count,rewards:LUCKY_REWARDS466.map(({p,bonus,shield,jackpot})=>({p,bonus,shield,jackpot})),maxTickets:TICKET_MAX448,failures:TICKET_FAILURES448,demotionStart:demotionStartStage417(difficulty,stages.length)});
+ };
+ new MutationObserver(()=>{if(!modal.classList.contains('show')&&worker)stop();}).observe(modal,{attributes:true,attributeFilter:['class']});
+})();
+</script></body>
 </html>
