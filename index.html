@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 501차</title>
+<title>사진 강화 게임 502차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 501차">
+<meta name="generator" content="사진 강화 게임 502차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -6240,7 +6240,7 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
 .light-mode #photoPreviewModal .photo-color-mode-buttons-295 button:not(.selected),.light-mode #photoPreviewModal .preview-color-action295{background:#e5ebf4!important;color:#18213a!important;border-color:#cbd5e1!important;}
 .light-mode #photoPreviewModal #photoPreviewCaption{background:#fff!important;color:#18213a!important;border-color:#cbd5e1!important;}
 .light-mode .global-tier-theme-footer283 button{background:#e5ebf4!important;color:#18213a!important;border-color:#cbd5e1!important;}
-@media(min-width:560px){.global-tier-theme-footer283{grid-template-columns:repeat(4,minmax(0,1fr))!important;}}
+
 @media(max-width:440px){
   .tier-palette-tiles294{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;}
   .tier-palette-tile294{min-height:84px!important;padding:7px 2px!important;}
@@ -7663,6 +7663,9 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 #tierPaletteEditor294 #tierInterpolationToggle294{font-size:13px!important;line-height:1.15!important;font-weight:750!important;}
 
 /* 등급 색상 테마 편집: 하단 네 버튼의 텍스트를 버튼 면적에 맞게 확대. */
+#globalTierThemeModal283 .global-tier-theme-footer283 .global-tier-theme-close283{grid-column:1/-1!important;background:linear-gradient(135deg,#9a85ff,#6a55dc)!important;color:#fff!important;}
+#globalTierThemeModal283 .global-tier-theme-footer283 button:disabled{opacity:.45!important;cursor:default!important;}
+#globalTierThemeModal283 #batchColorProgress293:not([hidden]){text-align:center;margin-top:8px;}
 #globalTierThemeModal283 .global-tier-theme-footer283 button{
   font-size:15px!important;line-height:1.3!important;min-height:68px!important;
   padding:10px 9px!important;white-space:normal!important;word-break:keep-all!important;
@@ -15850,7 +15853,7 @@ function bindConfigDrag(row,handle){
 }
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // 76차: 모든 창을 단일 관리합니다. 창 전환 시 겹치지 않고, 뒤로가기는 열린 창만 닫습니다.
-const WINDOW_IDS=['specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert','tierApplyModal294','batchPhotoModal294'];
+const WINDOW_IDS=['specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
 let windowHistoryActive=false,suppressWindowPop=false;
 function visibleWindow(){return WINDOW_IDS.find(id=>$(id)?.classList.contains('show'))||null}
 let activeInputDialogFinish=null;
@@ -22215,6 +22218,12 @@ function fitDesktopPreview384(){
     interpolatedTierColors301=null;activeTierThemes=cloneThemes(baseTierThemes);syncPresetMirrors(baseTierThemes);
     if(refresh)refreshTheme();return true;
   };
+  window.setGlobalTierThemeBase301=configs=>{
+    if(!Array.isArray(configs)||configs.length!==10)return false;
+    baseTierThemes=configs.map((entry,index)=>cleanTheme(entry,defaultTierThemes()[index]));
+    activeTierThemes=cloneThemes(baseTierThemes);interpolatedTierColors301=null;
+    const saved=saveBaseThemes();syncPresetMirrors(baseTierThemes);return saved;
+  };
   window.resetGlobalTierThemeBase301=({refresh=false}={})=>{
     baseTierThemes=defaultTierThemes().map(item=>({mode:item.mode,colors:item.colors.slice()}));
     activeTierThemes=cloneThemes(baseTierThemes);interpolatedTierColors301=null;
@@ -23331,13 +23340,6 @@ function fitDesktopPreview384(){
       if(oldColors===undefined)delete stage.autoThemeColors293;else stage.autoThemeColors293=oldColors;
     }
   };
-  const snapshotStages=(items,fields)=>items.map(index=>({index,fields:Object.fromEntries(fields.map(key=>[key,{has:Object.prototype.hasOwnProperty.call(stages[index],key),value:cloneValue(stages[index][key])}]))}));
-  let lastUndo293=null;
-  const restoreSnapshot=snapshot=>{for(const item of snapshot||[]){const stage=stages[item.index];if(!stage)continue;for(const [key,record] of Object.entries(item.fields)){if(record.has)stage[key]=cloneValue(record.value);else delete stage[key];}}};
-  const setUndo=(label,snapshot)=>{lastUndo293={label,snapshot};const button=$('undoColorAction293');if(button){button.disabled=false;button.textContent=`↶ ${label} 되돌리기`;}};
-  const clearUndo=()=>{lastUndo293=null;const button=$('undoColorAction293');if(button){button.disabled=true;button.textContent='↶ 최근 색상 변경 되돌리기';}};
-  const undoButtonAction=()=>{if(!lastUndo293)return;restoreSnapshot(lastUndo293.snapshot);const label=lastUndo293.label;clearUndo();refreshTheme();toast(`${label} 작업을 되돌렸습니다.`);};
-
   // Extend the existing photo-color editor with per-card modes and linked badge/text accents.
   let activeEditorIndex293=-1;
   const modeBar=()=>{
@@ -23497,16 +23499,7 @@ function fitDesktopPreview384(){
       const intro=box.querySelector('.global-tier-theme-intro283');if(intro)intro.insertAdjacentElement('afterend',panel);else box.prepend(panel);
     }
     const list=globalModal.querySelector('.global-tier-theme-list283');
-    if(box&&list&&!$('globalTierOverwrite293')){
-      const panel=document.createElement('section');panel.id='globalTierOverwrite293';panel.className='global-tier-overwrite-293';
-      panel.innerHTML='<h3>적용 범위와 덮어쓰기</h3><p class="color-help-293">기본 동작은 전역 등급 테마가 연결된 카드에만 색상을 반영하고, 카드별 수동·자동 색상은 보존하는 것입니다. 아래에서 범위를 지정해 덮어쓰면 선택한 카드의 개별 색상 설정도 등급 테마로 바뀝니다.</p><div class="color-row-293"><label>적용 범위 <select id="tierOverwriteScope293"><option value="all">모든 단계</option><option value="range">선택한 단계 구간</option></select></label><label>시작 <input type="number" id="tierOverwriteStart293" min="1" value="1"></label><label>끝 <input type="number" id="tierOverwriteEnd293" min="1" value="1"></label></div><div class="color-preview-actions-293"><button type="button" id="previewTierOverwrite293">덮어쓰기 미리보기</button><button type="button" id="undoColorAction293" disabled>↶ 최근 색상 변경 되돌리기</button></div><div id="tierOverwritePreview293" hidden></div>';
-      list.insertAdjacentElement('afterend',panel);
-    }
-    if(box&&!$('globalTierBatch293')){
-      const panel=document.createElement('section');panel.id='globalTierBatch293';panel.className='global-tier-batch-293';
-      panel.innerHTML='<p class="color-help-293">선택한 단계의 사진을 분석해 강조색을 미리 추출합니다. 결과를 확인한 뒤 적용할 수 있으며, 적용 직후에는 한 번 되돌릴 수 있습니다. 사진이 없는 단계는 건너뜁니다.</p><div class="color-row-293"><label>시작 <input type="number" id="batchColorStart293" min="1" value="1"></label><label>끝 <input type="number" id="batchColorEnd293" min="1" value="1"></label><button type="button" id="previewBatchPhotoColors293">사진 색상 미리 추출</button></div><div id="batchColorProgress293" class="color-help-293" aria-live="polite"></div><div id="batchColorPreview293" hidden></div><div class="color-preview-actions-293"><button type="button" class="color-primary-button-293" id="applyBatchPhotoColors293" disabled>적용 대상 미리보기</button></div>';
-      const overwrite=$('globalTierOverwrite293');if(overwrite)overwrite.insertAdjacentElement('afterend',panel);else list?.insertAdjacentElement('afterend',panel);
-    }
+
   }
 
   const interpPanel=$('globalTierInterpolation293');
@@ -23572,63 +23565,7 @@ function fitDesktopPreview384(){
   $('globalTierThemeModal283')?.addEventListener('transitionend',event=>{if(event.target===$('globalTierThemeModal283')&&globalModal.classList.contains('show'))renderInterpolation();});
   renderInterpolation();
 
-  // Global theme overwrite preview and one-step undo.
-  const setRangeInputs=()=>{const count=Math.max(1,Array.isArray(stages)?stages.length:1);['tierOverwriteEnd293','batchColorEnd293'].forEach(id=>{const input=$(id);if(input){input.max=String(count);if(Number(input.value)>count)input.value=String(count);}});['tierOverwriteStart293','batchColorStart293'].forEach(id=>{const input=$(id);if(input){input.max=String(count);if(Number(input.value)>count)input.value=String(count);}});};
-  setRangeInputs();
-  const selectedRange=(startId,endId)=>{
-    const count=Array.isArray(stages)?stages.length:0,start=Number($(startId)?.value),end=Number($(endId)?.value);
-    if(!count||!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>count)throw new Error(`단계 범위는 1~${count}단계 안에서 시작과 끝을 올바르게 지정해주세요.`);
-    return Array.from({length:end-start+1},(_,i)=>start-1+i);
-  };
-  
-  $('tierOverwriteScope293')?.addEventListener('change',event=>{const isRange=event.target.value==='range';$('tierOverwriteStart293').disabled=!isRange;$('tierOverwriteEnd293').disabled=!isRange;});
-  if($('tierOverwriteScope293')){$('tierOverwriteStart293').disabled=true;$('tierOverwriteEnd293').disabled=true;}
-  $('previewTierOverwrite293')?.addEventListener('click',()=>{
-    try{
-      setRangeInputs();const scope=$('tierOverwriteScope293')?.value||'all';const indexes=scope==='range'?selectedRange('tierOverwriteStart293','tierOverwriteEnd293'):stages.map((_,i)=>i);
-      const host=$('tierOverwritePreview293');host.hidden=false;host.replaceChildren();
-      const intro=document.createElement('p');intro.className='color-help-293';intro.textContent=`${indexes.length}개 단계의 기존 카드별 색상 설정을 전역 등급 테마로 바꾸는 미리보기입니다. 확인 버튼을 누르기 전까지 설정은 변경되지 않습니다.`;host.append(intro);
-      const list=document.createElement('div');list.className='color-compare-list-293';
-      indexes.forEach(index=>{const stage=stages[index],before=themeAt(stage,index)?.primary||'#777777',after=themeAt(stage,index,'tier')?.primary||'#777777';const row=document.createElement('div');row.className='color-compare-row-293';const label=document.createElement('span');label.textContent=`${index+1}단계`;const oldSwatch=document.createElement('i');oldSwatch.className='color-compare-swatch-293';oldSwatch.style.background=before;oldSwatch.title=`기존 ${before}`;const newSwatch=document.createElement('i');newSwatch.className='color-compare-swatch-293';newSwatch.style.background=after;newSwatch.title=`적용 ${after}`;row.append(label,oldSwatch,newSwatch);list.append(row);});host.append(list);
-      const actions=document.createElement('div');actions.className='color-preview-actions-293';const apply=document.createElement('button');apply.type='button';apply.className='color-primary-button-293';apply.textContent=`${indexes.length}개 단계에 덮어쓰기`;apply.addEventListener('click',()=>{
-        if(!confirm(`${indexes.length}개 단계의 카드별 수동·자동 색상 설정을 전역 등급 테마로 덮어쓸까요? 이 작업은 되돌릴 수 있습니다.`))return;
-        const snapshot=snapshotStages(indexes,['fixedPalette436','photoColorMode293','autoThemeColors293','themeColor','themeGradient']);
-        indexes.forEach(index=>{const stage=stages[index];stage.photoColorMode293='tier';delete stage.fixedPalette436;delete stage.autoThemeColors293;delete stage.themeColor;delete stage.themeGradient;});
-        setUndo('전역 테마 덮어쓰기',snapshot);host.hidden=true;refreshTheme();toast(`${indexes.length}개 단계에 전역 테마를 적용했습니다.`);
-      });actions.append(apply);host.append(actions);
-    }catch(error){toast(error?.message||'미리보기를 만들지 못했습니다.');}
-  });
-  $('undoColorAction293')?.addEventListener('click',undoButtonAction);
 
-  // Batch photo analysis: preview first, then apply the extracted palettes as an undoable action.
-  let pendingBatch293=[];
-  const batchHost=$('batchColorPreview293'),batchApply=$('applyBatchPhotoColors293'),batchProgress=$('batchColorProgress293');
-  $('previewBatchPhotoColors293')?.addEventListener('click',async event=>{
-    const button=event.currentTarget;try{
-      const indexes=selectedRange('batchColorStart293','batchColorEnd293');pendingBatch293=[];batchHost.hidden=false;batchHost.replaceChildren();batchApply.disabled=true;button.disabled=true;
-      let complete=0,skipped=0;
-      for(const index of indexes){
-        if(batchProgress)batchProgress.textContent=`사진 분석 중… ${complete+skipped+1}/${indexes.length}`;
-        try{const colors=await extractPhotoPalette293(stages[index]);pendingBatch293.push({index,colors});complete++;}
-        catch(error){skipped++;}
-      }
-      button.disabled=false;
-      const intro=document.createElement('p');intro.className='color-help-293';intro.textContent=`분석 성공 ${complete}개 · 건너뜀 ${skipped}개. 아래 결과를 확인한 뒤 적용할 수 있습니다.`;batchHost.append(intro);
-      const list=document.createElement('div');list.className='color-compare-list-293';
-      pendingBatch293.forEach(item=>{const row=document.createElement('div');row.className='color-compare-row-293';const label=document.createElement('span');label.textContent=`${item.index+1}단계`;const before=document.createElement('i');before.className='color-compare-swatch-293';before.style.background=themeAt(stages[item.index],item.index)?.primary||'#777';const after=document.createElement('span');after.style.cssText='display:flex;gap:3px;min-width:0';item.colors.forEach(color=>{const swatch=document.createElement('i');swatch.className='color-compare-swatch-293';swatch.style.cssText=`display:block;flex:1;min-width:0;background:${color}`;after.append(swatch);});row.append(label,before,after);list.append(row);});batchHost.append(list);
-      batchApply.disabled=!pendingBatch293.length;if(batchProgress)batchProgress.textContent=`분석 완료 · ${complete}개 적용 가능 · ${skipped}개 건너뜀`;
-    }catch(error){button.disabled=false;if(batchProgress)batchProgress.textContent=error?.message||'사진 분석에 실패했습니다.';toast(error?.message||'사진 분석에 실패했습니다.');}
-  });
-  batchApply?.addEventListener('click',()=>{
-    if(!pendingBatch293.length)return;
-    const indexes=pendingBatch293.map(item=>item.index);const snapshot=snapshotStages(indexes,['photoColorMode293','autoThemeColors293']);
-    pendingBatch293.forEach(item=>{const stage=stages[item.index];stage.autoThemeColors293=item.colors.slice();stage.photoColorMode293='auto';});
-    setUndo('사진 자동 색상 일괄 적용',snapshot);batchApply.disabled=true;if(batchProgress)batchProgress.textContent=`${indexes.length}개 단계에 사진 자동 색상을 적용했습니다.`;
-    refreshTheme();toast(`${indexes.length}개 단계에 사진 색상을 일괄 적용했습니다.`);
-  });
-  // Ensure ranges are updated after the existing stage editor changes the number of cards.
-  const observeStageCount=new MutationObserver(()=>setRangeInputs());
-  const editList=$('editlist');if(editList)observeStageCount.observe(editList,{childList:true,subtree:true});
 })();
 </script>
 
@@ -23691,7 +23628,7 @@ function fitDesktopPreview384(){
  if(!list||!box)return;
  // Old, more complex position-anchor editor is no longer shown.
  const oldInterp=$('globalTierInterpolation293');if(oldInterp)oldInterp.hidden=true;
- const oldIntro=box.querySelector('.global-tier-theme-intro283');if(oldIntro)oldIntro.textContent='각 등급의 대표 색상을 직접 설정하거나, 보간을 켜고 참조 색상 1~10개를 균등하게 배분할 수 있습니다. 카드별 수동 색상은 유지됩니다.';
+ const oldIntro=box.querySelector('.global-tier-theme-intro283');if(oldIntro)oldIntro.textContent='등급 테마는 자동 ON일 때 즉시 반영됩니다. 개별 색상까지 변경하려면 덮어쓰기를 사용하세요.';
  const editor=document.createElement('section');editor.id='tierPaletteEditor294';editor.className='tier-palette-editor294';
  list.replaceWith(editor);editor.innerHTML='<div class="tier-palette-toolbar294"><span id="tierPaletteModeLabel294">단계별 개별 색상</span><button id="tierInterpolationToggle294" type="button" aria-pressed="false">보간 OFF</button></div><div id="tierPaletteTiles294" class="tier-palette-tiles294"></div><div id="tierPaletteResult294" class="tier-palette-result294"></div>';
  const tiles=$('tierPaletteTiles294'),result=$('tierPaletteResult294'),modeLabel=$('tierPaletteModeLabel294'),toggle=$('tierInterpolationToggle294');
@@ -23724,7 +23661,7 @@ function fitDesktopPreview384(){
  function renderEditor(){
    tiles.replaceChildren();
    if(enabled){modeLabel.textContent='보간 참조 색상';refs.forEach((c,i)=>tiles.append(makeColorTile(i,c,true)));if(refs.length<10){const add=document.createElement('button');add.type='button';add.className='tier-palette-add294';add.textContent='＋';add.setAttribute('aria-label','참조 색상 추가');add.addEventListener('click',()=>{const colors=interpolateRefs();const position=Math.min(9,Math.round((refs.length/(refs.length+1))*9));refs.push(colors[position]||'#888888');refs=refs.slice(0,10);save(keys.refs,refs);renderEditor();applyColors(interpolateRefs());});tiles.append(add);}}
-   else{modeLabel.textContent='10단계 개별 색상';individual.forEach((c,i)=>tiles.append(makeColorTile(i,c,false)));}
+   else{modeLabel.textContent='10등급 개별 색상';individual.forEach((c,i)=>tiles.append(makeColorTile(i,c,false)));}
    toggle.textContent=enabled?'보간 ON':'보간 OFF';toggle.setAttribute('aria-pressed',String(enabled));renderResult();
  }
  window.addEventListener('globalTierThemeSaved301',event=>{
@@ -23741,6 +23678,7 @@ function fitDesktopPreview384(){
    if(!confirm('기본 테마를 복원할까요? 개별 색상과 보간 참조 색상이 모두 초기화됩니다.'))return;
    const defaults=window.getGlobalTierThemeDefaults301?.()||[];
    if(defaults.length!==10){toast('기본 등급 색상을 불러오지 못했습니다.');return;}
+   const before=snapshot(stages.slice()),paletteBefore=cloneRecord(window.exportGlobalTierTheme294());
    const representativeOf=theme=>{const colors=Array.isArray(theme?.colors)?theme.colors:[];return hex(colors.length>1?colors[Math.floor((colors.length-1)/2)]:colors[0]);};
    individual=defaults.map(representativeOf);refs=individual.slice(0,10);enabled=false;
    save(keys.base,defaults.slice(7,10).map(theme=>theme.colors.slice(0,8)));
@@ -23748,7 +23686,7 @@ function fitDesktopPreview384(){
    window.disableTierColorInterpolation293?.();
    const resetOk=window.resetGlobalTierThemeBase301?.({refresh:false});
    if(resetOk===false){toast('기본 등급 색상을 저장하지 못했습니다.');return;}
-   renderEditor();applyColors(individual);toast('기본 테마를 복원했습니다.');
+   renderEditor();applyColors(individual);remember('기본 색상으로 초기화',before,paletteBefore);toast('기본 테마를 복원했습니다.');
  });}
  const renderOnOpen=()=>{renderEditor();};
  document.addEventListener('click',e=>{if(e.target.closest('#openGlobalTierTheme283'))requestAnimationFrame(renderOnOpen);},true);
@@ -23780,212 +23718,70 @@ function fitDesktopPreview384(){
    return true;
  };
 
- // Add the two workflows as separately managed modal windows, outside the global theme editor.
- const ensureModal=(id,title,contentId)=>{
-   let m=$(id);if(!m){m=document.createElement('div');m.id=id;m.className='modal';m.innerHTML=`<div class="modalbox ${id==='tierApplyModal294'?'global-tier-apply-box294':'global-tier-batch-box294'}"><div class="tool-modal-head294"><h2>${title}</h2><button type="button" class="modal-x" data-close="${id}" aria-label="닫기"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="${contentId}"></div><div class="modal-actions"><button type="button" data-close="${id}">닫기</button></div></div>`;document.body.append(m);}
-   if(Array.isArray(window.WINDOW_IDS)&&!window.WINDOW_IDS.includes(id))window.WINDOW_IDS.push(id);
-   return m;
- };
- const applyPanel=$('globalTierOverwrite293'),batchPanel=$('globalTierBatch293');
- if(applyPanel){const m=ensureModal('tierApplyModal294','🎨 테마 적용','tierApplyContent294');$('tierApplyContent294').append(applyPanel);}
- if(batchPanel){const m=ensureModal('batchPhotoModal294','일괄 색상 자동 매칭','batchPhotoContent294');$('batchPhotoContent294').append(batchPanel);}
+ // One-click bulk color actions; the editor remains the only window.
  const footer=box.querySelector('.global-tier-theme-footer283');
- if(footer&&!$('openTierApply294')){const apply=document.createElement('button');apply.id='openTierApply294';apply.type='button';apply.textContent='테마 적용';apply.addEventListener('click',()=>{const n=Math.max(1,stages.length);$('tierOverwriteEnd293').value=String(n);$('tierOverwriteEnd293').max=String(n);openWindow('tierApplyModal294');});const batch=document.createElement('button');batch.id='openBatchPhoto294';batch.type='button';batch.textContent='일괄 색상 자동 매칭';batch.addEventListener('click',()=>{const n=Math.max(1,stages.length);$('batchColorEnd293').value=String(n);$('batchColorEnd293').max=String(n);$('batchColorStart293').value='1';openWindow('batchPhotoModal294');});footer.insertBefore(apply,footer.lastElementChild);footer.insertBefore(batch,footer.lastElementChild);}
- document.addEventListener('click',e=>{const id=e.target.closest('[data-close]')?.dataset.close;if(id)closeWindow(id);});
-
- // A single most-recent operation is shared by the theme-apply and auto-match windows.
- // After Undo, the same controls become Redo; a new operation replaces that record.
- let undo294=null;
+ const closeButton=$('closeGlobalTierTheme283');
+ const makeAction=(id,label)=>{const button=document.createElement('button');button.id=id;button.type='button';button.textContent=label;footer.insertBefore(button,closeButton);return button;};
+ const overwriteButton=makeAction('openTierApply294','덮어쓰기');
+ const batchButton=makeAction('openBatchPhoto294','일괄 색상 자동 매칭');
+ const undoButton=makeAction('undoColorAction293','↶ 실행 취소');
+ const resetButton=$('resetGlobalTierTheme283');
+ const progress=document.createElement('div');progress.id='batchColorProgress293';progress.className='color-help-293';progress.setAttribute('role','status');progress.setAttribute('aria-live','polite');progress.hidden=true;footer.before(progress);
  const fields=['fixedPalette436','photoColorMode293','autoThemeColors293','autoThemeCandidates293','autoThemeSelectedColors293','manualResetColors293','autoThemeSource293','themeColor','themeGradient'];
- const cloneRecord294=value=>value===undefined?undefined:JSON.parse(JSON.stringify(value));
- const takeSnapshot=indexes=>indexes.map(i=>({i,record:Object.fromEntries(fields.map(k=>[k,{has:Object.prototype.hasOwnProperty.call(stages[i],k),value:cloneRecord294(stages[i][k])}]))}));
- const restoreActionSnapshot294=snapshot=>{for(const item of snapshot||[]){const stage=stages[item.i];if(!stage)continue;for(const [key,record] of Object.entries(item.record)){if(record.has)stage[key]=cloneRecord294(record.value);else delete stage[key];}}};
- const syncUndoButtons294=()=>{
-   const disabled=!undo294;
-   const label=!undo294||undo294.phase==='redo'?'↶ 최근 작업 되돌리기':'↶ 실행 취소';
-   ['undoColorAction293','undoColorActionBatch294'].forEach(id=>{const button=$(id);if(button){button.disabled=disabled;button.textContent=label;}});
+ const cloneRecord=value=>value===undefined?undefined:JSON.parse(JSON.stringify(value));
+ const captureRecord=stage=>Object.fromEntries(fields.filter(k=>Object.prototype.hasOwnProperty.call(stage,k)).map(k=>[k,cloneRecord(stage[k])]));
+ const snapshot=targets=>targets.map(stage=>({stage,source:stage.src,record:captureRecord(stage)}));
+ const restore=items=>{for(const item of items){if(!stages.includes(item.stage)||item.stage.src!==item.source)continue;for(const k of fields){if(Object.prototype.hasOwnProperty.call(item.record,k))item.stage[k]=cloneRecord(item.record[k]);else delete item.stage[k];}}};
+ let undo294=null,busy=false,batchCancelled=false;
+ const validUndo=()=>!!undo294&&undo294.after.every(item=>stages.includes(item.stage)&&item.stage.src===item.source&&JSON.stringify(captureRecord(item.stage))===JSON.stringify(item.record))&&(!undo294.paletteAfter||JSON.stringify(window.exportGlobalTierTheme294())===JSON.stringify(undo294.paletteAfter));
+ const syncButtons=()=>{if(undo294&&!validUndo())undo294=null;undoButton.disabled=busy||!undo294;overwriteButton.disabled=busy||!stages.length;batchButton.disabled=busy||!stages.some(hasRealPhoto);resetButton.disabled=busy;toggle.disabled=busy;tiles.inert=busy;};
+ const refresh=()=>{draw();saveData();};
+ const remember=(label,before,paletteBefore=null)=>{undo294={label,before,after:snapshot(before.map(item=>item.stage)),paletteBefore,paletteAfter:paletteBefore?cloneRecord(window.exportGlobalTierTheme294()):null};syncButtons();};
+ const runUndo=()=>{if(busy||!validUndo()){syncButtons();return;}const action=undo294;undo294=null;if(action.paletteBefore)window.importGlobalTierTheme294(action.paletteBefore);restore(action.before);refresh();syncButtons();toast(`${action.label} 작업을 실행 취소했습니다.`);};
+ undoButton.addEventListener('click',runUndo);
+ overwriteButton.addEventListener('click',()=>{
+   if(busy||!stages.length||challengeActive394())return;
+   const targets=stages.slice(),before=snapshot(targets);
+   for(const stage of targets){for(const field of fields)delete stage[field];stage.photoColorMode293='tier';}
+   if(!tierColorAuto436)targets.forEach(stage=>stageColorTheme253(stage,stages.indexOf(stage)+1));
+   refresh();remember('덮어쓰기',before);toast(`${targets.length}개 단계에 등급 테마를 적용했습니다.`);
+ });
+ const autoSelection=(colors,stage,index)=>{
+   const tier=window.getStageColorTierIndex279?.(stage,index+1)||Math.min(10,index+1);
+   return [...new Set(colors)].slice(0,tier>=8?3:1);
  };
- const setUndo294=(label,before,after)=>{undo294={label,before,after,phase:'undo'};syncUndoButtons294();};
- const runUndo294=()=>{
-   if(!undo294)return;
-   const undoing=undo294.phase==='undo';
-   restoreActionSnapshot294(undoing?undo294.before:undo294.after);
-   undo294.phase=undoing?'redo':'undo';syncUndoButtons294();draw();
-   toast(undoing?`${undo294.label} 작업을 실행 취소했습니다.`:`${undo294.label} 작업을 다시 실행했습니다.`);
- };
- const undoBtn=$('undoColorAction293');if(undoBtn){const cloned=undoBtn.cloneNode(true);undoBtn.replaceWith(cloned);cloned.disabled=true;cloned.textContent='↶ 최근 작업 되돌리기';cloned.addEventListener('click',runUndo294);}
- const batchUndoHost=$('globalTierBatch293');if(batchUndoHost&&!$('undoColorActionBatch294')){const button=document.createElement('button');button.id='undoColorActionBatch294';button.type='button';button.disabled=true;button.textContent='↶ 최근 작업 되돌리기';button.addEventListener('click',runUndo294);batchUndoHost.querySelector('.color-preview-actions-293')?.append(button);}
- syncUndoButtons294();
- const range=(scopeId,startId,endId)=>{const n=stages.length;if($(scopeId)?.value!=='range')return stages.map((_,i)=>i);const a=Number($(startId)?.value),b=Number($(endId)?.value);if(!Number.isInteger(a)||!Number.isInteger(b)||a<1||b<a||b>n)throw new Error(`단계 범위는 1~${n}단계 안에서 지정해주세요.`);return Array.from({length:b-a+1},(_,i)=>a-1+i);};
- const isTierMode=s=>{const m=s?.photoColorMode293;if(m)return m==='tier';return !(typeof s?.themeColor==='string'||Array.isArray(s?.themeGradient));};
- const overwritePanel=$('globalTierOverwrite293');
- if(overwritePanel){
-   const info=overwritePanel.querySelector('.color-help-293');if(info)info.textContent='전체 단계 또는 지정한 구간에 테마를 적용합니다. 덮어쓰기를 끄면 등급 테마를 사용 중인 카드에만 적용합니다.';
-   const controls=overwritePanel.querySelector('.color-row-293');
-   const checkboxWrap=document.createElement('label');checkboxWrap.className='tier-overwrite-toggle294';checkboxWrap.innerHTML='<input type="checkbox" id="tierOverwriteIncludeCustom294"> 색상 자동 매칭·직접 설정 카드도 등급 테마로 덮어쓰기';controls?.insertAdjacentElement('afterend',checkboxWrap);
-   const previewBtn=$('previewTierOverwrite293');if(previewBtn){const clone=previewBtn.cloneNode(true);previewBtn.replaceWith(clone);clone.textContent='적용 대상 미리보기';clone.addEventListener('click',()=>{
-     try{
-       const indexes=range('tierOverwriteScope293','tierOverwriteStart293','tierOverwriteEnd293'),overwrite=$('tierOverwriteIncludeCustom294').checked,eligible=indexes.filter(i=>overwrite||isTierMode(stages[i]));
-       const host=$('tierOverwritePreview293');host.hidden=false;host.replaceChildren();
-       const summary=document.createElement('p');summary.className='color-help-293';summary.textContent=`선택 범위 ${indexes.length}단계 중 실제 변경 대상 ${eligible.length}단계 · 제외 ${indexes.length-eligible.length}단계`;
-       host.append(summary);
-       const list=document.createElement('div');list.className='tier-overwrite-preview-grid305';
-       const makePreviewSide305=(stage,index,theme,label)=>{
-         const side=document.createElement('div');side.className='tier-overwrite-preview-side305';
-         const heading=document.createElement('div');heading.className='tier-overwrite-preview-side-label305';heading.textContent=label;
-         const frame=document.createElement('div');frame.className='tier-overwrite-preview-frame305';
-         const frameColor=theme?.frameGradient||theme?.frameBorderGradient||theme?.primary||'#777777';
-         frame.style.background=frameColor;
-         const mediaBox=document.createElement('div');mediaBox.className='tier-overwrite-preview-media-box305';
-         const src=String(stage?.src||'');
-         if(src&&!/^data:image\/svg\+xml/i.test(src)){
-           const isVideo=/^data:video\//i.test(src)||/\.(mp4|webm|mov|m4v|ogv)(?:$|[?#])/i.test(src);
-           const media=document.createElement(isVideo?'video':'img');media.className='tier-overwrite-preview-media305';
-           if(isVideo){media.muted=true;media.playsInline=true;media.preload='metadata';media.addEventListener('loadeddata',()=>{try{media.pause();media.currentTime=0;}catch{}},{once:true});}
-           else{media.alt=`${index+1}단계 사진 미리보기`;media.loading='lazy';}
-           media.src=src;mediaBox.append(media);
-         }else{
-           const empty=document.createElement('span');empty.className='tier-overwrite-preview-empty305';empty.textContent='등록된 사진 없음';mediaBox.append(empty);
-         }
-         const badge=document.createElement('span');badge.className='tier-overwrite-preview-badge305';badge.textContent=String(index+1);badge.style.borderColor=theme?.primary||'#888888';
-         frame.append(mediaBox,badge);
-         const caption=String(stage?.caption||'').trim();
-         if(caption){const cap=document.createElement('div');cap.className='tier-overwrite-preview-caption305';cap.textContent=caption;cap.style.background=theme?.captionUnderlay||theme?.captionColor||theme?.primary||'#202945';frame.append(cap);}
-         side.append(heading,frame);return side;
-       };
-       eligible.forEach(i=>{
-         const stage=stages[i],item=document.createElement('article');item.className='tier-overwrite-preview-item305';
-         const title=document.createElement('strong');title.className='tier-overwrite-preview-stage-label305';title.textContent=`${i+1}단계`;
-         const comparison=document.createElement('div');comparison.className='tier-overwrite-preview-comparison305';
-         const before=window.getThemeAt294?.(stage,i)||{};
-         const after=window.getThemeAt294?.(stage,i,'tier')||{};
-         comparison.append(makePreviewSide305(stage,i,before,'현재'),makePreviewSide305(stage,i,after,'적용 후'));
-         item.append(title,comparison);list.append(item);
-       });
-       host.append(list);
-       const actions=document.createElement('div');actions.className='color-preview-actions-293';
-       const apply=document.createElement('button');apply.type='button';apply.className='color-primary-button-293 tier-overwrite-preview-apply305';apply.textContent=`${eligible.length}개 단계에 덮어쓰기`;apply.disabled=!eligible.length;
-       apply.addEventListener('click',()=>{
-         if(!confirm(`${eligible.length}개 단계에 테마를 적용할까요?`))return;
-         const before=takeSnapshot(eligible);
-         eligible.forEach(i=>{const s=stages[i];s.photoColorMode293='tier';delete s.fixedPalette436;delete s.autoThemeSelectedColors293;delete s.manualResetColors293;if(overwrite){delete s.autoThemeColors293;delete s.autoThemeCandidates293;delete s.themeColor;delete s.themeGradient;}});
-         if(!tierColorAuto436)eligible.forEach(i=>stageColorTheme253(stages[i],i+1));
-         const after=takeSnapshot(eligible);setUndo294('테마 적용',before,after);draw();host.hidden=true;toast(`${eligible.length}개 단계에 테마를 적용했습니다.`);
-       });
-       actions.append(apply);host.append(actions);
-     }catch(error){toast(error.message||'미리보기를 만들지 못했습니다.');}
-   });}
- }
- // Batch automatic color matching: candidate selection -> target preview -> explicit apply.
- let pending=[];
- const batchHost=$('batchColorPreview293'),batchProgress=$('batchColorProgress293');let batchApply=$('applyBatchPhotoColors293');
- // Remove the legacy immediate-apply click listener; this button now only opens the target preview.
- if(batchApply){const cleanBatchApply306=batchApply.cloneNode(true);batchApply.replaceWith(cleanBatchApply306);batchApply=cleanBatchApply306;}
- let batchTargetPreviewHost306=null;
- const invalidateBatchTargetPreview306=()=>{
-   if(batchTargetPreviewHost306){batchTargetPreviewHost306.remove();batchTargetPreviewHost306=null;}
-   batchApply.hidden=false;
-   batchApply.textContent='적용 대상 미리보기';
- };
- const previewBatch=$('previewBatchPhotoColors293');
- if(previewBatch){const clone=previewBatch.cloneNode(true);previewBatch.replaceWith(clone);clone.addEventListener('click',async()=>{
-   const n=stages.length,a=Number($('batchColorStart293').value)||1,b=Number($('batchColorEnd293').value)||n;if(a<1||b<a||b>n){toast(`단계 범위는 1~${n}단계 안에서 지정해주세요.`);return;}
-   pending=[];invalidateBatchTargetPreview306();batchHost.hidden=false;batchHost.replaceChildren();batchApply.disabled=true;clone.disabled=true;let skipped=0;
-   for(let i=a-1;i<b;i++){if(batchProgress)batchProgress.textContent=`사진 분석 중… ${i-a+2}/${b-a+1}`;try{const colors=await window.extractPhotoPalette293(stages[i]);const selected=(stages[i].autoThemeSelectedColors293||[]).filter(c=>colors.includes(c)).slice(0,8);pending.push({index:i,colors:colors.slice(0,8),selected});}catch(e){skipped++;}}
-   clone.disabled=false;
-   const intro=document.createElement('p');intro.className='color-help-293';intro.textContent=`분석 성공 ${pending.length}개 · 건너뜀 ${skipped}개. 각 단계에서 적용할 색상을 선택한 뒤 적용 대상 미리보기를 확인하세요.`;batchHost.append(intro);
-   const list=document.createElement('div');list.className='batch-candidate-list294';
-   pending.forEach(item=>{
-     const row=document.createElement('section');row.className='batch-candidate-item294';
-     const head=document.createElement('div');head.className='batch-candidate-head306';
-     const title=document.createElement('strong');title.textContent=`${item.index+1}단계`;
-     const tools=document.createElement('div');tools.className='batch-candidate-tools306';
-     const toggle=document.createElement('button');toggle.type='button';toggle.className='batch-candidate-toggle306';
-     const count=document.createElement('small');
-     const updateSelection=()=>{
-       const hasSelection=item.selected.length>0;
-       toggle.textContent=hasSelection?'선택 해제':'모두 선택';
-       count.textContent=`선택 ${item.selected.length}/8개`;
-       swatches.querySelectorAll('.auto-candidate-swatch-294').forEach((btn,index)=>btn.classList.toggle('selected',item.selected.includes(item.colors[index])));
-     };
-     toggle.addEventListener('click',()=>{
-       item.selected=item.selected.length?[]:item.colors.slice(0,8);
-       updateSelection();invalidateBatchTargetPreview306();
-     });
-     tools.append(toggle);
-     const swatches=document.createElement('div');swatches.className='batch-candidate-swatches294';
-     item.colors.forEach((color,i)=>{
-       const btn=document.createElement('button');btn.type='button';btn.className='auto-candidate-swatch-294';btn.style.background=color;btn.title=color;btn.setAttribute('aria-label',`${item.index+1}단계 후보 색상 ${i+1}`);btn.classList.toggle('selected',item.selected.includes(color));
-       btn.addEventListener('click',()=>{
-         const pos=item.selected.indexOf(color);if(pos>=0)item.selected.splice(pos,1);else if(item.selected.length<8)item.selected.push(color);else{toast('최대 8개까지 선택할 수 있습니다.');return;}
-         updateSelection();invalidateBatchTargetPreview306();
-       });swatches.append(btn);
-     });
-     updateSelection();head.append(title,tools,count);row.append(head,swatches);list.append(row);
-   });
-   batchHost.append(list);batchApply.disabled=!pending.length;if(batchProgress)batchProgress.textContent=`분석 완료 · 직접 선택한 색상은 우선 적용하고, 선택하지 않은 사진은 등급별 기본 자동 매칭 규칙을 사용합니다.`;
- });}
- const makeBatchPreviewSide306=(stage,index,theme,label)=>{
-   const side=document.createElement('div');side.className='tier-overwrite-preview-side305';
-   const heading=document.createElement('div');heading.className='tier-overwrite-preview-side-label305';heading.textContent=label;
-   const frame=document.createElement('div');frame.className='tier-overwrite-preview-frame305';
-   frame.style.background=theme?.frameGradient||theme?.frameBorderGradient||theme?.primary||'#777777';
-   const mediaBox=document.createElement('div');mediaBox.className='tier-overwrite-preview-media-box305';
-   const src=String(stage?.src||'');
-   if(src&&!/^data:image\/svg\+xml/i.test(src)){
-     const isVideo=/^data:video\//i.test(src)||/\.(mp4|webm|mov|m4v|ogv)(?:$|[?#])/i.test(src);
-     const media=document.createElement(isVideo?'video':'img');media.className='tier-overwrite-preview-media305';
-     if(isVideo){media.muted=true;media.playsInline=true;media.preload='metadata';media.addEventListener('loadeddata',()=>{try{media.pause();media.currentTime=0;}catch{}},{once:true});}
-     else{media.alt=`${index+1}단계 사진 미리보기`;media.loading='lazy';}
-     media.src=src;mediaBox.append(media);
-   }else{const empty=document.createElement('span');empty.className='tier-overwrite-preview-empty305';empty.textContent='등록된 사진 없음';mediaBox.append(empty);}
-   const badge=document.createElement('span');badge.className='tier-overwrite-preview-badge305';badge.textContent=String(index+1);badge.style.borderColor=theme?.primary||'#888888';frame.append(mediaBox,badge);
-   const caption=String(stage?.caption||'').trim();if(caption){const cap=document.createElement('div');cap.className='tier-overwrite-preview-caption305';cap.textContent=caption;cap.style.background=theme?.captionUnderlay||theme?.captionColor||theme?.primary||'#202945';frame.append(cap);}
-   side.append(heading,frame);return side;
- };
- const showBatchTargetPreview306=()=>{
-   if(!pending.length)return;
-   invalidateBatchTargetPreview306();
-   const host=document.createElement('section');host.id='batchColorApplyPreview306';host.className='batch-color-apply-preview306';
-   const summary=document.createElement('p');summary.className='color-help-293';summary.textContent=`일괄 색상 자동 매칭 적용 대상 ${pending.length}단계 · 현재 사진과 적용 후 색상 테마를 비교합니다.`;host.append(summary);
-   const grid=document.createElement('div');grid.className='tier-overwrite-preview-grid305';
-   pending.forEach(item=>{
-     const stage=stages[item.index];if(!stage)return;
-     const projected={...stage,photoColorMode293:'auto',autoThemeCandidates293:item.colors.slice(),autoThemeColors293:item.colors.slice(),autoThemeSelectedColors293:item.selected.slice(0,8)};
-     const before=window.getThemeAt294?.(stage,item.index)||{};
-     const after=window.getThemeAt294?.(projected,item.index,'auto',item.colors)||{};
-     const article=document.createElement('article');article.className='tier-overwrite-preview-item305';
-     const title=document.createElement('strong');title.className='tier-overwrite-preview-stage-label305';title.textContent=`${item.index+1}단계`;
-     const comparison=document.createElement('div');comparison.className='tier-overwrite-preview-comparison305';
-     comparison.append(makeBatchPreviewSide306(stage,item.index,before,'현재'),makeBatchPreviewSide306(stage,item.index,after,'적용 후'));
-     article.append(title,comparison);grid.append(article);
-   });
-   host.append(grid);
-   const actions=document.createElement('div');actions.className='color-preview-actions-293';
-   const apply=document.createElement('button');apply.type='button';apply.className='color-primary-button-293';apply.textContent='결과 적용';apply.disabled=!pending.length;
-   apply.addEventListener('click',()=>{
-     const indexes=pending.map(item=>item.index).filter(index=>!!stages[index]);if(!indexes.length)return;
-     const before=takeSnapshot(indexes);
-     pending.forEach(item=>{
-       const stage=stages[item.index];if(!stage)return;
-       stage.autoThemeCandidates293=item.colors.slice(0,8);
-       stage.autoThemeColors293=item.colors.slice(0,8);
-       stage.autoThemeSource293=autoThemeKey407(stage);
-       stage.autoThemeSelectedColors293=item.selected.slice(0,8);
-       stage.photoColorMode293='auto';
-     });
-     if(!tierColorAuto436)indexes.forEach(i=>stageColorTheme253(stages[i],i+1));
-     const after=takeSnapshot(indexes);setUndo294('일괄 색상 자동 매칭',before,after);draw();
-     host.remove();batchTargetPreviewHost306=null;batchApply.hidden=false;batchApply.disabled=true;batchApply.textContent='적용 대상 미리보기';
-     if(batchProgress)batchProgress.textContent=`${indexes.length}개 단계에 일괄 색상 자동 매칭을 적용했습니다.`;
-     pending=[];toast(`${indexes.length}개 단계에 색상을 적용했습니다.`);
-   });
-   actions.append(apply);host.append(actions);batchHost.append(host);batchTargetPreviewHost306=host;batchApply.hidden=true;
- };
- if(batchApply)batchApply.addEventListener('click',()=>showBatchTargetPreview306());
- // Clamp all range controls to the live stage count, including after stage edits.
- const updateRanges=()=>{const n=stages.length;['tierOverwriteEnd293','batchColorEnd293'].forEach(id=>{const e=$(id);if(e){e.max=String(n);if(!Number(e.value)||Number(e.value)>n)e.value=String(n);}});['tierOverwriteStart293','batchColorStart293'].forEach(id=>{const e=$(id);if(e){e.max=String(n);if(!Number(e.value)||Number(e.value)>n)e.value='1';}});};
- updateRanges();const observer=new MutationObserver(updateRanges);if($('editlist'))observer.observe($('editlist'),{childList:true,subtree:true});
+ batchButton.addEventListener('click',async()=>{
+   if(busy||challengeActive394())return;
+   const targets=stages.filter(hasRealPhoto).map(stage=>({stage,source:stage.src}));if(!targets.length)return;
+   busy=true;batchCancelled=false;progress.hidden=false;syncButtons();
+   const pending=[];let skipped=0;
+   try{
+     for(let i=0;i<targets.length;i++){
+       if(batchCancelled||!modal.classList.contains('show'))return;
+       progress.textContent=`사진 분석 중… ${i+1}/${targets.length}`;
+       const item=targets[i];
+       try{
+         const colors=await window.extractPhotoPalette293(item.stage);
+         if(stages.includes(item.stage)&&item.stage.src===item.source&&colors.length){pending.push({...item,colors:colors.slice(0,8)});}else skipped++;
+       }catch{skipped++;}
+       // Yield so a large cached batch still paints progress and responds to closing.
+       if(i%8===7)await new Promise(resolve=>setTimeout(resolve,0));
+     }
+     if(batchCancelled||!modal.classList.contains('show')||challengeActive394())return;
+     const ready=pending.filter(item=>stages.includes(item.stage)&&item.stage.src===item.source);
+     skipped+=pending.length-ready.length;
+     if(!ready.length){toast('색상을 추출할 수 있는 사진이 없습니다.');return;}
+     const before=snapshot(ready.map(item=>item.stage));
+     for(const item of ready){const stage=item.stage,index=stages.indexOf(stage);for(const field of fields)delete stage[field];stage.autoThemeCandidates293=item.colors.slice();stage.autoThemeColors293=item.colors.slice();stage.autoThemeSelectedColors293=autoSelection(item.colors,stage,index);stage.autoThemeSource293=autoThemeKey407(stage);stage.photoColorMode293='auto';if(!tierColorAuto436)stageColorTheme253(stage,index+1);}
+     refresh();remember('일괄 색상 자동 매칭',before);
+     toast(`${ready.length}개 단계에 색상을 적용했습니다.${skipped?` (${skipped}개 분석 실패 또는 변경으로 제외)`:''}`);
+   }catch(error){toast(error?.message||'사진 색상 분석에 실패했습니다.');}
+   finally{busy=false;progress.hidden=true;progress.textContent='';syncButtons();}
+ });
+ // Closing an unfinished batch cancels the transaction without partial changes.
+ new MutationObserver(()=>{if(!modal.classList.contains('show')&&busy)batchCancelled=true;if(modal.classList.contains('show'))syncButtons();}).observe(modal,{attributes:true,attributeFilter:['class']});
+ syncButtons();
+
 })();
 </script>
 
