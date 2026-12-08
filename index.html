@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 487차</title>
+<title>사진 강화 게임 488차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1705,7 +1705,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 #challenge.lucky-main466{background:linear-gradient(135deg,#ffe39a,#e6a52f)!important;color:#593500!important;box-shadow:0 0 16px #ffc54c50!important;border-color:#ffe6a0!important;position:relative;overflow:hidden;isolation:isolate}
 #challenge.lucky-sweep466{position:relative;overflow:hidden;isolation:isolate}
 #challenge.lucky-sweep466::after,#challenge.lucky-main466::after{content:'';position:absolute;inset:-40% -70%;background:linear-gradient(110deg,transparent 40%,#ffe398aa 46%,#fffdf0 50%,#ffcf65aa 54%,transparent 60%);pointer-events:none;z-index:3;transform:translateX(-85%);animation:luckyIdle466 4s ease-in-out infinite}
-#challenge.lucky-sweep466::after{animation:luckySweep466 .9s ease-in-out forwards}
+#challenge.lucky-sweep466::after{animation:luckySweep466 .65s ease-in-out forwards}
 @keyframes luckySweep466{to{transform:translateX(85%)}}@keyframes luckyIdle466{0%,65%{transform:translateX(-85%)}100%{transform:translateX(85%)}}
 #gameStats .challenge-count394 strong.lucky-count466,.lucky-add466{color:#dca52f!important;white-space:nowrap}.lucky-add466{font-size:inherit!important;font-weight:inherit!important}.light-mode #gameStats .challenge-count394 strong.lucky-count466,.light-mode .lucky-add466{color:#a97613!important}
 #gameStats .prob-stat strong .lucky-add466{display:inline!important;font-size:inherit!important;line-height:inherit!important}#gameStats .prob-stat strong{white-space:nowrap}
@@ -1774,7 +1774,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 487차">
+<meta name="generator" content="사진 강화 게임 488차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -8757,11 +8757,11 @@ function syncLuckyButton466(){
  const wait=()=>new Promise(r=>setTimeout(r,90));
  (async()=>{try{
   // Let the existing card / failure effect finish before the separate golden sweep.
-  for(let i=0;i<30&&document.querySelector('.screen-success-fx,.vfx-fail,.downgrade-flash,.success-banner');i++)await wait();
+  for(let i=0;i<24&&document.querySelector('.screen-success-fx,.vfx-fail,.downgrade-flash,.success-banner');i++)await wait();
   if(challengeRun394!==run||!luckyEligible466())return;
   const btn=$('challenge');if(!btn)return;btn.classList.add('lucky-sweep466');luckySound466([440,660,880,1320],.047);
-  await new Promise(r=>setTimeout(r,420));luckySetMain466(true);luckyCountReveal467=true;paintLuckyCount467();
-  await new Promise(r=>setTimeout(r,480));
+  await new Promise(r=>setTimeout(r,300));luckySetMain466(true);luckyCountReveal467=true;paintLuckyCount467();
+  await new Promise(r=>setTimeout(r,350));
  }finally{$('challenge')?.classList.remove('lucky-sweep466');luckyAnimating466=false;luckyCountReveal467=false;luckyControls466(false);setGameBusy(false);paintLuckyCount467();}})();
 }
 function luckyMarkup466(rs){
