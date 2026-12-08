@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 515차</title>
+<title>사진 강화 게임 516차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 515차">
+<meta name="generator" content="사진 강화 게임 516차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -8309,6 +8309,21 @@ html[data-initial-layout395="pending"] body *{visibility:hidden!important;}
 #editmodal .edit-bulk-tools507{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;}
 #editmodal .edit-bulk-tools507 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0!important;width:100%!important;max-width:none!important;height:54px!important;min-height:54px!important;max-height:54px!important;margin:0!important;padding:4px 1px!important;border-radius:9px!important;background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--border,#ffffff25)!important;box-shadow:none!important;font-size:11px!important;line-height:1.15!important;font-weight:700!important;white-space:nowrap;}
 #editmodal .edit-bulk-tools507 button svg{display:block;width:20px;height:20px;flex:none;}
+/* 516: order tools use the existing editor palette and bulk button style. */
+#editmodal #editpanel{position:relative;}
+#editmodal #editSortBar516{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none;min-width:0;margin:3px 0 7px;color:var(--muted);font-size:12px;}
+#editmodal .edit-sort-actions516{display:flex;align-items:center;gap:5px;flex:none;}
+#editmodal .edit-sort-actions516 button,#editmodal #editSortMenu516 button{display:flex;align-items:center;justify-content:center;gap:5px;width:auto!important;min-width:0!important;max-width:none!important;min-height:32px!important;height:auto!important;margin:0!important;padding:6px 9px!important;border-radius:8px!important;background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--border,#ffffff25)!important;box-shadow:none!important;font-size:12px!important;font-weight:700!important;white-space:nowrap;line-height:1.25!important;}
+#editmodal .edit-sort-actions516 svg,#editmodal #editSortMenu516 svg{width:16px;height:16px;flex:none;}
+#editmodal #editSortAll516 svg:last-child{width:12px;height:12px;}
+#editmodal .edit-sort-actions516 button:disabled,#editmodal .edit-bulk-move516 button:disabled{opacity:.45!important;cursor:default!important;}
+#editmodal .edit-bulk-move516{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--border,#ffffff25);padding-top:6px;}
+#editmodal #editSortMenu516{position:absolute;z-index:30;display:flex;flex-direction:column;gap:2px;width:220px;max-width:100%;overflow:auto;overscroll-behavior:contain;background:var(--panel)!important;border:1px solid var(--border,#ffffff35);border-radius:11px;padding:5px;box-shadow:0 8px 24px #0005;}
+#editmodal #editSortMenu516 button{justify-content:flex-start;width:100%!important;padding:9px 10px!important;min-height:36px!important;border:0!important;background:transparent!important;}
+#editmodal #editSortMenu516 button:is(:hover,:focus-visible){background:var(--panel2)!important;}
+#editmodal #editSortMenu516 button:nth-child(3),#editmodal #editSortMenu516 button:nth-child(5){border-top:1px solid var(--border,#ffffff25)!important;border-radius:0 0 8px 8px!important;}
+#editmodal :is(#editSortBar516,#editSortMenu516)[hidden]{display:none!important;}
+
 #editmodal .edit-bulk-tools507 #editDeleteSelected405{color:#ff8993!important;}
 .light-mode #editmodal .edit-bulk-tools507 #editDeleteSelected405{color:#b3263b!important;}
 @media(max-width:600px){
@@ -8571,7 +8586,7 @@ header .header-icons{flex:0 0 auto;}
   <button id="applyProbabilityBatch352" class="probability-batch-apply352" type="button">적용</button>
   </div>
 </div>
-<div id="editListHeader435" class="edit-columns435 edit-list-header435" hidden><span>단계</span><span class="edit-thumb-header438">사진<button id="editThumbToggle438" type="button" aria-pressed="false" aria-label="사진 썸네일 숨기기" title="사진 썸네일 숨기기"></button></span><span>성공 확률</span><span>색상</span><span></span></div><div class="editlist" id="editlist"></div><div id="photoImportTools505" class="photo-import-tools505"><button type="button" id="editUrl505" class="probability-batch-apply352">🔗 이미지 주소로 추가</button><button type="button" id="autoCaption505" class="auto-toggle436" aria-pressed="false">파일명 자동 입력 OFF</button></div></div><button id="closeEdit">닫기</button><div id="editBulkFooter405" class="edit-bulk-footer405" hidden><div class="edit-bulk-head507"><span id="editBulkCount507" aria-live="polite">0개 선택됨</span><button id="editClear507" type="button">선택 해제 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="edit-bulk-tools507"><button type="button" id="editReplace435"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6M15 7h.01"/></svg><span>교체</span></button><button type="button" id="editDuplicate435"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>복제</span></button><button type="button" id="batchBackgroundOpen412" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg><span>배경 제거</span></button><button type="button" id="editAudio505" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg><span>효과음</span></button><button type="button" id="editDeleteSelected405"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>삭제</span></button></div></div></div></div></div>
+<div id="editSortBar516" hidden><span id="editSortCount516" aria-live="polite">사진 0개</span><div class="edit-sort-actions516"><button type="button" id="editSortUndo516" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><span>정렬 취소</span></button><button type="button" id="editSortAll516" aria-expanded="false" aria-controls="editSortMenu516"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>정렬</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div id="editListHeader435" class="edit-columns435 edit-list-header435" hidden><span>단계</span><span class="edit-thumb-header438">사진<button id="editThumbToggle438" type="button" aria-pressed="false" aria-label="사진 썸네일 숨기기" title="사진 썸네일 숨기기"></button></span><span>성공 확률</span><span>색상</span><span></span></div><div class="editlist" id="editlist"></div><div id="photoImportTools505" class="photo-import-tools505"><button type="button" id="editUrl505" class="probability-batch-apply352">🔗 이미지 주소로 추가</button><button type="button" id="autoCaption505" class="auto-toggle436" aria-pressed="false">파일명 자동 입력 OFF</button></div></div><button id="closeEdit">닫기</button><div id="editBulkFooter405" class="edit-bulk-footer405" hidden><div class="edit-bulk-head507"><span id="editBulkCount507" aria-live="polite">0개 선택됨</span><button id="editClear507" type="button">선택 해제 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="edit-bulk-tools507"><button type="button" id="editReplace435"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6M15 7h.01"/></svg><span>교체</span></button><button type="button" id="editDuplicate435"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>복제</span></button><button type="button" id="batchBackgroundOpen412" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg><span>배경 제거</span></button><button type="button" id="editAudio505" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg><span>효과음</span></button><button type="button" id="editDeleteSelected405"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>삭제</span></button></div><div class="edit-bulk-tools507 edit-bulk-move516"><button type="button" id="editMoveFirst516" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16M12 20V8m-6 6 6-6 6 6"/></svg><span>맨 앞으로</span></button><button type="button" id="editMoveLast516" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M12 4v12m-6-6 6 6 6-6"/></svg><span>맨 뒤로</span></button><button type="button" id="editMovePosition516" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 4h1v5M3 9h2M3 13h2l-2 3h2v2H3"/></svg><span>위치 지정</span></button><button type="button" id="editMoveSort516" aria-expanded="false" aria-controls="editSortMenu516"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>선택 정렬</span></button></div></div><div id="editSortMenu516" role="group" aria-label="정렬 방식" hidden><button type="button" data-sort516="file-asc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l3-3 3 3M7 4v16M14 10l3-6 3 6m-5-2h4m-5 6h6l-6 6h6"/></svg><span>파일명 오름차순</span></button><button type="button" data-sort516="file-desc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l3 3 3-3M7 20V4M14 10l3-6 3 6m-5-2h4m-5 6h6l-6 6h6"/></svg><span>파일명 내림차순</span></button><button type="button" data-sort516="caption-asc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l3-3 3 3M7 4v16M13 5h8m-8 7h6m-6 7h4"/></svg><span>문구 오름차순</span></button><button type="button" data-sort516="caption-desc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l3 3 3-3M7 20V4M13 5h4m-4 7h6m-6 7h8"/></svg><span>문구 내림차순</span></button><button type="button" data-sort516="reverse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>현재 순서 뒤집기</span></button><button type="button" data-sort516="random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 7 14 14 14h2m-4-4 4 4-4 4M3 19h2c2 0 4-2 6-6m2-3c2-4 4-5 6-5h2m-4-4 4 4-4 4"/></svg><span>무작위 정렬</span></button></div></div></div></div>
 <div class="modal photo-preview-modal" id="setRatioModal410" role="dialog" aria-modal="true" aria-labelledby="setRatioTitle410">
   <div class="modalbox photo-preview-box">
     <div class="photo-preview-header"><div class="photo-preview-header-left-actions"></div><strong id="setRatioTitle410" class="common-modal-title392">사진 비율 설정</strong><div class="photo-preview-header-actions"><button type="button" id="setRatioClose410" aria-label="닫기" title="닫기"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
@@ -8718,13 +8733,17 @@ function reuseReorderedThumbnails412(previous,order){
     record.stage=stages[i];record.source=stages[i].src;
   });
 }
-function finishStageReorder412(order){
+let editOrderUndo516=null,editSortAnchor516=null;
+function finishStageReorder412(order,{undo=false}={}){
   const previous=stages;
   if(!reorderStagePhotos(order))return false;
+  if(undo)editOrderUndo516=null;
+  else {const inverse=new Array(order.length);order.forEach((source,destination)=>{inverse[source]=destination;});editOrderUndo516={after:stages.slice(),inverse};}
+  editDraft404.enabled=true;
   // The main card/actions only depend on the viewed slot and current/next slot.
   if(previous[viewed]!==stages[viewed]||previous[current]!==stages[current]||previous[current+1]!==stages[current+1])draw();
   else renderEdit();
-  saveData();return true;
+  saveData();syncEditSort516();return true;
 }
 let probabilityDialogLock435=null;
 let tierColorAuto436=true;
@@ -11679,6 +11698,7 @@ function updateEditSelection405(){
   const count=$('editBulkCount507'),label=`${editSelection405.size}개 선택됨`;if(count.textContent!==label)count.textContent=label;
   for(const [id,label] of [['editReplace435','교체'],['editDuplicate435','복제'],['batchBackgroundOpen412','일괄 배경 제거'],['editAudio505','효과음 일괄 등록'],['editDeleteSelected405','삭제']]){const button=$(id),aria=editSelection405.size+'개 항목 '+label;if(button.getAttribute('aria-label')!==aria)button.setAttribute('aria-label',aria);}
   const open=$('batchBackgroundOpen412'),disabled=!editSelection405.size||challengeActive394();if(open.disabled!==disabled)open.disabled=disabled;
+  syncEditSort516(rows.length);
 }
 function clearEditSelection405(){
   editDragCancel405?.();
@@ -12015,8 +12035,102 @@ function finishEditCopies506(next){
   clearEditSelection405();stages=next;stages.forEach((stage,i)=>{if(/^\d+단계$/.test(String(stage.name||'')))stage.name=(i+1)+'단계';});probabilityStructureChanged435();draw();saveData();prepareMissingSilhouettes();
 }
 function editShortcutContext506(event){return visibleWindow()==='editmodal'&&!challengeActive394()&&!transitioning&&!spinning&&!isTextEntry505(event.target)&&!isTextEntry505(document.activeElement);}
+// 516: natural sort in selected slots or the whole list; all moves reuse the drag reorder pipeline.
+function validEditOrderUndo516(){return !!editOrderUndo516&&editOrderUndo516.after.length===stages.length&&editOrderUndo516.after.every((stage,i)=>stage===stages[i]);}
+function syncEditSort516(rowCount){
+  const bar=$('editSortBar516');if(!bar)return;
+  const total=rowCount??(stages.some(hasRealPhoto)?stages.length:0),selected=editSelection405.size,locked=challengeActive394();
+  if(editOrderUndo516&&!validEditOrderUndo516())editOrderUndo516=null;
+  bar.hidden=!total;$('editSortCount516').textContent=`사진 ${total}개`;
+  $('editSortUndo516').disabled=locked||!validEditOrderUndo516();$('editSortAll516').disabled=locked||total<2;
+  for(const id of ['editMoveFirst516','editMoveLast516','editMovePosition516'])$(id).disabled=locked||!selected||selected===total;
+  $('editMoveSort516').disabled=locked||selected<2;
+  if(editSortAnchor516?.disabled)closeEditSortMenu516();
+}
+function closeEditSortMenu516(restoreFocus=false){
+  const anchor=editSortAnchor516;editSortAnchor516=null;$('editSortMenu516').hidden=true;
+  if(anchor){anchor.setAttribute('aria-expanded','false');if(restoreFocus&&anchor.isConnected&&!anchor.disabled)anchor.focus({preventScroll:true});}
+}
+function openEditSortMenu516(anchor){
+  if(anchor.disabled||visibleWindow()!=='editmodal')return;
+  if(editSortAnchor516===anchor){closeEditSortMenu516();return;}
+  closeEditSortMenu516();editSortAnchor516=anchor;anchor.setAttribute('aria-expanded','true');
+  const menu=$('editSortMenu516'),scope=anchor.id==='editMoveSort516';
+  menu.setAttribute('aria-label',scope?'선택 정렬 방식':'전체 정렬 방식');
+  menu.querySelector('[data-sort516="reverse"] span').textContent=scope?'선택한 사진 순서 뒤집기':'현재 순서 뒤집기';
+  menu.querySelector('[data-sort516="random"] span').textContent=scope?'선택한 사진 무작위 정렬':'무작위 정렬';
+  menu.hidden=false;positionEditSortMenu516();
+  if(editSortAnchor516===anchor)menu.querySelector('button').focus({preventScroll:true});
+}
+function positionEditSortMenu516(){
+  const anchor=editSortAnchor516;if(!anchor)return;const menu=$('editSortMenu516');
+  if(visibleWindow()!=='editmodal'||anchor.disabled){closeEditSortMenu516();return;}
+  const panel=$('editpanel').getBoundingClientRect(),a=anchor.getBoundingClientRect(),gap=5;
+  if(anchor.id==='editSortAll516'){const pane=$('editmodal').querySelector('.edit-scroll-content345').getBoundingClientRect();if(a.bottom<=pane.top||a.top>=pane.bottom){closeEditSortMenu516();return;}}
+  menu.style.maxHeight='none';
+  const below=panel.bottom-a.bottom-gap,above=a.top-panel.top-gap;
+  const up=below<menu.offsetHeight&&above>below;
+  menu.style.maxHeight=Math.max(0,up?above:below)+'px';
+  menu.style.left=Math.max(0,Math.min(panel.width-menu.offsetWidth,a.right-panel.left-menu.offsetWidth))+'px';
+  menu.style.top=Math.max(0,up?a.top-panel.top-gap-menu.offsetHeight:a.bottom-panel.top+gap)+'px';
+}
+function editOrderAllowed516(){return visibleWindow()==='editmodal'&&!challengeActive394()&&!transitioning&&!spinning;}
+function selectedOrderSlots516(){return stages.flatMap((stage,i)=>editSelection405.has(stage)?[i]:[]);}
+function applyEditOrder516(order){
+  if(!editOrderAllowed516())return false;
+  if(!finishStageReorder412(order)){toast('변경할 순서가 없습니다.');return false;}
+  toast('사진 순서를 변경했습니다.');return true;
+}
+function sortEditPhotos516(mode,selectedOnly=false){
+  if(!editOrderAllowed516())return;
+  const order=stages.map((_,i)=>i),slots=selectedOnly?selectedOrderSlots516():order.slice();
+  if(slots.length<2)return;
+  const sorted=slots.slice();
+  if(mode==='reverse')sorted.reverse();
+  else if(mode==='random'){for(let i=sorted.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sorted[i],sorted[j]]=[sorted[j],sorted[i]];}}
+  else if(['file-asc','file-desc','caption-asc','caption-desc'].includes(mode)){
+    const filename=mode.startsWith('file'),direction=mode.endsWith('desc')?-1:1;
+    const collator=new Intl.Collator('ko',{numeric:true,sensitivity:'base'});
+    const keys=new Map(slots.map(i=>[i,String(filename?photoFileParts507(stages[i]).base:stages[i].caption??'').normalize('NFKC').trim()]));
+    sorted.sort((a,b)=>{const x=keys.get(a),y=keys.get(b);if(!x||!y)return x? -1:y?1:a-b;return direction*collator.compare(x,y)||a-b;});
+  }else return;
+  slots.forEach((slot,i)=>order[slot]=sorted[i]);applyEditOrder516(order);
+}
+function moveEditPhotos516(position){
+  if(!editOrderAllowed516())return;
+  const picked=selectedOrderSlots516();if(!picked.length||picked.length===stages.length)return;
+  const members=new Set(picked),rest=stages.flatMap((_,i)=>members.has(i)?[]:[i]);
+  if(!Number.isInteger(position)||position<1||position>rest.length+1)return;
+  rest.splice(position-1,0,...picked);applyEditOrder516(rest);
+}
+async function promptEditMove516(){
+  if(!editOrderAllowed516())return;
+  const picked=selectedOrderSlots516(),snapshot=stages.slice(),max=snapshot.length-picked.length+1;
+  if(!picked.length||max<=1)return;
+  const value=await showInputDialog({kind:'photo-order516',title:'위치 지정',description:`선택한 ${picked.length}장을 묶어서 이동할 시작 단계 (1~${max})를 입력하세요.`,type:'number',value:String(Math.min(picked[0]+1,max)),min:1,max,step:1,confirmText:'이동'});
+  if(value===null||!editOrderAllowed516())return;
+  if(snapshot.length!==stages.length||snapshot.some((stage,i)=>stage!==stages[i])||picked.join(',')!==selectedOrderSlots516().join(',')){toast('사진 목록 또는 선택이 변경되었습니다. 다시 시도해주세요.');return;}
+  const n=Number(value);if(!String(value).trim()||!Number.isInteger(n)||n<1||n>max){toast(`1~${max} 사이의 정수를 입력해주세요.`);return;}
+  moveEditPhotos516(n);
+}
+function initEditSort516(){
+  $('editSortAll516').onclick=()=>openEditSortMenu516($('editSortAll516'));
+  $('editMoveSort516').onclick=()=>openEditSortMenu516($('editMoveSort516'));
+  $('editSortUndo516').onclick=()=>{if(!editOrderAllowed516()||!validEditOrderUndo516())return;closeEditSortMenu516();if(finishStageReorder412(editOrderUndo516.inverse,{undo:true}))toast('직전 순서로 복원했습니다.');};
+  $('editMoveFirst516').onclick=()=>moveEditPhotos516(1);
+  $('editMoveLast516').onclick=()=>moveEditPhotos516(stages.length-editSelection405.size+1);
+  $('editMovePosition516').onclick=promptEditMove516;
+  $('editSortMenu516').onclick=event=>{const button=event.target.closest('[data-sort516]');if(!button||!editSortAnchor516)return;const scope=editSortAnchor516.id==='editMoveSort516';closeEditSortMenu516();sortEditPhotos516(button.dataset.sort516,scope);};
+  document.addEventListener('pointerdown',event=>{if(editSortAnchor516&&!$('editSortMenu516').contains(event.target)&&!editSortAnchor516.contains(event.target))closeEditSortMenu516();},true);
+  window.addEventListener('keydown',event=>{if(!editSortAnchor516||visibleWindow()!=='editmodal'||event.isComposing)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();closeEditSortMenu516(true);}else if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){event.preventDefault();event.stopImmediatePropagation();const options=Array.from($('editSortMenu516').querySelectorAll('button')),i=options.indexOf(document.activeElement);const next=event.key==='Home'?0:event.key==='End'?options.length-1:(i+(event.key==='ArrowDown'?1:-1)+options.length)%options.length;options[next].focus();}},true);
+  $('editmodal').querySelector('.edit-scroll-content345').addEventListener('scroll',positionEditSortMenu516,{passive:true});
+  window.addEventListener('resize',()=>closeEditSortMenu516(),{passive:true});
+  syncEditSort516();
+}
+
 function initEditSelection405(){
   initEditSwipeSelection475();
+  initEditSort516();
   $('editSelectAll405').onclick=()=>{
     const rows=Array.from($('editlist').children).filter(row=>row.__editRow386);
     if(challengeActive394()||!rows.length)return;
@@ -16193,6 +16307,7 @@ function openWindow(id,{replace=false}={}){
   if(!WINDOW_IDS.includes(id))return;
   const parent=visibleWindow();
   if(parent===id){if(replace)modalParentStack294.length=0;return;}
+  if(parent==='editmodal')closeEditSortMenu516();
   if(parent==='photoPreviewModal'&&window.previewColorViewOpen511?.()&&replace){window.hidePreviewColor511?.();}
   stopAudioPreview508();
   if(replace){
@@ -16234,7 +16349,7 @@ function closeWindow(id=visibleWindow(),{fromPopstate=false,force=false}={}){
     stopPreviewVideo228();
   }
   if(id==='gradeCatalog384')clearGradeCatalog384();
-  if(id==='editmodal'){if(editSelection405.size&&!force){clearEditSelection405();if(fromPopstate){history.pushState({gameWindow:true,nested:!!modalParentStack294.length,windowId:id},'');windowHistoryActive=true;}return;}clearEditSelection405();}
+  if(id==='editmodal'){closeEditSortMenu516();if(editSelection405.size&&!force){clearEditSelection405();if(fromPopstate){history.pushState({gameWindow:true,nested:!!modalParentStack294.length,windowId:id},'');windowHistoryActive=true;}return;}clearEditSelection405();}
   if(id==='batchBackgroundModal412'&&window.requestBatchBackgroundClose412?.()===false){if(fromPopstate)history.pushState({gameWindow:true,nested:true,windowId:id},'');return;}
   closeShareChild403(id);
   if(id==='photoEditor404'){
