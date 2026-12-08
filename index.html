@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 495차</title>
+<title>사진 강화 게임 499차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -549,6 +549,28 @@
   z-index:1100!important;
   pointer-events:none!important;
 }
+/* 496: a short non-interactive status within the existing failure effect. */
+.downgrade-flash .demotion-avoided496{
+  position:absolute;transform:translateX(-50%);pointer-events:none;white-space:nowrap;
+  font:700 13px/1.25 system-ui,-apple-system,sans-serif;padding:5px 12px;
+  background:rgba(24,29,42,.87);color:#f5f6fa!important;border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;box-shadow:0 2px 8px #0003;animation:demotionKept496 .9s ease-out both;
+}
+@keyframes demotionKept496{0%{opacity:0;transform:translate(-50%,3px)}12%,74%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.downgrade-flash .demotion-avoided496{animation:none}}
+/* 497: ticket effects are temporary, non-interactive card overlays. */
+#path .photo-stack > .ticket-effect497{position:absolute!important;inset:0!important;z-index:90!important;display:flex!important;align-items:center;justify-content:center;pointer-events:none!important;border-radius:inherit!important;overflow:visible!important;color:#ffe39a;animation:ticketEffect497 .78s ease-out both;}
+#path .photo-stack > .ticket-effect497.used497{color:#c5e8ff;}
+.ticket-effect497 .ticket-ring497{position:absolute;inset:0;border-radius:inherit;border:3px solid currentColor;box-shadow:inset 0 0 22px currentColor,0 0 14px currentColor;opacity:.8;animation:ticketRing497 .78s ease-out both;}
+.ticket-effect497.earned497:not(.used497) .ticket-ring497{background:radial-gradient(ellipse,rgba(255,211,92,.24),transparent 70%);border-color:transparent;box-shadow:none;}
+.ticket-effect497 .ticket-mark497{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;filter:drop-shadow(0 2px 5px #000b);font:800 clamp(16px,4vw,24px)/1.2 system-ui,sans-serif;text-shadow:0 1px 4px #000,0 0 8px #000;}
+.ticket-effect497 .ticket-mark497 svg{width:clamp(48px,18vw,90px);height:auto;display:block;}
+.ticket-effect497 .ticket-plus497{color:#ffe39a;font-size:1.05em;}
+.ticket-effect497 .ticket-spark497{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor;animation:ticketSpark497 .78s ease-out both;}
+@keyframes ticketEffect497{0%{opacity:0}12%,54%{opacity:1}100%{opacity:0}}
+@keyframes ticketRing497{0%{opacity:0;transform:scale(.97)}20%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.025)}}
+@keyframes ticketSpark497{0%{opacity:0;transform:translate(0,0)}18%{opacity:1}100%{opacity:0;transform:translate(var(--tx497),var(--ty497))}}
+@media(prefers-reduced-motion:reduce){.ticket-effect497 .ticket-ring497,.ticket-effect497 .ticket-spark497{animation:none}.ticket-effect497 .ticket-spark497{display:none}}
 /* 착지 흔들림 강도는 성공 목적 단계에 비례해 JS에서 전달한다. */
 @keyframes upgradeShake{
   0%,100%{transform:translate3d(0,0,0)}
@@ -1705,7 +1727,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 #challenge.lucky-main466{background:linear-gradient(135deg,#ffe39a,#e6a52f)!important;color:#593500!important;box-shadow:0 0 16px #ffc54c50!important;border-color:#ffe6a0!important;position:relative;overflow:hidden;isolation:isolate}
 #challenge.lucky-sweep466{position:relative;overflow:hidden;isolation:isolate}
 #challenge.lucky-sweep466::after,#challenge.lucky-main466::after{content:'';position:absolute;inset:-40% -70%;background:linear-gradient(110deg,transparent 40%,#ffe398aa 46%,#fffdf0 50%,#ffcf65aa 54%,transparent 60%);pointer-events:none;z-index:3;transform:translateX(-85%);animation:luckyIdle466 4s ease-in-out infinite}
-#challenge.lucky-sweep466::after{animation:luckySweep466 .55s ease-in-out forwards}
+#challenge.lucky-sweep466::after{animation:luckySweep466 .7s ease-in-out forwards}
 @keyframes luckySweep466{to{transform:translateX(85%)}}@keyframes luckyIdle466{0%,65%{transform:translateX(-85%)}100%{transform:translateX(85%)}}
 #gameStats .challenge-count394 strong.lucky-count466,.lucky-add466{color:#dca52f!important;white-space:nowrap}.lucky-add466{font-size:inherit!important;font-weight:inherit!important}.light-mode #gameStats .challenge-count394 strong.lucky-count466,.light-mode .lucky-add466{color:#a97613!important}
 #gameStats .prob-stat strong .lucky-add466{display:inline!important;font-size:inherit!important;line-height:inherit!important}#gameStats .prob-stat strong{white-space:nowrap}
@@ -1745,7 +1767,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 #modal .rps-choices489 button{width:100%!important;min-width:0!important;height:100%!important;margin:0!important;padding:4px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:17px!important;font-weight:800;color:#eef2ff;min-height:0!important;max-height:none!important;}
 #modal .rps-choices489 button span{font-size:36px;line-height:40px;}
 #modal .rps-choices489 button.rps-draw-choice491{box-shadow:inset 0 0 0 2px #eab65b!important;}
-#modal .rps-skip489{pointer-events:auto;position:absolute;inset:0;width:100%!important;height:100%!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding-block:0!important;line-height:1.2!important;text-align:center!important;}
+#modal .rps-skip489{pointer-events:auto;position:absolute;inset:0;width:100%!important;max-width:none!important;height:100%!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding-block:0!important;line-height:1.2!important;text-align:center!important;}
 #modal .rps-player489 [hidden]{display:none!important;}
 #modal .rps-beat489{animation:rpsBeat489 .55s linear both;}
 #modal .rps-opp-hand489.rps-beat489{animation-name:rpsOppBeat491;}
@@ -1808,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 495차">
+<meta name="generator" content="사진 강화 게임 499차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -8501,7 +8523,7 @@ header .header-icons{flex:0 0 auto;}
 <div aria-labelledby="infoTitle" aria-modal="true" class="modal" id="infoModal" role="dialog"><div class="modalbox info-box"><div class="info-scroll-content345"><h2 id="infoTitle" class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">ⓘ</span><span>게임 진행 안내</span></h2><p class="info-intro">사진 강화 게임은 자신이 등록한 사진을 순서대로 강화하고 해금하여 마지막 등급에 도달하는 게임입니다.</p><div class="info-steps">
 <div class="info-step"><div class="info-visual"><span class="info-icon391" aria-hidden="true">📝</span></div><div><strong>1. 게임 준비</strong><p>편집에서 원하는 사진을 등록하고 순서와 단계별 성공 확률을 설정할 수 있습니다. 시작·끝 확률을 일괄 적용하거나, 사진마다 문구, 카드 색상, 성공 효과음 등을 설정하여 자신만의 카드를 만들 수 있습니다. 사진 비율을 통일하고 개별 구도를 조절하거나, AI로 한 장 또는 여러 장의 배경을 제거할 수도 있습니다.</p></div></div>
 <div class="info-step"><div class="info-visual"><span class="info-icon391" aria-hidden="true">🎲</span></div><div><strong>2. 강화 도전</strong><p>첫 단계에서 도전 시작을 누르면 쉬움·보통·어려움·자유 모드를 선택할 수 있습니다. 시작을 누르면 미니게임이 바로 열립니다. 첫 사진에서 스킵하면 첫 미니게임 없이 자유 플레이로 진행합니다. 설정된 성공 확률에 따라 성공과 실패가 결정되며, 성공하면 다음 단계로 올라갑니다.</p></div></div>
-<div class="info-step"><div class="info-visual"><span class="info-icon391" aria-hidden="true">🛡️</span></div><div><strong>3. 난이도와 강등 방어권</strong><p>난이도는 도전을 시작할 때 선택합니다. 자유 모드와 첫 스킵으로 시작한 자유 플레이는 기존 기본 보통 강등 규칙을 따릅니다. 쉬움은 실패해도 유지, 보통은 전체 단계 수의 절반을 넘긴 단계부터, 어려움은 2단계부터 실패 시 한 단계 강등됩니다. 예를 들어 보통은 10단계 구성에서 6단계부터, 20단계 구성에서 11단계부터 강등됩니다. 최종 단계에서는 다음 도전이 없습니다. <span id="normalDemotionInfo417"></span> 보통·어려움에서는 실패 3회마다 강등 방어권 1장을 획득하며 최대 5장까지 보유할 수 있습니다. 자동 사용이 ON이면 강등될 때 방어권 1장을 사용해 현재 단계를 유지합니다. 5장을 보유한 동안에는 추가 실패 횟수가 누적되지 않습니다.</p></div></div>
+<div class="info-step"><div class="info-visual"><span class="info-icon391" aria-hidden="true">🛡️</span></div><div><strong>3. 난이도와 강등 방어권</strong><p>난이도는 도전을 시작할 때 선택합니다. 자유 모드와 첫 스킵으로 시작한 자유 플레이는 기존 기본 보통 강등 규칙을 따릅니다. 쉬움은 실패해도 유지, 보통은 전체 단계 수의 절반을 넘긴 단계부터 실패 시 50% 확률로, 어려움은 2단계부터 실패 시 항상 한 단계 강등됩니다. 예를 들어 보통은 10단계 구성에서 6단계부터, 20단계 구성에서 11단계부터 강등됩니다. 최종 단계에서는 다음 도전이 없습니다. <span id="normalDemotionInfo417"></span> 보통·어려움에서는 실패 3회마다 강등 방어권 1장을 획득하며 최대 5장까지 보유할 수 있습니다. 자동 사용이 ON이면 강등될 때 방어권 1장을 사용해 현재 단계를 유지합니다. 5장을 보유한 동안에는 추가 실패 횟수가 누적되지 않습니다.</p></div></div>
 <div class="info-step"><div class="info-visual"><span class="info-icon391" aria-hidden="true">📖</span></div><div><strong>4. 사진 해금 및 도감</strong><p>아직 도달하지 못한 사진은 실루엣으로 표시되며, 해당 등급에 도달하면 원본 사진이 공개됩니다. 등급 표시 버튼을 누르면 도감에서 전체 카드와 해금 현황을 확인할 수 있습니다.</p></div></div>
 <div class="info-step"><div class="info-visual"><span class="info-icon391" aria-hidden="true">↔️</span></div><div><strong>5. 카드 감상 및 이동</strong><p>좌우 이동 버튼으로 다른 등급의 카드를 감상할 수 있습니다. 다른 카드를 감상하더라도 실제 게임 진행 위치와 해금 상태는 변경되지 않습니다.</p></div></div>
 <div class="info-step"><div class="info-visual"><span class="info-icon391" aria-hidden="true">✨</span></div><div><strong>6. 카드 디자인과 연출</strong><p>높은 등급으로 올라갈수록 더욱 화려한 발광 효과와 강화 연출이 적용됩니다. 카드 색상과 그라데이션을 자유롭게 설정할 수 있으며, GIF와 동영상도 등록할 수 있습니다.</p></div></div>
@@ -8784,8 +8806,8 @@ function syncLuckyButton466(){
   for(let i=0;i<20&&document.querySelector('.screen-success-fx,.vfx-fail,.downgrade-flash,.success-banner');i++)await wait();
   if(challengeRun394!==run||!luckyEligible466())return;
   const btn=$('challenge');if(!btn)return;btn.classList.add('lucky-sweep466');luckySound466([440,660,880,1320],.047);
-  await new Promise(r=>setTimeout(r,250));luckySetMain466(true);luckyCountReveal467=true;paintLuckyCount467();
-  await new Promise(r=>setTimeout(r,300));
+  await new Promise(r=>setTimeout(r,320));luckySetMain466(true);luckyCountReveal467=true;paintLuckyCount467();
+  await new Promise(r=>setTimeout(r,380));
  }finally{$('challenge')?.classList.remove('lucky-sweep466');luckyAnimating466=false;luckyCountReveal467=false;luckyControls466(false);setGameBusy(false);paintLuckyCount467();}})();
 }
 function luckyMarkup466(rs){
@@ -9120,9 +9142,12 @@ function beginChallengeAttempt394(won,advanceCount452=1){
   clearPlinkoDraw452();
   const newRun=startChallengeRecord465();
   const run=challengeRun394;
-  if(!run||run.pending)return;
+  if(run?.pending)return;
+  const wouldDemote496=!won&&rollDemotion496();
+  unrecordedDemotion496=run?null:{attempt:attempts,stage:current,failed:!won,wouldDemote496};
+  if(!run)return;
   run.trials++;const reward466=run.lucky466;if(reward466?.delivered&&reward466.count===attempts-1&&reward466.reward?.bonus)luckyActiveBonus466={count:attempts,index:current,bonus:Math.min(100-baseProbability466(),reward466.reward.bonus)};delete run.lucky466;updateProbabilityStats435();
-  run.pending={won,stage:current,...(won&&advanceCount452>1?{advanceCount452}: {})};
+  run.pending={won,stage:current,...(!won?{wouldDemote496}:{}),...(won&&advanceCount452>1?{advanceCount452}: {})};
   const label=$('gameStats')?.querySelector('.challenge-count394 strong');
   if(label){label.textContent=attempts+'회';label.classList.toggle('lucky-count466',luckyCountGold467());}
   const button=$('challenge');
@@ -9185,7 +9210,7 @@ function validateChallengeCheckpoint394(saved,record){
     saved.current<saved.total-1&&saved.highestReached>=saved.current&&saved.highestReached<saved.total&&
     saved.trials===saved.wins+saved.losses+Number(saved.pending!=null)&&saved.attempts>=saved.trials&&
     saved.demotions+saved.ticketsUsed<=saved.losses&&
-    (!saved.pending||(typeof saved.pending.won==='boolean'&&saved.pending.stage===saved.current&&(saved.pending.advanceCount452===undefined||(saved.pending.won&&Number.isInteger(saved.pending.advanceCount452)&&saved.pending.advanceCount452>=2&&saved.pending.advanceCount452<=3&&saved.current+saved.pending.advanceCount452<saved.total))))&&
+    (!saved.pending||(typeof saved.pending.won==='boolean'&&saved.pending.stage===saved.current&&(saved.pending.wouldDemote496===undefined||(!saved.pending.won&&typeof saved.pending.wouldDemote496==='boolean'))&&(saved.pending.advanceCount452===undefined||(saved.pending.won&&Number.isInteger(saved.pending.advanceCount452)&&saved.pending.advanceCount452>=2&&saved.pending.advanceCount452<=3&&saved.current+saved.pending.advanceCount452<saved.total))))&&
     ticket&&Number.isInteger(ticket.tickets)&&ticket.tickets>=0&&ticket.tickets<=TICKET_MAX448&&
     Number.isInteger(ticket.progress)&&ticket.progress>=0&&ticket.progress<=4&&
     (ticket.tickets<TICKET_MAX448||ticket.progress===0)&&typeof ticket.enabled==='boolean';
@@ -9439,14 +9464,35 @@ try{localStorage.removeItem('photoBreakthrough.personalGameDifficulty');}catch{}
 function demotionStartStage417(difficulty,total=stages.length){
   return difficulty==='normal'?Math.floor(total/2)+1:difficulty==='hard'?2:null;
 }
+// 496: eligibility is deterministic; the failure roll is fixed once per attempt.
+function demotionEligible496(difficulty=gameDifficulty,total=stages.length,index=current){
+  const start=demotionStartStage417(difficulty,total);
+  return start!==null&&index+1>=start&&index<total-1;
+}
+function rollDemotion496(difficulty=gameDifficulty,total=stages.length,index=current){
+  return demotionEligible496(difficulty,total,index)&&(difficulty==='hard'||Math.random()<.5);
+}
+let unrecordedDemotion496=null;
 function shouldRetreatOnFailure(){
-  const start=demotionStartStage417(gameDifficulty);
-  return start!==null&&current+1>=start&&current<stages.length-1;
+  if(!demotionEligible496())return false;
+  const pending=challengeRun394?.pending;
+  if(pending&&pending.stage===current){
+    // Already-pending 495 or earlier failures keep their original guaranteed-demotion rule.
+    return pending.won===false&&(typeof pending.wouldDemote496==='boolean'?pending.wouldDemote496:true);
+  }
+  if(unrecordedDemotion496?.attempt===attempts&&unrecordedDemotion496.stage===current)return unrecordedDemotion496.wouldDemote496;
+  return gameDifficulty==='hard';
+}
+function avoidedDemotion496(){
+  const pending=challengeRun394?.pending;
+  return gameDifficulty==='normal'&&demotionEligible496()&&!shouldRetreatOnFailure()&&
+    (pending?.won===false&&pending.stage===current&&pending.wouldDemote496===false||
+     !pending&&unrecordedDemotion496?.attempt===attempts&&unrecordedDemotion496.stage===current&&unrecordedDemotion496.failed&&unrecordedDemotion496.wouldDemote496===false);
 }
 function demotionRuleText417(difficulty,total=stages.length){
   if(difficulty==='easy')return '실패해도 현재 단계가 유지됩니다.';
   const start=demotionStartStage417(difficulty,total);
-  return start>=total?`전체 ${total}단계 구성에서는 강등이 발생하지 않습니다.`:`전체 ${total}단계 중 ${start}단계부터 실패하면 한 단계 강등됩니다.`;
+  return start>=total?`전체 ${total}단계 구성에서는 강등이 발생하지 않습니다.`:`전체 ${total}단계 중 ${start}단계부터 실패 시 ${difficulty==='normal'?'50% 확률로 ':''}한 단계 강등됩니다.`;
 }
 
 function normalizeStageState(){
@@ -12677,9 +12723,9 @@ function upgradeWhoosh(pitchScale=1){
   const noise=ctx.createBufferSource();noise.buffer=buffer;
   const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.Q.value=.7;
   filter.frequency.setValueAtTime(260*pitchScale,t);filter.frequency.exponentialRampToValueAtTime(2100*pitchScale,t+dur*.82);filter.frequency.exponentialRampToValueAtTime(700*pitchScale,t+dur);
-  const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.19*sfxVolume,t+.18);gain.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.19*1.10*sfxVolume,t+.18);gain.gain.exponentialRampToValueAtTime(.0001,t+dur);
   noise.connect(filter);filter.connect(gain);gain.connect(ctx.destination);noise.start(t);noise.stop(t+dur);
-  const osc=ctx.createOscillator(),og=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(180*pitchScale,t);osc.frequency.exponentialRampToValueAtTime(620*pitchScale,t+.72);osc.frequency.exponentialRampToValueAtTime(420*pitchScale,t+dur);og.gain.setValueAtTime(.0001,t);og.gain.linearRampToValueAtTime(.075*sfxVolume,t+.2);og.gain.exponentialRampToValueAtTime(.0001,t+dur);osc.connect(og);og.connect(ctx.destination);osc.start(t);osc.stop(t+dur);
+  const osc=ctx.createOscillator(),og=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(180*pitchScale,t);osc.frequency.exponentialRampToValueAtTime(620*pitchScale,t+.72);osc.frequency.exponentialRampToValueAtTime(420*pitchScale,t+dur);og.gain.setValueAtTime(.0001,t);og.gain.linearRampToValueAtTime(.075*1.10*sfxVolume,t+.2);og.gain.exponentialRampToValueAtTime(.0001,t+dur);osc.connect(og);og.connect(ctx.destination);osc.start(t);osc.stop(t+dur);
 }
 function upgradeImpactSound(pitchScale=1){
   if(!audioCtx||!sfxOn)return;
@@ -12688,9 +12734,9 @@ function upgradeImpactSound(pitchScale=1){
   for(let i=0;i<data.length;i++){const p=i/data.length;data[i]=(Math.random()*2-1)*Math.exp(-p*13);}
   const noise=ctx.createBufferSource();noise.buffer=buffer;
   const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.setValueAtTime(480*pitchScale,t);filter.frequency.exponentialRampToValueAtTime(95*pitchScale,t+.34);
-  const ng=ctx.createGain();ng.gain.setValueAtTime(.0001,t);ng.gain.linearRampToValueAtTime(.55*sfxVolume,t+.012);ng.gain.exponentialRampToValueAtTime(.0001,t+dur);noise.connect(filter);filter.connect(ng);ng.connect(ctx.destination);noise.start(t);noise.stop(t+dur);
-  const boom=ctx.createOscillator(),bg=ctx.createGain();boom.type='sine';boom.frequency.setValueAtTime(105*pitchScale,t);boom.frequency.exponentialRampToValueAtTime(42*pitchScale,t+.48);bg.gain.setValueAtTime(.0001,t);bg.gain.linearRampToValueAtTime(.48*sfxVolume,t+.014);bg.gain.exponentialRampToValueAtTime(.0001,t+.58);boom.connect(bg);bg.connect(ctx.destination);boom.start(t);boom.stop(t+.6);
-  const crack=ctx.createOscillator(),cg=ctx.createGain();crack.type='triangle';crack.frequency.setValueAtTime(920*pitchScale,t);crack.frequency.exponentialRampToValueAtTime(180*pitchScale,t+.16);cg.gain.setValueAtTime(.0001,t);cg.gain.linearRampToValueAtTime(.13*sfxVolume,t+.006);cg.gain.exponentialRampToValueAtTime(.0001,t+.19);crack.connect(cg);cg.connect(ctx.destination);crack.start(t);crack.stop(t+.2);
+  const ng=ctx.createGain();ng.gain.setValueAtTime(.0001,t);ng.gain.linearRampToValueAtTime(.55*1.10*sfxVolume,t+.012);ng.gain.exponentialRampToValueAtTime(.0001,t+dur);noise.connect(filter);filter.connect(ng);ng.connect(ctx.destination);noise.start(t);noise.stop(t+dur);
+  const boom=ctx.createOscillator(),bg=ctx.createGain();boom.type='sine';boom.frequency.setValueAtTime(105*pitchScale,t);boom.frequency.exponentialRampToValueAtTime(42*pitchScale,t+.48);bg.gain.setValueAtTime(.0001,t);bg.gain.linearRampToValueAtTime(.48*1.10*sfxVolume,t+.014);bg.gain.exponentialRampToValueAtTime(.0001,t+.58);boom.connect(bg);bg.connect(ctx.destination);boom.start(t);boom.stop(t+.6);
+  const crack=ctx.createOscillator(),cg=ctx.createGain();crack.type='triangle';crack.frequency.setValueAtTime(920*pitchScale,t);crack.frequency.exponentialRampToValueAtTime(180*pitchScale,t+.16);cg.gain.setValueAtTime(.0001,t);cg.gain.linearRampToValueAtTime(.13*1.10*sfxVolume,t+.006);cg.gain.exponentialRampToValueAtTime(.0001,t+.19);crack.connect(cg);cg.connect(ctx.destination);crack.start(t);crack.stop(t+.2);
 }
 function raceNoise(time,dur,volume,filterHz){if(!audioCtx||!sfxOn)return;let b=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*dur),audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);let src=audioCtx.createBufferSource();src.buffer=b;let f=audioCtx.createBiquadFilter();f.type='lowpass';f.frequency.value=filterHz;let g=audioCtx.createGain();g.gain.setValueAtTime(.001,time);g.gain.linearRampToValueAtTime(volume*sfxVolume,time+.008);g.gain.exponentialRampToValueAtTime(.001,time+dur);src.connect(f);f.connect(g);g.connect(audioCtx.destination);src.start(time);src.stop(time+dur)}
 function playHorseCrowdCheer(level=.45,duration=1.05){
@@ -12828,7 +12874,7 @@ function startSpinAudio(){
   function hitPeg(delta){
     tickDirection=Math.sign(delta)||1;
     const speed=Math.max(.45,Math.min(1.35,Math.abs(delta)/4.2));
-    tone(900+Math.min(400,Math.abs(delta)*18),.045,'square',.0225);
+    tone(900+Math.min(400,Math.abs(delta)*18),.045,'square',.0225*.85);
     triggerPointerFlex(speed,tickDirection);
   }
   function sample(){
@@ -12901,7 +12947,7 @@ function startSpinAudio(){
     requestAnimationFrame(()=>{if(typeof fitHomeScroll==='function')fitHomeScroll();});
   },750);
 }
-function resultAudio(ok){audioStart();if(ok){const targetTier=Math.min(stages.length,current+2),pitch=tierPitchScale(targetTier),notes=[262,330,392,523];notes.forEach((f,i)=>setTimeout(()=>tone(f*pitch,.24,'triangle',.07),i*110))}else{tone(180,.35,'sawtooth',.06);setTimeout(()=>tone(120,.45,'sawtooth',.05),180)}}function intensity(){return stages.length<=1?0:Math.max(0,Math.min(1,current/(stages.length-1)));}
+function resultAudio(ok){audioStart();if(ok){const targetTier=Math.min(stages.length,current+2),pitch=tierPitchScale(targetTier),notes=[262,330,392,523];notes.forEach((f,i)=>setTimeout(()=>tone(f*pitch,.24,'triangle',.07*1.10),i*110))}else{tone(180,.35,'sawtooth',.06*1.10);setTimeout(()=>tone(120,.45,'sawtooth',.05*1.10),180)}}function intensity(){return stages.length<=1?0:Math.max(0,Math.min(1,current/(stages.length-1)));}
 // 성공 목적 단계 기준 진행도와 피치 배율을 하나의 공통 기준으로 계산한다.
 // 1단계 도달음은 기준 피치(1.0)에서 시작하고, 마지막 단계까지 선형으로 상승한다.
 function tierProgressForRank(rank){
@@ -13063,24 +13109,32 @@ function successFX(prob=100,showText=false,targetRank=Math.min(stages.length,cur
   addFrameEffect('success',Math.round(8+12*t),rank);
   const notes=Math.round(3+7*t);
   for(let i=0;i<notes;i++)setTimeout(()=>{
-    tone((280+i*(22+15*t))*pitch,.18+t*.08,'triangle',.05+t*.025);
-    if(t>.45)tone((460+i*28)*pitch,.18+t*.08,'sine',.025+t*.018);
+    tone((280+i*(22+15*t))*pitch,.18+t*.08,'triangle',(.05+t*.025)*1.10);
+    if(t>.45)tone((460+i*28)*pitch,.18+t*.08,'sine',(.025+t*.018)*1.10);
   },i*(85-25*t));
 }
-function failureFX(prob=100,targetRank=window.__lastDowngradeEffectRank253||current+1){
+function failureFX(prob=100,targetRank=window.__lastDowngradeEffectRank253||current+1,avoided496=false){
   const rank=Math.max(1,Math.min(10,Number(targetRank)||current+1));window.__lastDowngradeEffectRank253=0;
   const red={primary:'#ff5d6c',glow:'#ff334f',light:'#ffc0c8',dark:'#6e1724'};
   const t=Math.max(intensity(),Math.max(0,Math.min(1,(100-prob)/100)));
   addFrameEffect('fail',Math.round(12+24*t),rank);
   const failFrame=document.querySelector(':is(#path, #photoPreviewModal, #rpsOpponent489) .photo-stack .frame-effect.fail:last-of-type');
   if(failFrame){failFrame.dataset.resultFixed257='failure';failFrame.style.setProperty('--tier-fx-color',red.primary,'important');failFrame.style.setProperty('--tier-fx-glow',red.glow,'important');failFrame.style.setProperty('color',red.primary,'important');failFrame.querySelectorAll('i').forEach(i=>i.style.setProperty('background',red.primary,'important'));}
-  tone(190-60*t,.3,'sawtooth',.06);setTimeout(()=>tone(125-40*t,.35,'sawtooth',.05),130);
+  tone(190-60*t,.3,'sawtooth',.06*1.10);setTimeout(()=>tone(125-40*t,.35,'sawtooth',.05*1.10),130);
   const flash=document.createElement('div');flash.className='downgrade-flash';flash.dataset.resultFixed257='failure';
   flash.style.setProperty('--downgrade-color',red.primary);flash.style.setProperty('--downgrade-glow',red.glow);
-  flash.style.setProperty('--downgrade-gradient','radial-gradient(circle,rgba(255,93,108,.14),rgba(255,35,65,.48))');document.documentElement.append(flash);
+  flash.style.setProperty('--downgrade-gradient','radial-gradient(circle,rgba(255,93,108,.14),rgba(255,35,65,.48))');
+  if(avoided496){
+    const label=document.createElement('span');label.className='demotion-avoided496';label.textContent='단계 유지';
+    const card=document.querySelector('#path .stage');const rect=card?.getBoundingClientRect();
+    label.style.top=Math.max(12,Math.min(innerHeight-48,(rect?.top??64)+12))+'px';
+    label.style.left=Math.max(54,Math.min(innerWidth-54,rect?rect.left+rect.width/2:innerWidth/2))+'px';
+    flash.append(label);
+  }
+  document.documentElement.append(flash);
   document.body.classList.remove('downgrade-shake');void document.body.offsetWidth;document.body.classList.add('downgrade-shake');
   setTimeout(()=>{flash.remove();document.body.classList.remove('downgrade-shake')},1050);
-  if(audioCtx&&sfxOn){tone(105,.34,'sawtooth',.075);setTimeout(()=>tone(72,.42,'sawtooth',.06),110)}
+  if(audioCtx&&sfxOn){tone(105,.34,'sawtooth',.075*1.10);setTimeout(()=>tone(72,.42,'sawtooth',.06*1.10),110)}
 }
 // 이전 호출부 호환용 별칭. 강등 사진 전환은 여기서 실행하지 않는다.
 function downgradeFX(prob=100){failureFX(prob)}
@@ -13803,7 +13857,7 @@ function applyWheel(prob){let wheel=$('wheel');if(!wheel)return;wheel.style.setP
     const wheel=$('wheel');
     if(wheel){wheel.style.transition='none';wheel.style.transform='rotate(0deg)';}
     const modalText=$('modaltext');
-    if(modalText)modalText.textContent=`${current+1}단계에서 ${current+2}단계로 도전합니다. ${shouldRetreatOnFailure()?'실패하면 한 단계 후퇴합니다.':'실패해도 현재 단계가 유지됩니다.'}`;
+    if(modalText)modalText.textContent=`${current+1}단계에서 ${current+2}단계로 도전합니다. ${demotionEligible496()?(gameDifficulty==='normal'?'실패 시 50% 확률로 한 단계 강등됩니다.':'실패하면 한 단계 후퇴합니다.'):'실패해도 현재 단계가 유지됩니다.'}`;
   }
 
   const luckyBonus=luckyBonus466();
@@ -14210,9 +14264,9 @@ function playDiceCupShakeSound(){
   const source=ctx.createBufferSource();source.buffer=buffer;
   const band=ctx.createBiquadFilter();band.type='bandpass';band.frequency.value=1250;band.Q.value=.55;
   const low=ctx.createBiquadFilter();low.type='lowpass';low.frequency.value=3900;
-  const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.24*sfxVolume,now+.06);gain.gain.setValueAtTime(.20*sfxVolume,now+.76);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.24*.85*sfxVolume,now+.06);gain.gain.setValueAtTime(.20*.85*sfxVolume,now+.76);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
   source.connect(band);band.connect(low);low.connect(gain);gain.connect(ctx.destination);source.start(now);source.stop(now+duration);
-  [0,.19,.38,.58,.78,.96].forEach((offset,i)=>setTimeout(()=>{tone(260+(i%3)*95,.055,i%2?'triangle':'square',.045);tone(105+(i%2)*35,.07,'sine',.025)},offset*1000));
+  [0,.19,.38,.58,.78,.96].forEach((offset,i)=>setTimeout(()=>{tone(260+(i%3)*95,.055,i%2?'triangle':'square',.045*.85);tone(105+(i%2)*35,.07,'sine',.025*.85)},offset*1000));
 }
 function playDiceScatterSound(){
   if(!audioCtx||!sfxOn)return;
@@ -14226,11 +14280,11 @@ function playDiceScatterSound(){
   const source=ctx.createBufferSource();source.buffer=buffer;
   const high=ctx.createBiquadFilter();high.type='highpass';high.frequency.value=360;
   const band=ctx.createBiquadFilter();band.type='bandpass';band.frequency.value=1650;band.Q.value=.62;
-  const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.27*sfxVolume,now+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(.27*.85*sfxVolume,now+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
   source.connect(high);high.connect(band);band.connect(gain);gain.connect(ctx.destination);source.start(now);source.stop(now+duration);
   [0,.085,.18,.29,.42,.56,.72].forEach((offset,i)=>setTimeout(()=>{
-    const f=[390,620,470,760,350,540,290][i];tone(f,.075,i%2?'triangle':'square',.055);
-    if(i===2||i===5)tone(f*.52,.11,'sine',.035);
+    const f=[390,620,470,760,350,540,290][i];tone(f,.075,i%2?'triangle':'square',.055*.85);
+    if(i===2||i===5)tone(f*.52,.11,'sine',.035*.85);
   },offset*1000));
 }
 let diceShakeTimer=null,diceShakeSoundTimer=null,diceAutoThrowTimer=null;
@@ -14415,7 +14469,7 @@ async function throwDice(skipAnimation=false){
   state.stage='result';state.completed=true;state.forceFinishers=[];
   hideFinishedSkip489(button);
   cup.classList.add('spent');stage.classList.add('has-dice');
-  tone(145,.14,'triangle',.07);setTimeout(()=>tone(95,.18,'sine',.08),65);
+  tone(145,.14,'triangle',.07*.85);setTimeout(()=>tone(95,.18,'sine',.08*.85),65);
   const sum=state.pair[0]+state.pair[1];
   $('diceCaption').textContent=`${state.pair[0]} + ${state.pair[1]} = ${sum}`;
   $('modaltext').textContent='주사위 결과가 나왔습니다!';
@@ -16462,7 +16516,7 @@ $('miniMusicVolume459').value=String(miniMusicVolume459);$('miniMusicLabel459').
 $('miniMusicVolume459').oninput=e=>{miniMusicVolume459=Math.max(0,Math.min(100,Number(e.target.value)||0));$('miniMusicLabel459').textContent=miniMusicVolume459+'%';syncMiniMusic459();saveAudioPrefs294();};
 $('miniMusicToggle459').onclick=()=>{miniMusicOn459=!miniMusicOn459;$('miniMusicToggle459').textContent=miniMusicOn459?'ON':'OFF';syncMiniMusic459();saveAudioPrefs294();};
 function saveAudioPrefs294(){try{localStorage.setItem(AUDIO_PREFS_KEY294,JSON.stringify({sfxOn:!!sfxOn,sfxVolume:Number($('sfxVolume')?.value)||0,bgmOn:!!bgmOn,bgmVolume:Number($('bgmVolume')?.value)||0,miniMusicOn459,miniMusicVolume459}));}catch(error){console.warn('음향 설정 저장 실패',error);}}
-function setSfxVolume(v){const percent=Math.max(0,Math.min(100,Number(v)||0));sfxVolume=percent/100*2*.85;$('sfxVolumeLabel').textContent=Math.round(percent)+'%';saveAudioPrefs294();}
+function setSfxVolume(v){const percent=Math.max(0,Math.min(100,Number(v)||0));sfxVolume=percent/100*2*.85*.9;$('sfxVolumeLabel').textContent=Math.round(percent)+'%';saveAudioPrefs294();}
 function setBgmVolume(v){bgmSliderValue=Math.max(0,Math.min(100,Number(v)||0));bgmVolume=bgmSliderValue/100*.25;$('bgmVolumeLabel').textContent=Math.round(bgmSliderValue)+'%';if(bgmAudio)bgmAudio.volume=mainBgmGain459();
   if(isReadyBgm449(defaultBgmTrack449)&&bgmVolume>0){const now=bgmAudio.currentTime;const nearby=audioImpactTimes.find(stamp=>Math.abs(now-stamp)<=.28&&!audioImpactFired.has(stamp));if(nearby!==undefined){audioImpactFired.add(nearby);fireAudioImpact();}}
   saveAudioPrefs294();
@@ -18270,7 +18324,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       // moving body would also move the fixed action buttons and the card's reference position.
       audioStart();upgradeImpactSound(tierPitchScale(nextIndex+1));
       try{window.playCardSuccessAudio294?.(nextIndex);}catch(error){console.warn('카드별 성공 효과음 재생 실패',error);}
-      tone(58*tierPitchScale(nextIndex+1),.22,'sine',.13);setTimeout(()=>tone(880*tierPitchScale(nextIndex+1),.12,'triangle',.09),45);setTimeout(()=>tone(1320*tierPitchScale(nextIndex+1),.24,'sine',.08),100);setTimeout(()=>tone(1760*tierPitchScale(nextIndex+1),.3,'triangle',.06),165);setTimeout(()=>impact.remove(),750);
+      tone(58*tierPitchScale(nextIndex+1),.22,'sine',.13*1.10);setTimeout(()=>tone(880*tierPitchScale(nextIndex+1),.12,'triangle',.09*1.10),45);setTimeout(()=>tone(1320*tierPitchScale(nextIndex+1),.24,'sine',.08*1.10),100);setTimeout(()=>tone(1760*tierPitchScale(nextIndex+1),.3,'triangle',.06*1.10),165);setTimeout(()=>impact.remove(),750);
       await wait(100);return true;
     }catch(error){
       console.error('252차 강화 전환 오류',error);
@@ -20883,19 +20937,28 @@ function fitDesktopPreview384(){
   const setTicketEnabled=value=>{ticketState.enabled=!!value;saveTicketState();refreshTicketUI();saveData();};
   window.challengeTicketState394=()=>({...ticketState});
   window.restoreChallengeTickets394=state=>{Object.assign(ticketState,normalizeTicketBalance448(state));saveTicketState();refreshTicketUI();};
+  const playTicketEffect497=({used,earned})=>{
+    if(!used&&!earned)return;
+    const stack=$('path')?.querySelector('.stage-view .photo-stack');
+    if(!stack)return;
+    stack.querySelectorAll(':scope > .ticket-effect497').forEach(node=>node.remove());
+    const layer=document.createElement('div');layer.className='ticket-effect497'+(used?' used497':'')+(earned?' earned497':'');layer.setAttribute('aria-hidden','true');
+    const check=used?'<path d="m25 36 10 10 19-22" fill="none" stroke="#effaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M40 25v24M28 37h24" stroke="#fff6ce" stroke-width="5" stroke-linecap="round"/>';
+    layer.innerHTML='<span class="ticket-ring497"></span><div class="ticket-mark497"><svg viewBox="0 0 80 88" aria-hidden="true"><path d="M40 5 69 16v25c0 19-12 30-29 40C23 71 11 60 11 41V16Z" fill="'+(used?'#1e66a9':'#b68424')+'" fill-opacity=".83" stroke="currentColor" stroke-width="3"/>'+check+'</svg><span>'+(used?'강등 방어!':'방어권 획득')+'</span>'+(earned?'<span class="ticket-plus497">+1</span>':'')+'</div>';
+    const rect=stack.getBoundingClientRect();const radius=Math.min(rect.width,rect.height)*.36;
+    for(let i=0;i<12;i++){const spark=document.createElement('i');spark.className='ticket-spark497';const a=i*Math.PI/6;const r=radius*(.75+.25*Math.random());spark.style.setProperty('--tx497',Math.cos(a)*r+'px');spark.style.setProperty('--ty497',Math.sin(a)*r+'px');layer.append(spark);}
+    stack.append(layer);setTimeout(()=>layer.remove(),800);
+    audioStart();if(used){tone(520,.16,'triangle',.045);setTimeout(()=>tone(780,.20,'sine',.035),75);}if(earned){tone(880,.15,'sine',.045);setTimeout(()=>tone(1320,.20,'triangle',.035),100);}
+  };
   const processFailure271=wouldDemote=>{
     const {state,used,earned}=ticketFailureOutcome394(ticketState,gameDifficulty,wouldDemote);
     if(ticketActive()){
       Object.assign(ticketState,state);saveTicketState();
     }
     if(!wouldDemote||used)settleChallengeFailure394(false,used);
-    if(!ticketActive())return false;
+    if(!ticketActive())return {used:false,earned:false};
     refreshTicketUI();
-    const messages=[];
-    if(used)messages.push('🛡️ 강등 방어권 1장을 사용했습니다. 현재 등급을 지켰습니다.');
-    if(earned)messages.push('🛡️ 강등 방어권 1장을 획득했습니다!');
-    if(messages.length)toast(messages.join(' '));
-    return used;
+    return {used,earned};
   };
   $('ticketDetailToggle271')?.addEventListener('click',()=>setTicketEnabled(!ticketState.enabled));
   $('ticketDetailClose271')?.addEventListener('click',()=>closeWindow('demotionTicketDetail271'));
@@ -20906,23 +20969,35 @@ function fitDesktopPreview384(){
   const originalFailureFX271=window.failureFX;
   if(typeof originalFailureFX271==='function'){
     window.failureFX=function(...args){
-      if(!ticketFailureDispatch271)processFailure271(false);
-      return originalFailureFX271.apply(this,args);
+      let outcome=null;
+      if(!ticketFailureDispatch271){
+        const avoided=avoidedDemotion496();
+        outcome=processFailure271(false);
+        if(avoided)args[2]=true;
+        unrecordedDemotion496=null;
+      }
+      const result=originalFailureFX271.apply(this,args);
+      if(outcome)playTicketEffect497(outcome);
+      return result;
     };
     try{failureFX=window.failureFX;}catch{}
   }
   const originalRetreat271=window.retreatWithFade;
   if(typeof originalRetreat271==='function'){
     window.retreatWithFade=async function(oldSrc,failureProb=50,...rest){
-      const protectedByTicket=processFailure271(true);
+      const ticketOutcome=processFailure271(true);const protectedByTicket=ticketOutcome.used;
+      unrecordedDemotion496=null;
       ticketFailureDispatch271=true;
       try{
         if(protectedByTicket){
           // Match the ordinary failure effect without changing current/highest stage or path geometry.
           if(typeof originalFailureFX271==='function')originalFailureFX271.call(this,failureProb,window.__lastDowngradeEffectRank253||current+1);
+          playTicketEffect497(ticketOutcome);
           return;
         }
-        return await originalRetreat271.call(this,oldSrc,failureProb,...rest);
+        const result=await originalRetreat271.call(this,oldSrc,failureProb,...rest);
+        playTicketEffect497(ticketOutcome);
+        return result;
       }finally{ticketFailureDispatch271=false;}
     };
     try{retreatWithFade=window.retreatWithFade;}catch{}
@@ -24042,7 +24117,7 @@ function fitDesktopPreview384(){
    const playerCache=window.__successAudioPlayerCache295||(window.__successAudioPlayerCache295=new Map());
    const stopActivePlayers=()=>{for(const player of [...activePlayers]){try{player.pause();player.currentTime=0;}catch{}activePlayers.delete(player);}};
    const sfxIsOn=()=>typeof sfxOn==='undefined'?$('sfxToggle')?.textContent.trim().toUpperCase()!=='OFF':!!sfxOn;
-   const sfxLevel=()=>.85*Math.max(0,Math.min(1,(Number($('sfxVolume')?.value)||0)/100));
+   const sfxLevel=()=>.765*Math.max(0,Math.min(1,(Number($('sfxVolume')?.value)||0)/100));
    const preparePlayer=(record,index)=>{
      if(!record)return null;
      const stage=liveStages()[index],key=String(record.cardId||stage?.photoId||`stage-${index}`);
@@ -26240,19 +26315,32 @@ window.syncPresetBgm442=()=>{
 // Retry on actual gestures, including a shared preset's first import.
 document.addEventListener('pointerup',event=>{if(event.target?.closest?.('#bgmSourceToggle445,#presetBgmModal442 [data-bgm-mode442],#bgmToggle'))return;if(bgmOn&&(bgmAudio.paused||audioCtx?.state!=='running'))startBGM(true);},{passive:true});
 function wait442(ms){return new Promise(r=>setTimeout(r,ms));}
-async function anim442(node,frames,ms){if(!node)return;try{await node.animate(frames,{duration:ms,easing:'ease-in-out',fill:'forwards'}).finished;}catch{}}
 function validVoice442(stage){const v=stage?.specialVoice442;return v&&typeof v.dataUrl==='string'&&/^data:audio\//i.test(v.dataUrl)?v:null;}
-let voicePlayer442=null;
-function releaseVoice442(){if(voicePlayer442){try{voicePlayer442.pause();voicePlayer442.removeAttribute('src');voicePlayer442.load();}catch{}voicePlayer442=null;}}
+let voicePlayer442=null,voiceEnd497=null;
+function releaseVoice442(){
+ const player=voicePlayer442,end=voiceEnd497;voicePlayer442=null;voiceEnd497=null;
+ if(player){try{player.pause();player.removeAttribute('src');player.load();}catch{}}
+ end?.();
+}
 function playVoice442(v,waitForEnd=true){
- if(!v||!sfxOn)return Promise.resolve();releaseVoice442();const audio=new Audio(v.dataUrl);voicePlayer442=audio;audio.volume=.85*Math.min(1,Math.max(0,Number($('sfxVolume')?.value||0)/100));
- return new Promise(resolve=>{let done=false,timer;const end=()=>{if(done)return;done=true;clearTimeout(timer);audio.removeEventListener('ended',end);audio.removeEventListener('error',end);if(waitForEnd&&voicePlayer442===audio)releaseVoice442();resolve();};audio.addEventListener('ended',end,{once:true});audio.addEventListener('error',end,{once:true});timer=setTimeout(end,300000);try{Promise.resolve(audio.play()).then(()=>{if(!waitForEnd)resolve();else if(Number.isFinite(audio.duration)) {clearTimeout(timer);timer=setTimeout(end,Math.max(1000,audio.duration*1000+2000));}}).catch(end);}catch{end();}});
+ if(!v||!sfxOn)return Promise.resolve();releaseVoice442();const audio=new Audio(v.dataUrl);voicePlayer442=audio;audio.volume=.765*Math.min(1,Math.max(0,Number($('sfxVolume')?.value||0)/100));
+ return new Promise(resolve=>{
+  let done=false,timer;
+  const end=()=>{if(done)return;done=true;clearTimeout(timer);audio.removeEventListener('ended',end);audio.removeEventListener('error',end);if(voicePlayer442===audio){voiceEnd497=null;if(waitForEnd)releaseVoice442();}resolve();};
+  voiceEnd497=end;audio.addEventListener('ended',end,{once:true});audio.addEventListener('error',end,{once:true});timer=setTimeout(end,300000);
+  try{Promise.resolve(audio.play()).then(()=>{if(done)return;if(!waitForEnd)resolve();else if(Number.isFinite(audio.duration)){clearTimeout(timer);timer=setTimeout(end,Math.max(1000,audio.duration*1000+2000));}}).catch(end);}catch{end();}
+ });
 }
 async function runSpecialSuccess442(stage,rank,targetStack){
  const dialogue=String(stage?.specialDialogue442||'').trim(),voice=validVoice442(stage);
  if(!dialogue&&!voice)return;
  const dim=document.createElement('div');dim.className='special-dim442';document.body.append(dim);
- let band=null,cap=null;
+ let band=null,cap=null,skipped=false,activeAnimation=null,holdTimer=null,finishHold=null;
+ // The tap only skips this special sequence, never the surrounding card transition.
+ const skip=event=>{event.preventDefault();event.stopImmediatePropagation();if(skipped)return;skipped=true;try{activeAnimation?.cancel();}catch{}finishHold?.();releaseVoice442();};
+ document.addEventListener('click',skip,true);
+ const animateSpecial=async(node,frames,ms)=>{if(skipped||!node)return;try{const animation=node.animate(frames,{duration:ms,easing:'ease-in-out',fill:'forwards'});activeAnimation=animation;await animation.finished.catch(()=>{});if(activeAnimation===animation)activeAnimation=null;}catch{}};
+ const holdSpecial=ms=>new Promise(resolve=>{if(skipped){resolve();return;}finishHold=()=>{clearTimeout(holdTimer);holdTimer=null;finishHold=null;resolve();};holdTimer=setTimeout(finishHold,ms);});
  window.specialDuck442=.25;bgmAudio.volume=mainBgmGain459();
  try{
   if(dialogue){
@@ -26275,14 +26363,15 @@ async function runSpecialSuccess442(stage,rank,targetStack){
    for(const node of [cap,...cap.querySelectorAll('.caption-text-227,.caption-outline-360,.caption-fill-360')]){node.style.setProperty('word-break','keep-all','important');node.style.setProperty('overflow-wrap','break-word','important');node.style.setProperty('text-wrap','balance','important');}
    const fitDialogue443=()=>{cap.style.setProperty('font-size','clamp(28px,min(8vw,7.5svh),76px)','important');let size=parseFloat(getComputedStyle(cap).fontSize);while(textLayer&&cap.scrollHeight>cap.clientHeight+1&&size>12){size=Math.max(12,size*.9);cap.style.setProperty('font-size',size+'px','important');}};
    fitDialogue443();
-   await anim442(band,[{transform:'translate(100%,-50%)'},{transform:'translate(0,-50%)'}],400);
+   await animateSpecial(band,[{transform:'translate(100%,-50%)'},{transform:'translate(0,-50%)'}],400);if(skipped)return;
    for(const [key,value] of Object.entries({'width':'100%','max-width':'none','min-width':'0','box-sizing':'border-box','margin':'0','left':'0','right':'0','background-color':'transparent','background-image':'none'}))cap.style.setProperty(key,value,'important');
-   cap.style.removeProperty('opacity');await anim442(cap,[{opacity:0},{opacity:1}],200);
+   cap.style.removeProperty('opacity');await animateSpecial(cap,[{opacity:0},{opacity:1}],200);if(skipped)return;
   }
-  if(voice&&sfxOn)await playVoice442(voice);else if(dialogue)await wait442(1500);
-  if(cap)await anim442(cap,[{opacity:1},{opacity:0}],200);
-  if(band)await anim442(band,[{transform:'translate(0,-50%)'},{transform:'translate(-100%,-50%)'}],400);
- }finally{releaseVoice442();band?.remove();dim.remove();window.specialDuck442=1;bgmAudio.volume=mainBgmGain459();}
+  if(voice&&sfxOn)await playVoice442(voice);else if(dialogue)await holdSpecial(1500);
+  if(skipped)return;
+  if(cap)await animateSpecial(cap,[{opacity:1},{opacity:0}],200);
+  if(!skipped&&band)await animateSpecial(band,[{transform:'translate(0,-50%)'},{transform:'translate(-100%,-50%)'}],400);
+ }finally{document.removeEventListener('click',skip,true);finishHold?.();releaseVoice442();band?.remove();dim.remove();window.specialDuck442=1;bgmAudio.volume=mainBgmGain459();}
 }
 function readAudio442(file){return new Promise((resolve,reject)=>{
  if(!file)return reject(Error('파일 없음'));
