@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 520차</title>
+<title>사진 강화 게임 521차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 520차">
+<meta name="generator" content="사진 강화 게임 521차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -13566,7 +13566,7 @@ function clawMarkup455(prob,pile){
   <g clip-path="url(#clawClip455)"><rect x="7" y="7" width="326" height="276" fill="url(#clawLight456)"/><g class="claw-led456"><path d="M12 278 V12 H328 V278" stroke="url(#clawLedGrad456)" stroke-width="10" opacity=".14" fill="none"/><path d="M12 278 V12 H328 V278" stroke="url(#clawLedGrad456)" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M24 35 H316" stroke="#e7c7ff" opacity=".45" stroke-width="2"/></g><path d="M7 255 H333 V283 H7Z" fill="#46536b"/><path d="M7 255 H333" stroke="#73829b" stroke-width="2"/><g id="clawPile455">${pile.map(b=>`<g data-bear="${b.id}" transform="${clawBearTransform455(b)}"><use href="#clawBear455" color="${b.c}"/></g>`).join('')}</g>
   <path id="clawChute456" d="M14 222 H82 V280 H14Z" fill="#080e19" stroke="#8593a8" stroke-width="3"/><path d="M14 222 L25 233 H71 L82 222" fill="#596981"/><text x="48" y="274" text-anchor="middle" font-size="10" fill="#cbd5e1">배출구</text>
   <g id="clawCarried455"></g><path d="M17 20 H323" stroke="#a9b6c9" stroke-width="8" stroke-linecap="round"/><path d="M17 18 H323" stroke="#e4edf8" stroke-width="2"/><rect id="clawRail455" x="150" y="9" width="40" height="23" rx="4" fill="url(#clawMetal455)" stroke="#66768c"/><path id="clawWire455" d="M170 31 V48" stroke="#b8c5d7" stroke-width="4"/><g id="clawHead455" transform="translate(170 48)"><rect x="-12" width="24" height="18" rx="4" fill="url(#clawMetal455)" stroke="#73839e"/><path id="clawLeft455" d="M-9 14 L-27 29 L-29 44 L-21 51" stroke="url(#clawMetal455)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path id="clawRight455" d="M9 14 L27 29 L29 44 L21 51" stroke="url(#clawMetal455)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g id="clawSparkLayer456" pointer-events="none"></g><path d="M15 40 V186 M22 40 V119" stroke="#fff" stroke-width="3" stroke-opacity=".11" stroke-linecap="round"/></g></svg>
-  <div class="claw-deck455"><button type="button" id="clawJoy455" aria-label="조이스틱: 좌우 드래그, A·D 또는 좌우 방향키로 집게 이동" aria-keyshortcuts="A D ArrowLeft ArrowRight"><span class="claw-arrow455">◀</span><span class="claw-joybase455"><i class="claw-stick455" id="clawStick455"><i></i></i></span><span class="claw-arrow455">▶</span></button><button type="button" id="clawDrop455" aria-label="집게 내리기 (S 또는 아래 방향키)" aria-keyshortcuts="S ArrowDown"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 V26 M6 16 L16 26 L26 16" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+  <div class="claw-deck455"><button type="button" id="clawJoy455" aria-label="조이스틱: 좌우 드래그, A·D 또는 좌우 방향키로 집게 이동" aria-keyshortcuts="A D ArrowLeft ArrowRight"><span class="claw-arrow455">◀</span><span class="claw-joybase455"><i class="claw-stick455" id="clawStick455"><i></i></i></span><span class="claw-arrow455">▶</span></button><button type="button" id="clawDrop455" aria-label="집게 내리기 (스페이스바, S 또는 아래 방향키)" aria-keyshortcuts="Space S ArrowDown"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 V26 M6 16 L16 26 L26 16" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   <div class="modal-actions slot-skip-actions"><button type="button" class="spin" id="clawSkip455" hidden disabled>연출 스킵하기</button></div><div class="slot-prob challenge-probability">현재 성공 확률 ${prob}%</div>`;
 }
 function clawKey456(e){const k=String(e.key||'').toLowerCase();return e.code==='KeyA'||k==='a'||k==='arrowleft'?-1:e.code==='KeyD'||k==='d'||k==='arrowright'?1:e.code==='KeyS'||k==='s'||k==='arrowdown'?2:0;}
@@ -14030,7 +14030,7 @@ function applyWheel(prob){let wheel=$('wheel');if(!wheel)return;wheel.style.setP
           <div class="slot-control-deck" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="slot-coin-outlet" id="slotCoinOutlet" aria-label="동전 배출구"><span>COIN PAYOUT</span></div>
         </div>
-        <div class="slot-lever" id="slotLever" role="button" tabindex="0" aria-label="슬롯머신 손잡이를 아래로 당기세요">
+        <div class="slot-lever" id="slotLever" role="button" tabindex="0" aria-label="슬롯머신 손잡이를 아래로 당기거나 스페이스바를 누르세요" aria-keyshortcuts="Space Enter">
           <div class="slot-lever-shaft" aria-hidden="true"></div>
           <div class="slot-lever-pivot" aria-hidden="true"></div>
           <div class="slot-lever-moving"><div class="slot-lever-knob"></div></div>
@@ -16347,18 +16347,7 @@ function showInputDialog({kind='' ,title='입력',description='값을 입력하�
   });
 }
 
-window.addEventListener('keydown',e=>{
-  if(transitioning||spinning||visibleWindow()||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-  const target=e.target||document.activeElement;
-  if(target?.matches?.('input,textarea,select,[contenteditable="true"],[role="textbox"]')||target?.isContentEditable)return;
-  const key=String(e.key||'').toLowerCase();
-  let delta=0;
-  if(key==='a'||e.key==='ArrowLeft')delta=-1;
-  else if(key==='d'||e.key==='ArrowRight')delta=1;
-  if(!delta)return;
-  e.preventDefault();
-  navigateMainCard419(delta);
-});
+
 const modalParentStack294=[];
 function resetWindowScrollPositions346(id){
   const root=$(id);if(!root)return;
@@ -17648,14 +17637,18 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
   }
   document.addEventListener('pointerup',finishLeverPull);
   document.addEventListener('pointercancel',finishLeverPull);
+  function keyboardSlotPull521(){
+    const lever=document.getElementById('slotLever'),scene=document.getElementById('slotMachineScene');
+    if(visibleWindow()!=='modal'||!lever||!scene||drag||slotRunActive||spinning||transitioning||lever.dataset.pullPending==='1'||lever.getAttribute('aria-disabled')==='true')return false;
+    lever.dataset.pullPending='1';lever.classList.remove('is-recoiling','is-dragging');lever.classList.add('is-pull-snap');setLeverProgress(lever,1);
+    const p=Number(scene.dataset.prob||0);
+    window.setTimeout(()=>{delete lever.dataset.pullPending;if(lever.isConnected&&visibleWindow()==='modal'&&document.getElementById('slotLever')===lever)startSlotMachineChallenge(p);},150);
+    return true;
+  }
+  window.keyboardSlotPull521=keyboardSlotPull521;
   document.addEventListener('keydown',event=>{
-    const lever=event.target instanceof Element?event.target.closest('#slotLever'):null;
-    if(!lever||slotRunActive||window.spinning)return;
-    if(event.key==='Enter'||event.key===' '){
-      event.preventDefault();lever.classList.add('is-recoiling','is-pull-snap');setLeverProgress(lever,1);
-      const scene=document.getElementById('slotMachineScene');const p=Number(scene?.dataset.prob||0);
-      window.setTimeout(()=>startSlotMachineChallenge(p),150);
-    }
+    if(event.key!=='Enter'||event.repeat||event.defaultPrevented||event.ctrlKey||event.altKey||event.metaKey||!event.target?.closest?.('#slotLever'))return;
+    event.preventDefault();keyboardSlotPull521();
   });
 })();
 </script>
@@ -17937,17 +17930,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
     },{passive:false});
     wrap.addEventListener('touchcancel',()=>{start=null;},{passive:true});
   }
-  document.addEventListener('keydown',event=>{
-    if(!preview?.classList.contains('show')||visibleWindow()!=='photoPreviewModal'||$('sharedColorPickerModal269')?.classList.contains('show')||$('stageColorPickerModal')?.classList.contains('show')||event.defaultPrevented||event.isComposing||event.keyCode===229||event.ctrlKey||event.metaKey||event.altKey)return;
-    const target=event.target;
-    if(target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;
-    const key=event.key.toLowerCase();
-    if(key==='a'||key==='arrowleft'){
-      event.preventDefault();navigatePhotoPreview(-1);
-    }else if(key==='d'||key==='arrowright'){
-      event.preventDefault();navigatePhotoPreview(1);
-    }
-  });
+
 
   // Fit the one-line result message to the actual game-play surface, not the dialog width.
   const base=window.showGameOutcomePopup;
@@ -21024,7 +21007,7 @@ function fitDesktopPreview384(){
   }
   document.addEventListener('keydown',event=>{
     const modal=$269('sharedColorPickerModal269'),panel=$269('sharedColorPhotoPanel269');
-    if(!modal?.classList.contains('show')||!panel||panel.hidden||!Array.isArray(tierPhotoIndices269)||tierPhotoIndices269.length<2)return;
+    if(event.defaultPrevented||inputBlocked521(event)||!modal?.classList.contains('show')||!panel||panel.hidden||!Array.isArray(tierPhotoIndices269)||tierPhotoIndices269.length<2)return;
     const target=event.target;if(target instanceof HTMLElement&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;
     const key=String(event.key||'').toLowerCase();
     if(key==='a'||key==='arrowleft'){event.preventDefault();moveTierPhoto269(-1);}
@@ -27014,12 +26997,7 @@ $('specialSuccessModal442').addEventListener('click',e=>{if(e.target===$('specia
 $('specialPrev508').onclick=()=>navigateSpecial508(-1);$('specialNext508').onclick=()=>navigateSpecial508(1);
 $('specialClear508').innerHTML=configTrashSvg329;
 $('specialClear508').onclick=()=>{if(!specialCard442||transitioning)return;stopAudioPreview508();delete specialCard442.specialDialogue442;delete specialCard442.specialVoice442;$('specialText442').value='';saveSpecial442();};
-document.addEventListener('keydown',e=>{
- if(visibleWindow()!=='specialSuccessModal442'||transitioning||e.defaultPrevented||e.isComposing||e.keyCode===229||e.ctrlKey||e.metaKey||e.altKey||e.target?.isContentEditable||e.target?.closest?.('input,textarea,select,[contenteditable=true],[role=textbox]'))return;
- const key=String(e.key||'').toLowerCase();
- const direction=key==='arrowleft'||key==='a'||e.code==='KeyA'?-1:key==='arrowright'||key==='d'||e.code==='KeyD'?1:0;
- if(direction){e.preventDefault();navigateSpecial508(direction);}
-});
+
 let specialSwipe508=null;const specialHost508=$('specialCardHost508');
 specialHost508.addEventListener('touchstart',e=>{specialSwipe508=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
 specialHost508.addEventListener('touchend',e=>{if(!specialSwipe508)return;const t=e.changedTouches[0],dx=t.clientX-specialSwipe508.x,dy=t.clientY-specialSwipe508.y;specialSwipe508=null;if(Math.abs(dx)>=52&&Math.abs(dx)>Math.abs(dy)*1.25){e.preventDefault();navigateSpecial508(dx<0?1:-1);}},{passive:false});
@@ -27220,6 +27198,66 @@ async function batchAudioImport505(files){
  }
 }
 
+
+
+// 521: context-scoped keyboard routing; retain the established touch/drag implementations.
+function inputBlocked521(e){return e.isComposing||e.keyCode===229||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.target?.isContentEditable||!!e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"],video[controls]');}
+function actionAvailable521(el){return !!el&&el.isConnected&&!el.disabled&&!el.closest('[hidden],[inert],[aria-hidden="true"]')&&el.getAttribute('aria-disabled')!=='true'&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden'&&getComputedStyle(el).pointerEvents!=='none';}
+function extraOverlay521(){return !!document.querySelector('dialog[open],#stageColorModal.show,#stageColorPickerModal.show,#configExportModal271.show,#tierThemePicker301.show');}
+function clickAction521(el){if(!actionAvailable521(el))return false;el.click();return true;}
+function routeHorizontal521(direction,target){
+  if(extraOverlay521())return false;
+  // The color picker owns its photo sampler navigation and sampling lock.
+  if($('sharedColorPickerModal269')?.classList.contains('show'))return false;
+  const win=visibleWindow();
+  if(win==='sharePreview403'){clickAction521($(direction<0?'sharePrevious403':'shareNext403'));return true;}
+  if(win==='photoPreviewModal'){if(!transitioning)navigatePhotoPreview(direction);return true;}
+  if(win==='specialSuccessModal442'){if(!transitioning)navigateSpecial508(direction);return true;}
+  if(win)return false; // claw A/D and other modal-specific controls keep their own handlers.
+  if(transitioning||spinning)return true;
+  const stats=target?.closest?.('.challenge-stat-arrow394')?.parentElement;
+  if(stats){clickAction521(stats.querySelector(direction<0?'[aria-label="이전 통계"]':'[aria-label="다음 통계"]'));return true;}
+  navigateMainCard419(direction);return true;
+}
+function routeSpace521(target){
+  if(extraOverlay521()||$('sharedColorPickerModal269')?.classList.contains('show'))return false;
+  const win=visibleWindow();
+  if(!win){if(!spinning&&!transitioning)clickAction521($('challenge'));return true;}
+  if(win!=='modal')return false;
+  const box=$('modal')?.querySelector('.modalbox');if(!box)return true;
+  // Skip takes priority even while the mini-game is busy.
+  const skip=[...box.querySelectorAll('button')].find(b=>actionAvailable521(b)&&/연출\s*스킵/.test(b.textContent));
+  if(skip){skip.click();return true;}
+  if(spinning||transitioning)return true;
+  if(box.dataset.gameType==='slot'){window.keyboardSlotPull521?.();return true;}
+  if(box.dataset.gameType==='claw'){clickAction521($('clawDrop455'));return true;}
+  for(const id of ['spin','shakeDiceCup','startRace','hlStart','hlBatchSubmit','plinkoStart452','luckyStart466']){
+    const button=$(id);if(box.contains(button)&&clickAction521(button))return true;
+  }
+  // Multiple-choice games never pick an arbitrary answer. Space activates a focused choice only.
+  const choice=target?.closest?.('button');
+  if(choice&&box.contains(choice)&&choice.matches('#heads,#tails,#hlHigh,#hlLow,[data-batch-direction],[data-rps-choice489],[data-horse]'))clickAction521(choice);
+  return true;
+}
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||inputBlocked521(e))return;
+  const key=String(e.key||'').toLowerCase(),direction=e.code==='KeyA'||key==='a'||key==='arrowleft'?-1:e.code==='KeyD'||key==='d'||key==='arrowright'?1:0;
+  if(direction&&routeHorizontal521(direction,e.target)){e.preventDefault();e.stopImmediatePropagation();return;}
+  if(e.code!=='Space'&&e.key!==' '&&e.key!=='Spacebar')return;
+  if(e.repeat){if(!extraOverlay521()&&(!visibleWindow()||visibleWindow()==='modal')){e.preventDefault();e.stopImmediatePropagation();}return;}
+  if(routeSpace521(e.target)){e.preventDefault();e.stopImmediatePropagation();}
+},true);
+// Shared image preview was the only image carousel without a touch gesture.
+(function bindShareSwipe521(){
+  const surface=$('sharePreview403')?.querySelector('.share-preview-scroll403');if(!surface)return;
+  surface.style.touchAction='pan-y pinch-zoom';
+  const image=$('shareImage403');if(image)image.draggable=false;
+  let start=null;
+  surface.addEventListener('touchstart',e=>{start=visibleWindow()==='sharePreview403'&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,id:e.touches[0].identifier}:null;},{passive:true});
+  surface.addEventListener('touchmove',e=>{if(e.touches.length!==1)start=null;},{passive:true});
+  surface.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+  surface.addEventListener('touchend',e=>{const from=start;start=null;if(!from||visibleWindow()!=='sharePreview403'||extraOverlay521())return;const t=Array.from(e.changedTouches).find(v=>v.identifier===from.id);if(!t)return;const dx=t.clientX-from.x,dy=t.clientY-from.y;if(Math.abs(dx)>=52&&Math.abs(dx)>Math.abs(dy)*1.25){e.preventDefault();routeHorizontal521(dx<0?1:-1,e.target);}},{passive:false});
+})();
 
 </script>
 </body>
