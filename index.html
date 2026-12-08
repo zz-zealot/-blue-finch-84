@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 527차</title>
+<title>사진 강화 게임 530차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 527차">
+<meta name="generator" content="사진 강화 게임 530차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -5354,8 +5354,9 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 .ticket-detail-progress271 p{font-size:11px;line-height:1.45;margin:8px 0 0;text-align:left;}
 .ticket-detail-description271{font-size:12px;line-height:1.6!important;text-align:left;margin:10px 0!important;}
 .ticket-detail-toggle-row271{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-top:1px solid #ffffff18;font-size:13px;font-weight:800;}
-.ticket-toggle271{min-width:64px;padding:8px 13px;border-radius:9px;background:#27885c;color:#fff;font-weight:900;}
-.ticket-toggle271.is-off{background:#59647b;}
+.ticket-toggle271{min-width:64px;padding:8px 13px;border-radius:9px;font-weight:900;}
+#ticketDetailToggle271{background:#27885c!important;color:#fff!important;border-color:#27885c!important;}
+#ticketDetailToggle271.is-off{background:#59647b!important;border-color:#59647b!important;}
 .light-mode .ticket-detail-count271,.light-mode .ticket-detail-progress271{background:#eef2f8;border-color:#dce2ed;}
 .light-mode .ticket-detail-track271{background:#d7deeb;}
 @media(max-width:390px){#gameStats>.ticket-stat-card271 .ticket-compact-row271{gap:3px;}#gameStats>.ticket-stat-card271 .ticket-compact-count271{font-size:9px;}#gameStats>.ticket-stat-card271 .ticket-compact-toggle271{min-width:25px;padding:3px 4px!important;font-size:8px!important;}}
@@ -8405,29 +8406,13 @@ html[data-initial-layout395="pending"] body *{visibility:hidden!important;}
 /* 난이도 선택만 전체 가시 화면의 중앙에 배치하고 공통 창 규격은 유지한다. */
 #challengeModeModal418{--admin-modal-top-gap:calc(var(--header-height,58px) + var(--admin-modal-reference-gap,8px));--admin-modal-bottom-gap:var(--admin-modal-reference-gap,8px);--admin-modal-max-height:calc(var(--ui-viewport-height,100dvh) - var(--header-height,58px) - 2 * var(--admin-modal-reference-gap,8px));}
 #challengeModeModal418.show{display:flex!important;align-items:center!important;}
-#challengeModeModal418 .photo-preview-box{max-width:360px!important;}
-#challengeModeModal418 .mode-list418{display:grid;gap:8px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;}
-#challengeModeModal418 .mode-choice418{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-width:0;padding:10px 12px;border:1px solid var(--border,#ffffff25);border-radius:10px;background:var(--panel2);color:var(--text);box-shadow:none;white-space:normal;}
-#challengeModeModal418 .mode-choice418[data-mode="easy"]{--mode-color465:#35b779;}
-#challengeModeModal418 .mode-choice418[data-mode="normal"]{--mode-color465:#e69b32;}
-#challengeModeModal418 .mode-choice418[data-mode="hard"]{--mode-color465:#ed5965;}
-.light-mode #challengeModeModal418 .mode-choice418[data-mode="easy"]{--mode-color465:#16834e;}
-.light-mode #challengeModeModal418 .mode-choice418[data-mode="normal"]{--mode-color465:#b96a08;}
-.light-mode #challengeModeModal418 .mode-choice418[data-mode="hard"]{--mode-color465:#c83e4c;}
-#challengeModeModal418 .mode-choice418[aria-checked="true"]{outline:2px solid var(--mode-color465)!important;outline-offset:-2px;background:color-mix(in srgb,var(--panel2) 92%,var(--mode-color465))!important;}
-#challengeModeModal418 .mode-choice418>span:first-child{display:grid;gap:3px;flex:1;min-width:0;}
-#challengeModeModal418 .mode-choice418 strong{font-size:15px;line-height:1.3;color:var(--mode-color465);}
-#challengeModeModal418 .mode-check465{flex:none;width:23px;height:23px;color:var(--muted);opacity:.65;}
-#challengeModeModal418 .mode-check465 path{visibility:hidden;}
-#challengeModeModal418 .mode-choice418[aria-checked="true"] .mode-check465{color:var(--mode-color465);opacity:1;}
-#challengeModeModal418 .mode-choice418[aria-checked="true"] .mode-check465 path{visibility:visible;}
+#challengeModeModal418 .photo-preview-box{max-width:480px!important;}
 #challengeModeModal418 .free-mode465{display:grid;gap:6px;text-align:left;padding:0 2px 9px;border-bottom:1px solid var(--border,#ffffff25);flex:none;}
 #challengeModeModal418 .free-mode465>div{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:800;}
 #challengeModeModal418 .free-mode465 small{color:var(--muted);font-size:12px;line-height:1.4;}
 #challengeModeModal418 .free-toggle465{width:48px;height:28px;min-width:48px;padding:3px;border-radius:99px;background:#858b99;border:0;display:flex;align-items:center;justify-content:flex-start;box-shadow:none;}
 #challengeModeModal418 .free-toggle465[aria-checked="true"]{background:#35af74;justify-content:flex-end;}
 #challengeModeModal418 .free-toggle465 span{display:block;width:22px;height:22px;flex:none;background:#fff;border-radius:50%;}
-#challengeModeModal418 .mode-choice418 small{font-size:12px;line-height:1.4;color:var(--muted);font-weight:500;overflow-wrap:anywhere;}
 #challengeModeModal418 .modal-actions>button{width:100%;}
 </style><style id="435-editor-and-title-layout">
 /* 435: shared editor columns, one probability toolbar and fixed header title area. */
@@ -8607,12 +8592,56 @@ header .header-icons{flex:0 0 auto;}
 #analysis525 .analysis-grid525{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}#analysis525 .analysis-card525{background:var(--panel2);border:1px solid #8895b533;border-radius:10px;padding:10px;text-align:center;min-width:0;}#analysis525 .analysis-card525 small{display:block;color:var(--muted);font-size:12px;}#analysis525 .analysis-card525 strong{font-size:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}#analysis525 .analysis-main525 strong{font-size:25px;color:#ffd166;}.light-mode #analysis525 .analysis-main525 strong{color:#95620b;}
 #analysis525 .analysis-bars525{max-height:220px;overflow:auto;display:grid;gap:6px;}#analysis525 .analysis-bar525{display:grid;grid-template-columns:55px minmax(0,1fr) 85px;gap:8px;align-items:center;font-size:12px;}#analysis525 .analysis-track525{height:8px;border-radius:8px;background:#8895b533;overflow:hidden;}#analysis525 .analysis-track525 i{display:block;height:100%;border-radius:8px;background:#947fe0;}#analysis525 [hidden]{display:none!important;}#analysis525 #analysisProgress525{padding:8px;background:var(--panel2);border-radius:8px;}#analysis525 #analysisResult525{display:grid;gap:8px;}#analysis525 .analysis-note525.error525{color:var(--red);}
 #analysis525 .modalbox{width:min(540px,95vw);box-sizing:border-box;scrollbar-gutter:stable both-edges;min-width:0;max-height:90dvh;overflow-y:auto;overflow-x:hidden;}
-#analysis525 .modalbox>*{flex-shrink:0;min-width:0;}#analysis525 .analysis-panel526{display:grid;gap:9px;min-width:0;}#analysis525 .analysis-panel526>*{min-width:0;}#analysis525 .analysis-panel526 label{display:grid;gap:5px;font-size:13px;}#analysis525 .analysis-panel526 input,#analysis525 .analysis-panel526 select{box-sizing:border-box;width:100%;min-width:0;padding:7px 9px;background:var(--panel2);color:var(--text);border:1px solid #8895b54a;border-radius:8px;text-align:center;font:inherit;min-height:32px;}#analysis525 .analysis-panel526 input::-webkit-inner-spin-button,#analysis525 .analysis-panel526 input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}#analysis525 .analysis-panel526 input[type=number]{appearance:textfield;}#analysis525 .analysis-primary526{background:#6552a9;color:white;}#analysis525 .analysis-tabs525 button{font-size:clamp(11px,2.7vw,14px);padding-inline:4px;}#analysis525 .analysis-bars525,#analysis525 .analysis-table526{scrollbar-gutter:stable both-edges;}#analysis525 .analysis-table526{overflow:auto;max-height:240px;}#analysis525 table{width:100%;border-collapse:collapse;font-size:12px;text-align:center;font-variant-numeric:tabular-nums;}#analysis525 th,#analysis525 td{padding:7px 3px;border-bottom:1px solid #8895b533;overflow-wrap:anywhere;}#analysis525 th{position:sticky;top:0;background:var(--panel2);color:var(--muted);font-weight:500;}#analysis525 .analysis-three526{grid-template-columns:repeat(3,minmax(0,1fr));}#analysis525 .analysis-three526 strong{font-size:clamp(12px,3.5vw,19px);}#analysis525 .analysis-graph526{width:100%;height:auto;display:block;}#analysis525 .analysis-note525{overflow-wrap:anywhere;}#analysis525 #designResult526:not(:empty),#analysis525 #compareResult526:not(:empty){display:grid;gap:8px;}#analysis525 .analysis-card525 .analysis-row525{margin-top:5px;}#analysis525 .analysis-bottomnote526{font-size:11px;color:var(--muted);}#analysis525 button:focus-visible{outline:2px solid #a78bfa;outline-offset:1px;}
+#analysis525 .modalbox>*{flex-shrink:0;min-width:0;}#analysis525 .analysis-panel526{display:grid;gap:9px;min-width:0;}#analysis525 .analysis-panel526>*{min-width:0;}#analysis525 .analysis-panel526 label{display:grid;gap:5px;font-size:13px;}#analysis525 .analysis-panel526 input,#analysis525 .analysis-panel526 select{box-sizing:border-box;width:100%;min-width:0;padding:7px 9px;background:var(--panel2);color:var(--text);border:1px solid #8895b54a;border-radius:8px;text-align:center;font:inherit;min-height:32px;}#analysis525 .analysis-panel526 input::-webkit-inner-spin-button,#analysis525 .analysis-panel526 input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}#analysis525 .analysis-panel526 input[type=number]{appearance:textfield;}#analysis525 .analysis-primary526{background:#6552a9;color:white;}#analysis525 .analysis-tabs525 button{font-size:clamp(11px,2.7vw,14px);padding-inline:4px;}#analysis525 .analysis-bars525,#analysis525 .analysis-table526{scrollbar-gutter:stable both-edges;}#analysis525 .analysis-table526{overflow:auto;max-height:240px;}#analysis525 table{width:100%;border-collapse:collapse;font-size:12px;text-align:center;font-variant-numeric:tabular-nums;}#analysis525 th,#analysis525 td{padding:7px 3px;border-bottom:1px solid #8895b533;overflow-wrap:anywhere;}#analysis525 th{position:sticky;top:0;background:var(--panel2);color:var(--muted);font-weight:500;}#analysis525 #designAttemptsBox530[hidden],#analysis525 #designTimeBox530[hidden],#analysis525 #designTargetBox526[hidden]{display:none!important;}#analysis525 .analysis-three526{grid-template-columns:repeat(3,minmax(0,1fr));}#analysis525 .analysis-three526 strong{font-size:clamp(12px,3.5vw,19px);}#analysis525 .analysis-graph526{width:100%;height:auto;display:block;}#analysis525 .analysis-note525{overflow-wrap:anywhere;}#analysis525 #designResult526:not(:empty),#analysis525 #compareResult526:not(:empty){display:grid;gap:8px;}#analysis525 .analysis-card525 .analysis-row525{margin-top:5px;}#analysis525 .analysis-bottomnote526{font-size:11px;color:var(--muted);}#analysis525 button:focus-visible{outline:2px solid #a78bfa;outline-offset:1px;}
 
 #analysis525 #designUndo526{display:flex;align-items:center;justify-content:center;gap:5px;}#analysis525 #designUndo526 svg{width:15px;height:15px;flex:none;}#analysis525 #analysisProgress525{position:sticky;top:0;z-index:3;border:1px solid #8895b54a;display:grid;gap:6px;}#analysis525 #analysisCancel526{width:100%;}
 
-</style><style>#difficulty527{width:86px!important;min-width:86px!important;padding-inline:4px!important;white-space:nowrap!important;font-size:clamp(10px,2.8vw,14px)!important;font-weight:800!important;flex:none!important} .difficulty-hero527{display:grid;justify-items:center;gap:5px;padding:12px 4px;text-align:center}.difficulty-hero527 strong{font-size:27px;font-weight:850;line-height:1.25}.difficulty-hero527 small{color:var(--muted);font-size:12px}.rule-card527{display:grid;gap:9px;padding:12px;border:1px solid #8895b54a;border-radius:12px;background:var(--panel2);min-width:0}.rule-row527{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}.rule-row527 span{color:var(--muted)}#rulesModal527{z-index:150!important}#rulesModal527 .modalbox{width:min(480px,calc(100vw - 24px));max-height:90dvh;overflow:auto;display:grid;gap:12px;padding:14px;background:var(--panel);color:var(--text)}#rulesModal527:not(.show){display:none}.rule-head527{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;text-align:center;border-bottom:1px solid #8895b54a;padding-bottom:8px}.rule-head527 strong{font-size:18px}.rule-head527 button{font-size:23px;padding:0}.rule-card527 input[type=range]{width:100%;accent-color:#77a8ed;margin:8px 0}.rule-card527 small{display:block;text-align:center;color:var(--muted);font-size:12px;margin:5px 0}.rule-numbers527,.rule-footer527{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rule-numbers527 label{text-align:center;font-size:12px;min-width:0}.rule-number527{display:flex;align-items:stretch;border:1px solid #8895b54a;border-radius:8px;overflow:hidden;margin-top:6px}.rule-number527 input{width:100%;min-width:0;text-align:center;background:var(--panel2);color:var(--text);border:0;appearance:textfield;padding:5px;font:inherit}.rule-number527 input::-webkit-inner-spin-button{appearance:none}.rule-number527>div{display:grid;flex:none}.rule-number527 button{font-size:12px;min-height:17px;padding:0 6px;border:0;background:transparent;color:var(--text)}#rulesModal527 button{border-radius:8px}#rulesModal527 [hidden]{display:none!important}#rulesSummary527{font-size:11px;color:var(--muted);white-space:nowrap}#rulesEdit527 .tier-theme-actions436{align-items:center}#challengeResultStats394>div:last-child:nth-child(odd){grid-column:1/-1}body.light-mode .difficulty-hero527 strong,body.light-mode #difficulty527{filter:brightness(.70)}@media(max-width:420px){#difficulty527{width:72px!important;min-width:72px!important;padding-inline:3px!important}header .header-icons{gap:3px!important}header h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-</style></head><body><script>document.body.classList.toggle("light-mode",document.documentElement.dataset.initialTheme395==="light");</script>
+</style><style>#difficulty527{width:104px!important;min-width:104px!important;padding-inline:5px!important;white-space:nowrap!important;font-size:clamp(14px,3.6vw,18px)!important;font-weight:800!important;flex:none!important} .difficulty-hero527{display:grid;justify-items:center;gap:5px;padding:12px 4px;text-align:center}.difficulty-hero527 strong{font-size:27px;font-weight:850;line-height:1.25}.difficulty-hero527 small{color:var(--muted);font-size:12px}.rule-card527{display:grid;gap:9px;padding:12px;border:1px solid #8895b54a;border-radius:12px;background:var(--panel2);min-width:0}.rule-row527{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}.rule-row527 span{color:var(--muted)}#rulesModal527{z-index:150!important}#rulesModal527 .modalbox{width:min(480px,calc(100vw - 24px));max-height:90dvh;overflow:auto;display:grid;gap:12px;padding:14px;background:var(--panel);color:var(--text)}#rulesModal527:not(.show){display:none}.rule-head527{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;text-align:center;border-bottom:1px solid #8895b54a;padding-bottom:8px}.rule-head527 strong{font-size:18px}.rule-head527 button{font-size:23px;padding:0}.rule-card527 input[type=range]{width:100%;accent-color:#77a8ed;margin:8px 0}.rule-card527 small{display:block;text-align:center;color:var(--muted);font-size:12px;margin:5px 0}.rule-numbers527,.rule-footer527{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rule-numbers527 label{text-align:center;font-size:12px;min-width:0}.rule-number527{display:flex;align-items:stretch;border:1px solid #8895b54a;border-radius:8px;overflow:hidden;margin-top:6px}.rule-number527 input{width:100%;min-width:0;text-align:center;background:var(--panel2);color:var(--text);border:0;appearance:textfield;padding:5px;font:inherit}.rule-number527 input::-webkit-inner-spin-button{appearance:none}.rule-number527>div{display:grid;flex:none}.rule-number527 button{font-size:12px;min-height:17px;padding:0 6px;border:0;background:transparent;color:var(--text)}#rulesModal527 button{border:1px solid var(--border,#8895b54a);border-radius:8px;background:var(--panel2);color:var(--text);box-shadow:none;font-weight:700;min-height:34px;padding:6px 10px;cursor:pointer}#rulesModal527 button[aria-pressed="true"],#rulesModal527 #rulesApply527{background:#6350a9;color:#fff;border-color:#9b80e3}#rulesModal527 button:disabled{opacity:.45;cursor:default}#rulesModal527 .rule-number527 button{font-size:12px;min-height:17px;padding:0 6px;border:0;background:transparent;color:var(--text);border-radius:0}#rulesModal527 .rule-head527 button{width:34px;height:34px;min-height:34px;padding:0;display:grid;place-items:center}#rulesClose527 svg{width:18px;height:18px}#rulesModal527 .auto-toggle436{min-width:62px;min-height:32px;padding:4px 10px}#rulesModal527 .rule-footer527 button{min-height:44px;font-size:14px}#rulesModal527 [hidden]{display:none!important}#rulesSummary527{font-size:11px;color:var(--muted);white-space:nowrap}#rulesEdit527 .tier-theme-actions436{align-items:center}#challengeResultStats394>div:last-child:nth-child(odd){grid-column:1/-1}body.light-mode .difficulty-hero527 strong{filter:brightness(.70)}body.light-mode #difficulty527{color:color-mix(in srgb,var(--difficulty-color527,var(--muted)) 60%,#000 40%)!important}@media(max-width:420px){#difficulty527{width:84px!important;min-width:84px!important;padding-inline:3px!important;font-size:14px!important}header .header-icons{gap:3px!important}header h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+#challengeModeModal418>.modalbox{width:min(480px,calc(100vw - 24px))!important;max-width:480px!important;max-height:90dvh!important;display:flex!important;flex-direction:column!important;gap:10px!important;overflow:hidden!important;padding:14px!important;background:var(--panel)!important;color:var(--text)!important;box-sizing:border-box}
+#challengeModeModal418 .photo-preview-header{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:40px;flex:none;border-bottom:1px solid var(--border,#8895b54a);padding:0 0 6px!important}
+#challengeModeModal418 .photo-preview-header>strong{position:absolute!important;left:50%!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;white-space:nowrap;font-size:18px!important;line-height:1.25!important}
+#challengeModeModal418 #challengeModeClose418{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;display:grid!important;place-items:center;background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--border,#8895b54a)!important;border-radius:8px!important;box-shadow:none!important}
+#challengeModeModal418 #challengeModeClose418 svg{width:18px;height:18px}
+.difficulty-content528{min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.difficulty-content528>*{flex-shrink:0}
+#challengeModeModal418 .free-mode465{padding:12px;border:1px solid var(--border,#8895b54a);border-radius:12px;background:var(--panel2)}
+#challengeModeModal418 .modal-actions{flex:none;margin:0!important;padding:0!important;display:block!important}
+#challengeModeModal418 #challengeModeStart418{width:100%!important;min-height:42px!important;padding:8px!important;font-size:14px!important;font-weight:700!important;border:1px solid var(--border,#8895b54a)!important;border-radius:8px!important;background:var(--panel2)!important;color:var(--text)!important;box-shadow:none!important;margin:0!important}
+.difficulty-criteria528{border:1px solid var(--border,#8895b54a);border-radius:12px;background:var(--panel2);text-align:left;color:var(--text);overflow:hidden}
+.difficulty-criteria528 summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:10px 12px;font-size:14px;font-weight:700;user-select:none}
+.difficulty-criteria528 summary::-webkit-details-marker{display:none}
+.difficulty-criteria528 summary svg{width:17px;height:17px;flex:none;color:var(--muted)}
+.difficulty-criteria528[open] summary svg{transform:rotate(180deg)}
+.difficulty-criteria-body528{display:grid;gap:5px;padding:10px 12px 12px;border-top:1px solid var(--border,#8895b54a)}
+.difficulty-criteria-body528 small{font-size:12px;color:var(--muted);line-height:1.5}
+.difficulty-criteria-row528{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px;border-radius:7px;font-size:12px;min-width:0}
+.difficulty-criteria-row528>b{color:var(--level-color528);white-space:nowrap;font-size:13px}
+.difficulty-criteria-row528>span{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.difficulty-criteria-row528.current528{background:color-mix(in srgb,var(--level-color528) 12%,var(--panel2))}
+body.light-mode .difficulty-criteria-row528>b{filter:brightness(.65)}
+@media(max-width:360px){#challengeModeModal418>.modalbox{padding:10px!important}.difficulty-criteria-row528{padding-inline:2px;font-size:11px}.difficulty-criteria-row528>b{font-size:12px}}
+</style><script id="528-backdrop-pointer-origin">
+const isBackdropClick528=(()=>{
+  let gesture=null;
+  const valid=new WeakSet();
+  document.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary||event.button!==0)return;
+    gesture={id:event.pointerId,start:event.target,end:null};
+  },true);
+  document.addEventListener('pointerup',event=>{
+    if(!gesture||gesture.id!==event.pointerId)return;
+    gesture.end=document.elementFromPoint(event.clientX,event.clientY);
+  },true);
+  document.addEventListener('pointercancel',event=>{if(gesture?.id===event.pointerId)gesture=null;},true);
+  window.addEventListener('blur',()=>{gesture=null;});
+  document.addEventListener('click',event=>{
+    if(gesture&&event.target===gesture.start&&event.target===gesture.end)valid.add(event);
+    gesture=null;
+  },true);
+  return (event,root)=>event.target===root&&valid.has(event);
+})();
+</script></head><body><script>document.body.classList.toggle("light-mode",document.documentElement.dataset.initialTheme395==="light");</script>
 <div aria-live="polite" id="silhouetteProgress">
 <div class="sp-card">
 <div class="sp-title" id="spTitle">실루엣 곡선 정밀 분석 중...</div>
@@ -8674,8 +8703,8 @@ header .header-icons{flex:0 0 auto;}
 </div>
 <div class="modal photo-preview-modal" id="challengeModeModal418" role="dialog" aria-modal="true" aria-labelledby="challengeModeTitle418">
 <div class="modalbox photo-preview-box"><div class="photo-preview-header"><div class="photo-preview-header-left-actions"></div><strong id="challengeModeTitle418" class="common-modal-title392">난이도 정보</strong><div class="photo-preview-header-actions"><button id="challengeModeClose418" type="button" aria-label="닫기" title="닫기"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
-<div class="difficulty-hero527"><strong id="infoDifficulty527">미분석</strong><small id="infoDifficultyNote527"></small></div><div id="infoRules527" class="rule-card527"></div><div class="free-mode465"><div><span>자유 모드</span><button type="button" id="challengeFreeToggle465" class="free-toggle465" role="switch" aria-label="자유 모드" aria-checked="false"><span aria-hidden="true"></span></button></div><small id="challengeFreeDescription465"></small></div><div class="modal-actions"><button type="button" class="spin" id="challengeModeStart418">닫기</button></div></div></div>
-<div class="modal" id="rulesModal527" role="dialog" aria-modal="true" aria-labelledby="rulesTitle527"><div class="modalbox"><div class="rule-head527"><span></span><strong id="rulesTitle527">강화 규칙 설정</strong><button id="rulesClose527" aria-label="닫기">×</button></div><div class="rule-card527"><div class="rule-row527"><b>강등</b><button id="rule_down527" class="auto-toggle436">ON</button></div><div id="downFields527"><div class="rule-row527"><span>강등 시작 구간</span><b id="rule_startText527">50%</b></div><input id="rule_start527" type="range" min="0" max="100" step="1"><small id="ruleStartNote527"></small><div class="rule-row527"><span>실패 시 강등 확률</span><b id="rule_chanceText527">50%</b></div><input id="rule_chance527" type="range" min="0" max="100" step="1"></div></div><div class="rule-card527"><div class="rule-row527"><b>강등 방어권</b><button id="rule_shield527" class="auto-toggle436">ON</button></div><div id="shieldFields527"><div class="rule-numbers527">
+<div class="difficulty-content528"><div class="difficulty-hero527"><strong id="infoDifficulty527">미분석</strong><small id="infoDifficultyNote527"></small></div><div id="infoCriteria528"></div><div id="infoRules527" class="rule-card527"></div><div class="free-mode465"><div><span>자유 모드</span><button type="button" id="challengeFreeToggle465" class="free-toggle465" role="switch" aria-label="자유 모드" aria-checked="false"><span aria-hidden="true"></span></button></div><small id="challengeFreeDescription465"></small></div></div><div class="modal-actions"><button type="button" id="challengeModeStart418">닫기</button></div></div></div>
+<div class="modal" id="rulesModal527" role="dialog" aria-modal="true" aria-labelledby="rulesTitle527"><div class="modalbox"><div class="rule-head527"><span></span><strong id="rulesTitle527">강화 규칙 설정</strong><button type="button" id="rulesClose527" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="rule-card527"><div class="rule-row527"><b>강등</b><button id="rule_down527" class="auto-toggle436">ON</button></div><div id="downFields527"><div class="rule-row527"><span>강등 시작 구간</span><b id="rule_startText527">50%</b></div><input id="rule_start527" type="range" min="0" max="100" step="1"><small id="ruleStartNote527"></small><div class="rule-row527"><span>실패 시 강등 확률</span><b id="rule_chanceText527">50%</b></div><input id="rule_chance527" type="range" min="0" max="100" step="1"></div></div><div class="rule-card527"><div class="rule-row527"><b>강등 방어권</b><button id="rule_shield527" class="auto-toggle436">ON</button></div><div id="shieldFields527"><div class="rule-numbers527">
 <label>실패 횟수<div class="rule-number527"><input id="rule_failures527" type="number" min="1" max="10000" inputmode="numeric"><div><button data-field527="failures" data-step527="1" aria-label="증가">▴</button><button data-field527="failures" data-step527="-1" aria-label="감소">▾</button></div></div></label>
 <label>지급 수량<div class="rule-number527"><input id="rule_amount527" type="number" min="1" max="10000" inputmode="numeric"><div><button data-field527="amount" data-step527="1" aria-label="증가">▴</button><button data-field527="amount" data-step527="-1" aria-label="감소">▾</button></div></div></label>
 <label>최대 보유량<div class="rule-number527"><input id="rule_max527" type="number" min="1" max="10000" inputmode="numeric"><div><button data-field527="max" data-step527="1" aria-label="증가">▴</button><button data-field527="max" data-step527="-1" aria-label="감소">▾</button></div></div></label>
@@ -9122,7 +9151,7 @@ function initSetRatio410(){
   };
   choice.onchange=fit.onchange=width.oninput=height.oninput=update;
   const cancel=()=>closeWindow('setRatioModal410');$('setRatioClose410').onclick=$('setRatioCancel410').onclick=cancel;
-  modal.onclick=e=>{if(e.target===modal)cancel();};
+  modal.onclick=e=>{if(isBackdropClick528(e,modal))cancel();};
   $('setRatioApply410').onclick=()=>{if(challengeActive394()||(choice.value!=='original'&&!get()))return;setPhotoSetRatio410(get());if(setRatio410)editDraft404.enabled=true;draw();saveData();closeWindow('setRatioModal410');};
   setPhotoSetRatio410(null);
 }
@@ -12272,7 +12301,7 @@ function applyCaptionBatch517(){if(visibleWindow()!=='captionBatch517'||challeng
 function undoCaptionBatch517(){if(visibleWindow()!=='captionBatch517'||challengeActive394()||!validCaptionUndo517())return;const record=captionUndoRecord517;captionUndoRecord517=null;for(const v of record)updateCardCaption507(stages.indexOf(v.stage),v.before);editDraft404.enabled=true;flushPhotoPreviewCaptionSave422();syncCaptionBatch517();toast('직전 일괄 문구 편집을 취소했습니다.');}
 function initCaptionBatch517(){
   $('editCaptionBatch517').onclick=openCaptionBatch517;$('captionClose517').onclick=$('captionCancel517').onclick=()=>closeWindow('captionBatch517');$('captionReset517').onclick=resetCaptionFields517;$('captionApply517').onclick=applyCaptionBatch517;$('captionUndo517').onclick=undoCaptionBatch517;
-  $('captionBatch517').addEventListener('click',e=>{const b=e.target.closest('[data-mode517],[data-token517]');if(b?.dataset.mode517)setCaptionMode517(b.dataset.mode517);else if(b?.dataset.token517){const field=$('captionPattern517'),from=field.selectionStart,to=field.selectionEnd,token='{'+b.dataset.token517+'}';if(field.value.length-(to-from)+token.length<=4000)field.setRangeText(token,from,to,'end');field.focus();syncCaptionBatch517();}else if(e.target===$('captionBatch517'))closeWindow('captionBatch517');});
+  $('captionBatch517').addEventListener('click',e=>{const b=e.target.closest('[data-mode517],[data-token517]');if(b?.dataset.mode517)setCaptionMode517(b.dataset.mode517);else if(b?.dataset.token517){const field=$('captionPattern517'),from=field.selectionStart,to=field.selectionEnd,token='{'+b.dataset.token517+'}';if(field.value.length-(to-from)+token.length<=4000)field.setRangeText(token,from,to,'end');field.focus();syncCaptionBatch517();}else if(isBackdropClick528(e,$('captionBatch517')))closeWindow('captionBatch517');});
   $('captionBatch517').addEventListener('input',syncCaptionBatch517);$('captionBatch517').addEventListener('change',syncCaptionBatch517);
   window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing&&e.keyCode!==229&&visibleWindow()==='captionBatch517'){e.preventDefault();e.stopImmediatePropagation();closeWindow('captionBatch517');}},true);
 }
@@ -14353,7 +14382,7 @@ function fitHorseRaceLayout396(){
 window.addEventListener('resize',fitHorseRaceLayout396,{passive:true});
 window.visualViewport?.addEventListener('resize',fitHorseRaceLayout396,{passive:true});
 function closeChallengeModal(){closeWindow('modal')}
-$('modal').onclick=e=>{if(e.target===$('modal')){if(spinning||transitioning){e.preventDefault();e.stopPropagation();}else closeChallengeModal();}};
+$('modal').onclick=e=>{if(isBackdropClick528(e,$('modal'))){if(spinning||transitioning){e.preventDefault();e.stopPropagation();}else closeChallengeModal();}};
 let coinFlipRunning=false,activeCoinFlipSkip=null;
 function waitForCoinFlipEnd(coin,shadow,won){
   return new Promise(resolve=>{
@@ -15838,7 +15867,6 @@ async function saveConfig({replaceWindow=false}={}){
 }
 $('closeconfigs').onclick=()=>activateSelectedConfig391();
 $('configExportSelected433').onclick=()=>activateSelectedExport433();
-$('configmodal').onclick=e=>{if(e.target===$('configmodal'))closeWindow('configmodal')};
 let showHiddenConfigs=false;
 const configEyeSvg266='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
 const configEyeOffSvg266='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A11 11 0 0 1 12 5c5.2 0 9.4 3.5 10.6 7-0.5 1.4-1.6 2.8-3.1 4"/><path d="M6.6 6.6C3.9 8.1 2.3 10.3 1.4 12c1.2 3.5 5.4 7 10.6 7 1.3 0 2.5-.2 3.6-.7"/></svg>';
@@ -16416,7 +16444,7 @@ function showInputDialog({kind='' ,title='입력',description='값을 입력하�
     $('inputDialogConfirm').onclick=()=>finish(normalizeField());
     $('inputDialogCancel').onclick=()=>finish(null);
     $('inputDialogClose518').onclick=()=>finish(null);
-    modal.onclick=event=>{if(event.target===modal)finish(null)};
+    modal.onclick=event=>{if(isBackdropClick528(event,modal))finish(null)};
     field.onkeydown=event=>{
       if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229){event.preventDefault();finish(normalizeField());}
       else if(event.key==='Escape'){event.preventDefault();finish(null);}
@@ -16575,18 +16603,19 @@ function launchChallengeGame418(){
   try{audioStart()}catch{}
   try{if(firstUnlockPending476()){void unlockFirstCard476();return;}challengeAction()}catch(err){console.error('도전 초기화 오류',err);closeWindow('modal',{force:true});toast('도전 게임 오류: '+(err.message||'초기화 실패'));}
 }
-function openChallengeMode418(){renderDifficulty527();openWindow('challengeModeModal418');}
+function openChallengeMode418(){renderDifficulty527();const criteria=$('infoCriteria528')?.querySelector('details');if(criteria)criteria.open=false;openWindow('challengeModeModal418');}
 $('challengeModeClose418').onclick=()=>closeWindow('challengeModeModal418');
+$('challengeModeModal418').addEventListener('click',event=>{if(isBackdropClick528(event,$('challengeModeModal418')))closeWindow('challengeModeModal418');});
 $('challengeModeStart418').onclick=()=>closeWindow('challengeModeModal418');
 $('challengeFreeToggle465').onclick=()=>{if(spinning||transitioning)return;if(challengeActive394()){if(!confirm('자유 모드로 전환하면 현재 정식 도전 기록은 자유 모드 기록으로 전환됩니다. 계속할까요?'))return;challengeRun394.freeMode465=true;clearChallengeSave394();}else if(challengeGeneral394&&(challengeRun394||challengeResult394)){toast('진행 중인 자유 모드는 리셋 후 해제할 수 있습니다.');return;}challengeGeneral394=!challengeGeneral394;chosenChallengeMode418=challengeGeneral394?gameDifficulty:null;syncChallengeControls394();renderDifficulty527();draw();saveData();};
 $('siteAlertOk').onclick=()=>closeWindow('siteAlert');
-$('siteAlert').addEventListener('click',e=>{if(e.target===$('siteAlert'))closeWindow('siteAlert')});
+$('siteAlert').addEventListener('click',e=>{if(isBackdropClick528(e,$('siteAlert')))closeWindow('siteAlert')});
 $('infoIcon').onclick=()=>{
   $('normalDemotionInfo417').textContent=`현재 강화 규칙: ${demotionRuleText417('normal')}`;
   openWindow('infoModal',{replace:true});
 };
 $('closeInfoBottom').onclick=()=>closeWindow('infoModal');
-$('infoModal').onclick=e=>{if(e.target===$('infoModal'))closeWindow('infoModal')};
+$('infoModal').onclick=e=>{if(isBackdropClick528(e,$('infoModal')))closeWindow('infoModal')};
 $('editIcon').onclick=()=>{
   if(transitioning||challengeActive394())return;
   const activeProb=document.activeElement?.closest?.('#editlist .prob');if(activeProb)activeProb.blur();
@@ -16595,7 +16624,7 @@ $('editIcon').onclick=()=>{
 };
 $('closeEdit').onclick=()=>closeWindow('editmodal');
 initEditSelection405();
-$('editmodal').addEventListener('click',e=>{if(e.target===$('editmodal'))closeWindow('editmodal')});
+$('editmodal').addEventListener('click',e=>{if(isBackdropClick528(e,$('editmodal')))closeWindow('editmodal')});
 $('closePhotoPreview').onclick=()=>closeWindow('photoPreviewModal');
 $('photoPreviewDelete').onclick=deletePhotoFromPreview;
 $('photoPreviewReplace').onclick=()=>{if(photoPreviewCurrentIndex>=0)replacePhoto(photoPreviewCurrentIndex)};
@@ -16650,7 +16679,7 @@ function flushPhotoPreviewCaptionSave422(){
   if(photoPreviewCaptionSaveTimer){clearTimeout(photoPreviewCaptionSaveTimer);photoPreviewCaptionSaveTimer=0;saveData();}
 }
 $('photoPreviewCaption').addEventListener('blur',flushPhotoPreviewCaptionSave422);
-$('photoPreviewModal').addEventListener('click',e=>{if(e.target===$('photoPreviewModal'))closeWindow('photoPreviewModal');});
+$('photoPreviewModal').addEventListener('click',e=>{if(isBackdropClick528(e,$('photoPreviewModal')))closeWindow('photoPreviewModal');});
 $('loadIcon').onclick=()=>{openWindow('configmodal',{replace:true});renderConfigs();};
 $('saveIcon').onclick=()=>saveConfig();
 syncSilhouetteSave469();
@@ -16658,22 +16687,10 @@ $('optionIcon').onclick=()=>openWindow('optionmodal',{replace:true});
 $('closeOptions').onclick=()=>closeWindow('optionmodal');
 {
   const options=$('optionmodal');
-  let backdropPointer=null,backdropReleased=false;
-  options.addEventListener('pointerdown',event=>{
-    backdropPointer=event.target===options&&event.isPrimary?event.pointerId:null;
-    backdropReleased=false;
-  });
-  options.addEventListener('pointerup',event=>{
-    backdropReleased=event.target===options&&event.pointerId===backdropPointer;
-  });
-  options.addEventListener('pointercancel',()=>{backdropPointer=null;backdropReleased=false;});
-  options.addEventListener('click',event=>{
-    if(event.target===options&&(backdropReleased||event.detail===0))closeWindow('optionmodal');
-    backdropPointer=null;backdropReleased=false;
-  });
+  options.addEventListener('click',event=>{if(isBackdropClick528(event,options))closeWindow('optionmodal');});
 }
 $('closeconfigs').onclick=()=>activateSelectedConfig391();
-$('configmodal').addEventListener('click',e=>{if(e.target===$('configmodal'))closeWindow('configmodal')});
+$('configmodal').addEventListener('click',e=>{if(isBackdropClick528(e,$('configmodal')))closeWindow('configmodal')});
 // 효과음과 배경음은 서로 독립된 상태·볼륨으로 관리한다.
 let sfxOn=true,bgmOn=false,sfxVolume=1,bgmVolume=.25,bgmSliderValue=100;
 
@@ -19179,8 +19196,8 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
   };
   $id('closeStageColorEditor').onclick=()=>closeStageColorEditor253();
   $id('cancelStageColorPicker').onclick=()=>closeStageColorPicker253();
-  $id('stageColorModal').addEventListener('click',event=>{if(event.target===$id('stageColorModal'))closeStageColorEditor253();});
-  $id('stageColorPickerModal').addEventListener('click',event=>{if(event.target===$id('stageColorPickerModal'))closeStageColorPicker253();});
+  $id('stageColorModal').addEventListener('click',event=>{if(isBackdropClick528(event,$id('stageColorModal')))closeStageColorEditor253();});
+  $id('stageColorPickerModal').addEventListener('click',event=>{if(isBackdropClick528(event,$id('stageColorPickerModal')))closeStageColorPicker253();});
 })();
 </script>
 
@@ -20945,7 +20962,7 @@ function fitDesktopPreview384(){
     try{window.toast?.('색상을 공용 팔레트에 저장했습니다.');}catch{}
   });
   $269('sharedColorCancel269')?.addEventListener('click',()=>{if(!savedDelete384.finish())closePicker269();});
-  $269('sharedColorPickerModal269')?.addEventListener('click',event=>{if(event.target===$269('sharedColorPickerModal269')&&!savedDelete384.finish())closePicker269();});
+  $269('sharedColorPickerModal269')?.addEventListener('click',event=>{if(isBackdropClick528(event,$269('sharedColorPickerModal269'))&&!savedDelete384.finish())closePicker269();});
   $269('sharedColorApply269')?.addEventListener('click',()=>{
     if(savedDelete384.isActive())return;
     const target=originalColorInput269;if(!target?.isConnected){closePicker269();return;}
@@ -21398,7 +21415,7 @@ function fitDesktopPreview384(){
   };
   $('ticketDetailToggle271')?.addEventListener('click',()=>setTicketEnabled(!ticketState.enabled));
   $('ticketDetailClose271')?.addEventListener('click',()=>closeWindow('demotionTicketDetail271'));
-  $('demotionTicketDetail271')?.addEventListener('click',event=>{if(event.target===$('demotionTicketDetail271'))closeWindow('demotionTicketDetail271');});
+  $('demotionTicketDetail271')?.addEventListener('click',event=>{if(isBackdropClick528(event,$('demotionTicketDetail271')))closeWindow('demotionTicketDetail271');});
 
   // Count one failure at its visual outcome boundary. The inner failure FX produced by a
   // downgrade is suppressed so the same result is never counted twice.
@@ -21784,7 +21801,7 @@ function fitDesktopPreview384(){
   const openExportSelection271=async()=>{const modal=$('configExportModal271');const scroll=modal?.querySelector('.config-export-scroll345');if(scroll)scroll.scrollTop=0;const box=modal?.querySelector('.config-export-box271');if(box)box.scrollTop=0;modal?.classList.add('show');await renderExportSelection271();};
   $('configExportOpen')?.addEventListener('click',openExportSelection271);
   $('configExportCancel271')?.addEventListener('click',closeExportModal271);
-  $('configExportModal271')?.addEventListener('click',event=>{if(event.target===$('configExportModal271'))closeExportModal271();});
+  $('configExportModal271')?.addEventListener('click',event=>{if(isBackdropClick528(event,$('configExportModal271')))closeExportModal271();});
   const updateExportSelectionToggle333=()=>{
     const button=$('configExportSelectToggle333');if(!button)return;
     const visible=getFilteredExportConfigs332();
@@ -22624,7 +22641,7 @@ function fitDesktopPreview384(){
     pickerStops.push(pickerStops[pickerStops.length-1]||'#ffffff');renderPickerRows();
   });
   $('tierThemePickerCancel301')?.addEventListener('click',closeTierPicker);
-  pickerRoot?.addEventListener('click',event=>{if(event.target===pickerRoot)closeTierPicker();});
+  pickerRoot?.addEventListener('click',event=>{if(isBackdropClick528(event,pickerRoot))closeTierPicker();});
   $('tierThemePickerSave301')?.addEventListener('click',()=>{
     if(pickerTierIndex<0||!pickerStops.length)return;
     const index=pickerTierIndex,colors=pickerStops.slice(0,8);
@@ -22830,7 +22847,7 @@ function fitDesktopPreview384(){
     try{toast('등급 색상 테마를 기본 색상으로 초기화했습니다.');}catch{}
   });
   $('closeGlobalTierTheme283')?.addEventListener('click',()=>closeWindow('globalTierThemeModal283'));
-  $('globalTierThemeModal283')?.addEventListener('click',event=>{if(event.target===$('globalTierThemeModal283'))closeWindow('globalTierThemeModal283');});
+  $('globalTierThemeModal283')?.addEventListener('click',event=>{if(isBackdropClick528(event,$('globalTierThemeModal283')))closeWindow('globalTierThemeModal283');});
 })();
 </script>
 
@@ -25208,14 +25225,14 @@ function fitDesktopPreview384(){
   });
   $335('batchBackgroundClose412').addEventListener('click',()=>closeWindow(batchModal412));
   $335('batchBackgroundApply412').addEventListener('click',()=>void applyBatchBackground412().catch(error=>{console.warn('일괄 적용 실패',error);toast(error?.message||'일괄 적용 실패');}));
-  $335(batchModal412).addEventListener('click',event=>{if(event.target===$335(batchModal412))closeWindow(batchModal412);});
+  $335(batchModal412).addEventListener('click',event=>{if(isBackdropClick528(event,$335(batchModal412)))closeWindow(batchModal412);});
   window.addEventListener('resize',()=>{if($335(batchModal412).classList.contains('show'))measurePreviewTitle404(batchModal412);},{passive:true});
 
   $335('photoPreviewBgRemove335')?.addEventListener('click',()=>{void toggleBackgroundChoice().catch(error=>{console.error('배경 전환 실패',error);toast(error.message||'배경을 전환하지 못했습니다.');});});
   $335('backgroundRemovalCancel335')?.addEventListener('click',closeAndCancel);
   $335('backgroundRemovalClose335')?.addEventListener('click',closeAndCancel);
   $335('backgroundRemovalApply335')?.addEventListener('click',()=>{void applyGeneratedResult();});
-  $335(modalId)?.addEventListener('click',event=>{if(event.target===$335(modalId))closeAndCancel();});
+  $335(modalId)?.addEventListener('click',event=>{if(isBackdropClick528(event,$335(modalId)))closeAndCancel();});
 
   // Closing via browser Back also cancels an in-progress model run.
   const observer=new MutationObserver(()=>{
@@ -25361,7 +25378,7 @@ function fitDesktopPreview384(){
 
 <script id="384-catalog-and-preview-entrypoints">
 $('gradeCatalogClose384').onclick=()=>closeWindow('gradeCatalog384');
-$('gradeCatalog384').onclick=event=>{if(event.target===$('gradeCatalog384'))closeWindow('gradeCatalog384');};
+$('gradeCatalog384').onclick=event=>{if(isBackdropClick528(event,$('gradeCatalog384')))closeWindow('gradeCatalog384');};
 {
   const modal=$('photoPreviewModal'),box=modal.querySelector('.photo-preview-box');
   window.addEventListener('resize',scheduleDesktopPreviewFit384,{passive:true});
@@ -25926,7 +25943,7 @@ function initShare403(){
   $('shareUnlocked403').onclick=()=>generateShare403('shareCatalog403',job=>cachedCatalogShare520(share403.visible.info,share403.visible.unlocked,job));
   $('shareCatalogCancel403').onclick=()=>closeWindow('shareCatalog403');
   $('shareBack403').onclick=()=>closeWindow('sharePreview403');
-  for(const id of ['shareCatalog403','sharePreview403'])$(id).onclick=event=>{if(event.target===$(id))closeWindow(id);};
+  for(const id of ['shareCatalog403','sharePreview403'])$(id).onclick=event=>{if(isBackdropClick528(event,$(id)))closeWindow(id);};
   $('sharePrevious403').onclick=()=>showSharePage403(share403.index-1);
   $('shareNext403').onclick=()=>showSharePage403(share403.index+1);
   $('shareSave403').onclick=()=>downloadAllShare465([...share403.pages]);
@@ -26559,7 +26576,7 @@ function initPhotoEditor404(){
   const modal=$('photoEditor404');
   const close=()=>{if(!editor404?.busy)closeWindow('photoEditor404');};
   $('editCancel404').onclick=$('editBack404').onclick=close;
-  modal.onclick=event=>{if(event.target===modal)close();};
+  modal.onclick=event=>{if(isBackdropClick528(event,modal))close();};
   $('editApply404').onclick=applyPhotoEditor404;
   $('editReset404').onclick=()=>{if(editor404?.pane==='composition')changeComposition411(c=>Object.assign(c,normalizeComposition411()));else changePhotoEdit404(s=>Object.assign(s,normEdit404()));};
   $('editResetCrop404').onclick=()=>changePhotoEdit404(s=>{s.crop={x:0,y:0,w:1,h:1};s.ratio='free';});
@@ -26603,7 +26620,7 @@ initPhotoEditor404();
 </script>
 <script>
 $('challengeResultClose394').onclick=()=>closeWindow('challengeResultModal394');
-$('challengeResultModal394').onclick=event=>{if(event.target===$('challengeResultModal394'))closeWindow('challengeResultModal394');};
+$('challengeResultModal394').onclick=event=>{if(isBackdropClick528(event,$('challengeResultModal394')))closeWindow('challengeResultModal394');};
 $('challengeResumeNew394').onclick=()=>{
   resetChallenge394();
   closeWindow('challengeResumeModal394',{force:true});
@@ -27067,7 +27084,7 @@ function syncSpecial442(){const st=specialCard442;if(!st)return;$('specialCount5
 function saveSpecial442(){if(!specialCard442)return;editDraft404.enabled=true;saveData();syncSpecial442();}
 $('specialOpen442').onclick=()=>{const index=photoPreviewCurrentIndex;if(!hasRealPhoto(stages[index]))return;openWindow('specialSuccessModal442');selectSpecial508(index);};
 $('specialClose442').onclick=()=>closeWindow('specialSuccessModal442');
-$('specialSuccessModal442').addEventListener('click',e=>{if(e.target===$('specialSuccessModal442'))closeWindow('specialSuccessModal442');});
+$('specialSuccessModal442').addEventListener('click',e=>{if(isBackdropClick528(e,$('specialSuccessModal442')))closeWindow('specialSuccessModal442');});
 $('specialPrev508').onclick=()=>navigateSpecial508(-1);$('specialNext508').onclick=()=>navigateSpecial508(1);
 $('specialClear508').innerHTML=configTrashSvg329;
 $('specialClear508').onclick=()=>{if(!specialCard442||transitioning)return;stopAudioPreview508();delete specialCard442.specialDialogue442;delete specialCard442.specialVoice442;$('specialText442').value='';saveSpecial442();};
@@ -27422,9 +27439,9 @@ document.addEventListener('keydown',e=>{
 <div class="analysis-row525"><label for="analysisRuns525">시뮬레이션 횟수</label><select id="analysisRuns525"><option value="1000">1,000회</option><option value="10000" selected>10,000회</option><option value="100000">100,000회</option></select></div>
 <p class="analysis-note525">새 게임 기준 · 방어권 0장, 자동 사용 ON · 행운의 휠 항상 참여 · 미니게임은 표시 성공 확률을 따르는 것으로 가정합니다.</p>
 <div id="analysisProgress525" hidden><div class="analysis-progressbody526"></div><button id="analysisCancel526">분석 취소</button></div><p class="analysis-note525" id="analysisStatus525" role="status"></p><section data-analysis-panel526="0" class="analysis-panel526"><div class="analysis-card525" id="analysisRules527"></div><button id="analysisStart525" class="analysis-primary526">▶ 분석 시작</button><div id="analysisResult525" hidden></div><button id="analysisBaseline526" disabled>비교 기준으로 저장</button></section>
-<section data-analysis-panel526="1" class="analysis-panel526" hidden><div class="analysis-tabs525"><button data-design526="curve" aria-pressed="true">곡선 설계</button><button data-design526="target" aria-pressed="false">목표 도전 횟수</button></div>
+<section data-analysis-panel526="1" class="analysis-panel526" hidden><div class="analysis-tabs525"><button data-design526="curve" aria-pressed="true">곡선 설계</button><button data-design526="target" aria-pressed="false">목표 도전 횟수</button><button data-design526="time" aria-pressed="false">목표 시간</button></div>
 <p class="analysis-note525">현재 강화 규칙 기준으로 설계합니다.</p><input type="hidden" id="designDifficulty526" value="normal">
-<div id="designTargetBox526" hidden><label>목표 평균 도전 횟수<input id="designTarget526" type="number" min="1" max="100000" step="1" value="300" inputmode="numeric"></label><p class="analysis-note525" id="designTargetTime526"></p></div>
+<div id="designTargetBox526" hidden><label id="designAttemptsBox530">목표 평균 도전 횟수<input id="designTarget526" type="number" min="1" max="100000" step="1" value="300" inputmode="numeric"></label><div id="designTimeBox530" hidden><label>목표 평균 소요 시간</label><div class="analysis-grid525"><label>시간<input id="designHours530" type="number" min="0" max="100000" step="1" value="0" inputmode="numeric"></label><label>분<input id="designMinutes530" type="number" min="0" max="59" step="1" value="30" inputmode="numeric"></label></div></div><div class="analysis-row525" style="margin-top:8px"><span class="analysis-note525">도전당 평균 소요 시간</span><div style="display:flex;align-items:center;gap:5px"><input aria-label="도전당 평균 소요 시간 (초)" id="designSeconds530" type="number" min="1" max="3600" step="1" value="5" inputmode="numeric" style="width:64px"><span class="analysis-note525">초</span></div></div><p class="analysis-note525" id="designTargetTime526" aria-live="polite"></p></div>
 <div class="analysis-grid525"><label>시작 확률 (%)<input id="designStart526" type="number" min="0" max="100" step="1" inputmode="numeric"></label><label>끝 확률 (%)<input id="designEnd526" type="number" min="0" max="100" step="1" inputmode="numeric"></label></div>
 <p class="analysis-note525" id="designRangeNote526"></p><div class="analysis-grid525" id="designCurves526"><button data-curve526="linear">균등 감소</button><button data-curve526="late">후반 집중</button><button data-curve526="early">초반 집중</button><button data-curve526="s">S자형</button></div><div class="analysis-card525" id="designGraph526"></div><p class="analysis-note525" id="designCurveNote526"></p><button class="analysis-primary526" id="designRun526">설계 확률 분석</button><div id="designResult526"></div><div class="analysis-card525" id="designPreview526"></div><div class="analysis-tabs525"><button id="designUndo526" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><span>실행 취소</span></button><button id="designApply526" class="analysis-primary526">확률 적용</button></div><p class="analysis-note525">적용 전에는 게임 확률이 바뀌지 않습니다. 적용 시 기존 선형 자동 설정은 OFF로 전환됩니다.</p></section>
 <section data-analysis-panel526="2" class="analysis-panel526" hidden><input type="hidden" id="compareDifficulty526" value="normal"><label>변경 후 대상<select id="compareSource526"><option value="draft">설계 확률 (적용 전)</option><option value="current">현재 적용된 확률</option></select></label><div id="compareResult526"></div><button id="compareRun526" class="analysis-primary526" disabled>변경 전후 분석</button><div class="analysis-tabs525"><button id="compareRestore526" disabled>기존 확률·강화 규칙 복원</button><button id="compareClear526" disabled>비교 초기화</button></div></section>
@@ -27460,17 +27477,19 @@ function difficultySimulation525(){
  };
 }
 function renderResultDifficulty527(result){const a=result.analysis527,label=result.configChanged527?'구성 변경':a?.label||(!result.probabilitySettings435?.rules527?challengeDifficultyLabel394(result.difficulty):'미분석');$('resultDifficulty527').textContent=label;$('resultDifficulty527').style.color=result.configChanged527?'var(--muted)':a?.color||'var(--muted)';$('resultEstimate527').textContent=result.configChanged527?'도전 중 게임 구성이 변경되었습니다.':a?.mean!=null?'예상 평균 도전 '+Math.round(a.mean).toLocaleString()+'회':'예상 평균 도전 —';}
-function classify527(r){if(!r)return {label:'미분석',color:'var(--muted)'};if(r.count!==r.runs||r.mean==null)return {label:r.count===0?'표본 부족':'한도 초과',color:'var(--muted)'};const levels=[[30,'매우 쉬움','#5bc98c'],[100,'쉬움','#a3cf68'],[300,'보통','#77a8ed'],[1000,'어려움','#b69af8'],[3000,'매우 어려움','#f0a354'],[Infinity,'극한','#ff697b']];const a=levels.find(x=>r.mean<x[0]);return {label:a[1],color:a[2],mean:r.mean};}
+function difficultyLevels528(){return [[30,'매우 쉬움','#5bc98c'],[100,'쉬움','#a3cf68'],[300,'보통','#77a8ed'],[1000,'어려움','#b69af8'],[3000,'매우 어려움','#f0a354'],[Infinity,'극한','#ff697b']];}
+function difficultyCriteria528(label){const levels=difficultyLevels528(),fmt=n=>n.toLocaleString('ko-KR');return `<details class="difficulty-criteria528"><summary>난이도 판정 기준<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="difficulty-criteria-body528"><small>예상 평균 도전 횟수 기준</small>${levels.map(([upper,name,color],i)=>{const lower=i?levels[i-1][0]:0;return `<div class="difficulty-criteria-row528${label===name?' current528':''}" style="--level-color528:${color}"><b>${name}${label===name?' <span aria-label="현재 난이도">✓</span>':''}</b><span>${i===0?fmt(upper)+'회 미만':upper===Infinity?fmt(lower)+'회 이상':fmt(lower)+'회 이상 ~ '+fmt(upper)+'회 미만'}</span></div>`;}).join('')}<small>전체 단계 수, 성공 확률, 강등·방어권 규칙 및 미니게임 보상을 종합하여 판정합니다.</small></div></details>`;}
+function classify527(r){if(!r)return {label:'미분석',color:'var(--muted)'};if(r.count!==r.runs||r.mean==null)return {label:r.count===0?'표본 부족':'한도 초과',color:'var(--muted)'};const a=difficultyLevels528().find(x=>r.mean<x[0]);return {label:a[1],color:a[2],mean:r.mean};}
 function ruleSummary527(r,full=false){return `강등 ${r.down?'ON':'OFF'} · 방어권 ${shieldActive527(r)?'ON':'OFF'}`+(full?` ${r.down?` · 시작 ${r.start}% · 실패 시 ${r.chance}%`:''}${shieldActive527(r)?` · 실패 ${r.failures}회마다 ${r.amount}장 · 최대 ${r.max}장`:''}`:'');}
 function ruleCompare527(a,b){a=normalizeRules527(a);b=normalizeRules527(b);return [['강등',a.down?'ON':'OFF',b.down?'ON':'OFF'],['강등 시작',a.start+'%',b.start+'%'],['강등 확률',a.chance+'%',b.chance+'%'],['방어권',shieldActive527(a)?'ON':'OFF',shieldActive527(b)?'ON':'OFF'],['실패 횟수',a.failures,b.failures],['지급 수량',a.amount,b.amount],['최대 보유량',a.max,b.max]];}
 function analysisKey527(){return stages.length>=2&&stages.every(hasRealPhoto)?JSON.stringify([stages.slice(0,-1).map(s=>Math.max(0,Math.min(100,Number(s.prob)||0))),rules527()]):'';}
 let auto527={key:'',label:'미분석',color:'var(--muted)'},autoWorker527=null,autoUrl527=null,autoTimer527=null;const cache527=new Map();
 function analysisSnapshot527(){const key=analysisKey527();return auto527.key===key?{...auto527}:{key,label:key?'분석 중':'미분석',color:'var(--muted)'};}
-function renderDifficulty527(){const a=analysisSnapshot527(),r=rules527(),b=$('difficulty527');if(!b)return;for(const e of [b,$('infoDifficulty527')]){e.textContent=a.label;e.style.color=a.color;} $('rulesSummary527').textContent=ruleSummary527(r);$('infoDifficultyNote527').textContent=!a.key?'사진을 두 장 이상 추가하면 자동 분석됩니다.':a.label==='분석 중'?'분석 중에도 게임을 플레이할 수 있습니다.':'현재 게임 구성의 예상 난이도';const t=a.mean==null?'—':`${Math.floor(Math.round(a.mean*5)/3600)}시간 ${Math.floor(Math.round(a.mean*5)%3600/60)}분 ${Math.round(a.mean*5)%60}초`;const rows=[['전체 단계 수',stages.filter(hasRealPhoto).length],['예상 평균 도전 횟수',a.mean==null?'—':Math.round(a.mean).toLocaleString()+'회'],['예상 소요 시간 (도전당 5초)',t],['강등',r.down?'ON':'OFF'],...(r.down?[['강등 시작 구간',r.start+'%'],['실패 시 강등 확률',r.chance+'%']]:[]),['강등 방어권',shieldActive527(r)?'ON':'OFF'],...(shieldActive527(r)?[['방어권 지급 조건',`실패 ${r.failures}회마다 ${r.amount}장`],['최대 보유량',r.max+'장']]:[])];$('infoRules527').innerHTML=rows.map(([k,v])=>`<div class="rule-row527"><span>${k}</span><b>${v}</b></div>`).join('');$('challengeFreeToggle465').setAttribute('aria-checked',String(challengeGeneral394));$('challengeFreeDescription465').textContent=challengeGeneral394?'사진 편집, 확률 변경 및 단계 스킵이 가능합니다.':'정식 도전 모드에서는 플레이 중 편집이 제한됩니다.';}
+function renderDifficulty527(){const a=analysisSnapshot527(),r=rules527(),b=$('difficulty527');if(!b)return;for(const e of [b,$('infoDifficulty527')]){e.textContent=a.label;e.style.color=a.color;if(e===b)e.style.setProperty('--difficulty-color527',a.color);} const criteria=$('infoCriteria528');if(criteria&&criteria.dataset.label!==a.label){const wasOpen=criteria.querySelector('details')?.open;criteria.innerHTML=difficultyCriteria528(a.label);criteria.dataset.label=a.label;if(wasOpen)criteria.firstElementChild.open=true;}$('rulesSummary527').textContent=ruleSummary527(r);$('infoDifficultyNote527').textContent=!a.key?'사진을 두 장 이상 추가하면 자동 분석됩니다.':a.label==='분석 중'?'분석 중에도 게임을 플레이할 수 있습니다.':'현재 게임 구성의 예상 난이도';const t=a.mean==null?'—':`${Math.floor(Math.round(a.mean*5)/3600)}시간 ${Math.floor(Math.round(a.mean*5)%3600/60)}분 ${Math.round(a.mean*5)%60}초`;const rows=[['전체 단계 수',stages.filter(hasRealPhoto).length],['예상 평균 도전 횟수',a.mean==null?'—':Math.round(a.mean).toLocaleString()+'회'],['예상 소요 시간 (도전당 5초)',t],['강등',r.down?'ON':'OFF'],...(r.down?[['강등 시작 구간',r.start+'%'],['실패 시 강등 확률',r.chance+'%']]:[]),['강등 방어권',shieldActive527(r)?'ON':'OFF'],...(shieldActive527(r)?[['방어권 지급 조건',`실패 ${r.failures}회마다 ${r.amount}장`],['최대 보유량',r.max+'장']]:[])];$('infoRules527').innerHTML=rows.map(([k,v])=>`<div class="rule-row527"><span>${k}</span><b>${v}</b></div>`).join('');$('challengeFreeToggle465').setAttribute('aria-checked',String(challengeGeneral394));$('challengeFreeDescription465').textContent=challengeGeneral394?'사진 편집, 확률 변경 및 단계 스킵이 가능합니다.':'정식 도전 모드에서는 플레이 중 편집이 제한됩니다.';}
 function scheduleDifficulty527(){const key=analysisKey527();if(challengeRun394?.freeMode465&&!challengeRun394.pending){const run=challengeRun394;if(run.analysis527&&run.analysis527.key!==key){run.configChanged527=true;run.probabilitySettings435={...probabilitySettings435,rules527:rules527()};} }if(key===auto527.key){const el=$('rulesSummary527'),label=ruleSummary527(rules527());if(el&&el.textContent!==label)renderDifficulty527();return;}clearTimeout(autoTimer527);if(autoWorker527)autoWorker527.terminate();if(autoUrl527)URL.revokeObjectURL(autoUrl527);autoWorker527=null;autoUrl527=null;auto527={key,label:key?'분석 중':'미분석',color:'var(--muted)'};if(cache527.has(key)){auto527=cache527.get(key);renderDifficulty527();return;}renderDifficulty527();if(!key)return;autoTimer527=setTimeout(()=>{if(key!==analysisKey527())return;const [probs,rules]=JSON.parse(key);try{const url=URL.createObjectURL(new Blob([workerSource527()],{type:'text/javascript'})),w=new Worker(url);autoWorker527=w;autoUrl527=url;const finish=r=>{w.terminate();URL.revokeObjectURL(url);if(autoWorker527!==w)return;autoWorker527=null;autoUrl527=null;if(key!==analysisKey527())return;auto527={key,...(r?classify527(r):{label:'분석 실패',color:'var(--muted)'})};if(r){cache527.set(key,auto527);if(cache527.size>32)cache527.delete(cache527.keys().next().value);}if(challengeRun394?.analysis527?.key===key){challengeRun394.analysis527={...auto527};checkpointChallenge394();}if(challengeResult394?.analysis527?.key===key&&!challengeResult394.configChanged527&&challengeResult394.analysis527.mean==null){challengeResult394=Object.freeze({...challengeResult394,analysis527:{...auto527}});renderResultDifficulty527(challengeResult394);window.invalidateShareCache520?.();}renderDifficulty527();};w.onmessage=e=>{if(e.data.result||e.data.error)finish(e.data.result);};w.onerror=()=>finish(null);w.postMessage({probs,rules,runs:1000,seed:527,rewards:LUCKY_REWARDS466});}catch(e){auto527={key,label:'분석 실패',color:'var(--muted)'};renderDifficulty527();}},250);}
 (function initRules527(){const modal=$('rulesModal527'),ids=['start','chance','failures','amount','max'];let draft=rules527();function read(){for(const k of ids)draft[k]=$('rule_'+k+'527').value;draft=normalizeRules527(draft);}function refresh(){for(const k of ids)$('rule_'+k+'527').value=draft[k];$('rule_down527').textContent=draft.down?'ON':'OFF';$('rule_down527').setAttribute('aria-pressed',String(draft.down));$('rule_shield527').textContent=shieldActive527(draft)?'ON':'OFF';$('rule_shield527').setAttribute('aria-pressed',String(shieldActive527(draft)));$('rule_shield527').disabled=!draft.down;$('downFields527').hidden=!draft.down;$('shieldFields527').hidden=!shieldActive527(draft);$('rule_startText527').textContent=draft.start+'%';$('rule_chanceText527').textContent=draft.chance+'%';$('ruleStartNote527').textContent=draft.start===0?'처음부터 강등 위험 발생 (첫 단계 제외)':draft.start===100?'실질적인 강등 위험 없음':`전체 진행 구간의 ${draft.start}% 이후부터 강등 위험 발생`;$('ruleShieldNote527').textContent=`실패 ${draft.failures}회마다 ${draft.amount}장 지급 · 최대 ${draft.max}장`;}
 $('rulesOpen527').onclick=()=>{if(challengeActive394())return;draft=rules527();refresh();openWindow('rulesModal527');};$('rule_down527').onclick=()=>{read();draft.down=!draft.down;refresh();};$('rule_shield527').onclick=()=>{read();draft.shield=!draft.shield;refresh();};for(const k of ids){$('rule_'+k+'527').oninput=()=>{read();$('rule_startText527').textContent=draft.start+'%';$('rule_chanceText527').textContent=draft.chance+'%';$('ruleStartNote527').textContent=draft.start===100?'실질적인 강등 위험 없음':draft.start===0?'처음부터 강등 위험 발생 (첫 단계 제외)':`전체 진행 구간의 ${draft.start}% 이후부터 강등 위험 발생`;$('ruleShieldNote527').textContent=`실패 ${draft.failures}회마다 ${draft.amount}장 지급 · 최대 ${draft.max}장`;};}
-modal.querySelectorAll('[data-step527]').forEach(b=>b.onclick=()=>{read();draft[b.dataset.field527]+=Number(b.dataset.step527);draft=normalizeRules527(draft);refresh();});$('rulesReset527').onclick=()=>{draft=normalizeRules527(null);refresh();};$('rulesCancel527').onclick=$('rulesClose527').onclick=()=>closeWindow('rulesModal527');$('rulesApply527').onclick=()=>{if(challengeActive394())return;read();probabilitySettings435.rules527=draft;const t=window.challengeTicketState394?.();if(t)window.restoreChallengeTickets394?.(t);if(challengeRun394?.freeMode465){challengeRun394.probabilitySettings435={...probabilitySettings435,rules527:rules527()};}commitProbability435();renderDifficulty527();closeWindow('rulesModal527');};$('difficulty527').onclick=()=>openChallengeMode418();renderDifficulty527();scheduleDifficulty527();})();
+modal.querySelectorAll('[data-step527]').forEach(b=>b.onclick=()=>{read();draft[b.dataset.field527]+=Number(b.dataset.step527);draft=normalizeRules527(draft);refresh();});modal.addEventListener('click',event=>{if(isBackdropClick528(event,modal))closeWindow('rulesModal527');});$('rulesReset527').onclick=()=>{draft=normalizeRules527(null);refresh();};$('rulesCancel527').onclick=$('rulesClose527').onclick=()=>closeWindow('rulesModal527');$('rulesApply527').onclick=()=>{if(challengeActive394())return;read();probabilitySettings435.rules527=draft;const t=window.challengeTicketState394?.();if(t)window.restoreChallengeTickets394?.(t);if(challengeRun394?.freeMode465){challengeRun394.probabilitySettings435={...probabilitySettings435,rules527:rules527()};}commitProbability435();renderDifficulty527();closeWindow('rulesModal527');};$('difficulty527').onclick=()=>openChallengeMode418();renderDifficulty527();scheduleDifficulty527();})();
 
 (function initAnalysis526(){
  const modal=$('analysis525'),box=modal.querySelector('.modalbox'),progress=$('analysisProgress525'),status=$('analysisStatus525'),runs=$('analysisRuns525'),result=$('analysisResult525'),start=$('analysisStart525'),designRun=$('designRun526'),compareRun=$('compareRun526');
@@ -27489,20 +27508,21 @@ modal.querySelectorAll('[data-step527]').forEach(b=>b.onclick=()=>{read();draft[
  const table=(heads,rows)=>`<div class="analysis-table526"><table><thead><tr>${heads.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  const quality=r=>`완료 ${r.count.toLocaleString()} / ${r.runs.toLocaleString()}회 · 미완료 ${(r.done-r.count).toLocaleString()}회${r.done<r.runs?' · 미실행 '+(r.runs-r.done).toLocaleString()+'회':''} · 1회 최대 ${r.cap.toLocaleString()}도전`;
  const complete=r=>r.count===r.runs;
- function report(r){const values=r.count?r.stageMeans:r.allStageMeans,max=values.reduce((a,b)=>Math.max(a,b),0),hardest=values.indexOf(max)+1;return `<div class="difficulty-hero527"><small>자동 판정 난이도</small><strong style="color:${classify527(r).color}">${classify527(r).label}</strong></div><p class="analysis-note525">${quality(r)}</p>`+card('평균 클리어 도전 횟수 (완료 표본)',fmt(r.mean,1),true)+`<div class="analysis-grid525">${card('중앙값',fmt(r.median))}${card('상위 10% 기준',fmt(r.p10))}${card('하위 10% 기준',fmt(r.p90))}${card('최다 도전 단계',max>0?hardest+'단계 · '+fmt(max,1):'—')}</div><div class="analysis-card525" style="text-align:left"><b>단계별 평균 도전 횟수</b><p class="analysis-note525">${r.count?'완료 표본 기준':'실행된 미완료 표본 기준'}</p><div class="analysis-bars525">${values.map((x,i)=>`<div class="analysis-bar525"><span>${i+1}단계</span><div class="analysis-track525"><i style="width:${max?100*x/max:0}%"></i></div><span style="text-align:right">${fmt(x,1)}</span></div>`).join('')}</div></div><div class="analysis-card525" style="text-align:left"><b>예상 클리어 시간</b>${[3,5,10].map(s=>row('도전당 '+s+'초',r.mean==null?'—':duration(r.mean*s))).join('')}</div><p class="analysis-note525">${complete(r)?'도전당 고정 시간 기준이며 실제 연출·보너스 시간은 별도입니다.':'미완료·미실행 표본이 있어 완료 표본 평균만으로 전체 난이도를 판단할 수 없습니다.'}</p>`;}
+ function report(r){const values=r.count?r.stageMeans:r.allStageMeans,max=values.reduce((a,b)=>Math.max(a,b),0),hardest=values.indexOf(max)+1;return `<div class="difficulty-hero527"><small>자동 판정 난이도</small><strong style="color:${classify527(r).color}">${classify527(r).label}</strong></div>${difficultyCriteria528(classify527(r).label)}<p class="analysis-note525">${quality(r)}</p>`+card('평균 클리어 도전 횟수 (완료 표본)',fmt(r.mean,1),true)+`<div class="analysis-grid525">${card('중앙값',fmt(r.median))}${card('상위 10% 기준',fmt(r.p10))}${card('하위 10% 기준',fmt(r.p90))}${card('최다 도전 단계',max>0?hardest+'단계 · '+fmt(max,1):'—')}</div><div class="analysis-card525" style="text-align:left"><b>단계별 평균 도전 횟수</b><p class="analysis-note525">${r.count?'완료 표본 기준':'실행된 미완료 표본 기준'}</p><div class="analysis-bars525">${values.map((x,i)=>`<div class="analysis-bar525"><span>${i+1}단계</span><div class="analysis-track525"><i style="width:${max?100*x/max:0}%"></i></div><span style="text-align:right">${fmt(x,1)}</span></div>`).join('')}</div></div><div class="analysis-card525" style="text-align:left"><b>예상 클리어 시간</b>${[3,5,10].map(s=>row('도전당 '+s+'초',r.mean==null?'—':duration(r.mean*s))).join('')}</div><p class="analysis-note525">${complete(r)?'도전당 고정 시간 기준이며 실제 연출·보너스 시간은 별도입니다.':'미완료·미실행 표본이 있어 완료 표본 평균만으로 전체 난이도를 판단할 수 없습니다.'}</p>`;}
  function graph(a,b){const x=i=>38+i*264/Math.max(1,a.length-1),y=v=>144-v*1.3;const line=p=>p.map((v,i)=>`${x(i)},${y(v)}`).join(' ');return `<svg class="analysis-graph526" viewBox="0 0 320 170" role="img" aria-label="단계별 성공 확률 곡선">${[0,25,50,75,100].map(v=>`<line x1="38" x2="302" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".18" stroke-dasharray="3 4"/><text x="31" y="${y(v)+3}" text-anchor="end" fill="currentColor" font-size="10">${v}%</text>`).join('')} ${b?`<polyline points="${line(b)}" fill="none" stroke="#8895b5" stroke-width="2" stroke-dasharray="5 4"/>`:''}<polyline points="${line(a)}" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linejoin="round"/>${a.length===1?`<circle cx="38" cy="${y(a[0])}" r="3" fill="#a78bfa"/>`:''}<text x="38" y="162" fill="currentColor" font-size="10">첫 단계</text><text x="302" y="162" text-anchor="end" fill="currentColor" font-size="10">마지막 도전 단계</text></svg>`;}
  function makeCurve(n,a,b,c){return Array.from({length:n},(_,i)=>{const t=n===1?0:i/(n-1),f=c==='late'?t*t*t:c==='early'?1-(1-t)**3:c==='s'?t*t*(3-2*t):t;return Math.max(0,Math.min(100,Math.round(a+(b-a)*f)));});}
  function inputNum(id,min,max){const v=$(id).value.trim(),n=Number(v);return v&&Number.isInteger(n)&&n>=min&&n<=max?n:null;}
  function getCurve(){const a=inputNum('designStart526',0,100),b=inputNum('designEnd526',0,100);return a===null||b===null?null:makeCurve(stages.length-1,a,b,curve);}
- function selectedDraft(){return designMode==='target'?draft?.probs||null:getCurve();}
- function syncControls(){const busy=!!job;modal.querySelectorAll('button,input,select').forEach(el=>{el.disabled=busy;});$('analysisClose525').disabled=false;$('analysisBottom525').disabled=false;for(const b of [start,designRun,compareRun]){b.textContent=b===start?'▶ 분석 시작':b===designRun?(designMode==='curve'?'설계 확률 분석':'최적 확률 계산'):'변경 전후 분석';}if(busy){$('analysisCancel526').disabled=false;job.button.disabled=false;job.button.textContent='분석 취소';return;} $('analysisBaseline526').disabled=!last||!equal(last.probs,probs());$('designApply526').disabled=!valid()||!selectedDraft()||challengeActive394();$('designUndo526').disabled=!undo||!sameOwner()||challengeActive394();$('compareRun526').disabled=!baseline||!valid()||($('compareSource526').value==='draft'&&!selectedDraft());$('compareRestore526').disabled=!baseline||!valid()||challengeActive394();$('compareClear526').disabled=!baseline;designRun.disabled=!valid()||!getCurve()||(designMode==='target'&&inputNum('designTarget526',1,100000)===null);start.disabled=!valid();}
- function renderPreview(){const p=selectedDraft(),current=probs();$('designGraph526').innerHTML=p?graph(p):'<p class="analysis-note525">'+(designMode==='target'?'최적 확률 계산 후 곡선을 표시합니다.':'0~100 사이 정수를 입력하세요.')+'</p>'; $('designPreview526').innerHTML=p?'<b>확률 변경 미리보기</b>'+table(['단계','현재 확률','설계 확률'],p.map((v,i)=>[`${i+1}단계`,current[i]+'%',v+'%'])):'<p class="analysis-note525">설계 확률이 아직 없습니다.</p>'; $('designCurveNote526').textContent=curveNames[curve];$('designRangeNote526').textContent=designMode==='target'?'시작·끝 확률을 기본 곡선으로 사용하고 전체 확률을 함께 조정합니다.':'현재 단계 수에 맞춰 곡선을 계산합니다.';const target=inputNum('designTarget526',1,100000);$('designTargetTime526').textContent=target===null?'1~100,000회 사이의 정수를 입력하세요.':'목표 시간 (도전당 5초): '+duration(target*5);}
+ function targetSpec530(){const seconds=inputNum('designSeconds530',1,3600);if(seconds===null)return null;if(designMode==='time'){const h=inputNum('designHours530',0,100000),m=inputNum('designMinutes530',0,59);if(h===null||m===null)return null;const requested=h*3600+m*60,attempts=Math.round(requested/seconds);return requested>0&&attempts>=1&&attempts<=100000?{attempts,seconds,requested}:null;}const attempts=inputNum('designTarget526',1,100000);return attempts===null?null:{attempts,seconds,requested:attempts*seconds};}
+ function selectedDraft(){return designMode!=='curve'?draft?.probs||null:getCurve();}
+ function syncControls(){const busy=!!job;modal.querySelectorAll('button,input,select').forEach(el=>{el.disabled=busy;});$('analysisClose525').disabled=false;$('analysisBottom525').disabled=false;for(const b of [start,designRun,compareRun]){b.textContent=b===start?'▶ 분석 시작':b===designRun?(designMode==='curve'?'설계 확률 분석':'최적 확률 계산'):'변경 전후 분석';}if(busy){$('analysisCancel526').disabled=false;job.button.disabled=false;job.button.textContent='분석 취소';return;} $('analysisBaseline526').disabled=!last||!equal(last.probs,probs());$('designApply526').disabled=!valid()||!selectedDraft()||challengeActive394();$('designUndo526').disabled=!undo||!sameOwner()||challengeActive394();$('compareRun526').disabled=!baseline||!valid()||($('compareSource526').value==='draft'&&!selectedDraft());$('compareRestore526').disabled=!baseline||!valid()||challengeActive394();$('compareClear526').disabled=!baseline;designRun.disabled=!valid()||!getCurve()||(designMode!=='curve'&&!targetSpec530());start.disabled=!valid();}
+ function renderPreview(){const p=selectedDraft(),current=probs();$('designGraph526').innerHTML=p?graph(p):'<p class="analysis-note525">'+(designMode!=='curve'?'최적 확률 계산 후 곡선을 표시합니다.':'0~100 사이 정수를 입력하세요.')+'</p>'; $('designPreview526').innerHTML=p?'<b>확률 변경 미리보기</b>'+table(['단계','현재 확률','설계 확률'],p.map((v,i)=>[`${i+1}단계`,current[i]+'%',v+'%'])):'<p class="analysis-note525">설계 확률이 아직 없습니다.</p>'; $('designCurveNote526').textContent=curveNames[curve];$('designRangeNote526').textContent=designMode!=='curve'?'시작·끝 확률을 기본 곡선으로 사용하고 전체 확률을 함께 조정합니다.':'현재 단계 수에 맞춰 곡선을 계산합니다.';const spec=targetSpec530();$('designTargetTime526').textContent=spec?(designMode==='time'?'목표 평균 도전 횟수: '+fmt(spec.attempts)+' (반올림)':'목표 시간 (도전당 '+spec.seconds+'초): '+duration(spec.requested)):(designMode==='time'?'시간·분 및 도전당 1~3,600초를 입력하세요. 환산 목표는 1~100,000회여야 합니다.':'1~100,000회 및 도전당 1~3,600초를 입력하세요.');}
  function refreshCompare(){const p=$('compareSource526').value==='draft'?selectedDraft():probs();$('compareResult526').innerHTML=baseline?`<div class="analysis-card525"><b>비교 기준 저장됨</b><p class="analysis-note525">${baseline.probs.length+1}단계 · ${classify527(baseline.results[0]).label} · ${baseline.runs.toLocaleString()}회 설정</p>${p?graph(p,baseline.probs)+'<p class="analysis-note525">점선: 변경 전 · 보라색: 변경 후</p>':''}</div>`:'<div class="analysis-card525"><p class="analysis-note525">저장된 비교 기준이 없습니다. 난이도 분석 탭에서 분석 결과를 저장하세요.</p></div>';}
  function invalidateDesign(){draft=null;$('designResult526').replaceChildren();renderPreview();refreshCompare();syncControls();}
  function setTab(n){if(job)return;tab=Math.max(0,Math.min(2,n));modal.querySelectorAll('[data-analysis-tab526]').forEach(b=>{const on=+b.dataset.analysisTab526===tab;b.setAttribute('aria-selected',String(on));b.setAttribute('aria-pressed',String(on));});modal.querySelectorAll('[data-analysis-panel526]').forEach(p=>p.hidden=+p.dataset.analysisPanel526!==tab);box.scrollTop=0;syncControls();}
  window.navigateAnalysis526=d=>{if(!job)setTab(tab+d);};
  function choose(d){difficulty=d;modal.querySelectorAll('[data-difficulty525]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.difficulty525===d)));last=null;result.hidden=true;result.replaceChildren();status.textContent='';syncControls();}
- function setDesign(mode){designMode=mode;modal.querySelectorAll('[data-design526]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.design526===mode)));$('designTargetBox526').hidden=mode!=='target';invalidateDesign();}
+ function setDesign(mode){designMode=mode;modal.querySelectorAll('[data-design526]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.design526===mode)));$('designTargetBox526').hidden=mode==='curve';$('designAttemptsBox530').hidden=mode!=='target';$('designTimeBox530').hidden=mode!=='time';invalidateDesign();}
  function chooseCurve(c){curve=c;modal.querySelectorAll('[data-curve526]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.curve526===c)));invalidateDesign();}
  function killWorker(){if(worker){worker.terminate();worker=null;}if(url){URL.revokeObjectURL(url);url=null;}const reject=rejectWorker;rejectWorker=null;if(reject)reject(Error('취소'));}
  $('analysisCancel526').onclick=()=>cancel();
@@ -27511,7 +27531,7 @@ modal.querySelectorAll('[data-step527]').forEach(b=>b.onclick=()=>{read();draft[
  async function run(button,fn){if(job){cancel();return;}if(!valid()){status.textContent='모든 단계에 사진을 추가한 후 분석할 수 있습니다.';return;}const token={button};job=token;progress.querySelector('.analysis-progressbody526').innerHTML=progressMarkup520();progress.hidden=false;box.scrollTop=0;status.textContent='';syncControls();try{await fn(token);}catch(e){if(job===token)status.textContent='분석 실패: '+(e.message||e);}finally{if(job===token){job=null;killWorker();progress.hidden=true;syncControls();}}}
  start.onclick=()=>run(start,async token=>{last=null;result.hidden=true;const p=probs(),count=+runs.value,ds=[rules527()],rs=[];for(let i=0;i<ds.length;i++){const r=await simulate(p,ds[i],count,'현재 강화 규칙 분석 중',i*count,ds.length*count);if(job!==token)return;rs.push(r);}last={...snap(),difficulty,runs:count,results:rs};result.innerHTML=report(rs[0]);result.hidden=false;status.textContent='분석 완료';});
  $('analysisBaseline526').onclick=()=>{if(!last||!equal(last.probs,probs()))return;baseline={...last,probs:[...last.probs],settings:{...last.settings}};$('compareDifficulty526').value=last.difficulty;refreshCompare();setTab(2);status.textContent='비교 기준을 저장했습니다.';};
- designRun.onclick=()=>run(designRun,async token=>{const p=getCurve(),d=rules527(),count=+runs.value;if(!p)return;draft=null;$('designResult526').replaceChildren();if(designMode==='curve'){const r=await simulate(p,d,count,'설계 확률 분석 중',0,count);if(job!==token)return;draft={probs:p,result:r};$('designResult526').innerHTML=report(r);}else{const target=inputNum('designTarget526',1,100000);if(target===null)return;const pilot=Math.min(500,count),maxTests=10,total=maxTests*pilot+count;let lo=-100,hi=100,best=null,tests=0;const tried=new Map();const candidate=shift=>p.map(v=>Math.max(0,Math.min(100,v+shift)));for(;tests<maxTests;tests++){const shift=tests===0?100:tests===1?-100:Math.round((lo+hi)/2);const q=candidate(shift),key=q.join(',');let r=tried.get(key);if(!r){r=await simulate(q,d,pilot,'목표 확률 탐색 중',tests*pilot,total);if(job!==token)return;tried.set(key,r);}const reliable=complete(r);if(reliable&&r.mean!=null){const delta=Math.abs(r.mean-target);if(!best||delta<best.delta)best={q,delta,shift};if(r.mean>target)lo=shift;else hi=shift;}else lo=shift;if(best&&best.delta<=Math.max(.2,target*.005))break;if(tests>=2&&hi-lo<=1)break;}if(!best)throw Error('완료 표본을 확보하지 못했습니다. 목표 또는 기준 확률을 조정하세요.');const r=await simulate(best.q,d,count,'최적 후보 검증 중',maxTests*pilot,total,527);if(job!==token)return;draft={probs:best.q,result:r};const delta=r.mean===null?'—':(r.mean-target>=0?'+':'')+(r.mean-target).toFixed(1)+'회';$('designResult526').innerHTML=`<div class="analysis-grid525">${card('목표 평균',fmt(target))}${card('목표 대비 오차',delta)}</div><p class="analysis-note525">${complete(r)?'정수 확률과 선택한 곡선 안에서 탐색한 근접 후보입니다. 정확한 목표 달성은 보장하지 않습니다.':'검증에서 미완료 표본이 발생했습니다. 목표 달성 여부를 확정할 수 없습니다.'}</p>`+report(r);}renderPreview();refreshCompare();status.textContent='설계 분석 완료';});
+ designRun.onclick=()=>run(designRun,async token=>{const p=getCurve(),d=rules527(),count=+runs.value;if(!p)return;draft=null;$('designResult526').replaceChildren();if(designMode==='curve'){const r=await simulate(p,d,count,'설계 확률 분석 중',0,count);if(job!==token)return;draft={probs:p,result:r};$('designResult526').innerHTML=report(r);}else{const spec=targetSpec530();if(!spec)return;const target=spec.attempts;const pilot=Math.min(500,count),maxTests=10,total=maxTests*pilot+count;let lo=-100,hi=100,best=null,tests=0;const tried=new Map();const candidate=shift=>p.map(v=>Math.max(0,Math.min(100,v+shift)));for(;tests<maxTests;tests++){const shift=tests===0?100:tests===1?-100:Math.round((lo+hi)/2);const q=candidate(shift),key=q.join(',');let r=tried.get(key);if(!r){r=await simulate(q,d,pilot,'목표 확률 탐색 중',tests*pilot,total);if(job!==token)return;tried.set(key,r);}const reliable=complete(r);if(reliable&&r.mean!=null){const delta=Math.abs(r.mean-target);if(!best||delta<best.delta)best={q,delta,shift};if(r.mean>target)lo=shift;else hi=shift;}else lo=shift;if(best&&best.delta<=Math.max(.2,target*.005))break;if(tests>=2&&hi-lo<=1)break;}if(!best)throw Error('완료 표본을 확보하지 못했습니다. 목표 또는 기준 확률을 조정하세요.');const r=await simulate(best.q,d,count,'최적 후보 검증 중',maxTests*pilot,total,527);if(job!==token)return;draft={probs:best.q,result:r};const delta=r.mean===null?'—':(r.mean-target>=0?'+':'')+(r.mean-target).toFixed(1)+'회';$('designResult526').innerHTML=`<div class="analysis-grid525">${card('목표 평균',fmt(target))}${card('목표 대비 오차',delta)}${card('목표 시간',duration(spec.requested))}${card('예상 시간 (도전당 '+spec.seconds+'초)',complete(r)&&r.mean!=null?duration(r.mean*spec.seconds):'—')}${card('목표 시간 대비 오차',complete(r)&&r.mean!=null?((r.mean*spec.seconds-spec.requested>=0?'+':'−')+duration(Math.abs(r.mean*spec.seconds-spec.requested))):'—')}</div><p class="analysis-note525">${complete(r)?'정수 확률과 선택한 곡선 안에서 탐색한 근접 후보입니다. 정확한 목표 달성은 보장하지 않습니다.':'검증에서 미완료 표본이 발생했습니다. 목표 달성 여부를 확정할 수 없습니다.'}</p>`+report(r);}renderPreview();refreshCompare();status.textContent='설계 분석 완료';});
  function apply(p,settings){if(!valid()||challengeActive394()||!p||p.length!==stages.length-1)return;undo={...snap(),applied:[...p]};for(let i=0;i<p.length;i++)stages[i].prob=p[i];probabilitySettings435={...settings,rules527:normalizeRules527(settings.rules527||rules527())};const ticket=window.challengeTicketState394?.();if(ticket)window.restoreChallengeTickets394?.(ticket);commitProbability435();renderDifficulty527();last=null;result.hidden=true;result.replaceChildren();renderPreview();refreshCompare();syncControls();status.textContent='확률을 적용했습니다.';}
  $('designApply526').onclick=()=>{const p=selectedDraft();if(p)apply(p,{auto:false,start:p[0],end:p.at(-1)});};
  $('designUndo526').onclick=()=>{if(!undo||!sameOwner()||challengeActive394())return;const prev=undo;apply(prev.probs,prev.settings);undo=null;syncControls();status.textContent='적용 직전 확률과 자동 설정을 복원했습니다.';};
@@ -27520,7 +27540,7 @@ modal.querySelectorAll('[data-step527]').forEach(b=>b.onclick=()=>{read();draft[
  compareRun.onclick=()=>run(compareRun,async token=>{if(!baseline)return;const p=$('compareSource526').value==='draft'?selectedDraft():probs();if(!p)return;const count=+runs.value,ds=[rules527()],pairs=[];for(let i=0;i<ds.length;i++){const a=await simulate(baseline.probs,normalizeRules527(baseline.settings.rules527),count,'변경 전',i*2*count,ds.length*2*count);if(job!==token)return;const b=await simulate(p,ds[i],count,'변경 후',(i*2+1)*count,ds.length*2*count);if(job!==token)return;pairs.push([a,b]);} $('compareResult526').innerHTML=`<div class="analysis-card525"><b>단계별 성공 확률 비교</b>${graph(p,baseline.probs)}<p class="analysis-note525">점선: 변경 전 · 보라색: 변경 후</p></div>`+pairs.map(([a,b],i)=>{const delta=complete(a)&&complete(b)&&a.mean>0?(100*(b.mean/a.mean-1)).toFixed(1)+'% · '+(b.mean/a.mean).toFixed(2)+'배':'—';return `<div class="analysis-card525"><b>강화 규칙 · 변경 전후</b><div class="analysis-grid525" style="margin-top:8px">${card(classify527(a).label+' · 변경 전',fmt(a.mean,1))}${card(classify527(b).label+' · 변경 후',fmt(b.mean,1))}</div>${card('평균 도전 횟수 변화',delta)}${table(['항목','변경 전','변경 후'],[...ruleCompare527(baseline.settings.rules527,rules527()),['평균 도전',fmt(a.mean,1),fmt(b.mean,1)],['중앙값',fmt(a.median),fmt(b.median)],['상위 10%',fmt(a.p10),fmt(b.p10)],['하위 10%',fmt(a.p90),fmt(b.p90)],['예상 시간 (5초)',a.mean==null?'—':duration(a.mean*5),b.mean==null?'—':duration(b.mean*5)],['완료 표본',a.count+' / '+a.runs,b.count+' / '+b.runs]])}<p class="analysis-note525">${quality(a)}<br>${quality(b)}</p>${complete(a)&&complete(b)?'':'<p class="analysis-note525">미완료·미실행 표본이 있어 평균 변화율은 표시하지 않습니다.</p>'}</div>`;}).join('');status.textContent='변경 전후 분석 완료';});
  function close(){cancel();closeWindow('analysis525');}$('analysisClose525').onclick=close;$('analysisBottom525').onclick=close;
  $('analysisOpen525').onclick=()=>{cancel();ensurePhotoIdentities();if(!sameOwner()){owner=cards();baseline=null;undo=null;}else if(undo&&!equal(undo.applied,probs()))undo=null;const p=probs();$('designStart526').value=p[0]??90;$('designEnd526').value=p.at(-1)??10;$('analysisRules527').textContent=ruleSummary527(rules527(),true);$('analysisSet525').textContent=`${stages.length}단계 · 현재 적용된 성공 확률 기준`;const d=modes.includes(gameDifficulty)?gameDifficulty:'normal';$('designDifficulty526').value=d;choose(d);setDesign('curve');chooseCurve('linear');setTab(0);status.textContent='';openWindow('analysis525');};
- modal.querySelectorAll('[data-analysis-tab526]').forEach(b=>b.onclick=()=>setTab(+b.dataset.analysisTab526));modal.querySelectorAll('[data-difficulty525]').forEach(b=>b.onclick=()=>choose(b.dataset.difficulty525));modal.querySelectorAll('[data-design526]').forEach(b=>b.onclick=()=>setDesign(b.dataset.design526));modal.querySelectorAll('[data-curve526]').forEach(b=>b.onclick=()=>chooseCurve(b.dataset.curve526));for(const id of ['designStart526','designEnd526','designTarget526','designDifficulty526'])$(id).addEventListener('input',invalidateDesign);runs.onchange=()=>{last=null;result.hidden=true;result.replaceChildren();invalidateDesign();status.textContent='';};
+ modal.querySelectorAll('[data-analysis-tab526]').forEach(b=>b.onclick=()=>setTab(+b.dataset.analysisTab526));modal.querySelectorAll('[data-difficulty525]').forEach(b=>b.onclick=()=>choose(b.dataset.difficulty525));modal.querySelectorAll('[data-design526]').forEach(b=>b.onclick=()=>setDesign(b.dataset.design526));modal.querySelectorAll('[data-curve526]').forEach(b=>b.onclick=()=>chooseCurve(b.dataset.curve526));for(const id of ['designStart526','designEnd526','designTarget526','designDifficulty526','designHours530','designMinutes530','designSeconds530'])$(id).addEventListener('input',invalidateDesign);runs.onchange=()=>{last=null;result.hidden=true;result.replaceChildren();invalidateDesign();status.textContent='';};
  let touch=null;box.addEventListener('touchstart',e=>{touch=e.touches.length===1&&!e.target.closest('input,select,button')?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});box.addEventListener('touchcancel',()=>{touch=null;},{passive:true});box.addEventListener('touchend',e=>{const a=touch;touch=null;if(!a||job)return;const t=e.changedTouches[0];if(!t)return;const dx=t.clientX-a.x,dy=t.clientY-a.y;if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.4){e.preventDefault();setTab(tab+(dx<0?1:-1));}},{passive:false});
  new MutationObserver(()=>{if(!modal.classList.contains('show')&&job)cancel();}).observe(modal,{attributes:true,attributeFilter:['class']});
 })();
