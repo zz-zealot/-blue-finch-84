@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 514차</title>
+<title>사진 강화 게임 515차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 514차">
+<meta name="generator" content="사진 강화 게임 515차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -26809,30 +26809,54 @@ async function batchAudioImport505(files){
  if(!files.length||audioBusy505||audioFinished514||challengeActive394())return;
  ensurePhotoIdentities();const owner=stages,targets=audioTargets505.filter(stage=>owner.includes(stage)&&hasRealPhoto(stage)),target=audioTarget505,method=audioMethod505;
  if(!targets.length)return;
- const targetIds=new Map(targets.map(stage=>[stage,stage.photoId]));audioBusy505=true;syncBatchAudio505();let done=0,ignored=0,failed=[],linked=[],completed=false;const matched=new Set();
+ const targetIds=new Map(targets.map(stage=>[stage,stage.photoId]));audioBusy505=true;syncBatchAudio505();let done=0,ignored=0,failed=[],linked=[];const matched=new Set();
  try{
-  const plan=files.map((file,i)=>({file,i,...(method==='order'?{stage:targets[i],ignored:!targets[i],rank:i}:audioNameMatch506(file,targets))}));
+  // A malformed or unmatched name must not abort planning for any other file.
+  const plan=[];
+  for(let i=0;i<files.length;i++){
+   const file=files[i];
+   try{plan.push({file,i,...(method==='order'?{stage:targets[i],ignored:!targets[i],rank:i}:audioNameMatch506(file,targets))});}
+   catch(error){failed.push((file?.name||'음성 파일')+' ('+(error?.message||'파일명 확인 실패')+')');}
+  }
   if(method==='name')plan.sort((a,b)=>(a.rank??Infinity)-(b.rank??Infinity)||a.i-b.i);
   for(const item of plan){
    const {file,stage}=item;if(stages!==owner||challengeActive394())break;
-   if(item.ignored||matched.has(stage)){ignored++;continue;}
-   if(!stage||!owner.includes(stage)){failed.push(file.name+' ('+(item.reason||'사진이 변경됨')+')');continue;}
-   // A file exactly naming an unselected card is not a partial match for a selected one.
-   if(method==='name'&&item.rank>=8){const other=audioNameMatch506(file,owner.filter(s=>!targetIds.has(s)&&hasRealPhoto(s)));if(other.rank!==undefined&&other.rank<8){ignored++;continue;}}
-   toast(`음성 등록 중… ${done+1}/${targets.length}`);
-   try{const record=await readAudio442(file);if(stages!==owner||challengeActive394())break;if(!owner.includes(stage)||stage.photoId!==targetIds.get(stage)){failed.push(file.name+' (사진이 변경됨)');continue;}if(!assignCardAudio506(stage,record,target))throw Error('연결 확인 실패');matched.add(stage);done++;linked.push(`${owner.indexOf(stage)+1}단계 ← ${record.name}`);}
-   catch(error){failed.push(file.name+' ('+(error?.message||'오디오 등록 실패')+')');}
+   try{
+    if(item.ignored||matched.has(stage)){ignored++;continue;}
+    if(!stage||!owner.includes(stage)){failed.push(file.name+' ('+(item.reason||'사진이 변경됨')+')');continue;}
+    // A file exactly naming an unselected card is not a partial match for a selected one.
+    if(method==='name'&&item.rank>=8){const other=audioNameMatch506(file,owner.filter(s=>!targetIds.has(s)&&hasRealPhoto(s)));if(other.rank!==undefined&&other.rank<8){ignored++;continue;}}
+    toast(`음성 등록 중… ${done+1}/${targets.length}`);
+    const record=await readAudio442(file);if(stages!==owner||challengeActive394())break;
+    if(!owner.includes(stage)||stage.photoId!==targetIds.get(stage)){failed.push(file.name+' (사진이 변경됨)');continue;}
+    if(!assignCardAudio506(stage,record,target))throw Error('연결 확인 실패');
+    matched.add(stage);done++;linked.push(`${owner.indexOf(stage)+1}단계 ← ${record.name}`);
+   }catch(error){failed.push((file?.name||'음성 파일')+' ('+(error?.message||'오디오 등록 실패')+')');}
   }
-  if(stages===owner){
-   const unlinked=targets.filter(stage=>!matched.has(stage)).map(stage=>`${owner.indexOf(stage)+1}단계`);
-   if(done){editDraft404.enabled=true;saveData();scheduleEditDraft404(true);window.refreshSpecialUI442?.();renderEdit();clearEditSelection405();audioFinished514=true;}
-   completed=done>0&&!unlinked.length&&!failed.length;
-   const kind=target==='success'?'성공 효과음':'특별 성공 연출 음성',extra=ignored?` · 제외 ${ignored}개`:'';
-   if(completed){toast(`${kind} ${done}개 등록 완료${extra}`);if(visibleWindow()==='audioBatch505')closeWindow('audioBatch505');}
-   else {toast(done?`${done}개 등록 · 미연결 ${unlinked.length}장${extra}${failed.length?` · 실패 ${failed.length}개`:''}`:'등록된 음성이 없습니다. 파일명·문구를 확인해주세요.');
-    $('audioBatchHint505').textContent=(done?`${kind} ${done}개 등록 · 선택 해제`:'등록 실패: 연결된 음성이 없습니다.')+extra+(linked.length?' · 연결: '+linked.join(', '):'')+(failed.length?' · 실패: '+failed.join(', '):'')+(unlinked.length?' · 미연결 사진: '+unlinked.join(', '):'');}
+ }catch(error){failed.push('등록 처리 오류 ('+(error?.message||'알 수 없는 오류')+')');}
+ finally{
+  // Commit successful assignments independently of failures. Never undo a valid assignment because another file failed.
+  const sameSession=stages===owner;
+  const unlinked=sameSession?targets.filter(stage=>!matched.has(stage)).map(stage=>`${owner.indexOf(stage)+1}단계`):[];
+  let result='';
+  if(sameSession){
+   const kind=target==='success'?'성공 효과음':'특별 성공 연출 음성';
+   const extra=(unlinked.length?` · 미연결 ${unlinked.length}장`:'')+(ignored?` · 제외 ${ignored}개`:'')+(failed.length?` · 실패 ${failed.length}개`:'');
+   if(done){
+    editDraft404.enabled=true;audioFinished514=true;
+    try{saveData();scheduleEditDraft404(true);}catch(error){console.warn('음성 자동 저장 요청 실패',error);}
+    try{window.refreshSpecialUI442?.();renderEdit();}catch(error){console.warn('음성 등록 화면 갱신 실패',error);}
+    clearEditSelection405();
+    result=`${kind} ${done}개 등록 완료${extra}`;
+   }else result='등록 실패: 연결된 음성이 없습니다. 파일명·문구를 확인해주세요.'+extra;
+   toast(result);
+   result+=(linked.length?' · 연결: '+linked.join(', '):'')+(failed.length?' · 실패 파일: '+failed.join(', '):'')+(unlinked.length?' · 미연결 사진: '+unlinked.join(', '):'');
   }
- }finally{audioBusy505=false;const result=$('audioBatchHint505').textContent;syncBatchAudio505();if(!completed)$('audioBatchHint505').textContent=result;if(audioFinished514)$('audioBatchCount505').textContent='선택 해제됨';}
+  audioBusy505=false;syncBatchAudio505();if(result)$('audioBatchHint505').textContent=result;
+  if(audioFinished514)$('audioBatchCount505').textContent='선택 해제됨';
+  // Partial success is success too: return to the list with all successful audio preserved.
+  if(sameSession&&done&&visibleWindow()==='audioBatch505')closeWindow('audioBatch505');
+ }
 }
 
 
