@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 522차</title>
+<title>사진 강화 게임 523차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 522차">
+<meta name="generator" content="사진 강화 게임 523차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -4108,7 +4108,7 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 /* The editor row stays compact on mobile while reserving a dedicated color button between probability and delete. */
 #editmodal .editrow .stage-color-button{height:31px!important;
   padding:0!important;border:2px solid #fff!important;border-radius:50%!important;
-  background:var(--swatch-fill,#c58a55)!important;box-shadow:0 0 0 1px #0007!important;
+  box-shadow:0 0 0 1px #0007!important;
 }
 #editmodal .editrow .stage-color-button:active{transform:scale(.94);}
 #editmodal .editrow .prob-wrap{flex:0 0 58px!important;width:58px!important;min-width:58px!important;}
@@ -8448,8 +8448,7 @@ header .header-icons{flex:0 0 auto;}
 #editmodal .set-title-actions436 button{min-width:35px!important;height:35px!important;padding:5px!important;}
 #editmodal #tierThemePreview436{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:center;width:100%;margin:0;padding:2px!important;border:0!important;background:transparent!important;box-shadow:none!important;}
 #editmodal #tierThemePreview436>span{display:grid;gap:3px;min-width:0;justify-items:center;font:700 10px/1.1 system-ui;color:var(--muted);}
-#editmodal #tierThemePreview436 i{display:block;width:calc(100% - 4px);max-width:34px;aspect-ratio:1;box-sizing:border-box;border:1px solid #ffffff33;border-radius:6px;background-clip:padding-box;}
-.light-mode #editmodal #tierThemePreview436 i{border-color:#0002;}
+#editmodal #tierThemePreview436 i{display:block;width:calc(100% - 4px);max-width:34px;aspect-ratio:1;box-sizing:border-box;}
 @media(max-width:600px){#editmodal .auto-toggle436{height:33px!important;min-width:88px!important;padding-inline:12px!important;font-size:12px!important;}#editmodal .set-title-actions436 button{height:33px!important;}#editmodal .tier-theme-actions436{gap:4px;}}
 @media(max-width:360px){#editmodal .auto-toggle436{height:32px!important;min-width:80px!important;padding-inline:10px!important;font-size:11px!important;}#editmodal .set-title-actions436 button{height:32px!important;}#editmodal .probability-toolbar435>strong,#editmodal .probability-toolbar435>label{font-size:12px!important;}}
 #editmodal .probability-fields-row435{display:flex;align-items:flex-end;gap:7px;min-width:0;}
@@ -8461,8 +8460,16 @@ header .header-icons{flex:0 0 auto;}
 #editmodal #editlist .editrow.edit-columns435 > .stage-number{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;text-align:center;font-size:17px!important;line-height:1.15!important;}
 #editmodal #editlist .editrow.edit-columns435 > .thumb-toggle{width:var(--edit-thumb435)!important;height:var(--edit-thumb435)!important;min-width:0!important;max-width:none!important;margin:0!important;position:relative;}
 #editmodal #editlist .editrow.edit-columns435 > .prob-wrap{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;}
-#editmodal #editlist .editrow.edit-columns435 > .stage-color-button{width:var(--edit-color517)!important;height:var(--edit-color517)!important;min-width:0!important;max-width:none!important;margin:0!important;border:1px solid #ffffff33!important;border-radius:6px!important;box-shadow:none!important;min-height:0!important;max-height:var(--edit-color517)!important;padding:0!important;box-sizing:border-box!important;background-clip:padding-box!important;clip-path:none!important;}
-.light-mode #editmodal #editlist .editrow.edit-columns435 > .stage-color-button{border-color:#0002!important;}
+#editmodal #editlist .editrow.edit-columns435 > .stage-color-button{width:var(--edit-color517)!important;height:var(--edit-color517)!important;min-width:0!important;max-width:none!important;margin:0!important;min-height:0!important;max-height:var(--edit-color517)!important;padding:0!important;box-sizing:border-box!important;}
+/* Shared editor swatch: independent opaque frame and clipped interior paint. */
+#editmodal :is(#tierThemePreview436 i.editor-color-swatch523,#editlist .editrow.edit-columns435 > .stage-color-button.editor-color-swatch523){
+  --editor-swatch-frame:#8290a8;position:relative!important;isolation:isolate;overflow:hidden!important;
+  border:1px solid var(--editor-swatch-frame)!important;border-radius:6px!important;
+  background:var(--editor-swatch-frame)!important;box-shadow:none!important;padding:0!important;clip-path:none!important;
+}
+.light-mode #editmodal :is(#tierThemePreview436 i.editor-color-swatch523,#editlist .editrow.edit-columns435 > .stage-color-button.editor-color-swatch523){--editor-swatch-frame:#738198;}
+#editmodal .editor-color-swatch523::before{content:"";position:absolute;inset:0;border-radius:5px;pointer-events:none;background:var(--swatch-fill,#888888);background-clip:padding-box;}
+
 #editmodal #editlist .editrow.edit-columns435 > .order-toggle{width:var(--edit-edge438)!important;min-width:0!important;max-width:none!important;margin:0!important;}
 #editmodal .edit-thumb-header438{grid-column:2/4;justify-self:start;display:flex;align-items:center;gap:4px;white-space:nowrap;}
 #editmodal #editThumbToggle438{position:static;transform:none;display:grid!important;place-items:center;width:22px!important;height:24px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;}
@@ -8777,7 +8784,7 @@ function syncTierThemePanel436(){
   toggle.textContent=tierColorAuto436?'자동 ON':'자동 OFF';toggle.setAttribute('aria-pressed',String(tierColorAuto436));
   const colors=Array.from({length:10},(_,i)=>{const rank=i+1,interpolated=window.getGlobalTierThemeInterpolationColor301?.(rank),base=window.getGlobalTierThemeConfig301?.(rank);return interpolated?[interpolated]:base?.colors||['#888888'];});
   const key=JSON.stringify(colors);if(host.dataset.palette===key)return;host.dataset.palette=key;host.replaceChildren();
-  colors.forEach((palette,i)=>{const tile=document.createElement('span'),swatch=document.createElement('i'),label=document.createElement('span');swatch.style.background=palette.length>1?`linear-gradient(110deg,${palette.join(',')})`:palette[0];label.textContent=String(i+1);tile.append(swatch,label);host.append(tile);});
+  colors.forEach((palette,i)=>{const tile=document.createElement('span'),swatch=document.createElement('i'),label=document.createElement('span');swatch.className='editor-color-swatch523';swatch.style.setProperty('--swatch-fill',palette.length>1?`linear-gradient(110deg,${palette.join(',')})`:palette[0]);label.textContent=String(i+1);tile.append(swatch,label);host.append(tile);});
 }
 const DEFAULT_PROBABILITY435={auto:true,start:90,end:10};
 let probabilitySettings435={...DEFAULT_PROBABILITY435};
@@ -11603,7 +11610,7 @@ function createEditRow386(s,i,real,isFinalStage){
     ? `<div class="prob-wrap prob-final" aria-label="마지막 단계에는 적용되지 않음"><span>—</span></div>`
     : `<div class="prob-wrap"><input class="prob" type="number" inputmode="decimal" step="1" autocomplete="off" min="0" max="100" value="${Math.max(0,Math.min(100,Number(s.prob)||0))}" aria-label="성공 확률"></div>`;
   let row=document.createElement('div');row.className='editrow edit-columns435';row.dataset.index=i;row.draggable=false;
-  row.innerHTML=`<div class="stage-number" aria-label="${i+1}단계">${i+1}</div><div class="thumb-toggle ${real?'has-photo':'empty'}" role="button" tabindex="0" aria-label="${real?'사진 미리보기':'사진 추가'}">${real?'':'사진 추가'}</div><div class="edit-photo-info517">${real?`<input type="text" class="edit-caption507" maxlength="4000" placeholder="사진 문구 입력" aria-label="${i+1}단계 사진 문구" autocomplete="off">`:``}<div class="edit-status517"><span class="edit-audio517" role="img" aria-label="성공 효과음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span><span class="edit-special517" role="img" aria-label="특별 성공 연출"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg></span></div></div>${probabilityControl}<button class="stage-color-button" type="button" title="단계 색상 편집" aria-label="${i+1}단계 색상 편집"></button><button class="order-toggle" type="button" title="길게 눌러 사진 순서 변경" aria-label="길게 눌러 사진 순서 변경">☰</button>`;
+  row.innerHTML=`<div class="stage-number" aria-label="${i+1}단계">${i+1}</div><div class="thumb-toggle ${real?'has-photo':'empty'}" role="button" tabindex="0" aria-label="${real?'사진 미리보기':'사진 추가'}">${real?'':'사진 추가'}</div><div class="edit-photo-info517">${real?`<input type="text" class="edit-caption507" maxlength="4000" placeholder="사진 문구 입력" aria-label="${i+1}단계 사진 문구" autocomplete="off">`:``}<div class="edit-status517"><span class="edit-audio517" role="img" aria-label="성공 효과음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span><span class="edit-special517" role="img" aria-label="특별 성공 연출"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg></span></div></div>${probabilityControl}<button class="stage-color-button editor-color-swatch523" type="button" title="단계 색상 편집" aria-label="${i+1}단계 색상 편집"></button><button class="order-toggle" type="button" title="길게 눌러 사진 순서 변경" aria-label="길게 눌러 사진 순서 변경">☰</button>`;
   const thumb=row.querySelector('.thumb-toggle');
   const warm=()=>{const source=safeStageMediaUrl290(stages[i]?.src);if(source&&!isMotionMediaSource(source)&&!editThumbsHidden438)requestPreparedPhoto439(source);};
   thumb.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')warm();});
