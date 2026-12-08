@@ -1,6 +1,6 @@
-/* 사진 강화 게임 479차 — GitHub Pages 오프라인 지원 (아이콘 갱신) */
+/* 사진 강화 게임 480차 — GitHub Pages 오프라인 지원 (아이콘 갱신) */
 'use strict';
-const SHELL_CACHE = 'photo-strength-game-shell-v479-icon2-loadfix1';
+const SHELL_CACHE = 'photo-strength-game-shell-v480-icon2-loadfix1';
 const RUNTIME_CACHE = 'photo-strength-game-runtime-v351';
 const TRANSFORMERS_ESM_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm';
 const APP_BASE = new URL(self.registration.scope);

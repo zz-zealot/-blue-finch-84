@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 479차</title>
+<title>사진 강화 게임 480차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1771,7 +1771,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 479차">
+<meta name="generator" content="사진 강화 게임 480차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -17767,11 +17767,11 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
     const a=[];
     if(photo){
       photo.style.setProperty('height',px(fromHeight));
-      a.push(photo.animate([{height:px(fromHeight)},{height:px(toHeight)}],{duration,easing,fill:'forwards'}));
+      if(Math.abs(fromHeight-toHeight)>=0.25)a.push(photo.animate([{height:px(fromHeight)},{height:px(toHeight)}],{duration,easing,fill:'forwards'}));
     }
     for(const layer of layers.filter(Boolean)){
       layer.style.height=px(fromHeight);
-      a.push(layer.animate([{height:px(fromHeight)},{height:px(toHeight)}],{duration,easing,fill:'forwards'}));
+      if(Math.abs(fromHeight-toHeight)>=0.25)a.push(layer.animate([{height:px(fromHeight)},{height:px(toHeight)}],{duration,easing,fill:'forwards'}));
     }
     return a;
   };
@@ -17784,8 +17784,9 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       layer.style.borderRadius=fromRadius;
       layer.style.setProperty('clip-path',fromClip,'important');
       layer.style.setProperty('-webkit-clip-path',fromClip,'important');
+      if(fromRadius===toRadius&&fromClip===toClip)return null;
       return layer.animate([{borderRadius:fromRadius,clipPath:fromClip},{borderRadius:toRadius,clipPath:toClip}],{duration,easing:'cubic-bezier(.08,.88,.18,1)',fill:'forwards'});
-    });
+    }).filter(Boolean);
   };
   const animateCaptionHeight=(oldCaption,targetCaption,collapse,duration)=>{
     if(!oldCaption)return null;
@@ -17855,7 +17856,8 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
     let shell=null,destinationStack=null,destinationCard=null,targetVideoRecord=null;
     let wasTargetHidden=false,wasDestinationCardHidden=false;
     try{
-      const [previousVisualSrc,nextVisualSrc]=await Promise.all([resolveVisualSrc(previousSrc),resolveVisualSrc(nextSrc)]);
+      const previousVisualTask=resolveVisualSrc(previousSrc);
+      const [previousVisualSrc,nextVisualSrc]=await Promise.all([previousVisualTask,previousSrc===nextSrc?previousVisualTask:resolveVisualSrc(nextSrc)]);
       const sourceRect=options.sourceRect||sourceStack.getBoundingClientRect();
       if(!sourceRect.width||!sourceRect.height)throw new Error('이전 카드의 실제 크기를 확인하지 못했습니다.');
       // The transition shell is fixed to the source card's center for its entire lifetime.
@@ -17904,6 +17906,20 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         window.applyStageThemeDOM256?.(shell);
         window.refreshBadgeCaption188?.(shell);
       }catch(error){console.warn('재생 카드 테마 동기화 실패',error);}
+      // 480: the first reveal uses the real card style but its caption remains secret until landing.
+      if(first){
+        const secretCaption=captionOf(previousStack);
+        if(secretCaption){
+          const height=secretCaption.offsetHeight;
+          if(height>0)secretCaption.style.setProperty('min-height',height+'px','important');
+          const text=secretCaption.querySelector(':scope > .caption-text-227');
+          if(text){
+            text.dataset.captionText360='???';
+            text.querySelectorAll(':scope > .caption-outline-360, :scope > .caption-fill-360').forEach(node=>node.textContent='???');
+          }else secretCaption.textContent='???';
+          window.refreshBadgeCaption188?.(shell);
+        }
+      }
       await waitImage(flowPhoto,2600);await frames(1);
 
       if(replay){
@@ -17981,7 +17997,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       // the lower half of that stack's actual height expansion, not by scaling
       // the entire path (which unnecessarily enlarges the card-to-button gap).
       const liftedPathHeight=sourcePathHeight+Math.max(0,sourceRect.height*(scale-1)/2);
-      const ready=Promise.all([first?Promise.resolve(true):waitImage(previousLayerImg,2600),waitImage(nextLayerImg,4000)]);
+      const ready=first?Promise.resolve([true,true]):Promise.all([waitImage(previousLayerImg,2600),waitImage(nextLayerImg,4000)]);
       // Start the ascent and outgoing fade from the same frame after both media layers are ready.
       const readyResult=await ready;
       if(!readyResult[0]||!readyResult[1])throw new Error('전환 사진 레이어를 준비하지 못했습니다.');
@@ -18022,6 +18038,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         layer.style.left=px(from.left);layer.style.top=px(from.top);
         layer.style.width=px(from.width);layer.style.height=px(from.height);
         layer.style.right='auto';layer.style.bottom='auto';
+        if(['left','top','width','height'].every(key=>Math.abs(from[key]-to[key])<0.25))return null;
         return layer.animate([
           {left:px(from.left),top:px(from.top),width:px(from.width),height:px(from.height)},
           {left:px(to.left),top:px(to.top),width:px(to.width),height:px(to.height)}
@@ -18053,7 +18070,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       const cornerAnimations=animateLayerCorners([transitionBacking,nextLayer],sourceCaption,targetHasCaption,landDuration);
       // Shell stays centered at its original screen coordinate. Only width/content geometry
       // changes, so neither the card nor the action buttons move vertically during landing.
-      const shellLanding=shell.animate([
+      const shellLanding=Math.abs(sourceRect.width-finalTargetStackRect.width)<0.25?null:shell.animate([
         {width:px(sourceRect.width)},
         {width:px(finalTargetStackRect.width)}
       ],{duration:landDuration,easing:'cubic-bezier(.08,.88,.18,1)',fill:'forwards'});
@@ -18067,7 +18084,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       const nextSilhouetteBlurLand=nextLayerSilhouette?.animate([{filter:'blur(6px)'},{filter:'blur(0px)'}],{
         duration:landDuration,easing:'cubic-bezier(.08,.88,.18,1)',fill:'forwards'
       });
-      await Promise.all([shellLanding.finished.catch(()=>{}),land.finished.catch(()=>{}),nextPhotoBlurLand.finished.catch(()=>{}),nextSilhouetteBlurLand?.finished.catch(()=>{}),nextSilhouetteGeometry?.finished.catch(()=>{}),...flowHeightAnimation.map(a=>a.finished.catch(()=>{})),previousLayerGeometry?.finished.catch(()=>{}),nextLayerGeometry?.finished.catch(()=>{}),backingGeometry?.finished.catch(()=>{}),...cornerAnimations.map(a=>a.finished.catch(()=>{})),captionAnimation?.finished.catch(()=>{})]);
+      await Promise.all([shellLanding?.finished.catch(()=>{}),land.finished.catch(()=>{}),nextPhotoBlurLand.finished.catch(()=>{}),nextSilhouetteBlurLand?.finished.catch(()=>{}),nextSilhouetteGeometry?.finished.catch(()=>{}),...flowHeightAnimation.map(a=>a.finished.catch(()=>{})),previousLayerGeometry?.finished.catch(()=>{}),nextLayerGeometry?.finished.catch(()=>{}),backingGeometry?.finished.catch(()=>{}),...cornerAnimations.map(a=>a.finished.catch(()=>{})),captionAnimation?.finished.catch(()=>{})]);
       // 285: the fixed stage-view slot owns path height; do not resize the action row.
       pathAnimations.splice(0).forEach(a=>{try{a.cancel();}catch{}});
       const landedVideo=targetVideoRecord?.node||destinationStack?.querySelector(':scope > video.photo')||null;
@@ -25961,7 +25978,7 @@ offerChallengeResume394().then(restoreEditDraft404);
 #editmodal #presetBgmControl442{--batch-align352:center;align-items:center!important;display:flex;gap:8px}#presetBgmControl442>strong,#presetBgmStatus442{align-self:center!important;margin-block:0!important;line-height:1.3!important}#presetBgmControl442>strong{font-size:13px;font-weight:750;white-space:nowrap}#presetBgmStatus442{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}
 #specialPanel442{display:flex;flex-direction:column;gap:8px;text-align:center}#specialPanel442 small{color:var(--muted);font-size:12px}
 .pb442-modal{inset:0!important;align-items:center!important;justify-content:center!important;z-index:11000!important}.pb442-modal .modalbox{height:auto!important;max-height:90dvh!important;width:min(480px,96vw);overflow:auto;padding:14px!important;display:flex;flex-direction:column;gap:10px}.pb442-head{position:relative;min-height:38px;display:flex;align-items:center;justify-content:center}.pb442-head h2{font-size:19px;margin:0!important}.pb442-head button{position:absolute;right:0;top:0;width:34px;height:34px;border-radius:9px;background:#344362;color:#fff;font-size:20px}.pb442-modal .preview-tool-panel295{width:100%;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--panel2);border:1px solid #9ca9c333;border-radius:13px}.pb442-modal strong{font-size:15px}.pb442-mode{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.pb442-action,.pb442-mode button,.pb442-row button,.pb442-modal .success-audio-upload295,.pb442-modal .success-audio-row295 button{background:#344362;color:#fff;padding:8px;border-radius:9px;font-size:13px;font-weight:750;border:1px solid #95a5c333;cursor:pointer}.pb442-mode button.selected442,.pb442-row button.selected442{background:#6953a8;color:white}.pb442-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pb442-row button{min-width:62px}.pb442-modal button:disabled{opacity:.4;cursor:default}.pb442-modal .success-audio-row295{display:flex;align-items:center;gap:5px}.pb442-modal .success-audio-name295{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.pb442-modal .success-audio-upload295{white-space:nowrap;font-size:11px}.pb442-modal .success-audio-upload295 input{display:none}.pb442-modal .success-audio-row295 button{font-size:11px;white-space:nowrap}.pb442-modal textarea{width:100%;min-height:80px;border:1px solid #8796ba55;background:var(--panel);color:var(--text);border-radius:9px;padding:10px;resize:vertical;font:inherit;text-align:center}.pb442-modal [hidden]{display:none!important}.pb442-modal .preview-caption-heading422>strong{text-align:center}.pb442-modal .preview-caption-heading422 button:last-child{justify-self:end}.pb442-modal .preview-caption-heading422 button{background:transparent;font-size:19px;color:inherit}.pb442-modal .preview-caption-heading422 button:first-child{color:#e56c7c}.pb442-modal .preview-caption-heading422 button:last-child{color:#4cbb87}.light-mode .pb442-modal .preview-tool-panel295{background:#f1f4fa}.light-mode .pb442-modal textarea{background:#fff;color:#18213a}.light-mode .pb442-action,.light-mode .pb442-mode button:not(.selected442),.light-mode .pb442-row button:not(.selected442),.light-mode .pb442-modal .success-audio-upload295,.light-mode .pb442-modal .success-audio-row295 button{background:#e0e6f1;color:#18213a}.pb442-modal #bgmColor442{width:100%;height:32px;border-radius:99px;border:1px solid #8796ba88}.pb442-modal #bgmCustom442{display:flex;flex-direction:column;gap:10px}#specialPreview442{background:#6953a8;color:white;padding:12px}
-.special-dim442{position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:30001;pointer-events:none}.special-band442.stage{position:fixed!important;left:0!important;top:50%!important;width:100vw!important;height:auto!important;min-height:0!important;max-width:none!important;transform:translate(100%,-50%);padding:0!important;margin:0!important;z-index:30002!important;overflow:visible!important;pointer-events:none!important;filter:none!important;box-shadow:none!important;background:transparent!important;border:none!important;display:block!important;opacity:1!important}.special-band442 .special-band-paint442{position:absolute;inset:0;opacity:.6}.special-band442 .photo-stack{position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-width:none!important;transform:none!important;background:none!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;filter:none!important;overflow:visible!important}.special-band442 .photo-stack>:not(.stage-caption){display:none!important;visibility:hidden!important;opacity:0!important}.special-band442 .photo-stack:before,.special-band442 .photo-stack:after,.special-band442:before,.special-band442:after,.special-band442 .card-divider381,.special-band442 .photo-palette-underlay-255,.special-band442 .photo-caption-divider-254,.special-band442 .stage-caption:before,.special-band442 .stage-caption:after{display:none!important;content:none!important}.special-band442 .stage-caption{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:12px 20px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:center!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;max-height:86vh;overflow:hidden!important;min-height:clamp(112px,23svh,240px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;font-size:clamp(28px,min(8vw,7.5svh),76px)!important;line-height:1.3!important;padding:clamp(18px,3.5svh,48px) clamp(16px,4vw,64px)!important}.special-band442 .caption-text-227,.special-band442 .caption-fill-360,.special-band442 .caption-outline-360{font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
+.special-dim442{position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:30001;pointer-events:none}.special-band442.stage{position:fixed!important;left:0!important;top:50%!important;width:100vw!important;height:auto!important;min-height:0!important;max-width:none!important;transform:translate(100%,-50%);padding:0!important;margin:0!important;z-index:30002!important;overflow:visible!important;pointer-events:none!important;filter:none!important;box-shadow:none!important;background:transparent!important;border:none!important;display:block!important;opacity:1!important}.special-band442 .special-band-paint442{position:absolute;inset:0;opacity:.6}.special-band442 .photo-stack{position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-width:none!important;transform:none!important;background:none!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;filter:none!important;overflow:visible!important}.special-band442 .photo-stack>:not(.stage-caption){display:none!important;visibility:hidden!important;opacity:0!important}.special-band442 .photo-stack:before,.special-band442 .photo-stack:after,.special-band442:before,.special-band442:after,.special-band442 .card-divider381,.special-band442 .photo-palette-underlay-255,.special-band442 .photo-caption-divider-254,.special-band442 .stage-caption:before,.special-band442 .stage-caption:after{display:none!important;content:none!important}.special-band442 .stage-caption{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:12px 20px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:center!important;white-space:pre-wrap!important;word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:balance;max-height:86vh;overflow:hidden!important;min-height:clamp(112px,23svh,240px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;font-size:clamp(28px,min(8vw,7.5svh),76px)!important;line-height:1.3!important;padding:clamp(18px,3.5svh,48px) clamp(16px,4vw,64px)!important}.special-band442 .caption-text-227,.special-band442 .caption-fill-360,.special-band442 .caption-outline-360{font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;white-space:pre-wrap!important;word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:balance!important}
 /* 451: reuse the original edge/impact alpha. No full-screen persistent tint. */
 #audioAura.custom-bgm-gradient442,#audioImpactFlash.custom-bgm-gradient442{filter:url(#bgmEffectGradient446)}
 </style>
@@ -26032,12 +26049,13 @@ async function runSpecialSuccess442(stage,rank,targetStack){
    try{window.refreshBadgeCaption188?.(band);window.applyStageThemeDOM254?.(band);window.applyStageThemeDOM256?.(band);}catch(e){console.warn('특별 연출 문구 스타일',e);}
    // The original card caption renderer supplies glyph fill, outline and gradient.
    // Keep the shared text treatment, not the card surface/frame and its halo.
-   const textStyle=getComputedStyle(cap);for(const key of ['font-family','font-weight','letter-spacing','white-space','overflow-wrap','text-align'])cap.style.setProperty(key,textStyle.getPropertyValue(key),'important');
+   const textStyle=getComputedStyle(cap);for(const key of ['font-family','font-weight','letter-spacing','white-space','text-align'])cap.style.setProperty(key,textStyle.getPropertyValue(key),'important');
    band.classList.remove('tier-transition-overlay');
    [...stack.children].forEach(node=>{if(node!==cap)node.remove();});
    for(const [key,value] of Object.entries({'background':'transparent','background-color':'transparent','background-image':'none','border-radius':'0','box-shadow':'none','width':'100%','margin':'0','padding':'clamp(18px,3.5svh,48px) clamp(16px,4vw,64px)','min-height':'clamp(112px,23svh,240px)','font-size':'clamp(28px,min(8vw,7.5svh),76px)','line-height':'1.3','display':'flex','flex-direction':'column','justify-content':'center','align-items':'stretch','opacity':'0'}))cap.style.setProperty(key,value,'important');
    // Very long dialogue still fits vertically; ordinary dialogue keeps the larger type.
    const textLayer=cap.querySelector('.caption-text-227');
+   for(const node of [cap,...cap.querySelectorAll('.caption-text-227,.caption-outline-360,.caption-fill-360')]){node.style.setProperty('word-break','keep-all','important');node.style.setProperty('overflow-wrap','break-word','important');node.style.setProperty('text-wrap','balance','important');}
    const fitDialogue443=()=>{cap.style.setProperty('font-size','clamp(28px,min(8vw,7.5svh),76px)','important');let size=parseFloat(getComputedStyle(cap).fontSize);while(textLayer&&cap.scrollHeight>cap.clientHeight+1&&size>12){size=Math.max(12,size*.9);cap.style.setProperty('font-size',size+'px','important');}};
    fitDialogue443();
    await anim442(band,[{transform:'translate(100%,-50%)'},{transform:'translate(0,-50%)'}],400);
