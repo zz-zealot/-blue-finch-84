@@ -1,6 +1,6 @@
-/* 사진 강화 게임 470차 — GitHub Pages 오프라인 지원 (아이콘 갱신) */
+/* 사진 강화 게임 477차 — GitHub Pages 오프라인 지원 (아이콘 갱신) */
 'use strict';
-const SHELL_CACHE = 'photo-strength-game-shell-v470-icon2';
+const SHELL_CACHE = 'photo-strength-game-shell-v477-icon2-loadfix1';
 const RUNTIME_CACHE = 'photo-strength-game-runtime-v351';
 const TRANSFORMERS_ESM_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm';
 const APP_BASE = new URL(self.registration.scope);
@@ -24,9 +24,13 @@ self.addEventListener('install', (event) => {
     try {
       const runtime = await caches.open(RUNTIME_CACHE);
       const request = new Request(TRANSFORMERS_ESM_URL, { mode: 'cors', credentials: 'omit' });
-      const response = await fetch(request);
-      if (response.ok && response.type !== 'opaque') {
-        await runtime.put(request, response.clone());
+      if (!(await runtime.match(request, { ignoreVary: true }))) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        try {
+          const response = await fetch(request, { signal: controller.signal });
+          if (response.ok && response.type !== 'opaque') await runtime.put(request, response);
+        } finally { clearTimeout(timer); }
       }
     } catch (error) {
       console.warn('Transformers.js 사전 캐시를 완료하지 못했습니다.', error);
@@ -71,20 +75,39 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (requestUrl.origin !== self.location.origin || !requestUrl.pathname.startsWith(APP_BASE.pathname)) return;
-  // Navigation: keep the existing network-first / offline fallback behavior.
+  // Navigation: never block rendering on writing the HTML to Cache Storage.
+  // If an existing offline copy is available, bound the network wait.
   if (request.mode === 'navigate') {
+    const shellPromise = caches.open(SHELL_CACHE).catch(() => null);
+    const cachedPromise = shellPromise.then(shell => shell ? shell.match(appAsset('index.html')) : null).catch(() => null);
+    let cacheWrite = Promise.resolve();
+    const controller = new AbortController();
+    const networkTimer = setTimeout(() => controller.abort(), 20000);
+    const network = fetch(request, { signal: controller.signal }).then(response => {
+      clearTimeout(networkTimer);
+      if (response.ok && response.type !== 'opaque') {
+        const copy = response.clone();
+        cacheWrite = shellPromise.then(shell => shell ? shell.put(appAsset('index.html'), copy) : undefined)
+          .catch(error => console.warn('게임 캐시 저장 실패', error));
+      }
+      return response;
+    }, () => { clearTimeout(networkTimer); return null; });
+    // Keep the worker alive for background caching, even when the cached page
+    // was already returned to the user. Cache errors never hide a valid page.
+    event.waitUntil(network.then(() => cacheWrite).catch(() => {}));
     event.respondWith((async () => {
-      const shell = await caches.open(SHELL_CACHE);
+      let timer;
+      const delayedCache = new Promise(resolve => {
+        timer = setTimeout(() => resolve(cachedPromise), 3000);
+      }).then(cached => cached || network);
       try {
-        const response = await fetch(request);
-        if (response.ok) await shell.put(appAsset('index.html'), response.clone());
-        return response;
-      } catch (error) {
-        return (await shell.match(appAsset('index.html'))) || new Response(
-          '오프라인 게임 파일이 아직 준비되지 않았습니다. 인터넷 연결 후 게임에 한 번 접속해주세요.',
+        const response = await Promise.race([network, delayedCache]);
+        if (response && response.ok) return response;
+        return (await cachedPromise) || response || new Response(
+          '게임 연결이 지연되고 있습니다. 인터넷 연결을 확인한 후 새로고침해 주세요.',
           { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
         );
-      }
+      } finally { clearTimeout(timer); }
     })());
     return;
   }
