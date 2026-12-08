@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 519차</title>
+<title>사진 강화 게임 520차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 519차">
+<meta name="generator" content="사진 강화 게임 520차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -6588,12 +6588,12 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
 #backgroundRemovalModal335 .background-removal-imagebox335.checker335{background-color:#d8dce4;background-image:linear-gradient(45deg,#b9c0cb 25%,transparent 25%),linear-gradient(-45deg,#b9c0cb 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#b9c0cb 75%),linear-gradient(-45deg,transparent 75%,#b9c0cb 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0;}
 #backgroundRemovalModal335 .background-removal-imagebox335 img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;}
 #backgroundRemovalModal335 #backgroundRemovalResult335[hidden]{display:none!important;}
-:is(#backgroundRemovalModal335,#batchBackgroundModal412) .background-removal-status335{margin-top:14px;padding:12px 13px;border:1px solid var(--border,#ffffff25);border-radius:12px;background:var(--surface-secondary,#10182b);}
-:is(#backgroundRemovalModal335,#batchBackgroundModal412) .background-removal-statusline335{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;}
-:is(#backgroundRemovalModal335,#batchBackgroundModal412) .background-removal-statusline335 strong{font-variant-numeric:tabular-nums;color:#8ee7b2;}
-:is(#backgroundRemovalModal335,#batchBackgroundModal412) .background-removal-track335{height:8px;margin-top:9px;border-radius:99px;background:#ffffff20;overflow:hidden;}
-:is(#backgroundRemovalModal335,#batchBackgroundModal412) .background-removal-track335>div{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#8b7bff,#35c77a);transition:width .18s ease;}
-:is(#backgroundRemovalModal335,#batchBackgroundModal412) .background-removal-status335 small{display:block;margin-top:8px;color:var(--muted,#aab5d0);font-size:11px;line-height:1.45;}
+:is(#backgroundRemovalModal335,#batchBackgroundModal412,#shareProgress520,#taskProgress520) .background-removal-status335{margin-top:14px;padding:12px 13px;border:1px solid var(--border,#ffffff25);border-radius:12px;background:var(--surface-secondary,#10182b);}
+:is(#backgroundRemovalModal335,#batchBackgroundModal412,#shareProgress520,#taskProgress520) .background-removal-statusline335{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;}
+:is(#backgroundRemovalModal335,#batchBackgroundModal412,#shareProgress520,#taskProgress520) .background-removal-statusline335 strong{font-variant-numeric:tabular-nums;color:#8ee7b2;}
+:is(#backgroundRemovalModal335,#batchBackgroundModal412,#shareProgress520,#taskProgress520) .background-removal-track335{height:8px;margin-top:9px;border-radius:99px;background:#ffffff20;overflow:hidden;}
+:is(#backgroundRemovalModal335,#batchBackgroundModal412,#shareProgress520,#taskProgress520) .background-removal-track335>div{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#8b7bff,#35c77a);transition:width .18s ease;}
+:is(#backgroundRemovalModal335,#batchBackgroundModal412,#shareProgress520,#taskProgress520) .background-removal-status335 small{display:block;margin-top:8px;color:var(--muted,#aab5d0);font-size:11px;line-height:1.45;}
 #backgroundRemovalModal335 .background-removal-actions335{display:flex;justify-content:flex-end;gap:9px;margin-top:14px;}
 #backgroundRemovalModal335 .background-removal-actions335 button{min-height:43px;padding:8px 15px;border-radius:11px;font-weight:850;}
 #backgroundRemovalModal335 #backgroundRemovalApply335{background:linear-gradient(135deg,#8468ef,#5b49c8);color:#fff;border:1px solid #b9aaff66;}
@@ -6617,6 +6617,22 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
   min-width:0!important;min-height:0!important;object-fit:fill!important;flex:0 0 auto!important;
 }
 
+
+.stage-catalog-label520{display:inline-flex!important;align-items:center;justify-content:center;gap:.28em;white-space:nowrap;line-height:1.15;}
+.stage-catalog-label520 svg{width:.92em;height:.92em;flex:none;}
+#shareProgress520{box-sizing:border-box;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:16px;margin:auto;border:1px solid var(--border,#ffffff25);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 14px 45px #0005;overflow:auto;}
+#shareProgress520::backdrop{background:#0008;backdrop-filter:blur(3px);}
+#shareProgress520 h2{text-align:center;font-size:18px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--border,#ffffff25);}
+#shareProgress520 .modal-actions{display:flex;margin-top:12px;}
+#shareProgress520 .modal-actions button{width:100%;border:1px solid var(--border,#ffffff25);border-radius:9px;background:var(--panel2);color:var(--text);padding:9px;font-weight:700;}
+.share-progress-note520{text-align:center;color:var(--muted);font-size:12px;margin:10px 0 0;}
+#taskProgress520{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,calc(100vw - 24px));z-index:2147483000;pointer-events:none;display:grid;gap:6px;}
+#taskProgress520:empty{display:none;}
+#taskProgress520 .background-removal-status335{margin:0;box-shadow:0 3px 16px #0004;}
+#shareProgress520 .background-removal-status335{margin:0;}
+:is(#shareProgress520,#taskProgress520) .background-removal-track335.indeterminate520>div{width:35%;animation:progressSweep520 1.2s ease-in-out infinite;}
+@keyframes progressSweep520{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
+@media(prefers-reduced-motion:reduce){:is(#shareProgress520,#taskProgress520) .background-removal-track335.indeterminate520>div{animation:none;transform:translateX(90%);}}
 </style>
 <style id="336-background-removal-button-contrast">
 /* AI 배경 제거 창의 취소/X 버튼은 모달 테마와 대비되는 어두운 버튼으로 고정한다. */
@@ -7146,19 +7162,19 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   border-color:#d8e0ed!important;
 }
 .light-mode #backgroundRemovalModal335 .background-removal-intro335,
-.light-mode :is(#backgroundRemovalModal335,#batchBackgroundModal412) .background-removal-status335 small{
+.light-mode :is(#backgroundRemovalModal335,#batchBackgroundModal412,#shareProgress520,#taskProgress520) .background-removal-status335 small{
   color:#5c6782!important;
 }
 .light-mode #backgroundRemovalModal335 .background-removal-imagebox335:not(.checker335),
-.light-mode :is(#backgroundRemovalModal335,#batchBackgroundModal412) .background-removal-status335{
+.light-mode :is(#backgroundRemovalModal335,#batchBackgroundModal412,#shareProgress520,#taskProgress520) .background-removal-status335{
   background:#f2f5fa!important;
   color:#18213a!important;
   border-color:#d8e0ed!important;
 }
-.light-mode :is(#backgroundRemovalModal335,#batchBackgroundModal412) .background-removal-track335{
+.light-mode :is(#backgroundRemovalModal335,#batchBackgroundModal412,#shareProgress520,#taskProgress520) .background-removal-track335{
   background:#dce3ef!important;
 }
-.light-mode :is(#backgroundRemovalModal335,#batchBackgroundModal412) .background-removal-statusline335 strong{
+.light-mode :is(#backgroundRemovalModal335,#batchBackgroundModal412,#shareProgress520,#taskProgress520) .background-removal-statusline335 strong{
   color:#21875c!important;
 }
 .light-mode #backgroundRemovalModal335 #backgroundRemovalCancel335,
@@ -8852,8 +8868,9 @@ function luckyMarkup466(rs){
  const paths=rs.map((r,i)=>{const a=pt(144,i*60-30),b=pt(144,i*60+30);return `<path class="lucky-sector466" data-lucky-sector="${i}" d="M180 175 L${a.join(' ')} A144 144 0 0 1 ${b.join(' ')} Z" fill="${r.c}" stroke="#e8c47d" stroke-width="1.5"/>`;}).join('');
  const labels=rs.map((r,i)=>{const [x,y]=pt(99,i*60);return `<g transform="translate(${x} ${y})" text-anchor="middle" font-weight="850"><text y="-15" font-size="12" fill="#ffffffdd">${r.a}</text><text y="7" font-size="${r.jackpot?18:24}" fill="#fff">${r.b}</text><text y="24" font-size="12" fill="#ffe5a3">${r.p}%</text></g>`;}).join('');
  const bulbs=Array.from({length:36},(_,i)=>{const[x,y]=pt(153,i*10);return `<circle class="lucky-bulb466" data-lucky-bulb="${Math.floor((i+3)/6)%6}" cx="${x}" cy="${y}" r="3.4" stroke="#73501d" stroke-width=".5"/>`;}).join('');
- return `<div class="lucky-heading466">SPECIAL BONUS</div><h2>행운의 휠</h2><p class="lucky-sub466">${attempts}회 도전 · 특별 보너스</p><div class="lucky-art466"><svg viewBox="0 0 360 409" role="img" aria-label="고정형 여섯 칸 보상 추첨기"><defs><linearGradient id="luckyGold466" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b2"/><stop offset=".25" stop-color="#c28a35"/><stop offset=".5" stop-color="#86551f"/><stop offset=".73" stop-color="#ffdd87"/><stop offset="1" stop-color="#a37126"/></linearGradient><radialGradient id="luckyHub466"><stop stop-color="#fff1b4"/><stop offset=".7" stop-color="#deb35c"/><stop offset="1" stop-color="#906025"/></radialGradient></defs><ellipse cx="180" cy="398" rx="144" ry="8" fill="#000" opacity=".35"/><path d="M142 290 H218 L237 363 H123 Z" fill="url(#luckyGold466)" stroke="#f3d48b" stroke-width="1.5"/><path d="M151 302 H209 L217 355 H143Z" fill="#3c2b41" stroke="#a57839"/><path d="M83 357 H277 L299 383 H61 Z" fill="url(#luckyGold466)" stroke="#e5bd68" stroke-width="1.5"/><rect x="55" y="379" width="250" height="21" rx="6" fill="#261c30" stroke="#c49b50" stroke-width="2"/><rect x="110" y="365" width="140" height="15" rx="5" fill="#1c1429" stroke="#cda761"/><text x="180" y="376" font-size="9" fill="#f4d693" letter-spacing="3" font-weight="900" text-anchor="middle">★ LUCKY 7 ★</text><circle cx="180" cy="178" r="166" fill="#140e21" stroke="#79572d" stroke-width="2"/><circle cx="180" cy="175" r="160" fill="url(#luckyGold466)" stroke="#ffe7a2" stroke-width="1.5"/>${paths}${labels}${bulbs}<circle cx="180" cy="175" r="40" fill="#312139" stroke="#e0b760" stroke-width="2"/><circle cx="180" cy="175" r="34" fill="url(#luckyHub466)" stroke="#fff0b1" stroke-width="1.5"/><circle cx="180" cy="175" r="28" fill="none" stroke="#936121"/><text x="180" y="190" font-size="46" fill="#6f4318" font-weight="1000" font-style="italic" text-anchor="middle">7</text></svg></div><div class="lucky-result466" aria-live="polite"><small id="luckyStatus466">LUCKY BONUS</small><strong id="luckyResult466">행운의 보상을 획득하세요!</strong></div><div class="modal-actions"><button class="spin" id="luckyStart466">추첨 시작</button></div><p class="lucky-note466">꽝 없이 하나의 보상을 획득합니다.</p><button class="challenge-close" type="button" aria-label="행운의 휠 닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+ return `<div class="lucky-heading466">SPECIAL BONUS</div><h2>행운의 휠</h2><p class="lucky-sub466">${attempts}회 도전 · 특별 보너스</p><div class="lucky-art466"><svg viewBox="0 0 360 409" role="img" aria-label="고정형 여섯 칸 보상 추첨기"><defs><linearGradient id="luckyGold466" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b2"/><stop offset=".25" stop-color="#c28a35"/><stop offset=".5" stop-color="#86551f"/><stop offset=".73" stop-color="#ffdd87"/><stop offset="1" stop-color="#a37126"/></linearGradient><radialGradient id="luckyHub466"><stop stop-color="#fff1b4"/><stop offset=".7" stop-color="#deb35c"/><stop offset="1" stop-color="#906025"/></radialGradient></defs><ellipse cx="180" cy="398" rx="144" ry="8" fill="#000" opacity=".35"/><path d="M142 290 H218 L237 363 H123 Z" fill="url(#luckyGold466)" stroke="#f3d48b" stroke-width="1.5"/><path d="M151 302 H209 L217 355 H143Z" fill="#3c2b41" stroke="#a57839"/><path d="M83 357 H277 L299 383 H61 Z" fill="url(#luckyGold466)" stroke="#e5bd68" stroke-width="1.5"/><rect x="55" y="379" width="250" height="21" rx="6" fill="#261c30" stroke="#c49b50" stroke-width="2"/><rect x="110" y="365" width="140" height="15" rx="5" fill="#1c1429" stroke="#cda761"/><text x="180" y="376" font-size="9" fill="#f4d693" letter-spacing="3" font-weight="900" text-anchor="middle">★ LUCKY 7 ★</text><circle cx="180" cy="178" r="166" fill="#140e21" stroke="#79572d" stroke-width="2"/><circle cx="180" cy="175" r="160" fill="url(#luckyGold466)" stroke="#ffe7a2" stroke-width="1.5"/>${paths}${labels}${bulbs}<circle cx="180" cy="175" r="40" fill="#312139" stroke="#e0b760" stroke-width="2"/><circle cx="180" cy="175" r="34" fill="url(#luckyHub466)" stroke="#fff0b1" stroke-width="1.5"/><circle cx="180" cy="175" r="28" fill="none" stroke="#936121"/><text x="180" y="190" font-size="46" fill="#6f4318" font-weight="1000" font-style="italic" text-anchor="middle" class="lucky-hub-number520">7</text></svg></div><div class="lucky-result466" aria-live="polite"><small id="luckyStatus466">LUCKY BONUS</small><strong id="luckyResult466">행운의 보상을 획득하세요!</strong></div><div class="modal-actions"><button class="spin" id="luckyStart466">추첨 시작</button></div><p class="lucky-note466">꽝 없이 하나의 보상을 획득합니다.</p><button class="challenge-close" type="button" aria-label="행운의 휠 닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
 }
+function centerLuckyHub520(box){const glyph=box.querySelector('.lucky-hub-number520');if(!glyph)return;try{glyph.removeAttribute('transform');const b=glyph.getBBox();if(b.width&&b.height)glyph.setAttribute('transform',`translate(${180-b.x-b.width/2} ${175-b.y-b.height/2})`);}catch{}}
 function luckyLight466(box,i,final=false){box.querySelectorAll('[data-lucky-sector]').forEach(p=>{const yes=Number(p.dataset.luckySector)===i;p.classList.toggle('active466',yes&&!final);p.classList.toggle('winner466',yes&&final);});box.querySelectorAll('[data-lucky-bulb]').forEach(p=>p.classList.toggle('lit466',Number(p.dataset.luckyBulb)===i));}
 function luckyParticles466(host,n){for(let i=0;i<n;i++){const p=document.createElement('i');p.className='lucky-particle466';const a=i*2.39996,r=45+(i%9)*15;p.style.setProperty('--dx',Math.cos(a)*r+'px');p.style.setProperty('--dy',Math.sin(a)*r+'px');host.append(p);p.addEventListener('animationend',()=>p.remove(),{once:true});}}
 function luckyPause466(ms){return new Promise(r=>setTimeout(r,ms));}
@@ -8871,7 +8888,7 @@ async function luckyDeliver466(state){
 function openLucky466(){
  if(!luckyEligible466()||spinning||transitioning)return;
  const run=challengeRun394;let state=luckyState466();if(!state){state=run.lucky466={count:attempts,entered:true};checkpointChallenge394();}
- const rs=state.rewards||luckyRewards466();const box=$('modal').querySelector('.modalbox');resetDesktopGameFit503(box);box.style.height='';box.style.minHeight='';box.style.removeProperty('zoom');box.style.removeProperty('width');box.onkeydown=box.onkeyup=box.onfocusout=null;clearModalOutcomeEffect();box.dataset.gameType='lucky';box.innerHTML=luckyMarkup466(rs);openWindow('modal');
+ const rs=state.rewards||luckyRewards466();const box=$('modal').querySelector('.modalbox');resetDesktopGameFit503(box);box.style.height='';box.style.minHeight='';box.style.removeProperty('zoom');box.style.removeProperty('width');box.onkeydown=box.onkeyup=box.onfocusout=null;clearModalOutcomeEffect();box.dataset.gameType='lucky';box.innerHTML=luckyMarkup466(rs);centerLuckyHub520(box);requestAnimationFrame(()=>centerLuckyHub520(box));openWindow('modal');
  const button=$('luckyStart466');box.querySelector('.challenge-close').onclick=()=>{if(!spinning)closeWindow('modal',{force:true});};
  startMiniMusic459('lucky');scheduleDesktopGameFit503();let running=false,timer=0,finished=false;
  const finish=async()=>{if(finished)return;finished=true;clearTimeout(timer);const r=state.reward,win=state.index;luckyLight466(box,win,true);stopMiniMusic459();if(button.textContent==='연출 스킵하기')hideFinishedSkip489(button);else{button.disabled=true;button.textContent='보상 획득!';}$('luckyStatus466').textContent=r.jackpot?'★ JACKPOT ★':'★ 보상 획득 ★';$('luckyResult466').textContent=r.jackpot?'즉시 1단계 강화!':r.shield?'강등 방어권 1장 획득!':`성공 확률 ${r.b} 획득!`;box.classList.add('lucky-hit466');if(r.jackpot)box.classList.add('lucky-jackpot466');luckyParticles466(box.querySelector('.lucky-art466'),r.jackpot?42:r.bonus===7?24:r.bonus>=5||r.shield?14:6);luckySound466(r.jackpot?[523,659,784,1047,1319,1568,2093]:r.bonus===7?[660,880,1100,1320]:r.bonus>=5||r.shield?[523,784,1047]:[660,880],.062);
@@ -9696,7 +9713,7 @@ function draw(preparedOverride443=null){
     const safeDisplayedProb=Number.isFinite(Number(statStage?.prob))?Math.max(0,Math.min(100,Number(statStage.prob))):0;
     const initialTicketCardMarkup340=getInitialTicketCardMarkup340(attempts);
     const canOpenCatalog392=stages.some(hasRealPhoto);
-    stats.innerHTML=`<div class="prob-stat ${statEligible?'editable-prob':''}" title="현재 단계 확률 수정"><span>성공 확률</span><strong>${statEligible?safeDisplayedProb+'%':'—'}</strong></div><div class="stage-stat" role="button" tabindex="${canOpenCatalog392?0:-1}" aria-disabled="${!canOpenCatalog392}" title="${canOpenCatalog392?'이동할 단계 선택':''}" aria-label="${canOpenCatalog392?`현재 ${statIndex+1}단계. 눌러서 다른 단계로 이동`:'단계 0 / 0'}">단계<strong>${canOpenCatalog392?statIndex+1:0} / ${canOpenCatalog392?stages.length:0}</strong></div>${initialTicketCardMarkup340}`;
+    stats.innerHTML=`<div class="prob-stat ${statEligible?'editable-prob':''}" title="현재 단계 확률 수정"><span>성공 확률</span><strong>${statEligible?safeDisplayedProb+'%':'—'}</strong></div><div class="stage-stat" role="button" tabindex="${canOpenCatalog392?0:-1}" aria-disabled="${!canOpenCatalog392}" title="${canOpenCatalog392?'도감 열기 · 단계 선택':''}" aria-label="${canOpenCatalog392?`현재 ${statIndex+1}단계. 눌러서 도감 열기`:'단계 0 / 0'}"><span class="stage-catalog-label520"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3-3-7-3-10-2v14c4-1 7-1 10 2 3-3 6-3 10-2V5c-3-1-7-1-10 2v14"/></svg>단계 · 도감</span><strong>${canOpenCatalog392?statIndex+1:0} / ${canOpenCatalog392?stages.length:0}</strong></div>${initialTicketCardMarkup340}`;
     const ps=stats.querySelector('.prob-stat');
     updateProbabilityStats435();
     if(ps)ps.onclick=async()=>{if(firstUnlockPending476()||firstUnlockAnimating476||probabilitySettings435.auto||viewed!==current||current>=stages.length-1||transitioning||challengeActive394())return;const originalStage=stages[current];const val=await showInputDialog({kind:'probability',title:'성공 확률 입력',description:'현재 단계의 성공 확률을 입력하세요 (0~100).',value:String(stages[current].prob),type:'number',inputMode:'decimal',min:0,max:100,step:1});if(val===null||String(val).trim()===''||challengeActive394()||stages[current]!==originalStage)return;const n=normalizeProbabilityInput501(val);if(n===null)return toast('숫자를 입력해주세요.');stages[current].prob=n;updateProbabilityStats435();saveData();if($('editmodal')?.classList.contains('show'))renderEdit();};
@@ -12839,6 +12856,8 @@ async function addFiles(files,startIndex=0,{pickerOrder=true}={}){
   const desktopPicker=window.matchMedia?.('(hover: hover) and (pointer: fine)').matches && !window.matchMedia?.('(pointer: coarse)').matches;
   const ordered=pickerOrder&&desktopPicker&&selectedFiles.length>1?selectedFiles.reverse():selectedFiles;
   if(!ordered.length){toast('사진 또는 동영상 파일을 선택해주세요.');return;}
+  const progressId520=Symbol('photos');taskProgress520(progressId520,'사진 추가',null,null,'중복 파일 확인 중');
+  try{
   let duplicateFileCount=0;
   let valid=[];
   try{
@@ -12871,6 +12890,7 @@ async function addFiles(files,startIndex=0,{pickerOrder=true}={}){
   const prepared=[];let failed=0,skipped=0,previewSelectionDone=false;
   for(let position=0;position<batch.length;position++){
     const job=batch[position];
+    taskProgress520(progressId520,'사진 불러오는 중',position,batch.length,`${position} / ${batch.length}장`);
     try{
       const item=await prepareStagePhotoData(job.photoId,job.file,{selectInOpenPreview:!previewSelectionDone,selectionToken});
       if(item){prepared.push(item);previewSelectionDone=true;}else skipped++;
@@ -12881,8 +12901,10 @@ async function addFiles(files,startIndex=0,{pickerOrder=true}={}){
   await enqueueSilhouette(async()=>{
     let done=0,silhouetteFailed=0;
     // Only silhouette generation is serialized; previews do not wait for this queue.
+    let silhouetteProcessed520=0;
     for(const item of prepared){
-      const result=await processSilhouetteJob(item);
+      taskProgress520(progressId520,'실루엣 생성 중',silhouetteProcessed520,prepared.length,`${silhouetteProcessed520} / ${prepared.length}장`);
+      const result=await processSilhouetteJob(item);silhouetteProcessed520++;
       if(result.success)done++;else if(result.success===false)silhouetteFailed++;else skipped++;
     }
     current=Math.min(current,stages.length-1);viewed=current;draw();saveData();
@@ -12891,6 +12913,7 @@ async function addFiles(files,startIndex=0,{pickerOrder=true}={}){
     const duplicateNotice=duplicateFileCount?` · 중복 파일 ${duplicateFileCount}개 건너뜀`:'';
     toast(totalFailed?`${done}장 완료 · ${totalFailed}장 실패${skipped?` · ${skipped}장 건너뜀`:''}${duplicateNotice}`:`${done}장 사진 및 실루엣 등록 완료${skipped?` · ${skipped}장 건너뜀`:''}${duplicateNotice}`);
   });
+  }finally{endTaskProgress520(progressId520);}
 }
 $('addstage').onclick=()=>pickBulkPhotos(stages.length===1&&!hasRealPhoto(stages[0])?0:stages.length);
 function readProbabilityRange435(){
@@ -15266,7 +15289,7 @@ async function spinChallenge(){if(spinning)return;audioStart();let isSlot=curren
   }
   saveData();setGameBusy(false);closeWindow('modal',{force:true});
 }
-function saveData(){syncSilhouetteSave469();checkpointChallenge394();window.scheduleEditDraft404?.();}function restartAction(){if(!spinning&&!transitioning&&confirm('진행 위치와 도전 횟수를 초기화할까요?')){clearPlinkoDraw452();resetChallenge394();current=0;highestReached=0;attempts=0;viewed=0;draw();saveData()}};
+function saveData(){window.invalidateShareCache520?.();syncSilhouetteSave469();checkpointChallenge394();window.scheduleEditDraft404?.();}function restartAction(){if(!spinning&&!transitioning&&confirm('진행 위치와 도전 횟수를 초기화할까요?')){clearPlinkoDraw452();resetChallenge394();current=0;highestReached=0;attempts=0;viewed=0;draw();saveData()}};
 // 335차: 타이틀 클릭 시 현재 메인 세션의 사진·단계 데이터를 비우고 최초 빈 화면으로 복귀한다. 저장 프리셋/개인 설정은 보존한다.
 (()=>{const title=document.getElementById('homeTitle334');if(!title)return;title.style.cursor='pointer';title.style.touchAction='manipulation';const goHome=event=>{event?.preventDefault?.();if(spinning||transitioning){toast('게임 연출이 끝난 뒤 처음 화면으로 돌아갈 수 있습니다.');return;}try{stopPreviewVideo228?.();}catch{}try{activeInputDialogFinish?.(null,true);}catch{}try{clearRetainedEditParent436();modalParentStack294.length=0;WINDOW_IDS.forEach(id=>$(id)?.classList.remove('show'));if(windowHistoryActive){windowHistoryActive=false;suppressWindowPop=true;history.back();}}catch{}try{const image=$('photoPreviewImage');if(image){image.hidden=true;image.removeAttribute('src');image.removeAttribute('srcset');image.removeAttribute('sizes');}const video=$('photoPreviewVideo');if(video){video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();video.hidden=true;}}catch{}photoPreviewCurrentIndex=-1;window.__activePhotoColorIndex269=-1;checkpointChallenge394();clearEditSelection405();clearSharePreview403();closeShareChild403('shareCatalog403');window.closePhotoEditorState404?.();window.clearEditDraft404?.();setPhotoSetTitle403('');setPhotoSetRatio410(null);setPresetBgm442(null);resetProbability435();resetChallenge394({preserveSave:!challengeResult394});stages=[createEmptyStage(0)];current=0;highestReached=0;attempts=0;viewed=0;draw();saveData();try{window.scrollTo({top:0,behavior:'smooth'});}catch{window.scrollTo(0,0);}offerChallengeResume394();};title.addEventListener('click',goHome);title.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){goHome(event);}});})();
 const CONFIG_KEY='photoBreakthroughConfigs';
@@ -16400,6 +16423,7 @@ function openWindow(id,{replace=false}={}){
 }
 function closeWindow(id=visibleWindow(),{fromPopstate=false,force=false}={}){
   if(!id||!WINDOW_IDS.includes(id))return;
+  if($('shareProgress520')?.open&&!force){$('shareProgress520').querySelector('button')?.click();if(fromPopstate)history.pushState({gameWindow:true,nested:!!modalParentStack294.length,windowId:id},'');return;}
   if(id==='photoPreviewModal'&&window.previewColorViewOpen511?.()){window.hidePreviewColor511?.();if(!force){if(!fromPopstate&&windowHistoryActive){suppressWindowPop=true;history.back();}return;}}
   if(id==='challengeResumeModal394'&&!force){if(fromPopstate)history.pushState({gameWindow:true,windowId:id},'');return;}
   if(id==='specialSuccessModal442'&&transitioning&&!force){if(fromPopstate)history.pushState({gameWindow:true,nested:true,windowId:id},'');return;}
@@ -21751,7 +21775,8 @@ function fitDesktopPreview384(){
     });
     renderExportRows332();
   });
-  const buildBackup433=async ids=>{
+  const buildBackup433=async (ids,progressId520)=>{
+    taskProgress520(progressId520,'설정 내보내기',null,null,'백업 준비 중');
     if(typeof migrateLegacyConfigs==='function'){
       const migrated=await migrateLegacyConfigs();
       if(!migrated&&readConfigs271().some(item=>Array.isArray(item?.stages)))throw new Error('기존 설정을 안전하게 변환하지 못했습니다.');
@@ -21762,6 +21787,7 @@ function fitDesktopPreview384(){
     const configs=[];
     const settings={};
     for(let index=0;index<selected.length;index++){
+      taskProgress520(progressId520,'설정 내보내기',index,selected.length,`${index} / ${selected.length}개 설정`);
       const item=selected[index];
       let record;
       if(item.storageVersion===2||!Array.isArray(item.stages))record=await configDBRequest('readonly','get',String(item.id));
@@ -21780,6 +21806,7 @@ function fitDesktopPreview384(){
         globalTierTheme294:sanitizeGlobalTierTheme294(record.globalTierTheme294)
       });
     }
+    taskProgress520(progressId520,'백업 파일 구성 중',null,null,'원본 미디어와 설정을 정리하고 있습니다.');
     const manifest={format:'photo-breakthrough-binary-backup',schemaVersion:1,exportedAt:new Date().toISOString(),settings,media:mediaState.media.map(item=>({size:item.size,mimeType:item.mimeType})),configs};
     const manifestBytes=new TextEncoder().encode(JSON.stringify(manifest));
     const prefixParts=makeBackupBinaryPrefix333(manifestBytes);
@@ -21795,16 +21822,16 @@ function fitDesktopPreview384(){
   };
   window.exportSingleConfig433=async(id,button)=>{
     if(configSingleExportBusy433||configLoadBusy391)return;
-    configSingleExportBusy433=true;button.disabled=true;syncConfigSelection391();
+    const progressId520=Symbol('export');configSingleExportBusy433=true;button.disabled=true;syncConfigSelection391();
     try{
-      const {selected,mediaState,prefixParts}=await buildBackup433([id]);
+      const {selected,mediaState,prefixParts}=await buildBackup433([id],progressId520);
       const blob=new Blob([...prefixParts,...mediaState.media.map(item=>item.blob)],{type:'application/octet-stream'});
       let fileStem=String(selected[0]?.name||'이름 없는 설정').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/g,'')||'이름 없는 설정';
       if(/^(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\.|$)/i.test(fileStem))fileStem='_'+fileStem;
       downloadBackup433(URL.createObjectURL(blob),`${fileStem}.pbbackup`);
       toast('원본 미디어를 유지한 백업 파일 다운로드를 시작했습니다.');
     }catch(error){console.error('설정 내보내기 실패',error);toast(error?.message||'백업 파일을 만들지 못했습니다.');}
-    finally{configSingleExportBusy433=false;button.disabled=false;syncConfigSelection391();}
+    finally{endTaskProgress520(progressId520);configSingleExportBusy433=false;button.disabled=false;syncConfigSelection391();}
   };
   $('configExportConfirm271')?.addEventListener('click',async event=>{
     const button=event.currentTarget;
@@ -21822,19 +21849,19 @@ function fitDesktopPreview384(){
     if(!ids.length){toast('내보낼 설정을 하나 이상 선택해주세요.');return;}
     button.disabled=true;button.textContent='백업 파일을 준비하는 중…';
     const fileName=`사진강화_백업_${fileStamp271()}.pbbackup`;
-    let saveHandle=null;
+    let saveHandle=null;const progressId520=Symbol('export');
     try{
       const desktopSavePicker=!!window.matchMedia?.('(min-width:900px) and (pointer:fine)').matches&&!!window.isSecureContext&&typeof window.showSaveFilePicker==='function';
       if(desktopSavePicker){
         try{saveHandle=await window.showSaveFilePicker({suggestedName:fileName,types:[{description:'사진 강화 게임 백업',accept:{'application/octet-stream':['.pbbackup']}}]});}
         catch(error){if(error?.name==='AbortError'){toast('백업 파일 저장을 취소했습니다.');return;}console.warn('저장 위치 선택 창을 열지 못해 일반 다운로드 방식으로 전환합니다.',error);saveHandle=null;}
       }
-      const {selected,mediaState,prefixParts}=await buildBackup433(ids);
+      const {selected,mediaState,prefixParts}=await buildBackup433(ids,progressId520);
       if(saveHandle&&typeof saveHandle.createWritable==='function'){
         const writable=await saveHandle.createWritable();
         try{
           for(const part of prefixParts)await writable.write(part);
-          for(const media of mediaState.media)await writable.write(media.blob);
+          let written520=0;for(const media of mediaState.media){taskProgress520(progressId520,'백업 파일 저장 중',written520,mediaState.media.length,`${written520} / ${mediaState.media.length}개 미디어`);await writable.write(media.blob);written520++;}
           await writable.close();
         }catch(error){try{await writable.abort?.(error);}catch{}throw error;}
         closeExportModal271();
@@ -21852,6 +21879,7 @@ function fitDesktopPreview384(){
       if(pendingExportUrl271){URL.revokeObjectURL(pendingExportUrl271);pendingExportUrl271=null;pendingExportName271='';}
       resetExportButton271();
     }finally{
+      endTaskProgress520(progressId520);
       if(button.dataset.downloadReady!=='1'){
         button.disabled=false;
         if(button.textContent!=='선택 항목 내보내기')button.textContent='선택 항목 내보내기';
@@ -22100,6 +22128,7 @@ function fitDesktopPreview384(){
     let decision394;
     try{
       for(let index=0;index<manifest.configs.length;index++){
+        taskProgress520('backup-import','설정 불러오기',index,manifest.configs.length,`${index} / ${manifest.configs.length}개 설정`);
         const entry=manifest.configs[index];
         if(!entry||typeof entry!=='object'||Array.isArray(entry)||!Array.isArray(entry.stages))throw new Error(`백업의 ${index+1}번째 설정 데이터가 올바르지 않습니다.`);
         if(entry.name!==undefined&&(typeof entry.name!=='string'||entry.name.length>120))throw new Error(`${index+1}번째 설정 이름이 너무 길거나 올바르지 않습니다.`);
@@ -22128,11 +22157,13 @@ function fitDesktopPreview384(){
         newMetadata.push({id,name,savedAt,savedAtMs:Date.now(),stageCount:stagesData.length,storageVersion:2,hidden:entry.hidden===true,favorite:false,lastUsedAt:0,contentHash334});
       }
       if(!manifest.configs.length)throw new Error('백업 파일에 저장 설정이 없습니다.');
+      endTaskProgress520('backup-import');
       decision394=await approveBackupChallenge394(candidates394,applyNow);
       if(!decision394.accepted){
         for(const id of insertedIds)await configDBRequest('readwrite','delete',id);
         return;
       }
+      taskProgress520('backup-import','설정 적용 중',null,null,'저장 설정을 마무리하고 있습니다.');
       const selected394=decision394.apply;
       const selectedRecord394=selected394?await configDBRequest('readonly','get',selected394.id):null;
       if(selected394&&!Array.isArray(selectedRecord394?.stages))throw new Error('선택한 프리셋을 읽지 못했습니다.');
@@ -22175,6 +22206,7 @@ function fitDesktopPreview384(){
         const next=await backupReader.nextConfig();
         if(next.done){importedSettings=next.settings||{};break;}
         const entry=next.entry,index=processedPresetCount334++;
+        taskProgress520('backup-import','설정 불러오기',null,null,`${index}개 설정 확인 완료`);
         if(index>=100)throw new Error('백업 하나에는 최대 100개의 저장 설정만 포함할 수 있습니다.');
         if(!entry||typeof entry!=='object'||Array.isArray(entry)||!Array.isArray(entry.stages))throw new Error(`백업의 ${index+1}번째 설정 데이터가 올바르지 않습니다.`);
         if(entry.name!==undefined&&(typeof entry.name!=='string'||entry.name.length>120))throw new Error(`${index+1}번째 설정 이름이 너무 길거나 올바르지 않습니다.`);
@@ -22204,11 +22236,13 @@ function fitDesktopPreview384(){
       }
       if(processedPresetCount334<1)throw new Error('백업 파일에 저장 설정이 없습니다.');
       // Commit metadata/settings only after every streamed config has been stored successfully.
+      endTaskProgress520('backup-import');
       decision394=await approveBackupChallenge394(candidates394,applyNow);
       if(!decision394.accepted){
         for(const id of insertedIds)await configDBRequest('readwrite','delete',id);
         return;
       }
+      taskProgress520('backup-import','설정 적용 중',null,null,'저장 설정을 마무리하고 있습니다.');
       const selected394=decision394.apply;
       const selectedRecord394=selected394?await configDBRequest('readonly','get',selected394.id):null;
       if(selected394&&!Array.isArray(selectedRecord394?.stages))throw new Error('선택한 프리셋을 읽지 못했습니다.');
@@ -22228,10 +22262,10 @@ function fitDesktopPreview384(){
   };
   async function runImport440(file,applyNow){
     if(!file||importBusy440)return;
-    importBusy440=true;
-    try{toast('백업 데이터를 확인하고 있습니다…');await importBackup271(file,applyNow);}
+    importBusy440=true;taskProgress520('backup-import','설정 불러오기',null,null,'백업 데이터를 확인하고 있습니다.');
+    try{await importBackup271(file,applyNow);}
     catch(error){console.error('설정 가져오기 실패',error);toast(error?.message||'백업 파일을 가져오지 못했습니다.');}
-    finally{importBusy440=false;}
+    finally{endTaskProgress520('backup-import');importBusy440=false;}
   }
   importInput?.addEventListener('change',async event=>{
     const file=event.target.files?.[0],applyNow=importMode440;importMode440=false;event.target.value='';
@@ -24043,7 +24077,7 @@ function fitDesktopPreview384(){
  const batchButton=makeAction('openBatchPhoto294','일괄 색상 자동 매칭');
  const undoButton=makeAction('undoColorAction293','실행 취소');undoButton.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg>');
  const resetButton=$('resetGlobalTierTheme283');
- const progress=document.createElement('div');progress.id='batchColorProgress293';progress.className='toast';progress.setAttribute('role','status');progress.setAttribute('aria-live','polite');progress.hidden=true;document.body.append(progress);
+ const progress=document.createElement('div');progress.id='batchColorProgress293';progress.hidden=true;const colorProgressId520=Symbol('colors');
  const fields=['fixedPalette436','photoColorMode293','autoThemeColors293','autoThemeCandidates293','autoThemeSelectedColors293','manualResetColors293','autoThemeSource293','themeColor','themeGradient'];
  const cloneRecord=value=>value===undefined?undefined:JSON.parse(JSON.stringify(value));
  const captureRecord=stage=>Object.fromEntries(fields.filter(k=>Object.prototype.hasOwnProperty.call(stage,k)).map(k=>[k,cloneRecord(stage[k])]));
@@ -24070,12 +24104,12 @@ function fitDesktopPreview384(){
  batchButton.addEventListener('click',async()=>{
    if(busy||challengeActive394())return;
    const targets=stages.filter(hasRealPhoto).map(stage=>({stage,source:stage.src}));if(!targets.length)return;
-   busy=true;batchCancelled=false;progress.textContent=`사진 분석 중… 0/${targets.length}`;progress.hidden=false;progress.classList.add('show');syncButtons();
+   busy=true;batchCancelled=false;taskProgress520(colorProgressId520,'사진 색상 분석',0,targets.length,`0 / ${targets.length}장`);syncButtons();
    const pending=[];let skipped=0;
    try{
      for(let i=0;i<targets.length;i++){
        if(batchCancelled||!modal.classList.contains('show'))return;
-       progress.textContent=`사진 분석 중… ${i+1}/${targets.length}`;
+       taskProgress520(colorProgressId520,'사진 색상 분석',i,targets.length,`${i} / ${targets.length}장`);
        const item=targets[i];
        try{
          const colors=await window.extractPhotoPalette293(item.stage);
@@ -24093,10 +24127,10 @@ function fitDesktopPreview384(){
      refresh();remember('일괄 색상 자동 매칭',before);
      toast(`${ready.length}개 단계에 색상을 적용했습니다.${skipped?` (${skipped}개 분석 실패 또는 변경으로 제외)`:''}`);
    }catch(error){toast(error?.message||'사진 색상 분석에 실패했습니다.');}
-   finally{busy=false;progress.hidden=true;progress.classList.remove('show');progress.textContent='';syncButtons();}
+   finally{busy=false;endTaskProgress520(colorProgressId520);syncButtons();}
  });
  // Closing an unfinished batch cancels the transaction without partial changes.
- new MutationObserver(()=>{if(!modal.classList.contains('show')&&busy){batchCancelled=true;progress.hidden=true;progress.classList.remove('show');}if(modal.classList.contains('show'))syncButtons();}).observe(modal,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(()=>{if(!modal.classList.contains('show')&&busy){batchCancelled=true;endTaskProgress520(colorProgressId520);}if(modal.classList.contains('show'))syncButtons();}).observe(modal,{attributes:true,attributeFilter:['class']});
  syncButtons();
 
 })();
@@ -25399,7 +25433,58 @@ const SHARE_STYLE403=(`display position inset top right bottom left z-index floa
   clip-path mask-image mask-size mask-position mask-repeat mask-origin mask-clip mask-composite
   -webkit-mask-image -webkit-mask-size -webkit-mask-position -webkit-mask-repeat -webkit-mask-composite object-fit object-position
 `).trim().split(/\s+/);
-const share403={pages:[],index:0,url:null,busy:false,visible:null,scroll:null};
+const share403={pages:[],index:0,url:null,busy:false,visible:null,scroll:null,cache:null};
+// One shared progress presentation; long jobs without a known total remain indeterminate.
+function progressMarkup520(){return `<div class="background-removal-status335"><div class="background-removal-statusline335"><span data-progress-label520></span><strong data-progress-count520></strong></div><div class="background-removal-track335" role="progressbar" aria-label="작업 진행률"><div></div></div><small data-progress-detail520></small></div>`;}
+function updateProgress520(root,label,done,total,detail=''){
+  const known=Number.isFinite(done)&&Number.isFinite(total)&&total>0;
+  const percent=known?Math.max(0,Math.min(100,Math.floor(done*100/total))):0;
+  root.querySelector('[data-progress-label520]').textContent=label;
+  root.querySelector('[data-progress-count520]').textContent=known?percent+'%':'';
+  root.querySelector('[data-progress-detail520]').textContent=detail;
+  const track=root.querySelector('[role="progressbar"]');track.classList.toggle('indeterminate520',!known);
+  track.firstElementChild.style.width=known?percent+'%':'';
+  if(known){track.setAttribute('aria-valuenow',String(percent));track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');}else track.removeAttribute('aria-valuenow');
+}
+const tasks520=new Map();
+function taskProgress520(id,label,done,total,detail=''){
+  let host=$('taskProgress520');if(!host){host=document.createElement('div');host.id='taskProgress520';host.setAttribute('aria-live','polite');document.body.append(host);}
+  let root=tasks520.get(id);if(!root){root=document.createElement('div');root.innerHTML=progressMarkup520();tasks520.set(id,root);host.append(root);}
+  updateProgress520(root,label,done,total,detail);
+}
+function endTaskProgress520(id){tasks520.get(id)?.remove();tasks520.delete(id);}
+function progressPaint520(){return new Promise(resolve=>{if(document.hidden)setTimeout(resolve,0);else requestAnimationFrame(()=>setTimeout(resolve,0));});}
+function shareProgress520(parent){
+  const dialog=document.createElement('dialog');dialog.id='shareProgress520';dialog.setAttribute('aria-labelledby','shareProgressTitle520');
+  dialog.innerHTML=`<h2 id="shareProgressTitle520" class="common-modal-title392">공유 이미지 생성 중</h2>${progressMarkup520()}<p class="share-progress-note520">이미지를 생성하는 동안 잠시만 기다려주세요.</p><div class="modal-actions"><button type="button">취소</button></div>`;
+  document.body.append(dialog);
+  const button=dialog.querySelector('button');let stopped=false;
+  function cancel(){if(stopped)return;stopped=true;button.disabled=true;button.textContent='취소 중…';updateProgress520(dialog,'작업 중단 중',null,null,'현재 이미지 처리를 마무리하고 있습니다.');}
+  function check(){if(stopped||visibleWindow()!==parent)throw new DOMException('공유 이미지 생성 취소','AbortError');}
+  button.onclick=cancel;dialog.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();cancel();});
+  dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cancel();}});
+  updateProgress520(dialog,'준비 중',null,null,'공유할 카드를 확인하고 있습니다.');
+  dialog.showModal();
+  return {check,cancel,update(label,done,total,detail){check();updateProgress520(dialog,label,done,total,detail);},close(){dialog.close();dialog.remove();}};
+}
+// Compare exact primitive values, not a lossy hash or a copy of large media strings.
+function shareStateKey520(){
+  const values=[],seen=new Map();
+  const visit=value=>{if(value===null||typeof value!=='object'){values.push(value);return;}if(value instanceof Blob){values.push(value);return;}if(seen.has(value)){values.push('ref',seen.get(value));return;}seen.set(value,seen.size);const keys=Object.keys(value).sort();values.push(Array.isArray(value)?'array':'object',keys.length);for(const k of keys){values.push(k);visit(value[k]);}};
+  visit([stages,setTitle403,setRatio410,current,viewed,tierColorAuto436,window.exportGlobalTierTheme294?.()||null,stages.map((_,i)=>stageLocked476(i)),document.documentElement.classList.contains('light-mode'),document.body.classList.contains('light-mode'),getComputedStyle(document.body).fontFamily]);
+  return values;
+}
+function sameShareKey520(a,b){return !!a&&!!b&&a.length===b.length&&a.every((v,i)=>Object.is(v,b[i]));}
+function catalogShareKey520(info,items){return [...shareStateKey520(),innerWidth,innerHeight,devicePixelRatio,info.boxRect.width,info.listRect.width,info.listRect.top-info.boxRect.top,info.headRect.width,info.headRect.height,info.gridColumns,info.padding,info.theme.background,info.theme.color,info.theme.muted,info.head.clone?.textContent,...items.flatMap(item=>[item.index,item.locked])];}
+window.invalidateShareCache520=()=>{if(share403.cache&&!sameShareKey520(share403.cache.state,shareStateKey520()))share403.cache=null;};
+async function cachedCatalogShare520(info,items,job){
+  const key=catalogShareKey520(info,items),state=shareStateKey520(),cached=share403.cache;
+  if(cached&&sameShareKey520(cached.key,key)){job.update('기존 공유 이미지 불러오기',null,null,'이미 생성한 이미지를 재사용합니다.');job.check();return cached.pages;}
+  share403.cache=null;
+  const pages=await allCatalogShare403(info,items,job);job.check();
+  if(!stages.some(s=>s.silhouetteStatus==='pending')&&sameShareKey520(state,shareStateKey520())&&pages.reduce((sum,file)=>sum+file.size,0)<=64*1024*1024)share403.cache={key,state,pages};
+  return pages;
+}
 const shareGameName403='사진 강화 게임';
 const shareMaxPageHeight403=1750;
 const shareXml403=new XMLSerializer();
@@ -25647,7 +25732,7 @@ async function createCatalogExportTile403(index,tile,stage,locked){
   tile.classList.toggle('catalog-wide391',cardRatio410(media.naturalWidth/media.naturalHeight)>1);
   presentCatalogTile403(tile,stage,index,false,media);
 }
-async function allCatalogShare403(info,stagesAtClick){
+async function allCatalogShare403(info,stagesAtClick,job){
   if(!stagesAtClick.length)throw new Error('공유할 카드가 없습니다.');
   const host=document.createElement('div');
   host.className='share-work403';host.inert=true;host.setAttribute('aria-hidden','true');
@@ -25665,9 +25750,11 @@ async function allCatalogShare403(info,stagesAtClick){
   const files=[];
   const columns=Math.max(1,info.gridColumns);
   const gap=parseFloat(getComputedStyle(list).rowGap)||0;
-  let row=[],used=0,page=[],depth=0;
+  let row=[],used=0,page=[],depth=0,processed=0;
   async function emitPage(){
     if(!page.length)return;
+    job.update(processed===stagesAtClick.length?'최종 이미지 합성 중':'페이지 이미지 합성 중',null,null,`${processed} / ${stagesAtClick.length}장 처리 · ${files.length+1}번째 페이지`);
+    await progressPaint520();job.check();
     const listHeight=Math.ceil(depth+2*info.padding);
     const heading={...info,head:{...info.head,clone:info.head.clone.cloneNode(true)}};
     const {surface,clip}=catalogShareSurface403(heading,listHeight,true);
@@ -25676,7 +25763,7 @@ async function allCatalogShare403(info,stagesAtClick){
       for(const item of entry.items)placeSharePart403({...surface,root:clip},item.part,item.x,y,item.width,item.height);
       y+=entry.height+gap;
     }
-    files.push(await canvasShareFile403(surface,'photo-catalog-'+(files.length+1)));
+    files.push(await canvasShareFile403(surface,'photo-catalog-'+(files.length+1)));job.check();
     page=[];depth=0;
   }
   async function finishRow(){
@@ -25692,11 +25779,13 @@ async function allCatalogShare403(info,stagesAtClick){
   }
   try{
     for(const {stage,index,locked=false} of stagesAtClick){
+      job.check();job.update('사진 처리 중',processed,stagesAtClick.length,`${processed} / ${stagesAtClick.length}장 처리 완료`);
+      await progressPaint520();job.check();
       const tile=document.createElement('button');tile.type='button';tile.className='grade-catalog-tile384';
       if(locked)tile.dataset.shareLocked439='1';
       // Export tiles are not interactive: no current-card or focus outline.
       list.append(tile);
-      await createCatalogExportTile403(index,tile,stage,locked);
+      await createCatalogExportTile403(index,tile,stage,locked);job.check();processed++;
       const span=tile.classList.contains('catalog-wide391')?Math.min(2,columns):1;
       if(used&&used+span>columns){
         tile.remove();await finishRow();list.append(tile);scaleCatalogCard386(tile);
@@ -25704,7 +25793,7 @@ async function allCatalogShare403(info,stagesAtClick){
       row.push(tile);used+=span;
       if(used===columns)await finishRow();
     }
-    await finishRow();await emitPage();
+    await finishRow();await emitPage();job.check();
     return files;
   }finally{host.remove();}
 }
@@ -25739,14 +25828,16 @@ async function generateShare403(parent,produce){
   const buttons=[...$(parent).querySelectorAll('.share-icon403,.share-options403 button')];
   buttons.forEach(button=>button.disabled=true);
   $(parent).setAttribute('aria-busy','true');
+  let job=null;
   try{
-    toast('공유 이미지를 만드는 중…');
-    const pages=await produce();
+    job=shareProgress520(parent);await progressPaint520();job.check();
+    const pages=await produce(job);job.check();
+    job.close();job=null;
     if(visibleWindow()!==parent||!pages.length)return;
     clearSharePreview403();share403.pages=pages;showSharePage403(0);
     openWindow('sharePreview403');
-  }catch(error){console.error('공유 이미지 생성 실패',error);toast(error.message||'공유 이미지를 만들지 못했습니다.');}
-  finally{share403.busy=false;buttons.forEach(button=>button.disabled=false);$(parent).removeAttribute('aria-busy');}
+  }catch(error){if(error?.name!=='AbortError'){console.error('공유 이미지 생성 실패',error);toast(error.message||'공유 이미지를 만들지 못했습니다.');}}
+  finally{job?.close();share403.busy=false;buttons.forEach(button=>button.disabled=false);$(parent).removeAttribute('aria-busy');}
 }
 function downloadShare403(file){
   const url=URL.createObjectURL(file),link=document.createElement('a');
@@ -25774,8 +25865,8 @@ function initShare403(){
       openWindow('shareCatalog403');
     }catch(error){console.error(error);toast('도감 화면을 캡처하지 못했습니다.');}
   };
-  $('shareVisible403').onclick=()=>generateShare403('shareCatalog403',()=>allCatalogShare403(share403.visible.info,share403.visible.all));
-  $('shareUnlocked403').onclick=()=>generateShare403('shareCatalog403',()=>allCatalogShare403(share403.visible.info,share403.visible.unlocked));
+  $('shareVisible403').onclick=()=>generateShare403('shareCatalog403',job=>cachedCatalogShare520(share403.visible.info,share403.visible.all,job));
+  $('shareUnlocked403').onclick=()=>generateShare403('shareCatalog403',job=>cachedCatalogShare520(share403.visible.info,share403.visible.unlocked,job));
   $('shareCatalogCancel403').onclick=()=>closeWindow('shareCatalog403');
   $('shareBack403').onclick=()=>closeWindow('sharePreview403');
   for(const id of ['shareCatalog403','sharePreview403'])$(id).onclick=event=>{if(event.target===$(id))closeWindow(id);};
