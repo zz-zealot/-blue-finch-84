@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 480차</title>
+<title>사진 강화 게임 483차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1771,7 +1771,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 480차">
+<meta name="generator" content="사진 강화 게임 483차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -3918,6 +3918,33 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 .final-upgrade-shell .caption-card-frame-227,
 .tier-transition-overlay .caption-card-frame-227{display:none!important;}
 
+
+
+/* 482: complete reveal shells use only measured boxes, never intrinsic image height. */
+@property --reveal-w-482 { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --reveal-h-482 { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --reveal-x-482 { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --reveal-y-482 { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --reveal-photo-x-482 { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --reveal-photo-y-482 { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --reveal-photo-w-482 { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --reveal-photo-h-482 { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --reveal-cap-x-482 { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --reveal-cap-y-482 { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --reveal-cap-w-482 { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --reveal-cap-h-482 { syntax: "<length>"; inherits: true; initial-value: 0px; }
+/* The transition caption already has its measured destination height. Its hidden sizing text must not wrap again at the source width. */
+.final-upgrade-shell .stage-caption[data-caption-measure481] > .caption-text-227 { height:100%!important; }
+.final-upgrade-shell .stage-caption[data-caption-measure481] > .caption-text-227::before { display:none!important; }
+/* 481: The real caption reserves its natural line height. Only the mask is painted. */
+.stage-caption[data-caption-measure481] > .caption-text-227::before {
+  content:attr(data-caption-measure481);display:block;visibility:hidden;pointer-events:none;
+  white-space:inherit;overflow-wrap:inherit;word-break:inherit;text-wrap:inherit;
+}
+.stage-caption[data-caption-measure481] > .caption-text-227 > :is(.caption-fill-360,.caption-outline-360) {
+  position:absolute!important;left:0!important;right:0!important;top:50%!important;bottom:auto!important;
+  height:auto!important;transform:translateY(-50%)!important;margin:0!important;
+}
 /* A consistent black keyline improves legibility at every tier without changing the tier glow color. */
 :is(#path, #photoPreviewModal, #gradeCatalogList384) .stage .stage-caption .caption-text-227,
 .final-upgrade-shell .stage-caption .caption-text-227,
@@ -9484,6 +9511,7 @@ function renderStageCardVisual315(card,stack,stage,index,{locked=false,staticCar
   let caption=stack.querySelector(':scope > .stage-caption');
   if(captionText){
     if(!caption){caption=document.createElement('div');caption.className='stage-caption';stack.append(caption);}
+    if(locked)caption.dataset.captionMeasure481=configuredCaption;else delete caption.dataset.captionMeasure481;
     if(caption.querySelector(':scope > .caption-text-227 > .caption-fill-360')?.textContent!==captionText &&
        (caption.firstElementChild||caption.textContent!==captionText)){
       caption.textContent=captionText;
@@ -10250,6 +10278,10 @@ async function captureReplayTransitionSource(index,{first=false}={}){
       pathHeight=measuredNav?.getBoundingClientRect().height||measurePath.getBoundingClientRect().height||0;
       if(measured.width>0&&measured.height>0){
         stackSnapshot=stack.cloneNode(true);
+        const measuredPhoto=stack.querySelector('.photo:not(.silhouette-photo)');
+        const measuredCaption=stack.querySelector(':scope > .stage-caption');
+        const relativeBox=element=>{if(!element)return null;const r=element.getBoundingClientRect(),cs=getComputedStyle(element);return {left:r.left-measured.left,top:r.top-measured.top,width:r.width,height:r.height,right:Math.max(0,measured.right-r.right),borderRadius:cs.borderRadius,clipPath:cs.clipPath};};
+        stackSnapshot.__revealGeometry482={photo:relativeBox(measuredPhoto),caption:relativeBox(measuredCaption)};
         rect={left:measured.left,top:measured.top,width:measured.width,height:measured.height};
         const style=getComputedStyle(stack);
         for(let k=0;k<style.length;k++){
@@ -14720,11 +14752,33 @@ async function compactStoredAutoThemeKey407(value){
   if(value?.__pbStoredImageBlob===1&&value.blob instanceof Blob)value=await blobToDataImage(value.blob);
   return compactAutoThemeKey407(value);
 }
+// 483: persistent photo recipes contain one original source and normalized edit settings.
+// The existing src rendering contract is retained in memory only, for every card/FX/thumbnail consumer.
+function compactPhotoRecipe483(stage){
+  if(!stage||typeof stage!=='object'||!stage.editBase404||!stage.editSettings404||!stage.src)return stage;
+  const base=stage.editBase404;
+  const mime=typeof base==='string'?base.slice(0,base.indexOf(',')):base?.blob?.type||'';
+  if(!/^(?:data:)?image\//i.test(mime)||/^(?:data:)?image\/(?:gif|apng|svg\+xml)(?:[;,]|$)/i.test(mime))return stage;
+  const copy={...stage,src:base,editSettings404:normEdit404(stage.editSettings404),editRecipe483:1};
+  delete copy.editBase404;
+  return copy;
+}
+let editRecipeRestoreQueue483=Promise.resolve();
+async function restorePhotoRecipe483(stage){
+  if(stage?.editRecipe483!==1)return stage;
+  const base=safeStageMediaUrl290(stage.src,'image');
+  if(!base||isMotionMediaSource(base)||/^data:image\/(?:svg\+xml|apng)\b/i.test(base))throw new Error('편집 전 원본 사진을 복원할 수 없습니다.');
+  const settings=normEdit404(stage.editSettings404);
+  const task=editRecipeRestoreQueue483.then(()=>editedSource404(base,settings));
+  editRecipeRestoreQueue483=task.catch(()=>{});
+  const result={...stage,src:await task,editBase404:base,editSettings404:settings};
+  delete result.editRecipe483;
+  if(result.autoThemeSource293)result.autoThemeSource293=autoThemeKey407(result);
+  return result;
+}
 async function presetStages407(sourceStages){
-  const copies=stripPersonalStageColorLibraries294(sourceStages);
+  const copies=stripPersonalStageColorLibraries294(sourceStages).map(compactPhotoRecipe483);
   for(const stage of copies){
-    delete stage.editBase404;delete stage.editSettings404;
-    delete stage.backgroundAlternateSrc335;delete stage.backgroundRemovedActive335;
     if('autoThemeSource293' in stage)stage.autoThemeSource293=await compactStoredAutoThemeKey407(stage.autoThemeSource293);
   }
   return copies;
@@ -14750,6 +14804,7 @@ async function packConfigImages(value,mediaReuse=null,cooperative=false){
   }
   if(Array.isArray(value)){if(cooperative){const out=[];for(const item of value)out.push(await packConfigImages(item,mediaReuse,true));return out;}return Promise.all(value.map(item=>packConfigImages(item,mediaReuse)));}
   if(value&&typeof value==='object'&&!(value instanceof Blob)){
+    value=compactPhotoRecipe483(value);
     if(cooperative){const out={};for(const [key,item] of Object.entries(value))out[key]=key==='autoThemeSource293'?await compactStoredAutoThemeKey407(item):await packConfigImages(item,mediaReuse,true);return out;}
     const entries=await Promise.all(Object.entries(value).map(async([key,item])=>[key,key==='autoThemeSource293'?await compactStoredAutoThemeKey407(item):await packConfigImages(item,mediaReuse)]));
     return Object.fromEntries(entries);
@@ -14761,7 +14816,7 @@ async function unpackConfigImages(value){
   if(Array.isArray(value))return Promise.all(value.map(unpackConfigImages));
   if(value&&typeof value==='object'&&!(value instanceof Blob)){
     const entries=await Promise.all(Object.entries(value).map(async([key,item])=>[key,key==='autoThemeSource293'?await compactStoredAutoThemeKey407(item):await unpackConfigImages(item)]));
-    return Object.fromEntries(entries);
+    return restorePhotoRecipe483(Object.fromEntries(entries));
   }
   return value;
 }
@@ -14927,7 +14982,11 @@ async function configThumbnailFromStages329(sourceStages,onMediaKind,{preserveAs
     return null;
   };
   let stage=null,mediaBlob=null;
-  for(const item of sourceStages){const blob=getBlob(item?.src);if(blob){stage=item;mediaBlob=blob;break;}}
+  for(const item of sourceStages){
+    const blob=getBlob(item?.src);if(!blob)continue;
+    stage=item?.editRecipe483===1?await unpackConfigImages(item):item;
+    mediaBlob=getBlob(stage.src);if(mediaBlob)break;
+  }
   if(!mediaBlob)return null;
   const rawSource=typeof stage.src==='string'?stage.src:'';
   const isVideo=/^video\//i.test(String(mediaBlob.type||''))||/^data:video\//i.test(rawSource);
@@ -15077,7 +15136,7 @@ async function saveConfig({replaceWindow=false}={}){
     const id=`${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
     persistPersonalStageColorLibraries294();
     const packedStages=await packConfigImages(await presetStages407(stages),{previous:new Map(),next:new Map(),bytes:0});
-    const thumbnailBlob=await configThumbnailFromStages329(packedStages);
+    const thumbnailBlob=await configThumbnailFromStages329(stages);
     const record={id,name,setTitle403,setRatio410,presetBgm442:await packConfigImages(presetBgm442),probabilitySettings435:{...probabilitySettings435},stages:packedStages,thumbnailBlob:thumbnailBlob||undefined,thumbnailVersion329:thumbnailBlob?1:0,globalTierTheme294:sanitizeGlobalTierTheme294(window.exportGlobalTierTheme294?.()),savedAt:new Date().toLocaleString()};
     if(!syncSilhouetteSave469())return;
     await configDBRequest('readwrite','put',record);
@@ -15339,7 +15398,7 @@ function renderConfigRows328(){
           const record=await configDBRequest('readonly','get',String(c.id));
           if(!record||!Array.isArray(record.stages))throw new Error('저장 데이터가 없거나 손상되었습니다.');
           loadedStages=await unpackConfigImages(record.stages);loadedGlobalTierTheme294=record.globalTierTheme294||null;loadedSetTitle=record.setTitle403;loadedSetRatio=record.setRatio410;loadedProbability=record.probabilitySettings435;loadedBgm442=await unpackConfigImages(record.presetBgm442);
-        }else loadedStages=JSON.parse(JSON.stringify(c.stages));
+        }else loadedStages=await unpackConfigImages(c.stages);
         if(await applyPreset394(loadedStages,loadedGlobalTierTheme294,{loadedSetTitle,loadedSetRatio,loadedProbability,loadedPresetName:c.name,loadedBgm442})){
           const metadata=readConfigs(),used=metadata.find(item=>String(item.id)===String(c.id));if(used){used.lastUsedAt=Date.now();localStorage.setItem(CONFIG_KEY,JSON.stringify(metadata));}
         }
@@ -15899,7 +15958,7 @@ $('photoPreviewCaption').addEventListener('input',()=>{
         if(host)host.append(label);else card.append(label);
       }
       if(card)card.classList.add('has-caption');
-      if(label)label.textContent=stages[index]&&stageLocked476(index)?'???':value.trim();
+      if(label){const locked=stageLocked476(index);if(locked)label.dataset.captionMeasure481=value.trim();else delete label.dataset.captionMeasure481;label.textContent=locked?'???':value.trim();}
       if(typeof window.refreshBadgeCaption188==='function')window.refreshBadgeCaption188();
       requestAnimationFrame(()=>{if(typeof fitStagePhotoLayout==='function')fitStagePhotoLayout();if(typeof fitHomeScroll==='function')fitHomeScroll();});
     }else{if(label)label.remove();card?.classList.remove('has-caption');requestAnimationFrame(()=>{if(typeof fitStagePhotoLayout==='function')fitStagePhotoLayout();if(typeof fitHomeScroll==='function')fitHomeScroll();});}
@@ -16461,8 +16520,8 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
     caption.style.setProperty('width','calc(100% - 10px)','important');
     caption.style.setProperty('max-width','calc(100% - 10px)','important');
     caption.style.setProperty('margin','0 5px 0','important');
-    const captionBlockHeight=stage.dataset.catalogStatic386==='1'?caption.offsetHeight:caption.getBoundingClientRect().height;
-    stack.style.setProperty('--caption-block-height-236',captionBlockHeight.toFixed(2)+'px');
+    const captionBlockHeight=stage.dataset.catalogStatic386==='1'||stage.classList.contains('final-upgrade-shell')?caption.offsetHeight:caption.getBoundingClientRect().height;
+    stack.style.setProperty('--caption-block-height-236',stage.classList.contains('final-upgrade-shell')&&stage.style.getPropertyValue('--reveal-cap-h-482')?'var(--reveal-cap-h-482)':captionBlockHeight.toFixed(2)+'px');
     caption.style.setProperty('left','auto','important');
     caption.style.setProperty('translate','none','important');
   }
@@ -16499,7 +16558,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
     
     
     stages.forEach(stage=>{
-      const stack=stage.querySelector(':scope > .photo-stack');
+      const stack=stage.querySelector(':scope > .photo-stack, :scope > .final-upgrade-motion > .photo-stack');
       if(!stack)return;
       const caption=stack.querySelector(':scope > .stage-caption')||stage.querySelector(':scope > .stage-caption');
       if(!caption){
@@ -16575,6 +16634,8 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         text.append(outline,fill);
         caption.append(text);
       }
+      const text=caption.querySelector(':scope > .caption-text-227');
+      if(text){const masked=caption.hasAttribute('data-caption-measure481');if(masked)text.dataset.captionMeasure481=caption.dataset.captionMeasure481;else delete text.dataset.captionMeasure481;const fill=text.querySelector(':scope > .caption-fill-360');fill?.style.setProperty('position',masked?'absolute':'relative','important');}
       syncCaptionWidth188(stage,stack,caption);
       requestAnimationFrame(()=>syncCaptionOuterFrame234(stage,stack,caption));
       if(typeof ResizeObserver==='function'&&!scopedRoot){
@@ -17853,239 +17914,114 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
 
     setTransitionLock(true);
     if(!replay){window.__mediaTransitionHold228=true;document.querySelectorAll('#path .stage-view video.photo').forEach(v=>{try{v.pause();v.muted=true;v.defaultMuted=true;v.volume=0;}catch{}});}
-    let shell=null,destinationStack=null,destinationCard=null,targetVideoRecord=null;
+    let shell=null,outgoingShell=null,destinationStack=null,destinationCard=null,targetVideoRecord=null;
     let wasTargetHidden=false,wasDestinationCardHidden=false;
+    const easing='cubic-bezier(.08,.88,.18,1)';
+    const signedPx=n=>`${Number(n)||0}px`;
+    const prop=k=>`--reveal-${k}-482`;
+    const cssVar=k=>`var(${prop(k)})`;
+    function geometry(stack,rect){
+      if(stack.__revealGeometry482)return stack.__revealGeometry482;
+      const rel=el=>{if(!el)return null;const r=el.getBoundingClientRect(),cs=getComputedStyle(el);return {left:r.left-rect.left,top:r.top-rect.top,width:r.width,height:r.height,right:Math.max(0,rect.width-r.left+rect.left-r.width),borderRadius:cs.borderRadius,clipPath:cs.clipPath};};
+      return {photo:rel(mediaOf(stack)),caption:rel(captionOf(stack))};
+    }
+    function values(rect,g){const c=g.caption,p=g.photo;return {w:rect.width,h:rect.height,x:rect.left+rect.width/2,y:rect.top+rect.height/2,'photo-x':p.left,'photo-y':p.top,'photo-w':p.width,'photo-h':p.height,'cap-x':c?.left||0,'cap-y':c?.top||0,'cap-w':c?.width||0,'cap-h':c?.height||0};}
+    function frame(v){return Object.fromEntries(Object.entries(v).map(([k,n])=>[prop(k),signedPx(n)]));}
+    function applyGeometry(node,v){for(const [k,n] of Object.entries(frame(v)))node.style.setProperty(k,n);}
+    function fix(el,styles){for(const [k,v] of Object.entries(styles))el.style.setProperty(k,String(v),'important');}
+    function positionBox(el,prefix){if(!el)return;fix(el,{position:'absolute',left:cssVar(prefix+'-x'),top:cssVar(prefix+'-y'),right:'auto',bottom:'auto',width:cssVar(prefix+'-w'),height:cssVar(prefix+'-h'),'min-width':'0','min-height':'0','max-width':'none','max-height':'none',margin:'0','box-sizing':'border-box'});}
+    function mount(stack,rect,g,index,visualSrc,vars,secret,front){
+      if(!(rect.width>0&&rect.height>0&&g.photo?.width>0&&g.photo?.height>0))throw Error('전환 카드의 실제 크기를 확인하지 못했습니다.');
+      const rank=index+1,colorRank=window.getStageColorTierIndex279?.(stages[index],rank)||Math.min(rank,10);
+      const node=document.createElement('div');node.className=`stage rank-${colorRank} final-upgrade-shell${g.caption?' has-caption':''}`;
+      if(stack.closest('.stage')?.classList.contains('visual-rim-rotating-278'))node.classList.add('visual-rim-rotating-278');
+      node.dataset.stageIndex=String(index);node.dataset.colorTier279=String(colorRank);node.setAttribute('aria-hidden','true');
+      fix(node,{position:'fixed',left:cssVar('x'),top:cssVar('y'),width:cssVar('w'),height:cssVar('h'),'min-width':'0','min-height':'0','max-width':'none','max-height':'none',margin:'0',padding:'0',border:'0','box-sizing':'border-box',overflow:'visible','z-index':front?'30000':'29999','pointer-events':'none',isolation:'isolate',background:'transparent','box-shadow':'none',contain:'none',transform:'translate(-50%,-50%)',visibility:'hidden'});
+      applyGeometry(node,values(rect,g));
+      const motion=document.createElement('div');motion.className='final-upgrade-motion';
+      fix(motion,{width:'100%',height:'100%',overflow:'visible','transform-origin':'center center'});motion.style.willChange='transform,opacity';
+      const clone=stack.cloneNode(true);clone.classList.remove('tier-frame-hidden','final-upgrade-destination-hidden');
+      clone.dataset.stageIndex=String(index);clone.dataset.colorTier279=String(colorRank);clone.dataset.tier=String(colorRank);
+      normalizeStack(clone);for(const [k,v] of Object.entries(vars||readCustomVars(stack)))if(!k.startsWith('--reveal-'))clone.style.setProperty(k,v);
+      // The flow image is only a geometry placeholder. The proven 480 media layer paints the actual pixels.
+      let photo=mediaOf(clone);if(!photo)throw Error('전환 사진 없음');
+      if(photo.tagName==='VIDEO'){const img=document.createElement('img');img.className='photo';img.alt='';img.decoding='async';const st=photo.getAttribute('style');if(st!==null)img.setAttribute('style',st);photo.replaceWith(img);photo=img;}
+      clone.querySelectorAll('video.photo,.unlocked-silhouette-outline').forEach(el=>el.remove());photo.src=visualSrc;photo.removeAttribute('hidden');
+      const cap=captionOf(clone),real=String(stages[index]?.caption||'').trim();
+      if(secret&&cap&&real){cap.dataset.captionMeasure481=real;cap.textContent='???';}
+      motion.append(clone);node.append(motion);document.body.append(node);
+      try{window.refreshBadgeCaption188?.(node);window.applyStageThemeDOM254?.(node);window.applyStageThemeDOM256?.(node);window.refreshGlobalTierOuterGlow283?.(node);}catch(error){console.warn('전환 카드 테마 동기화 실패',error);}
+      fix(clone,{height:'100%',width:'100%','min-height':'0','max-height':'none',padding:'0',overflow:'visible'});
+      setFlowMediaGeometry(photo,g.photo);positionBox(photo,'photo');fix(photo,{opacity:'0',visibility:'hidden','aspect-ratio':'auto'});
+      const backing=window.createOpaqueMediaBacking268?.(clone,g.photo,stages[index],rank);
+      const layer=createLayer(visualSrc,stages[index],rank,clone,g.photo);
+      layer.style.setProperty('opacity','1','important');layer.style.setProperty('visibility','visible','important');
+      clone.append(layer);positionBox(backing,'photo');positionBox(layer,'photo');
+      const img=layer.querySelector('.tier-transition-photo'),silhouette=layer.querySelector('.tier-transition-silhouette-host250');
+      if(secret){img.style.filter='blur(6px)';if(silhouette)silhouette.style.filter='blur(6px)';}
+      if(cap&&g.caption){positionBox(cap,'cap');fix(cap,{'border-radius':'0 0 13px 13px'});clone.style.setProperty('--caption-block-height-236',cssVar('cap-h'));}
+      return {node,motion,stack:clone,layer,img,silhouette,backing};
+    }
     try{
       const previousVisualTask=resolveVisualSrc(previousSrc);
       const [previousVisualSrc,nextVisualSrc]=await Promise.all([previousVisualTask,previousSrc===nextSrc?previousVisualTask:resolveVisualSrc(nextSrc)]);
-      const sourceRect=options.sourceRect||sourceStack.getBoundingClientRect();
-      if(!sourceRect.width||!sourceRect.height)throw new Error('이전 카드의 실제 크기를 확인하지 못했습니다.');
-      // The transition shell is fixed to the source card's center for its entire lifetime.
-      // Changing the target photo ratio may resize its edges, but must never translate its center.
-      const sourceCenterX=sourceRect.left+sourceRect.width/2;
-      const sourceCenterY=sourceRect.top+sourceRect.height/2;
-      shell=document.createElement('div');
-      const previousColorRank=window.getStageColorTierIndex279?.(stages[previousIndex],previousRank)||Math.min(previousRank,10);
-      shell.className=`stage rank-${previousColorRank} final-upgrade-shell${captionOf(sourceStack)?' has-caption':''}`;
-      shell.dataset.stageIndex=String(previousIndex);
-      shell.dataset.colorTier279=String(previousColorRank);
-      Object.assign(shell.style,{position:'fixed',left:px(sourceCenterX),top:px(sourceCenterY),width:px(sourceRect.width),height:'auto',minWidth:'0',minHeight:'0',maxWidth:'none',maxHeight:'none',margin:'0',padding:'0',border:'0',borderRadius:'0',boxSizing:'border-box',overflow:'visible',zIndex:'30000',pointerEvents:'none',isolation:'isolate',background:'transparent',boxShadow:'none',contain:'none',transform:'translate(-50%,-50%)',opacity:'1'});
-      shell.style.setProperty('opacity','1','important');
-      shell.style.setProperty('height','auto','important');
-      shell.style.setProperty('transform','translate(-50%,-50%)','important');
-      const motion=document.createElement('div');motion.className='final-upgrade-motion';
-      Object.assign(motion.style,{position:'relative',left:'0',top:'0',width:'100%',height:'auto',margin:'0',padding:'0',overflow:'visible',transformOrigin:'center center',pointerEvents:'none',willChange:'transform,filter'});
-      motion.style.setProperty('height','auto','important');
-      const previousStack=sourceStack.cloneNode(true);
-      previousStack.classList.remove('tier-frame-hidden','final-upgrade-destination-hidden');
-      previousStack.dataset.stageIndex=String(previousIndex);
-      previousStack.dataset.colorTier279=String(previousColorRank);
-      previousStack.dataset.tier=String(previousColorRank);
-      const previousBorder=previousStack.querySelector(':scope > .frame-animated-border');if(previousBorder)previousBorder.dataset.rank=String(previousColorRank);
-      const previousBadge=previousStack.querySelector(':scope > .unlock-badge');if(previousBadge)previousBadge.dataset.rank=String(previousColorRank);
-      normalizeStack(previousStack);
-      for(const [name,value] of Object.entries(options.sourceVars||readCustomVars(sourceStack)))previousStack.style.setProperty(name,value);
-      const oldPhoto=mediaOf(previousStack);if(!oldPhoto)throw new Error('복제된 이전 카드에서 사진 미디어를 찾지 못했습니다.');
-      const sourcePhotoIsVideo=oldPhoto.tagName==='VIDEO';
-      if(sourcePhotoIsVideo){const img=document.createElement('img');img.className='photo';img.alt='';img.decoding='async';img.src=previousVisualSrc;oldPhoto.replaceWith(img);}
-      const flowPhoto=mediaOf(previousStack);flowPhoto.src=previousVisualSrc;previousStack.querySelectorAll(':scope > video.photo').forEach(video=>video.remove());
-      previousStack.querySelectorAll(':scope > .unlocked-silhouette-outline').forEach(n=>n.remove());
-      const border=previousStack.querySelector(':scope > .frame-animated-border');if(border){border.style.setProperty('display','block','important');border.style.setProperty('visibility','visible','important');border.style.setProperty('opacity','1','important');}
-      const badge=previousStack.querySelector(':scope > .unlock-badge');if(badge){badge.style.setProperty('visibility','visible','important');badge.style.setProperty('opacity','1','important');badge.dataset.rank=String(previousColorRank);const badgeNumber=badge.querySelector(':scope > .unlock-number-315')||badge.querySelector(':scope > span:not(.unlock-star):not(.unlock-badge-fill)');if(badgeNumber)badgeNumber.textContent=String(previousRank);}
-      motion.append(previousStack);shell.append(motion);
-      // Replay starts from an off-screen source snapshot while the live path still
-      // displays the destination card. Keep the snapshot hidden until decoded, then
-      // swap visibility atomically so the destination's ratio-dependent whitespace
-      // can never leak from behind the source card.
-      if(replay||first)shell.style.setProperty('visibility','hidden','important');
-      document.body.append(shell);
-      // The replay shell is a real stage clone: resolve its theme, glow, badge and
-      // caption through the same live engines instead of applying replay-only colors.
-      try{
-        window.applyStageThemeDOM254?.(shell);
-        window.applyStageThemeDOM256?.(shell);
-        window.refreshBadgeCaption188?.(shell);
-      }catch(error){console.warn('재생 카드 테마 동기화 실패',error);}
-      // 480: the first reveal uses the real card style but its caption remains secret until landing.
-      if(first){
-        const secretCaption=captionOf(previousStack);
-        if(secretCaption){
-          const height=secretCaption.offsetHeight;
-          if(height>0)secretCaption.style.setProperty('min-height',height+'px','important');
-          const text=secretCaption.querySelector(':scope > .caption-text-227');
-          if(text){
-            text.dataset.captionText360='???';
-            text.querySelectorAll(':scope > .caption-outline-360, :scope > .caption-fill-360').forEach(node=>node.textContent='???');
-          }else secretCaption.textContent='???';
-          window.refreshBadgeCaption188?.(shell);
-        }
-      }
-      await waitImage(flowPhoto,2600);await frames(1);
-
-      if(replay){
-        destinationStack=path.querySelector('.stage-view .photo-stack:not(.empty-photo)');
-        destinationCard=destinationStack?.closest('.stage');
-        wasTargetHidden=destinationStack?.classList.contains('final-upgrade-destination-hidden')||false;
-        wasDestinationCardHidden=destinationCard?.classList.contains('final-upgrade-destination-card-hidden')||false;
-        if(!first){path.classList.add('upgrade-destination-paint-lock444');hideTarget(destinationStack);destinationCard?.classList.add('final-upgrade-destination-card-hidden');shell.style.removeProperty('visibility');await frames(1);}
-      }
-      const sourceBox=mediaBoxInStack(previousStack,flowPhoto);
-      setFlowMediaGeometry(flowPhoto,sourceBox);
-      // The opaque destination-theme backing fills transparent PNG pixels.
-      // Keep its reference: it must share the same crop frame and landing geometry as the media layers,
-      // otherwise a portrait-to-landscape change exposes the old backing plate at the sides.
-      const transitionBacking=window.createOpaqueMediaBacking268?.(previousStack,sourceBox,stages[nextIndex],nextIndex+1)||null;
-      const previousLayer=first?null:createLayer(previousVisualSrc,stages[previousIndex],previousRank,previousStack,sourceBox);
-      const nextLayer=createLayer(nextVisualSrc,stages[nextIndex],nextIndex+1,previousStack,sourceBox);
-      // Rear/next media is present from the first ascent frame; only the foreground layer fades.
-      nextLayer.style.setProperty('opacity','1','important');
-      previousLayer?.style.setProperty('opacity','1');
-      nextLayer.style.setProperty('visibility','visible','important');
-      previousLayer?.style.setProperty('visibility','visible','important');
-      previousStack.append(nextLayer);if(previousLayer)previousStack.append(previousLayer);
-      const previousLayerImg=previousLayer?.querySelector('.tier-transition-photo'),nextLayerImg=nextLayer.querySelector('.tier-transition-photo');
-      const nextLayerSilhouette=nextLayer.querySelector('.tier-transition-silhouette-host250');
-      if(nextLayerImg)nextLayerImg.style.filter='blur(6px)';
-      if(nextLayerSilhouette)nextLayerSilhouette.style.filter='blur(6px)';
-
-      if(first){if(!await waitImage(nextLayerImg,4000))throw new Error('첫 카드 사진을 준비하지 못했습니다.');shell.style.removeProperty('visibility');if(replay){path.classList.add('upgrade-destination-paint-lock444');hideTarget(destinationStack);destinationCard?.classList.add('final-upgrade-destination-card-hidden');}}
-      if(!replay){successStatsIndex445=previousIndex;path.classList.add('upgrade-destination-paint-lock444');current=nextIndex;viewed=current;if(first)firstCardUnlocked476=true;else settleChallengeSuccess394();draw();}
-      // 286: #path / stage-view / action row keep their measured fixed slot.
-      // Do not set or animate #path height during success; photo ratio changes happen inside the overlay only.
-      window.__pathHeightAnimating252=false;
-      if(!destinationStack){
-        destinationStack=path.querySelector('.stage-view .photo-stack:not(.empty-photo)');
-        destinationCard=destinationStack?.closest('.stage');
-        if(destinationStack){
-          wasTargetHidden=destinationStack.classList.contains('final-upgrade-destination-hidden');
-          wasDestinationCardHidden=destinationCard?.classList.contains('final-upgrade-destination-card-hidden')||false;
-          hideTarget(destinationStack);
-          destinationCard?.classList.add('final-upgrade-destination-card-hidden');
-        }
-      }
-      if(!destinationStack)throw new Error('도착 카드의 사진 영역을 찾지 못했습니다.');
-      let targetPhoto=mediaOf(destinationStack);
-      if(!targetPhoto)throw new Error('도착 카드의 미디어를 찾지 못했습니다.');
+      const sourceRect=options.sourceRect||sourceStack.getBoundingClientRect(),sourceGeo=geometry(sourceStack,sourceRect);
+      if(!(sourceRect.width>0&&sourceRect.height>0&&sourceGeo.photo?.height>0))throw Error('이전 카드의 실제 크기 확인 실패');
+      let outgoing=null;
+      if(!first){outgoing=mount(sourceStack,sourceRect,sourceGeo,previousIndex,previousVisualSrc,options.sourceVars,false,true);outgoingShell=outgoing.node;if(!await waitImage(outgoing.img,4000))throw Error('이전 사진 준비 실패');outgoingShell.style.removeProperty('visibility');}
+      path.classList.add('upgrade-destination-paint-lock444');
+      if(!replay){successStatsIndex445=previousIndex;current=nextIndex;viewed=current;if(first)firstCardUnlocked476=true;else settleChallengeSuccess394();draw();}
+      destinationStack=path.querySelector('.stage-view .photo-stack:not(.empty-photo)');destinationCard=destinationStack?.closest('.stage');
+      if(!destinationStack)throw Error('도착 카드의 사진 영역을 찾지 못했습니다.');
+      wasTargetHidden=destinationStack.classList.contains('final-upgrade-destination-hidden');wasDestinationCardHidden=destinationCard?.classList.contains('final-upgrade-destination-card-hidden')||false;
+      hideTarget(destinationStack);destinationCard?.classList.add('final-upgrade-destination-card-hidden');
+      let targetPhoto=mediaOf(destinationStack);if(!targetPhoto)throw Error('도착 카드 미디어 없음');
       if(targetPhoto.tagName==='VIDEO'){
         const poster=document.createElement('img');poster.className='photo';poster.alt='';poster.decoding='async';const style=targetPhoto.getAttribute('style');if(style!==null)poster.setAttribute('style',style);for(const property of ['position','inset','opacity','visibility','pointer-events'])poster.style.removeProperty(property);poster.src=nextVisualSrc;
         const video=targetPhoto;try{video.pause();video.muted=true;video.defaultMuted=true;video.volume=0;}catch{}video.replaceWith(poster);targetVideoRecord={node:video,poster};targetPhoto=poster;
-        if(!await waitImage(targetPhoto,9000))throw new Error('도착 동영상의 프레임을 준비하지 못했습니다.');
-      }else if(targetPhoto.tagName==='IMG'){
-        await waitImage(targetPhoto,5000);
       }
-      try{window.fitStagePhotoLayout?.();}catch{}
-      await frames(2);
-      const targetPhotoRect=targetPhoto.getBoundingClientRect(),targetStackRect=destinationStack.getBoundingClientRect();
-      
-      const targetCaption=captionOf(destinationStack),oldCaption=captionOf(previousStack);
-      stageCaptionHeight(destinationStack);
-      const sourceCaption=!!oldCaption,targetHasCaption=!!targetCaption;
-      
-
+      if(!await waitImage(targetPhoto,9000))throw Error('도착 사진 준비 실패');
+      window.__pathHeightAnimating252=false;try{fitStagePhotoLayout();}catch{}await frames(2);
+      const targetRect=destinationStack.getBoundingClientRect(),targetGeo=geometry(destinationStack,targetRect);
+      const target=mount(destinationStack,targetRect,targetGeo,nextIndex,nextVisualSrc,readCustomVars(destinationStack),true,false);shell=target.node;
+      if(!await waitImage(target.img,4000))throw Error('전환 사진 준비 실패');
+      // 480: use the source's fitted photo frame on ascent, then resize to the actual destination frame on landing.
+      // The next caption is measured at its final real height, even if only ??? is painted.
+      const endValues=values(targetRect,targetGeo),startValues={...endValues};
+      startValues.x=sourceRect.left+sourceRect.width/2;startValues.y=sourceRect.top+sourceRect.height/2;
+      if(!first){const p=sourceGeo.photo,c=targetGeo.caption;startValues.w=sourceRect.width;startValues['photo-x']=p.left;startValues['photo-y']=p.top;startValues['photo-w']=p.width;startValues['photo-h']=p.height;
+        const trailing=targetRect.height-targetGeo.photo.top-targetGeo.photo.height;
+        startValues.h=p.top+p.height+trailing;startValues.y=sourceRect.top+startValues.h/2;
+        if(c){startValues['cap-x']=p.left;startValues['cap-y']=p.top+p.height+(c.top-targetGeo.photo.top-targetGeo.photo.height);startValues['cap-w']=p.width;}
+      }
+      applyGeometry(shell,startValues);
+      const startOrigin=`50% ${first?startValues.h/2:sourceRect.height/2}px`;
+      target.motion.style.setProperty('transform-origin',startOrigin,'important');
+      // 480's zoom curve, timings, blur, and fixed action-row slot are unchanged.
       const viewportW=window.visualViewport?.width||window.innerWidth,viewportH=window.visualViewport?.height||window.innerHeight;
       const sourceAspect=sourceRect.width/Math.max(1,sourceRect.height),mobile=viewportW<=767;
-      // Restore the stronger 249-era success zoom. The previous strict viewport cap
-      // was shrinking the lift to almost 1.0 on tall mobile cards.
-      // Desktop receives a separately tuned curve: close to mobile's perceived
-      // enlargement, but not the same ratios and not an excessively oversized card.
       const desktopScale=sourceAspect<.72?1.39:sourceAspect<.9?1.40:sourceAspect<1.15?1.41:1.42;
       const mobileScale=sourceAspect<.72?1.50:sourceAspect<.9?1.48:sourceAspect<1.15?1.46:1.44;
       const viewportCap=Math.min(Math.max(1,viewportW-24)/Math.max(1,sourceRect.width),Math.max(1,viewportH-24)/Math.max(1,sourceRect.height));
       const scale=mobile?Math.min(mobileScale,Math.max(1.42,viewportCap)):Math.min(desktopScale,Math.max(1.36,viewportCap));
       const liftDuration=repeatSuccess451?200:1000,holdDuration=repeatSuccess451?0:200,landDuration=repeatSuccess451?300:400;
-      // The cloned photo stack scales around its center. Grow the path only by
-      // the lower half of that stack's actual height expansion, not by scaling
-      // the entire path (which unnecessarily enlarges the card-to-button gap).
-      const liftedPathHeight=sourcePathHeight+Math.max(0,sourceRect.height*(scale-1)/2);
-      const ready=first?Promise.resolve([true,true]):Promise.all([waitImage(previousLayerImg,2600),waitImage(nextLayerImg,4000)]);
-      // Start the ascent and outgoing fade from the same frame after both media layers are ready.
-      const readyResult=await ready;
-      if(!readyResult[0]||!readyResult[1])throw new Error('전환 사진 레이어를 준비하지 못했습니다.');
-      if(replay)await window.restartReplayCardAnimations254?.(previousStack);
-      const lift=motion.animate([{transform:'translate3d(0,0,0) scale(1)'},{transform:`translate3d(0,0,0) scale(${scale})`}],{duration:liftDuration,easing:'cubic-bezier(.18,.72,.25,1)',fill:'forwards'});
-      const pathLift=null; // Keep the fixed photo slot and action row unchanged.
-      // Only the foreground/current photo and its silhouette fade during ascent.
-      // The rear/next photo and silhouette remain visible at blur(6px) through the hold.
-      const outgoingFade=previousLayer?.animate([{opacity:1},{opacity:0}],{duration:liftDuration,easing:'linear',fill:'forwards'});
+      const liftFrames=[{transform:'translate3d(0,0,0) scale(1)'},{transform:`translate3d(0,0,0) scale(${scale})`}];
+      if(replay)await window.restartReplayCardAnimations254?.(outgoing?.stack||target.stack);
+      shell.style.removeProperty('visibility');
+      const lift=target.motion.animate(liftFrames,{duration:liftDuration,easing:'cubic-bezier(.18,.72,.25,1)',fill:'forwards'});
+      const outgoingLift=outgoing?.motion.animate(liftFrames,{duration:liftDuration,easing:'cubic-bezier(.18,.72,.25,1)',fill:'forwards'});
+      const outgoingFade=outgoing?.motion.animate([{opacity:1},{opacity:0}],{duration:liftDuration,easing:'linear',fill:'forwards'});
       audioStart();upgradeWhoosh(tierPitchScale(nextIndex+1));
-      await Promise.all([lift.finished.catch(()=>{}),outgoingFade?.finished.catch(()=>{}),pathLift?.finished.catch(()=>{})]);
-      previousLayer?.remove();
-      if(!repeatSuccess451){
-        await wait(holdDuration);
-        await runSpecialSuccess442(stages[nextIndex],nextIndex+1,destinationStack);
-      }
-      // Destination was fully fitted before lift; avoid a repeated synchronous layout pass during the hold.
+      await Promise.all([lift.finished.catch(()=>{}),outgoingLift?.finished.catch(()=>{}),outgoingFade?.finished.catch(()=>{})]);
+      outgoingShell?.remove();outgoingShell=null;
+      if(!repeatSuccess451){await wait(holdDuration);await runSpecialSuccess442(stages[nextIndex],nextIndex+1,destinationStack);}
       await frames(1);
-      const finalTargetStackRect=destinationStack.getBoundingClientRect();
-      const finalTargetPhotoRect=targetPhoto.getBoundingClientRect();
-      // Landing geometry is measured from the destination's real, fully fitted media.
-      // This remains independent of the zoom curve, so same-ratio and cross-ratio
-      // transitions land on the exact target photo/stack rectangle.
-      const targetPhotoBox={
-        left:finalTargetPhotoRect.left-finalTargetStackRect.left,
-        top:finalTargetPhotoRect.top-finalTargetStackRect.top,
-        width:finalTargetPhotoRect.width,
-        height:finalTargetPhotoRect.height,
-        right:Math.max(0,finalTargetStackRect.width-(finalTargetPhotoRect.left-finalTargetStackRect.left)-finalTargetPhotoRect.width),
-        borderRadius:getComputedStyle(targetPhoto).borderRadius,
-        clipPath:getComputedStyle(targetPhoto).clipPath
-      };
-      const targetCaptionNow=captionOf(destinationStack);
-      const captionAnimation=sourceCaption?animateCaptionHeight(oldCaption,targetCaptionNow,!targetHasCaption,landDuration):null;
-      const flowHeightAnimation=animateFlowHeight(flowPhoto,[],sourceBox.height,targetPhotoBox.height,landDuration);
-      const animateLayerBox=(layer,from,to)=>{
-        if(!layer)return null;
-        layer.style.left=px(from.left);layer.style.top=px(from.top);
-        layer.style.width=px(from.width);layer.style.height=px(from.height);
-        layer.style.right='auto';layer.style.bottom='auto';
-        if(['left','top','width','height'].every(key=>Math.abs(from[key]-to[key])<0.25))return null;
-        return layer.animate([
-          {left:px(from.left),top:px(from.top),width:px(from.width),height:px(from.height)},
-          {left:px(to.left),top:px(to.top),width:px(to.width),height:px(to.height)}
-        ],{duration:landDuration,easing:'cubic-bezier(.08,.88,.18,1)',fill:'forwards'});
-      };
-      const previousLayerGeometry=null; // 442: outgoing layer was removed after its fade.
-      const nextLayerGeometry=animateLayerBox(nextLayer,sourceBox,targetPhotoBox);
-      const backingGeometry=animateLayerBox(transitionBacking,sourceBox,targetPhotoBox);
-      let nextSilhouetteGeometry=null;
-      if(nextLayerSilhouette&&!setRatio410){
-        const sx=parseFloat(nextLayerSilhouette.style.left)||0;
-        const sy=parseFloat(nextLayerSilhouette.style.top)||0;
-        const sw=parseFloat(nextLayerSilhouette.style.width)||sourceBox.width;
-        const sh=parseFloat(nextLayerSilhouette.style.height)||sourceBox.height;
-        const intrinsicW=Number(targetPhoto.naturalWidth||targetPhoto.videoWidth)||targetPhotoBox.width;
-        const intrinsicH=Number(targetPhoto.naturalHeight||targetPhoto.videoHeight)||targetPhotoBox.height;
-        // Match object-fit:cover exactly: enlarge the mask to cover the destination frame,
-        // then center it with negative offsets so the same image portions are cropped.
-        const coverScale=(cardFit410('cover')==='contain'?Math.min:Math.max)(targetPhotoBox.width/Math.max(1,intrinsicW),targetPhotoBox.height/Math.max(1,intrinsicH));
-        const coveredW=Math.max(1,intrinsicW*coverScale),coveredH=Math.max(1,intrinsicH*coverScale);
-        const coveredLeft=(targetPhotoBox.width-coveredW)/2;
-        const coveredTop=(targetPhotoBox.height-coveredH)/2;
-        const signedPx=n=>`${Number(n)||0}px`;
-        nextSilhouetteGeometry=nextLayerSilhouette.animate([
-          {left:signedPx(sx),top:signedPx(sy),width:px(sw),height:px(sh)},
-          {left:signedPx(coveredLeft),top:signedPx(coveredTop),width:px(coveredW),height:px(coveredH)}
-        ],{duration:landDuration,easing:'cubic-bezier(.08,.88,.18,1)',fill:'forwards'});
-      }
-      const cornerAnimations=animateLayerCorners([transitionBacking,nextLayer],sourceCaption,targetHasCaption,landDuration);
-      // Shell stays centered at its original screen coordinate. Only width/content geometry
-      // changes, so neither the card nor the action buttons move vertically during landing.
-      const shellLanding=Math.abs(sourceRect.width-finalTargetStackRect.width)<0.25?null:shell.animate([
-        {width:px(sourceRect.width)},
-        {width:px(finalTargetStackRect.width)}
-      ],{duration:landDuration,easing:'cubic-bezier(.08,.88,.18,1)',fill:'forwards'});
-      const land=motion.animate([{transform:`translate3d(0,0,0) scale(${scale})`,filter:'drop-shadow(0 38px 75px #000)'},{transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}],{duration:landDuration,easing:'cubic-bezier(.08,.88,.18,1)',fill:'forwards'});
-      // The next image is already visible behind the fading foreground.
-      // Landing changes only its blur, never its opacity.
-      // 6px blur remains through lift/hold, then clears with the same landing timeline.
-      const nextPhotoBlurLand=nextLayerImg.animate([{filter:'blur(6px)'},{filter:'blur(0px)'}],{
-        duration:landDuration,easing:'cubic-bezier(.08,.88,.18,1)',fill:'forwards'
-      });
-      const nextSilhouetteBlurLand=nextLayerSilhouette?.animate([{filter:'blur(6px)'},{filter:'blur(0px)'}],{
-        duration:landDuration,easing:'cubic-bezier(.08,.88,.18,1)',fill:'forwards'
-      });
-      await Promise.all([shellLanding?.finished.catch(()=>{}),land.finished.catch(()=>{}),nextPhotoBlurLand.finished.catch(()=>{}),nextSilhouetteBlurLand?.finished.catch(()=>{}),nextSilhouetteGeometry?.finished.catch(()=>{}),...flowHeightAnimation.map(a=>a.finished.catch(()=>{})),previousLayerGeometry?.finished.catch(()=>{}),nextLayerGeometry?.finished.catch(()=>{}),backingGeometry?.finished.catch(()=>{}),...cornerAnimations.map(a=>a.finished.catch(()=>{})),captionAnimation?.finished.catch(()=>{})]);
-      // 285: the fixed stage-view slot owns path height; do not resize the action row.
+      const finalRect=destinationStack.getBoundingClientRect(),finalGeo=geometry(destinationStack,finalRect),finalValues=values(finalRect,finalGeo);
+      const geometryAnimation=Object.keys(startValues).some(k=>Math.abs(startValues[k]-finalValues[k])>=.25)?shell.animate([frame(startValues),frame(finalValues)],{duration:landDuration,easing,fill:'forwards'}):null;
+      const land=target.motion.animate([{transform:`translate3d(0,0,0) scale(${scale})`,filter:'drop-shadow(0 38px 75px #000)'},{transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}],{duration:landDuration,easing,fill:'forwards'});
+      const blur=target.img.animate([{filter:'blur(6px)'},{filter:'blur(0px)'}],{duration:landDuration,easing,fill:'forwards'});
+      const silhouetteBlur=target.silhouette?.animate([{filter:'blur(6px)'},{filter:'blur(0px)'}],{duration:landDuration,easing,fill:'forwards'});
+      await Promise.all([geometryAnimation?.finished.catch(()=>{}),land.finished.catch(()=>{}),blur.finished.catch(()=>{}),silhouetteBlur?.finished.catch(()=>{})]);
       pathAnimations.splice(0).forEach(a=>{try{a.cancel();}catch{}});
       const landedVideo=targetVideoRecord?.node||destinationStack?.querySelector(':scope > video.photo')||null;
       restoreVideo(targetVideoRecord);targetVideoRecord=null;
@@ -18110,7 +18046,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
     }finally{
       pathAnimations.splice(0).forEach(a=>{try{a.cancel();}catch{}});
       restoreInlineProperty(path,'height',originalPathHeight,originalPathHeightPriority);
-      restoreVideo(targetVideoRecord);if(shell?.isConnected)shell.remove();path?.classList.remove('upgrade-destination-paint-lock444');
+      restoreVideo(targetVideoRecord);if(shell?.isConnected)shell.remove();outgoingShell?.remove();path?.classList.remove('upgrade-destination-paint-lock444');
       if(destinationStack?.isConnected&&!wasTargetHidden)destinationStack.classList.remove('final-upgrade-destination-hidden');
       if(destinationCard?.isConnected&&!wasDestinationCardHidden)destinationCard.classList.remove('final-upgrade-destination-card-hidden');
       window.__pathHeightAnimating252=false;
@@ -19482,7 +19418,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
             ?`brightness(calc(var(--rim-surface-brightness-sync-282,1) / ${rimProfile.baseBrightness}))`:'none','important');
         }
         if(fill){
-          fill.style.setProperty('position','relative','important');
+          fill.style.setProperty('position',caption.hasAttribute('data-caption-measure481')?'absolute':'relative','important');
           fill.style.setProperty('z-index','1','important');
           fill.style.setProperty('display','block','important');
           fill.style.setProperty('width','100%','important');
@@ -20880,8 +20816,9 @@ function fitDesktopPreview384(){
           const mime=portableMediaMime291(stage[key],binaryMedia333);if(!/^image\//i.test(mime))throw new Error(`${index+1}단계의 실루엣은 이미지 형식이어야 합니다.`);
         }
       }
+      if(stage.editRecipe483!==undefined&&(stage.editRecipe483!==1||!stage.editSettings404||stage.editBase404!==undefined||!/^image\//i.test(srcMime)||/^image\/(?:gif|apng|svg\+xml)$/i.test(srcMime)))throw new Error(`${index+1}단계의 원본 사진 편집 정보가 올바르지 않습니다.`);
       if(stage.editSettings404!==undefined){
-        if(!stage.editBase404||typeof stage.editSettings404!=='object'||stage.editSettings404===null||Array.isArray(stage.editSettings404))throw new Error(`${index+1}단계의 사진 편집 설정이 올바르지 않습니다.`);
+        if((!stage.editBase404&&stage.editRecipe483!==1)||typeof stage.editSettings404!=='object'||stage.editSettings404===null||Array.isArray(stage.editSettings404))throw new Error(`${index+1}단계의 사진 편집 설정이 올바르지 않습니다.`);
         validateBackupTree291(stage.editSettings404);
         stage.editSettings404=normEdit404(stage.editSettings404);
       }
@@ -21462,7 +21399,7 @@ function fitDesktopPreview384(){
         validatePortableStages291(entry.stages,binaryMedia333);
         const importedStages=await fromPortable271(entry.stages,0,{nodes:0,binaryMedia333});
         if(!Array.isArray(importedStages)||importedStages.length<1)throw new Error(`'${entry.name||index+1}' 설정에 단계 데이터가 없습니다.`);
-        const stagesData=stripPersonalStageColorLibraries294(importedStages);
+        const stagesData=stripPersonalStageColorLibraries294(importedStages).map(compactPhotoRecipe483);
         const id=makeId271(),name=String(entry.name||`가져온 설정 ${index+1}`).slice(0,120),savedAt=String(entry.savedAt||new Date().toLocaleString());
         const globalTierTheme294=entry.globalTierTheme294==null?null:sanitizeGlobalTierTheme294(entry.globalTierTheme294);
         if(entry.globalTierTheme294!=null&&!globalTierTheme294)throw new Error(`'${entry.name||index+1}' 설정의 등급 테마 데이터가 올바르지 않습니다.`);
@@ -21537,7 +21474,7 @@ function fitDesktopPreview384(){
         validatePortableStages291(entry.stages);
         const importedStages=await fromPortable271(entry.stages);
         if(!Array.isArray(importedStages)||importedStages.length<1)throw new Error(`'${entry.name||index+1}' 설정에 단계 데이터가 없습니다.`);
-        const stagesData=stripPersonalStageColorLibraries294(importedStages);
+        const stagesData=stripPersonalStageColorLibraries294(importedStages).map(compactPhotoRecipe483);
         const id=makeId271(),name=String(entry.name||`가져온 설정 ${index+1}`).slice(0,120),savedAt=String(entry.savedAt||new Date().toLocaleString());
         const globalTierTheme294=entry.globalTierTheme294==null?null:sanitizeGlobalTierTheme294(entry.globalTierTheme294);
         if(entry.globalTierTheme294!=null&&!globalTierTheme294)throw new Error(`'${entry.name||index+1}' 설정의 등급 테마 데이터가 올바르지 않습니다.`);
@@ -25469,7 +25406,11 @@ async function editedSource404(base,s){
   if(!editHasPixels404(s))return base;
   const image=await loadEditImage404(base),canvas=document.createElement('canvas');
   try{
-    paintPhotoEdit404(canvas,image,s);
+    const onlyCrop=!s.turns&&!s.angle&&!s.flipX&&!s.flipY&&s.filter==='none'&&!EDIT_TONE404.some(([key])=>s[key]);
+    // A pure crop should not inherit the tone editor's 4096px/10MP downsampling.
+    // The safety limit protects browser canvas allocations for exceptionally large inputs.
+    if(onlyCrop)paintPhotoEdit404(canvas,image,s,{maxEdge:16384,maxPixels:64e6});
+    else paintPhotoEdit404(canvas,image,s);
     const blob=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('편집한 사진을 저장할 수 없습니다.')),'image/png'));
     return await blobToDataImage(blob);
   }finally{canvas.width=canvas.height=0;}
@@ -25650,7 +25591,7 @@ async function openPhotoEditor404(){
   const box=$('photoPreviewModal').querySelector('.photo-preview-box');
   const photo=$('photoPreviewImage'),bounds=photo.getBoundingClientRect(),frame=box.getBoundingClientRect();
   const geometry={photoWidth:bounds.width||frame.width,photoHeight:bounds.height||innerHeight*.5};
-  const pane=settings.crop.w<1||settings.crop.h<1?'geometry':'crop';
+  const pane='crop';
   const session={stage,source,base,settings,displayImage:photo,initialSettings411:JSON.stringify(settings),composition:normalizeComposition411(stage.composition411),geometry,photoId:stage.photoId,history:[],cursor:0,pane,busy:true,frame:0,drag:null};
   session.history=[editHistorySnapshot411(session)];
   $('editTabs404').querySelector('[data-pane="composition"]').hidden=!setRatio410;
