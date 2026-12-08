@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 521차</title>
+<title>사진 강화 게임 522차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 521차">
+<meta name="generator" content="사진 강화 게임 522차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -8561,6 +8561,11 @@ header .header-icons{flex:0 0 auto;}
 .light-mode #modal .modalbox[data-game-type="plinko"] .challenge-probability{color:#344362!important}.light-mode #modal .plinko-bonus452{color:#94600b}.light-mode #modal .plinko-odds452{color:#57657d}.light-mode #modal .plinko-result452:not(.hit452){color:#65718a}
 @keyframes plinkoResult452{0%{transform:scale(.8);opacity:.4}35%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes plinkoBin452{0%,100%{opacity:1}35%{opacity:.65}60%{opacity:1}}
+</style>
+<style id="keyboard-selection-522">
+/* Keyboard-only focus marker, independent of committed choice styling. */
+#modal button.keyboard-choice522:focus,#challengeModeModal418 button.keyboard-choice522:focus{outline:2px solid #a78bfa!important;outline-offset:-3px!important;}
+.light-mode #modal button.keyboard-choice522:focus,.light-mode #challengeModeModal418 button.keyboard-choice522:focus{outline-color:#6949c6!important;}
 </style>
 </head><body><script>document.body.classList.toggle("light-mode",document.documentElement.dataset.initialTheme395==="light");</script>
 <div aria-live="polite" id="silhouetteProgress">
@@ -27219,34 +27224,111 @@ function routeHorizontal521(direction,target){
   if(stats){clickAction521(stats.querySelector(direction<0?'[aria-label="이전 통계"]':'[aria-label="다음 통계"]'));return true;}
   navigateMainCard419(direction);return true;
 }
+// 522: one keyboard selection router. Existing click handlers own all game actions.
+function keyboardChoices522(box){
+  const type=box?.dataset.gameType;
+  const selector=type==='horse'?'[data-horse]':type==='card'?'#hlHigh,#hlLow,[data-batch-direction],#hlBatchSubmit':type==='coin'?'#heads,#tails':type==='rps'?'[data-rps-choice489]':'';
+  return selector?[...box.querySelectorAll(selector)].filter(actionAvailable521):[];
+}
+function focusChoice522(el){
+  if(!actionAvailable521(el))return false;
+  document.querySelectorAll('.keyboard-choice522').forEach(b=>b.classList.remove('keyboard-choice522'));
+  el.classList.add('keyboard-choice522');el.focus({preventScroll:true});return true;
+}
+function directionChoice522(items,dx,dy){
+  if(!items.length)return null;
+  const active=items.includes(document.activeElement)?document.activeElement:null;
+  if(!active){
+    const selected=items.find(b=>b.classList.contains('selected')||b.getAttribute('aria-checked')==='true');
+    if(!selected){const initial=items[0];return directionFrom522(items,initial,dx,dy)||initial;}
+    return directionFrom522(items,selected,dx,dy)||selected;
+  }
+  return directionFrom522(items,active,dx,dy)||active;
+}
+function directionFrom522(items,active,dx,dy){
+  const center=b=>{const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];};
+  const [x,y]=center(active);let best=null,score=Infinity;
+  for(const b of items){if(b===active)continue;const [bx,by]=center(b),vx=bx-x,vy=by-y,forward=vx*dx+vy*dy,side=Math.abs(vx*dy-vy*dx);if(forward<3)continue;const cost=forward+side*2.5+side*side/Math.max(12,forward);if(cost<score){best=b;score=cost;}}
+  return best;
+}
+function routeSelection522(dx,dy){
+  if(extraOverlay521()||$('sharedColorPickerModal269')?.classList.contains('show'))return false;
+  const win=visibleWindow();
+  if(win==='challengeModeModal418'){
+    const modal=$(win),rows=[...modal.querySelectorAll('.mode-choice418')].filter(actionAvailable521),free=$('challengeFreeToggle465');
+    const active=document.activeElement;
+    let next;
+    if(dx){const i=rows.indexOf(active);const current=i<0?rows.findIndex(b=>b.getAttribute('aria-checked')==='true'):i;next=rows[Math.max(0,Math.min(rows.length-1,current+dx))];}
+    else next=directionChoice522([free,...rows].filter(actionAvailable521),dx,dy);
+    if(next){focusChoice522(next);if(rows.includes(next))clickAction521(next);}return true;
+  }
+  if(win!=='modal')return false;
+  const box=$('modal')?.querySelector('.modalbox');if(!box)return true;
+  if(box.dataset.gameType==='claw'){
+    // Existing held-key joystick handler needs focus inside the box and the original event.
+    if(!box.contains(document.activeElement))$('clawDrop455')?.focus({preventScroll:true});
+    return false;
+  }
+  const items=keyboardChoices522(box);
+  const next=directionChoice522(items,dx,dy);
+  if(next){focusChoice522(next);if(box.dataset.gameType==='horse')clickAction521(next);}
+  return true;
+}
 function routeSpace521(target){
   if(extraOverlay521()||$('sharedColorPickerModal269')?.classList.contains('show'))return false;
   const win=visibleWindow();
   if(!win){if(!spinning&&!transitioning)clickAction521($('challenge'));return true;}
+  if(win==='challengeModeModal418'){
+    if(document.activeElement===$('challengeFreeToggle465'))clickAction521($('challengeFreeToggle465'));
+    else if(!spinning&&!transitioning)clickAction521($('challengeModeStart418'));
+    return true;
+  }
   if(win!=='modal')return false;
   const box=$('modal')?.querySelector('.modalbox');if(!box)return true;
-  // Skip takes priority even while the mini-game is busy.
   const skip=[...box.querySelectorAll('button')].find(b=>actionAvailable521(b)&&/연출\s*스킵/.test(b.textContent));
   if(skip){skip.click();return true;}
-  if(spinning||transitioning)return true;
-  if(box.dataset.gameType==='slot'){window.keyboardSlotPull521?.();return true;}
-  if(box.dataset.gameType==='claw'){clickAction521($('clawDrop455'));return true;}
-  for(const id of ['spin','shakeDiceCup','startRace','hlStart','hlBatchSubmit','plinkoStart452','luckyStart466']){
+  if(transitioning)return true;
+  const type=box.dataset.gameType;
+  // Dice shaking and High/Low selection are intentionally active while spinning is true.
+  if(type==='dice'){clickAction521($('shakeDiceCup'));return true;}
+  if(type==='card'){
+    if(clickAction521($('hlStart')))return true;
+    const choices=keyboardChoices522(box),choice=document.activeElement;
+    if(choices.includes(choice))clickAction521(choice);
+    else if(actionAvailable521($('hlBatchSubmit')))clickAction521($('hlBatchSubmit'));
+    return true;
+  }
+  if(type==='coin'||type==='rps'){
+    const choice=document.activeElement;if(keyboardChoices522(box).includes(choice))clickAction521(choice);return true;
+  }
+  if(spinning)return true;
+  if(type==='slot'){window.keyboardSlotPull521?.();return true;}
+  if(type==='claw'){clickAction521($('clawDrop455'));return true;}
+  for(const id of ['spin','startRace','plinkoStart452','luckyStart466']){
     const button=$(id);if(box.contains(button)&&clickAction521(button))return true;
   }
-  // Multiple-choice games never pick an arbitrary answer. Space activates a focused choice only.
-  const choice=target?.closest?.('button');
-  if(choice&&box.contains(choice)&&choice.matches('#heads,#tails,#hlHigh,#hlLow,[data-batch-direction],[data-rps-choice489],[data-horse]'))clickAction521(choice);
   return true;
 }
+document.addEventListener('pointerdown',()=>{document.querySelectorAll('.keyboard-choice522').forEach(b=>b.classList.remove('keyboard-choice522'));},true);
+document.addEventListener('focusout',e=>e.target?.classList?.remove('keyboard-choice522'),true);
 document.addEventListener('keydown',e=>{
   if(e.defaultPrevented||inputBlocked521(e))return;
-  const key=String(e.key||'').toLowerCase(),direction=e.code==='KeyA'||key==='a'||key==='arrowleft'?-1:e.code==='KeyD'||key==='d'||key==='arrowright'?1:0;
-  if(direction&&routeHorizontal521(direction,e.target)){e.preventDefault();e.stopImmediatePropagation();return;}
+  const key=String(e.key||'').toLowerCase();
+  const dir=({KeyA:[-1,0],KeyD:[1,0],KeyW:[0,-1],KeyS:[0,1]})[e.code]||({a:[-1,0],d:[1,0],w:[0,-1],s:[0,1],arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]})[key];
+  const consume=()=>{e.preventDefault();e.stopImmediatePropagation();};
+  if(!extraOverlay521()&&visibleWindow()==='modal'&&$('modal')?.querySelector('.modalbox')?.dataset.gameType==='horse'&&/^[1-6]$/.test(key)){
+    consume();if(!e.repeat&&!spinning&&!transitioning){const b=$('modal').querySelector(`[data-horse="${Number(key)-1}"]`);if(focusChoice522(b))clickAction521(b);}return;
+  }
+  if(dir){
+    if(routeSelection522(...dir)){consume();return;}
+    if(dir[0]&&routeHorizontal521(dir[0],e.target)){consume();return;}
+    return;
+  }
   if(e.code!=='Space'&&e.key!==' '&&e.key!=='Spacebar')return;
-  if(e.repeat){if(!extraOverlay521()&&(!visibleWindow()||visibleWindow()==='modal')){e.preventDefault();e.stopImmediatePropagation();}return;}
-  if(routeSpace521(e.target)){e.preventDefault();e.stopImmediatePropagation();}
+  if(e.repeat){if(!extraOverlay521()&&(!visibleWindow()||['modal','challengeModeModal418'].includes(visibleWindow())))consume();return;}
+  if(routeSpace521(e.target))consume();
 },true);
+
 // Shared image preview was the only image carousel without a touch gesture.
 (function bindShareSwipe521(){
   const surface=$('sharePreview403')?.querySelector('.share-preview-scroll403');if(!surface)return;
