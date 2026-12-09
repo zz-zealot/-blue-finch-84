@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 556차</title>
+<title>사진 강화 게임 557차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 556차">
+<meta name="generator" content="사진 강화 게임 557차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -9580,7 +9580,8 @@ function fillChallengeGrid394(id,rows){
 }
 function showChallengeResult394(){
   const result=challengeResult394;
-  if(!result||challengeCelebrating394)return;
+  if(!result||successCelebrationBlocks557())return;
+  if(challengeCelebrating394)discardResidualSuccess557();
   renderChallengeResult539(result,false);
 }
 function renderChallengeResult539(result,archived=false){
@@ -9752,13 +9753,13 @@ function renderResult524(result){
  }
  if(!games.children.length)games.append(resultNode524('p','집계된 미니게임이 없습니다.','result-note524'));
 }
-function finishChallengeCelebration394(result){
+function finishChallengeCelebration394(result,show=true){
   if(result!==challengeResult394||!challengeCelebrating394)return;
   challengeCelebrating394=false;
   if(!result.freeMode465)clearChallengeSave394();
   const button=$('challenge');
   if(button&&viewed===current)button.disabled=false;
-  showChallengeResult394();
+  if(show)showChallengeResult394();
 }
 async function offerChallengeResume394(){
   if(challengeResumeBusy394||challengeActive394())return;
@@ -9899,7 +9900,7 @@ function decorateChallengeStats394(card){
 }
 
 function syncChallengeCloseDisabled324(){const disabled=!!spinning||!!transitioning;document.querySelectorAll('#modal .challenge-close').forEach(button=>{button.disabled=disabled;button.setAttribute('aria-disabled',String(disabled));});}
-function setGameBusy(busy){spinning=!!busy;document.querySelectorAll('header .header-icons button').forEach(button=>{button.disabled=!!busy;button.setAttribute('aria-disabled',String(!!busy));});document.documentElement.classList.toggle('game-busy',!!busy);syncChallengeCloseDisabled324();syncChallengeControls394();if(!busy){if(luckyActiveBonus466){luckyActiveBonus466=null;updateProbabilityStats435();}queueLuckyButton466();}}
+function setGameBusy(busy){if(busy)discardResidualSuccess557();spinning=!!busy;document.querySelectorAll('header .header-icons button').forEach(button=>{button.disabled=!!busy;button.setAttribute('aria-disabled',String(!!busy));});document.documentElement.classList.toggle('game-busy',!!busy);syncChallengeCloseDisabled324();syncChallengeControls394();if(!busy){if(luckyActiveBonus466){luckyActiveBonus466=null;updateProbabilityStats435();}queueLuckyButton466();}}
 // 291차 보안: 사진/동영상은 앱이 만든 data URL만 화면에 연결한다.
 // 사용자 제공 주소를 innerHTML 또는 외부 네트워크 URL로 직접 해석하지 않는다.
 function safeStageMediaUrl290(value,expectedFamily='any'){
@@ -10342,7 +10343,7 @@ function draw(preparedOverride443=null){
         }else{
           releaseMainVideoAfterTransition228();
         }
-        sequence545.close();transitioning=false;setTransitionLock(false);restoredMainVideo?.__revealLoadedVideo440?.();
+        if(!replaySucceeded)sequence545.close();transitioning=false;setTransitionLock(false);restoredMainVideo?.__revealLoadedVideo440?.();
       },2000);
     });
     card.addEventListener('pointermove',e=>{if(replayTimer&&Math.hypot(e.clientX-pressX,e.clientY-pressY)>18)cancelReplayPress()});
@@ -10412,7 +10413,7 @@ function draw(preparedOverride443=null){
   fitStagePhotoLayout();
 
   const challenge=$('challenge');
-  if(challenge){challenge.disabled=transitioning||(viewed===current&&!firstUnlockPending476()&&current===stages.length-1&&hasRealPhoto(stages[current])&&(!challengeResult394||challengeCelebrating394));challenge.onclick=e=>{e.preventDefault();e.stopPropagation();if(spinning||transitioning)return;if(viewed!==current){viewed=current;draw();return;}if(challengeResult394&&current===stages.length-1){showChallengeResult394();return;}if(challengeResume394||challengeResumeBusy394)return;if(!hasRealPhoto(stages[current])){openImageUrl505(current);return;}if(!firstUnlockPending476()&&!hasRealPhoto(stages[current+1])){showSiteAlert('다음 단계 사진을 먼저 추가하세요.');return;}if(!chosenChallengeMode418)chosenChallengeMode418=gameDifficulty;launchChallengeGame418();}}
+  if(challenge){challenge.disabled=transitioning||(viewed===current&&!firstUnlockPending476()&&current===stages.length-1&&hasRealPhoto(stages[current])&&(!challengeResult394||successCelebrationBlocks557()));challenge.onclick=e=>{e.preventDefault();e.stopPropagation();if(spinning||transitioning)return;if(viewed!==current){viewed=current;draw();return;}if(challengeResult394&&current===stages.length-1){showChallengeResult394();return;}if(challengeResume394||challengeResumeBusy394)return;if(!hasRealPhoto(stages[current])){openImageUrl505(current);return;}if(!firstUnlockPending476()&&!hasRealPhoto(stages[current+1])){showSiteAlert('다음 단계 사진을 먼저 추가하세요.');return;}if(!chosenChallengeMode418)chosenChallengeMode418=gameDifficulty;launchChallengeGame418();}}
   const restart=$('restart');if(restart)restart.onclick=e=>{e.preventDefault();e.stopPropagation();restartAction()};
   const skipStage=$('skipStage');
   if(skipStage)skipStage.onclick=async e=>{
@@ -10729,22 +10730,32 @@ window.addEventListener('orientationchange',()=>setTimeout(scheduleStagePhotoFit
 window.visualViewport?.addEventListener('resize',scheduleStagePhotoFit,{passive:true});
 // 545: one cancellable presentation scope for success, first unlock, replay and special preview.
 let activeSuccessSequence545=null,successAudioOwner545=null;
+// 557: presentation input and residual effects have separate lifetimes.
+var residualSuccessSequence557=null;
+function discardResidualSuccess557(){const seq=residualSuccessSequence557;if(!seq)return;seq.skip(false);seq.close();}
+function successCelebrationBlocks557(){return challengeCelebrating394&&!residualSuccessSequence557?.final557;}
 const SUCCESS_SKIP545=Symbol('success presentation skipped');
 function beginSuccessSequence545(){
-  activeSuccessSequence545?.close();
+  discardResidualSuccess557();activeSuccessSequence545?.close();
   const controller=new AbortController(),callbacks=new Set(),audioNodes=new Set(),animations=new Set();
   let freshPress=false,closed=false,resolveSkip;
   const skippedPromise=new Promise(resolve=>{resolveSkip=resolve;});
   const seq={get skipped(){return controller.signal.aborted;},signal:controller.signal,
     onSkip(fn){if(seq.skipped){try{fn();}catch{}}else callbacks.add(fn);return ()=>callbacks.delete(fn);},
-    skip(){if(closed||seq.skipped)return;controller.abort();resolveSkip(SUCCESS_SKIP545);for(const fn of [...callbacks])try{fn();}catch{}callbacks.clear();for(const a of animations)try{a.cancel();}catch{}for(const n of audioNodes)try{n.stop();}catch{}audioNodes.clear();},
+    skip(showFinal=true){if(closed||seq.skipped)return;controller.abort();resolveSkip(SUCCESS_SKIP545);for(const fn of [...callbacks])try{fn(showFinal);}catch{}callbacks.clear();for(const a of animations)try{a.cancel();}catch{}for(const n of audioNodes)try{n.stop();}catch{}audioNodes.clear();},
     async step(promise){if(seq.skipped)throw SUCCESS_SKIP545;const value=await Promise.race([Promise.resolve(promise),skippedPromise]);if(value===SUCCESS_SKIP545||seq.skipped)throw SUCCESS_SKIP545;return value;},
     wait(ms){return new Promise(resolve=>{if(seq.skipped||ms<=0){resolve();return;}let timer;const done=()=>{clearTimeout(timer);off();resolve();};const off=seq.onSkip(done);timer=setTimeout(done,ms);});},
     animate(node,frames,options){const a=node.animate(frames,options);animations.add(a);a.finished.then(()=>animations.delete(a),()=>animations.delete(a));return a;},
     audio(fn){if(seq.skipped)return;const previous=successAudioOwner545;successAudioOwner545=seq;try{return fn();}finally{successAudioOwner545=previous;}},
     trackAudio(node){audioNodes.add(node);node.addEventListener?.('ended',()=>audioNodes.delete(node),{once:true});},
     laterAudio(fn,ms){if(seq.skipped)return;let timer;const off=seq.onSkip(()=>clearTimeout(timer));timer=setTimeout(()=>{off();seq.audio(fn);},ms);},
-    close(){if(closed)return;closed=true;window.removeEventListener('pointerdown',down,true);window.removeEventListener('click',click,true);callbacks.clear();if(activeSuccessSequence545===seq)activeSuccessSequence545=null;}
+    releaseInput(){
+      if(activeSuccessSequence545!==seq)return;
+      window.removeEventListener('pointerdown',down,true);window.removeEventListener('click',click,true);activeSuccessSequence545=null;
+      // A press that started during the locked animation must not activate a newly enabled button.
+      if(freshPress){let timer;const clear=()=>{clearTimeout(timer);window.removeEventListener('pointerdown',clear,true);window.removeEventListener('click',stale,true);};const stale=e=>{if(e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}clear();};window.addEventListener('pointerdown',clear,true);window.addEventListener('click',stale,true);timer=setTimeout(clear,1000);}
+    },
+    close(){if(closed)return;closed=true;seq.releaseInput();callbacks.clear();if(residualSuccessSequence557===seq)residualSuccessSequence557=null;}
   };
   const down=e=>{if(e.button===0||e.pointerType!=='mouse'){freshPress=true;e.stopImmediatePropagation();}};
   const click=e=>{if(e.button!==0)return;e.preventDefault();e.stopImmediatePropagation();if(freshPress||e.detail===0)seq.skip();freshPress=false;};
@@ -10768,15 +10779,25 @@ window.addEventListener('keyup',e=>{
 window.addEventListener('blur',()=>{successSpaceHeld546=false;});
 function trackSuccessAudio545(node){successAudioOwner545?.trackAudio(node);return node;}
 function scheduleSuccessAudio545(sequence,fn,ms){if(sequence)sequence.laterAudio(fn,ms);else setTimeout(fn,ms);}
-async function finishSuccessPresentation545(sequence,rank,{final=false,preview=false}={}){
+async function finishSuccessPresentation545(sequence,rank,{final=false,preview=false,onSettled=null}={}){
+  // The shared transition already waits 100 ms after landing. Do not wait for
+  // the decorative effects a second time; let them finish independently.
+  if(sequence.skipped){try{if(final)finishChallengeCelebration394(challengeResult394);}finally{sequence.close();}return;}
   try{
-    if(sequence.skipped){if(final)finishChallengeCelebration394(challengeResult394);return;}
+    discardResidualSuccess557();
     playStageSuccessEffects(rank,sequence);
     if(final)celebrateFinal(sequence);
     const t=tierProgressForRank(rank);
-    await sequence.wait(preview?Math.round(1330+t*1350):Math.max(final?2050:0,1700+t*1700));
-  }finally{sequence.close();}
+    sequence.final557=final;
+    residualSuccessSequence557=sequence;sequence.releaseInput();
+    if(final&&challengeResult394&&viewed===current){const button=$('challenge');if(button)button.disabled=false;}
+    // Keep the previous visual/audio lifetime; only input is released early.
+    void sequence.wait(Math.max(final?2050:0,1700+t*1700)).finally(()=>{sequence.close();if(!sequence.skipped)onSettled?.();});
+  }catch(error){sequence.skip(false);sequence.close();throw error;}
 }
+// A new control action can start immediately. Remove the old sequence's own
+// effects without consuming the input or opening an old final-results modal.
+window.addEventListener('click',e=>{if(residualSuccessSequence557&&e.target?.closest?.('button,[role="button"],a,input,select,textarea'))discardResidualSuccess557();},true);
 function setTransitionLock(on){document.documentElement.classList.toggle('transition-lock',on);document.body.classList.toggle('transition-lock',on);syncChallengeCloseDisabled324?.();}
 function transitionBlock(e){if(transitioning){e.preventDefault();e.stopPropagation();}}
 window.addEventListener('touchmove',transitionBlock,{passive:false});window.addEventListener('wheel',transitionBlock,{passive:false});window.addEventListener('keydown',e=>{if(transitioning&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))e.preventDefault();});
@@ -11813,9 +11834,9 @@ async function advanceWithFade(oldSrc,advanceCount452=1){
   // finalUpgradeTransition 내부에서 다음 카드를 실제 크기로 렌더링·정렬했다.
   // 여기서 draw()를 한 번 더 호출하면 사진이 기본 너비로 재생성됐다가 맞춰져 순간 축소처럼 보인다.
   const challengeButton=$('challenge');
-  if(challengeButton)challengeButton.disabled=current===stages.length-1&&(!challengeResult394||challengeCelebrating394);
+  if(challengeButton)challengeButton.disabled=current===stages.length-1&&(!challengeResult394||successCelebrationBlocks557());
   const targetRank=Math.min(stages.length,current+1);
-  void finishSuccessPresentation545(sequence545,targetRank,{final:targetRank===stages.length}).finally(()=>{if(!transitioning&&!spinning&&!visibleWindow()&&popoutStrength541(stages[current]))warmAdjacentPhotos439(current);});
+  void finishSuccessPresentation545(sequence545,targetRank,{final:targetRank===stages.length,onSettled:()=>{if(!transitioning&&!spinning&&!visibleWindow()&&popoutStrength541(stages[current]))warmAdjacentPhotos439(current);}});
   }catch(error){sequence545.close();transitioning=false;setTransitionLock(false);throw error;}
 }
 async function retreatWithFade(oldSrc,failureProb=50){
@@ -11862,13 +11883,13 @@ async function retreatWithFade(oldSrc,failureProb=50){
     current=targetIndex;viewed=current;settleChallengeFailure394(true,false);
     window.__pathHeightAnimating252=false;transitioning=false;setTransitionLock(false);
     draw(prepared);layer?.remove();releaseMainVideoAfterTransition228();
-    const challengeButton=$('challenge');if(challengeButton)challengeButton.disabled=current===stages.length-1&&(!challengeResult394||challengeCelebrating394);
+    const challengeButton=$('challenge');if(challengeButton)challengeButton.disabled=current===stages.length-1&&(!challengeResult394||successCelebrationBlocks557());
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     if(!window.__downgradeFailureFxPlayed259){window.__downgradeFailureFxPlayed259=true;try{window.failureFX?.(failureProb,window.__lastDowngradeEffectRank253||current+1);}catch(error){console.error('강등 실패 효과 복구 오류',error);}}
   }
 }
 
-function celebrateFinal(sequence545=null){const layer=document.createElement('div');layer.className='final-celebration';layer.innerHTML='<div class="fireworks"></div><div class="final-message"><div class="final-emoji">🏆✨🎉</div><h1>최종 목표 달성!</h1><p>모든 단계를 돌파했습니다!</p><div class="final-sub">축하합니다!</div></div>';document.body.append(layer);const fw=layer.querySelector('.fireworks');const finalFxColors253=(tierFxPalette(10).theme.colors||['#ffe16a']);layer.style.setProperty('--final-primary',tierFxPalette(10).theme.primary);layer.style.setProperty('--final-glow',tierFxPalette(10).theme.glow);for(let burst=0;burst<5;burst++){setTimeout(()=>{if(!layer.isConnected)return;let cx=Math.random()*100,cy=10+Math.random()*75;for(let i=0;i<26;i++){let dot=document.createElement('i');dot.style.left=cx+'%';dot.style.top=cy+'%';dot.style.color=finalFxColors253[i%finalFxColors253.length];dot.style.setProperty('--dx',(Math.random()*240-120)+'px');dot.style.setProperty('--dy',(Math.random()*240-120)+'px');dot.style.animationDelay=(Math.random()*.15)+'s';fw.append(dot);}setTimeout(()=>fw.innerHTML='',1800);},burst*150);}const result=challengeResult394;let completed=false,timer;const finish=()=>{if(completed)return;completed=true;clearTimeout(timer);layer.remove();finishChallengeCelebration394(result);};timer=setTimeout(finish,2050);sequence545?.onSkip(finish);}
+function celebrateFinal(sequence545=null){const layer=document.createElement('div');layer.className='final-celebration';layer.innerHTML='<div class="fireworks"></div><div class="final-message"><div class="final-emoji">🏆✨🎉</div><h1>최종 목표 달성!</h1><p>모든 단계를 돌파했습니다!</p><div class="final-sub">축하합니다!</div></div>';document.body.append(layer);const fw=layer.querySelector('.fireworks');const finalFxColors253=(tierFxPalette(10).theme.colors||['#ffe16a']);layer.style.setProperty('--final-primary',tierFxPalette(10).theme.primary);layer.style.setProperty('--final-glow',tierFxPalette(10).theme.glow);for(let burst=0;burst<5;burst++){setTimeout(()=>{if(!layer.isConnected)return;let cx=Math.random()*100,cy=10+Math.random()*75;for(let i=0;i<26;i++){let dot=document.createElement('i');dot.style.left=cx+'%';dot.style.top=cy+'%';dot.style.color=finalFxColors253[i%finalFxColors253.length];dot.style.setProperty('--dx',(Math.random()*240-120)+'px');dot.style.setProperty('--dy',(Math.random()*240-120)+'px');dot.style.animationDelay=(Math.random()*.15)+'s';fw.append(dot);}setTimeout(()=>fw.innerHTML='',1800);},burst*150);}const result=challengeResult394;let completed=false,timer;const finish=(show=true)=>{if(completed)return;completed=true;clearTimeout(timer);layer.remove();finishChallengeCelebration394(result,show);};timer=setTimeout(finish,2050);sequence545?.onSkip(finish);}
 
 let photoPreviewCurrentIndex=-1;
 let previewVideoPrepareToken228=0;
@@ -27765,10 +27786,10 @@ $('specialPreview442').onclick=async()=>{
  try{
    firstCardUnlocked476=true;highestReached=Math.max(highestReached,index);current=index;viewed=index;draw();await prepareStageForFirstSkip324(index);await waitReplayFrames234(2);
    const source=await captureReplayTransitionSource(Math.max(0,index-1),{first:index===0});if(!source?.stack)throw Error('이전 카드 준비 실패');
-   await finalUpgradeTransition(stages[Math.max(0,index-1)].src,{replay:true,firstUnlock476:index===0,previousIndex:Math.max(0,index-1),nextIndex:index,sourceStackSnapshot:source.stack,sourceRect:source.rect,sourceVars:source.vars,sourcePathHeight:source.pathHeight,sequence545});
+   if(!await finalUpgradeTransition(stages[Math.max(0,index-1)].src,{replay:true,firstUnlock476:index===0,previousIndex:Math.max(0,index-1),nextIndex:index,sourceStackSnapshot:source.stack,sourceRect:source.rect,sourceVars:source.vars,sourcePathHeight:source.pathHeight,sequence545}))throw Error("특별 연출 전환 실패");
    await finishSuccessPresentation545(sequence545,index+1,{preview:true});
  }catch(e){console.warn('특별 연출 미리 보기 실패',e);toast('연출 미리 보기를 준비하지 못했습니다.');}
- finally{sequence545.close();current=saved.current;viewed=saved.viewed;highestReached=saved.highestReached;attempts=saved.attempts;firstCardUnlocked476=saved.firstCardUnlocked476;transitioning=false;setTransitionLock(false);window.__mediaTransitionHold228=false;draw();releaseMainVideoAfterTransition228();modal.style.removeProperty('visibility');syncSpecial442();}
+ finally{if(residualSuccessSequence557!==sequence545)sequence545.close();current=saved.current;viewed=saved.viewed;highestReached=saved.highestReached;attempts=saved.attempts;firstCardUnlocked476=saved.firstCardUnlocked476;transitioning=false;setTransitionLock(false);window.__mediaTransitionHold228=false;draw();releaseMainVideoAfterTransition228();modal.style.removeProperty('visibility');syncSpecial442();}
 };
 // One shared keyboard contract, preserving dedicated dialog/rename confirmation handlers.
 const composingText508=new WeakSet();
