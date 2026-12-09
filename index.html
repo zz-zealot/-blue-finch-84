@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 567차</title>
+<title>사진 강화 게임 568차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 567차">
+<meta name="generator" content="사진 강화 게임 568차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -27791,36 +27791,63 @@ function slashCardSnapshot567(shell){
  const pad=48;return {copy,rect,visual:{left:visual.left-pad,right:visual.right+pad,top:visual.top-pad,bottom:visual.bottom+pad},shell,opacity:shell.style.getPropertyValue('opacity'),priority:shell.style.getPropertyPriority('opacity')};
 }
 function restoreSlashCard567(record){if(!record)return;if(record.opacity)record.shell.style.setProperty('opacity',record.opacity,record.priority);else record.shell.style.removeProperty('opacity');}
-function slashCollapse566(lines,band,w,h,anim,dropMs,cutShell=null){
+function* buildSlashCollapse568(lines,band,w,h,dropMs,cutShell,record){
  const world=document.createElement('div');world.className='slash-world566';world.setAttribute('aria-hidden','true');const front=document.createElement('div');front.className='slash-front566';front.setAttribute('aria-hidden','true');const base=document.createElement('div');base.className='slash-void566';world.append(base);
  const bg=getComputedStyle(document.body),pseudo=getComputedStyle(document.body,'::before'),background=pseudo.backgroundImage!=='none'?pseudo.backgroundImage:bg.backgroundImage;
  const chrome=[...document.querySelectorAll('body > header, #gameStats, #gameActions, .wrap > .controls, body > .controls')].map(slashChrome566).filter(Boolean);
  const card=slashCardSnapshot567(cutShell),cardLayer=card?document.createElement('div'):null;if(cardLayer){cardLayer.className='slash-card-layer567';cardLayer.setAttribute('aria-hidden','true');}
  const br=band?.getBoundingClientRect(),cap=band?.querySelector('.special-dialogue558'),capOpacity=cap?getComputedStyle(cap).opacity:'1';
- const regions=slashRegions566(lines,w,h),motions=[],pending=[];
+ const regions=slashRegions566(lines,w,h),pending=[];
+ // Keep all prepared layers out of sight and out of hit testing until the final stroke.
+ Object.assign(record,{world,front,base,cardLayer,card,pending});
+ for(const root of [world,cardLayer,front].filter(Boolean)){root.style.opacity='0';root.inert=true;document.body.append(root);}
+ const prepareMotion=(piece,frames)=>{const a=new Animation(new KeyframeEffect(piece,frames,{duration:dropMs,easing:'cubic-bezier(.35,.02,.65,.55)',fill:'forwards'}),document.timeline);a.currentTime=0;pending.push(a);};
+ yield;
  const overlaps=(r,b)=>r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top;
  for(let i=0;i<regions.length;i++){const poly=regions[i],{piece,r,width,height}=slashPiece566(poly,world);const paint=document.createElement('div');paint.className='slash-paint566';Object.assign(paint.style,{left:-r.left+'px',top:-r.top+'px',width:w+'px',height:h+'px',backgroundColor:bg.backgroundColor==='rgba(0, 0, 0, 0)'?'var(--bg)':bg.backgroundColor,backgroundImage:background});piece.append(paint);
   for(const {clone,rect} of chrome)if(overlaps(r,rect)){const holder=document.createElement('div');holder.style.cssText=`position:absolute;left:${rect.left-r.left}px;top:${rect.top-r.top}px;width:${rect.width}px;height:${rect.height}px;pointer-events:none`;holder.append(clone.cloneNode(true));piece.append(holder);}
   const center=(r.left+r.right)/2,sign=center<w/2?-1:1,offset=sign*(16+((i*17)%30)),drop=h*(.90+((i*7)%13)/40),rot=sign*(9+(i*13)%28);const frames=[{transform:'translate(0,0) rotate(0)',opacity:1,offset:0},{transform:`translate(${offset*.22}px,5px) rotate(${rot*.07}deg)`,opacity:1,offset:.12},{transform:`translate(${offset}px,${drop*.35}px) rotate(${rot*.55}deg)`,opacity:1,offset:.58},{transform:`translate(${offset*2}px,${drop+height}px) rotate(${rot}deg)`,opacity:0,offset:1}];
-  pending.push([piece,frames]);
-  if(card&&overlaps(r,card.visual)){const f=slashPiece566(poly,cardLayer),copy=card.copy.cloneNode(true);copy.style.setProperty('left',(card.rect.left-r.left)+'px','important');copy.style.setProperty('top',(card.rect.top-r.top)+'px','important');f.piece.append(copy);pending.push([f.piece,frames]);}
-  if(band&&overlaps(r,br)){const f=slashPiece566(poly,front),copy=band.cloneNode(true);copy.classList.add('slash-fragment563');copy.style.setProperty('left',(br.left-r.left)+'px','important');copy.style.setProperty('top',(br.top-r.top)+'px','important');copy.style.setProperty('width',br.width+'px','important');copy.style.setProperty('height',br.height+'px','important');copy.style.setProperty('transform','none','important');copy.style.setProperty('visibility','visible','important');copy.querySelector('.special-dialogue558').style.opacity=capOpacity;f.piece.append(copy);pending.push([f.piece,frames]);}
+  prepareMotion(piece,frames);
+  if(card&&overlaps(r,card.visual)){const f=slashPiece566(poly,cardLayer),copy=card.copy.cloneNode(true);copy.style.setProperty('left',(card.rect.left-r.left)+'px','important');copy.style.setProperty('top',(card.rect.top-r.top)+'px','important');f.piece.append(copy);prepareMotion(f.piece,frames);}
+  if(band&&overlaps(r,br)){const f=slashPiece566(poly,front),copy=band.cloneNode(true);copy.classList.add('slash-fragment563');copy.style.setProperty('left',(br.left-r.left)+'px','important');copy.style.setProperty('top',(br.top-r.top)+'px','important');copy.style.setProperty('width',br.width+'px','important');copy.style.setProperty('height',br.height+'px','important');copy.style.setProperty('transform','none','important');copy.style.setProperty('visibility','visible','important');copy.querySelector('.special-dialogue558').style.opacity=capOpacity;f.piece.append(copy);prepareMotion(f.piece,frames);}
+  yield;
  }
- document.body.append(world);if(cardLayer){document.body.append(cardLayer);card.shell.style.setProperty('opacity','0','important');}document.body.append(front);if(band)band.style.visibility='hidden';for(const [piece,frames] of pending)motions.push(anim(piece,frames,{duration:dropMs,easing:'cubic-bezier(.35,.02,.65,.55)',fill:'forwards'}));return {world,front,motions,base,cardLayer,card};
 }
-async function runSlashExit563(band,stage,sequence,isSkipped,activeShell=null){
- if(isSkipped())return;const w=innerWidth,h=innerHeight,paths=slashPathsFor566(stage,w,h),lines=paths.map(p=>slashLine566(p,w,h)),n=lines.length;
+// Prepare the fall in small frame-budgeted batches during the dialogue/voice.
+// A skipped or failed sequence always removes its hidden layers and paused effects.
+function prepareSlash568(band,stage,activeShell){
+ const w=innerWidth,h=innerHeight,lines=slashPathsFor566(stage,w,h).map(p=>slashLine566(p,w,h));
+ const n=lines.length,flightMs=Math.min(420,170+(n-1)*36),dropMs=940-flightMs;
+ const record={w,h,lines,flightMs,dropMs,pending:[],active:false,disposed:false,failed:false};
+ const work=buildSlashCollapse568(lines,band,w,h,dropMs,stage?.slashCardCut567===true?activeShell:null,record);
+ let raf=0,finish;record.ready=new Promise(resolve=>{finish=resolve;});
+ record.restoreCard=()=>{if(record.active&&record.card&&!record.cardRestored){restoreSlashCard567(record.card);record.cardRestored=true;}};
+ record.dispose=()=>{if(record.disposed)return;record.disposed=true;cancelAnimationFrame(raf);for(const a of record.pending)try{a.cancel();}catch{}record.restoreCard();for(const root of [record.world,record.front,record.cardLayer])root?.remove();try{work.return();}catch{}finish(false);};
+ const step=()=>{if(record.disposed)return;try{const start=performance.now();let count=0;do{if(work.next().done){finish(true);return;}count++;}while(count<3&&performance.now()-start<4);raf=requestAnimationFrame(step);}catch(error){record.failed=true;console.warn('참격 붕괴 준비 실패',error);record.dispose();}};
+ raf=requestAnimationFrame(step);
+ record.activate=()=>{if(record.disposed||record.active)return [];record.active=true;
+  for(const root of [record.world,record.cardLayer,record.front].filter(Boolean))root.style.removeProperty('opacity');
+  if(record.card)record.card.shell.style.setProperty('opacity','0','important');if(band)band.style.visibility='hidden';
+  // All pieces share the same timeline start. No cloning or geometry work here.
+  const start=document.timeline.currentTime;for(const a of record.pending){a.play();if(start!==null)a.startTime=start;}
+  return record.pending.map(a=>a.finished.catch(()=>{}));
+ };
+ return record;
+}
+async function runSlashExit563(band,stage,sequence,isSkipped,activeShell=null,prepared=null){
+ if(isSkipped())return;let collapse=prepared;if(!collapse||collapse.disposed||collapse.w!==innerWidth||collapse.h!==innerHeight){collapse?.dispose();collapse=prepareSlash568(band,stage,activeShell);}const {w,h,lines,flightMs,dropMs}=collapse,n=lines.length;
  const layer=document.createElement('div');layer.className='slash-fx563';layer.setAttribute('aria-hidden','true');const canvas=document.createElement('canvas'),dpr=Math.min(1.5,devicePixelRatio||1);canvas.width=Math.ceil(w*dpr);canvas.height=Math.ceil(h*dpr);layer.append(canvas);document.body.append(layer);const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
- const theme=window.getStageColorTheme253?.(stage,Math.max(1,stages.indexOf(stage)+1)),accent=normalizeThemeHex253(theme?.glow||theme?.primary,'#84baff');const animations=[],timers=[];let cancelled=false,raf=0,resolveFlight,collapse;
- const cancel=()=>{cancelled=true;cancelAnimationFrame(raf);resolveFlight?.();for(const a of animations)try{a.cancel();}catch{};for(const id of timers)clearTimeout(id);};const off=sequence?.onSkip(cancel);const stopped=()=>cancelled||isSkipped();const anim=(el,frames,opts)=>{const a=el.animate(frames,opts);animations.push(a);return a.finished.catch(()=>{});};
- const flightMs=Math.min(420,170+(n-1)*36),dropMs=940-flightMs,interval=flightMs/n;const palette=accent;
+ const theme=window.getStageColorTheme253?.(stage,Math.max(1,stages.indexOf(stage)+1)),accent=normalizeThemeHex253(theme?.glow||theme?.primary,'#84baff');const animations=[],timers=[];let cancelled=false,raf=0,resolveFlight;
+ const cancel=()=>{cancelled=true;cancelAnimationFrame(raf);resolveFlight?.();for(const a of animations)try{a.cancel();}catch{};for(const id of timers)clearTimeout(id);collapse.dispose();};const off=sequence?.onSkip(cancel);const stopped=()=>cancelled||isSkipped();const anim=(el,frames,opts)=>{const a=el.animate(frames,opts);animations.push(a);return a.finished.catch(()=>{});};
+ const interval=flightMs/n;const palette=accent;
  function stroke(l,from,to,width,opacity,color){if(to<=from)return;ctx.save();ctx.globalAlpha=opacity;ctx.lineWidth=width;ctx.lineCap='round';ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(l.a[0]+l.dx*from,l.a[1]+l.dy*from);ctx.lineTo(l.a[0]+l.dx*to,l.a[1]+l.dy*to);ctx.stroke();ctx.restore();}
  function blade(l,progress){const tip=l.len*progress,tail=Math.max(0,tip-l.len*.75),length=tip-tail;if(length<1)return;const thick=Math.min(43,Math.max(18,Math.min(w,h)*.068)),x=l.a[0]+l.dx*tip,y=l.a[1]+l.dy*tip;ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(l.dy,l.dx));const gr=ctx.createLinearGradient(-length,0,0,0);gr.addColorStop(0,'transparent');gr.addColorStop(.25,palette+'44');gr.addColorStop(.68,palette+'dd');gr.addColorStop(.92,'#e2f5ff');gr.addColorStop(1,'#ffffff');ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(-length,0);ctx.bezierCurveTo(-length*.68,-thick*1.7,-length*.25,-thick*1.1,0,0);ctx.bezierCurveTo(-length*.26,thick*.55,-length*.65,thick*.60,-length,0);ctx.fill();const core=ctx.createLinearGradient(-length,0,0,0);core.addColorStop(0,'transparent');core.addColorStop(.4,'#ffffff99');core.addColorStop(1,'#ffffff');ctx.fillStyle=core;ctx.beginPath();ctx.moveTo(-length*.9,0);ctx.quadraticCurveTo(-length*.35,-thick*.43,0,0);ctx.quadraticCurveTo(-length*.35,thick*.13,-length*.9,0);ctx.fill();ctx.restore();}
  try{const mode=specialExitSound563(stage);if(mode==='custom'&&validExitAudio563(stage))void playVoice442(validExitAudio563(stage),false);if(mode==='default'){for(let i=0;i<n;i++){const fn=()=>{if(stopped())return;if(sequence)sequence.audio(()=>playSlash563(Math.min(1,Math.max(.18,interval/150)),n));else playSlash563(Math.min(1,Math.max(.18,interval/150)),n);};if(i===0)fn();else timers.push(setTimeout(fn,i*interval));}}
  await new Promise(resolve=>{resolveFlight=resolve;let start=performance.now();const frame=now=>{if(stopped()){resolve();return;}const elapsed=Math.min(flightMs,now-start);ctx.clearRect(0,0,w,h);for(let i=0;i<n;i++){const progress=Math.max(0,Math.min(1,(elapsed-i*interval)/interval));if(progress<=0)continue;const l=lines[i];stroke(l,0,l.len*progress,4,.22,palette);stroke(l,0,l.len*progress,1.2,.75,'#e7f1ff');if(progress<1)blade(l,progress);else if(elapsed-(i+1)*interval<40){stroke(l,0,l.len,Math.max(2,8*(1-(elapsed-(i+1)*interval)/40)),.65,'#fff');}}if(elapsed>=flightMs){resolve();return;}raf=requestAnimationFrame(frame);};raf=requestAnimationFrame(frame);});if(stopped())return;
  // The only collapse point: no screen or dialogue movement during the entire combo.
- collapse=slashCollapse566(lines,band,w,h,anim,dropMs,stage?.slashCardCut567===true?activeShell:null);const fade=anim(layer,[{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});await Promise.all([...collapse.motions,fade]);if(stopped())return;collapse.cardLayer?.remove();restoreSlashCard567(collapse.card);await anim(collapse.world,[{opacity:1},{opacity:0}],{duration:100,fill:'forwards'});
- }finally{off?.();cancel();restoreSlashCard567(collapse?.card);collapse?.cardLayer?.remove();collapse?.world.remove();collapse?.front.remove();layer.remove();}
+ if(!await collapse.ready||stopped())return;
+ const motions=collapse.activate(),fade=anim(layer,[{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});await Promise.all([...motions,fade]);if(stopped())return;collapse.cardLayer?.remove();collapse.restoreCard();await anim(collapse.world,[{opacity:1},{opacity:0}],{duration:100,fill:'forwards'});
+ }finally{off?.();cancel();layer.remove();}
 }
 function createSpecialBand558(stage,rank,dialogue){
  const colorRank=window.getStageColorTierIndex279?.(stage,rank)||Math.min(rank,10);
@@ -27850,9 +27877,9 @@ async function runSpecialSuccess442(stage,rank,targetStack,sequence545=null,acti
  const dialogue=String(stage?.specialDialogue442||'').trim(),voice=validVoice442(stage);
  if(!hasSpecial563(stage)||sequence545?.skipped)return;
  const dim=document.createElement('div');dim.className='special-dim442';document.body.append(dim);
- let band=null,cap=null,skipped=false,activeAnimation=null,holdTimer=null,finishHold=null;
+ let band=null,cap=null,skipped=false,activeAnimation=null,holdTimer=null,finishHold=null,slashPrep568=null;
  // When nested in a success presentation, one tap ends both the dialogue and the surrounding animation.
- const skip=event=>{event?.preventDefault();event?.stopImmediatePropagation();if(skipped)return;skipped=true;try{activeAnimation?.cancel();}catch{}finishHold?.();releaseVoice442();};
+ const skip=event=>{event?.preventDefault();event?.stopImmediatePropagation();if(skipped)return;skipped=true;try{activeAnimation?.cancel();}catch{}finishHold?.();slashPrep568?.dispose();releaseVoice442();};
  const unsubscribe=sequence545?sequence545.onSkip(()=>skip()):null;
  if(!sequence545)document.addEventListener('click',skip,true);
  const animateSpecial=async(node,frames,ms)=>{if(skipped||!node)return;try{const animation=node.animate(frames,{duration:ms,easing:'ease-in-out',fill:'forwards'});activeAnimation=animation;await animation.finished.catch(()=>{});if(activeAnimation===animation)activeAnimation=null;}catch{}};
@@ -27864,12 +27891,13 @@ async function runSpecialSuccess442(stage,rank,targetStack,sequence545=null,acti
    await animateSpecial(band,[{transform:'translate(100%,-50%)'},{transform:'translate(0,-50%)'}],400);if(skipped)return;
    cap.style.removeProperty('opacity');await animateSpecial(cap,[{opacity:0},{opacity:1}],200);if(skipped)return;
   }
+  if(specialExit563(stage)==='slash')slashPrep568=prepareSlash568(band,stage,activeShell);
   if(voice&&sfxOn)await playVoice442(voice);else if(dialogue)await holdSpecial(1500);
   if(skipped)return;
-  if(specialExit563(stage)==='slash')await runSlashExit563(band,stage,sequence545,()=>skipped,activeShell);
+  if(specialExit563(stage)==='slash')await runSlashExit563(band,stage,sequence545,()=>skipped,activeShell,slashPrep568);
   else{if(cap)await animateSpecial(cap,[{opacity:1},{opacity:0}],200);
   if(!skipped&&band)await animateSpecial(band,[{transform:'translate(0,-50%)'},{transform:'translate(-100%,-50%)'}],400);}
- }finally{unsubscribe?.();if(!sequence545)document.removeEventListener('click',skip,true);finishHold?.();releaseVoice442();if(band){for(const animation of band.getAnimations({subtree:true}))animation.cancel();band.remove();}dim.remove();window.specialDuck442=1;bgmAudio.volume=mainBgmGain459();}
+ }finally{slashPrep568?.dispose();unsubscribe?.();if(!sequence545)document.removeEventListener('click',skip,true);finishHold?.();releaseVoice442();if(band){for(const animation of band.getAnimations({subtree:true}))animation.cancel();band.remove();}dim.remove();window.specialDuck442=1;bgmAudio.volume=mainBgmGain459();}
 }
 // 505: common audio import for preset BGM and both card audio fields.
 const audioMime505={mp3:'audio/mpeg',mp2:'audio/mpeg',mpga:'audio/mpeg',wav:'audio/wav',wave:'audio/wav',ogg:'audio/ogg',oga:'audio/ogg',opus:'audio/ogg',m4a:'audio/mp4',m4b:'audio/mp4',mp4:'audio/mp4',aac:'audio/aac',adts:'audio/aac',flac:'audio/flac',weba:'audio/webm',webm:'audio/webm',aif:'audio/aiff',aiff:'audio/aiff',aifc:'audio/aiff',caf:'audio/x-caf',wma:'audio/x-ms-wma',amr:'audio/amr',au:'audio/basic',snd:'audio/basic',mka:'audio/x-matroska',ac3:'audio/ac3',ec3:'audio/eac3',alac:'audio/mp4','3gp':'audio/3gpp','3g2':'audio/3gpp2'};
