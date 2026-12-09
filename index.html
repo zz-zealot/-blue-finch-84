@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 553차</title>
+<title>사진 강화 게임 554차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 553차">
+<meta name="generator" content="사진 강화 게임 554차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -19291,7 +19291,10 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       await sequence545.step(frames(1));
       const finalRect=destinationStack.getBoundingClientRect(),finalGeo=geometry(destinationStack,finalRect),finalValues=values(finalRect,finalGeo);
       const geometryAnimation=Object.keys(startValues).some(k=>Math.abs(startValues[k]-finalValues[k])>=.25)?sequence545.animate(shell,[frame(startValues),frame(finalValues)],{duration:landDuration,easing,fill:'forwards'}):null;
-      const land=sequence545.animate(target.motion,[{transform:peakTransform,filter:'drop-shadow(0 38px 75px #000)'},{transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}],{duration:landDuration,easing,fill:'forwards'});
+      // 554 diagnostic: omit only the large landing card filter in 3D transitions.
+      // Keep the cutout shadow, brightness, opacity, geometry and timings unchanged.
+      const landingCardFrames554=hasPopout?[{transform:peakTransform},{transform:'translate3d(0,0,0) scale(1)'}]:[{transform:peakTransform,filter:'drop-shadow(0 38px 75px #000)'},{transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}];
+      const land=sequence545.animate(target.motion,landingCardFrames554,{duration:landDuration,easing,fill:'forwards'});
       let popoutLand=null,shadowLand=null,backgroundLand=null,oldLand=null,oldFade=null,oldGeometry=null;
       if(hasPopout&&!popoutSpecial549){
         // Both cards use the same landing geometry and motion, so different
@@ -19299,7 +19302,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         shell.classList.remove('popout-render-idle551');shell.style.removeProperty('visibility');shell.style.removeProperty('opacity');
         const oldValues=values(sourceRect,sourceGeo);
         oldGeometry=Object.keys(oldValues).some(k=>Math.abs(oldValues[k]-finalValues[k])>=.25)?sequence545.animate(outgoing.node,[frame(oldValues),frame(finalValues)],{duration:landDuration,easing,fill:'forwards'}):null;
-        oldLand=sequence545.animate(outgoing.motion,[{transform:peakTransform,filter:'drop-shadow(0 38px 75px #000)'},{transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}],{duration:landDuration,easing,fill:'forwards'});
+        oldLand=sequence545.animate(outgoing.motion,landingCardFrames554,{duration:landDuration,easing,fill:'forwards'});
         popoutLand=sequence545.animate(popoutHost,[subjectPose(1),subjectPose(0)],{duration:landDuration,easing,fill:'forwards'});
         shadowLand=sequence545.animate(popoutShadow,[shadowPose(1),shadowPose(0)],{duration:landDuration,easing,fill:'forwards'});
         backgroundLand=sequence545.animate(outgoing.img,[backgroundPose(1),backgroundPose(0)],{duration:landDuration,easing,fill:'forwards'});
