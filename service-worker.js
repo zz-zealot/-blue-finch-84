@@ -1,6 +1,6 @@
 /* 사진 강화 게임 553차 — GitHub Pages 오프라인 지원 (아이콘 갱신) */
 'use strict';
-const SHELL_CACHE = 'photo-strength-game-shell-v553-render-optimization';
+const SHELL_CACHE = 'photo-strength-game-shell-v553-maskable-icon-v3';
 const RUNTIME_CACHE = 'photo-strength-game-runtime-v351';
 const TRANSFORMERS_ESM_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm';
 const APP_BASE = new URL(self.registration.scope);
@@ -11,7 +11,9 @@ const SHELL_ASSETS = [
   appAsset('icons/icon-192.png'),
   appAsset('icons/icon-512.png'),
   appAsset('icons/icon-192-v2.png'),
-  appAsset('icons/icon-512-v2.png')
+  appAsset('icons/icon-512-v2.png'),
+  appAsset('icons/icon-maskable-192-v3.png'),
+  appAsset('icons/icon-maskable-512-v3.png')
 ];
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
