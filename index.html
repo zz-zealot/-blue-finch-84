@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 554차</title>
+<title>사진 강화 게임 555차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 554차">
+<meta name="generator" content="사진 강화 게임 555차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -10009,7 +10009,7 @@ function navigateMainCard419(delta){
   const count=stages.length;
   if(count<=1||transitioning||spinning||visibleWindow())return;
   const next=((viewed+delta)%count+count)%count;
-  if(next!==viewed){viewed=next;draw();}
+  if(next!==viewed){pausePhotoWarm555();viewed=next;draw();}
 }
 function cardConicPaint384(colors){
     const list=(Array.isArray(colors)?colors:[]).map(c=>normalizeThemeHex253(c)).filter(Boolean);
@@ -10121,8 +10121,9 @@ function getInitialTicketCardMarkup340(displayedAttempts){
 let stageDrawRequest228=0;
 let pendingMainPhoto379=null;
 const preparedPhotos439=new Map();
-let photoWarmTimer439=0,photoWarmGeneration439=0;
-function draw(preparedOverride443=null){if(typeof scheduleDifficulty527==='function')scheduleDifficulty527();
+let photoWarmTimer439=0,photoWarmGeneration439=0,popoutWarmTimer555=0;
+function pausePhotoWarm555(){clearTimeout(photoWarmTimer439);clearTimeout(popoutWarmTimer555);photoWarmGeneration439++;}
+function draw(preparedOverride443=null){
   if(!normalizeStageState())return;
   syncFreeChallengeRecord465();
   highestReached=Math.max(highestReached,current);
@@ -10139,8 +10140,8 @@ function draw(preparedOverride443=null){if(typeof scheduleDifficulty527==='funct
       preparedPhoto=visibleMedia;
     }else{
       let pending=pendingMainPhoto379;
-      if(pending?.source!==imageSource||pending.taken)pending=pendingMainPhoto379=requestPreparedPhoto439(imageSource);
-      if(pending.loaded===undefined){void pending.ready.then(()=>{if(drawRequest===stageDrawRequest228&&viewed===i&&stages[i]===s)draw();});return;}
+      if(pending?.source!==imageSource||pending.taken){pausePhotoWarm555();pending=pendingMainPhoto379=requestPreparedPhoto439(imageSource);}
+      if(pending.loaded===undefined){void pending.ready.then(()=>{if(drawRequest===stageDrawRequest228&&viewed===i&&stages[i]===s){const ready=takePreparedPhoto439(pending);draw(ready);}});return;}
       if(pending.loaded)preparedPhoto=takePreparedPhoto439(pending);
       else if(visibleCard&&Number(visibleCard.dataset.stageIndex)!==i){pendingMainPhoto379=null;viewed=Number(visibleCard.dataset.stageIndex);toast('사진을 불러오지 못했습니다.');draw();return;}
     }
@@ -10152,6 +10153,7 @@ function draw(preparedOverride443=null){if(typeof scheduleDifficulty527==='funct
       void getVideoPosterDataUrl228(source).then(()=>{if(drawRequest===stageDrawRequest228&&viewed===i&&String(stages[i]?.src||'')===source)draw();});return;
     }
   }
+  if(typeof scheduleDifficulty527==='function')scheduleDifficulty527();
   const stats=$('gameStats');
   if(stats){
     // 291차 보안 보강: 예전 저장 데이터에 비정상 확률 문자열이 있더라도
@@ -10427,17 +10429,28 @@ function draw(preparedOverride443=null){if(typeof scheduleDifficulty527==='funct
       targetIndex=current+1;
       if(!hasRealPhoto(stages[targetIndex])){showSiteAlert('다음 단계 사진을 먼저 추가하세요.');return;}
     }
+    pausePhotoWarm555();
+    const targetStage=stages[targetIndex],targetSource=safeStageMediaUrl290(targetStage?.src);
     skipStage.dataset.preparing324='1';skipStage.disabled=true;
+    const stillValid=()=>!transitioning&&!spinning&&!challengeActive394()&&!challengeResume394&&current===sourceCurrent&&viewed===sourceViewed&&stages[targetIndex]===targetStage&&safeStageMediaUrl290(targetStage?.src)===targetSource;
     try{
-      // 최초 진입에서만 보일 수 있는 고정 비율 프레임/캡션 선노출을 막기 위해
-      // 대상 사진의 실제 픽셀 크기를 미리 확보한 뒤 현재 카드를 교체한다.
-      await prepareStageForFirstSkip324(targetIndex);
-      if(transitioning||spinning||challengeActive394()||current!==sourceCurrent||viewed!==sourceViewed)return;
-      applyFreeSkip465(targetIndex);
+      // 555: use the exact already-decoded element for the unlocked destination.
+      // Do not wait for a second decode or rebuild a partially prepared card.
+      let prepared=null;
+      if(isVideoSource(targetSource)){
+        if(!videoPosterInfoCache228.has(targetSource))await getVideoPosterDataUrl228(targetSource);
+      }else if(targetSource){
+        const item=requestPreparedPhoto439(targetSource);
+        if(item.loaded===undefined)await item.ready;
+        if(!stillValid())return;
+        prepared=takePreparedPhoto439(item);
+      }
+      if(!stillValid())return;
+      applyFreeSkip465(targetIndex,prepared);
     }catch(error){
       console.error('최초 스킵 미디어 준비 오류',error);
       // 사전 준비가 실패해도 기존 스킵 동작을 막지는 않는다.
-      if(!transitioning&&!spinning&&!challengeActive394()&&current===sourceCurrent&&viewed===sourceViewed){
+      if(stillValid()){
         applyFreeSkip465(targetIndex);
       }
     }finally{
@@ -10446,8 +10459,8 @@ function draw(preparedOverride443=null){if(typeof scheduleDifficulty527==='funct
     }
   };
   syncChallengeControls394();
-  try{renderEdit()}catch(err){console.error('편집 목록 갱신 오류',err)}
-  requestAnimationFrame(fitHomeScroll);
+  try{if($('editmodal')?.classList.contains('show')||modalParentStack294.some(entry=>entry.parent==='editmodal'))renderEdit();else syncSilhouetteSave469();}catch(err){console.error('편집 목록 갱신 오류',err)}
+  queueHomeContentRefit();
   if(!transitioning&&!spinning)warmAdjacentPhotos439(i);
   queueLuckyButton466();
 }
@@ -11036,7 +11049,7 @@ function requestPreparedPhoto439(source){
   });trimPreparedPhotos439(source);return item;
 }
 function clearMediaCaches439(){
-  clearTimeout(photoWarmTimer439);photoWarmGeneration439++;preparedPhotos439.clear();popoutPrepared541.clear();pendingMainPhoto379=null;
+  pausePhotoWarm555();preparedPhotos439.clear();popoutPrepared541.clear();pendingMainPhoto379=null;
   for(const stage of catalogThumbBudget439.keys())gradeCatalogThumbs384.delete(stage);
   catalogThumbBudget439.clear();
 }
@@ -11046,29 +11059,40 @@ function takePreparedPhoto439(item){
   return item.image;
 }
 function warmAdjacentPhotos439(index,preview=false){
-  clearTimeout(photoWarmTimer439);const generation=++photoWarmGeneration439;
-  const total=stages.length;
-  const candidates=preview?[(index+total-1)%total,(index+1)%total]:[...new Set([current,index-1,index+1,current+1])];
+  pausePhotoWarm555();const generation=photoWarmGeneration439,total=stages.length;
+  const active=()=>generation===photoWarmGeneration439&&!transitioning&&!spinning&&!document.hidden&&(preview?visibleWindow()==='photoPreviewModal':!visibleWindow());
+  // Prioritize the actual next unlock over old cards and expensive cutout preparation.
+  const candidates=preview?[(index+1)%total,(index+total-1)%total]:[...new Set(index===current?[...(firstUnlockPending476()?[current]:[]),current+1,(index+1)%total,(index+total-1)%total]:[(index+1)%total,(index+total-1)%total,current+1,current,index])];
+  const sources=new Set();
+  const warmPopout=()=>{
+    if(preview||!active())return;
+    popoutWarmTimer555=setTimeout(()=>{
+      if(!active()||viewed!==index)return;
+      const stage=stages[current];if(popoutStrength541(stage))void preparePopout541(stage,generation);
+    },650);
+  };
   photoWarmTimer439=setTimeout(async()=>{
-    const sources=new Set();
-    for(const i of candidates){
-      if(generation!==photoWarmGeneration439||transitioning||spinning)return;
-      if(preview&&visibleWindow()!=='photoPreviewModal')return;
-      if(!preview&&visibleWindow())return;
-      const stage=stages[i];if(!stage||!hasRealPhoto(stage))continue;
-      if(!preview&&(i===current||i===index-1)&&popoutStrength541(stage))void preparePopout541(stage);
-      const locked=!preview&&stageLocked476(i);
-      const urls=locked&&i===current+1?[stage.src,stage.silhouetteFill]:[locked?stage.silhouetteFill:stage.src];
-      for(const candidate of urls){
-        if(generation!==photoWarmGeneration439)return;
-        const src=safeStageMediaUrl290(candidate);
-        if(!src||sources.has(src)||i===index)continue;
-        if(isVideoSource(src)){sources.add(src);try{await getVideoPosterDataUrl228(src);}catch{};if(sources.size>=3)return;continue;}
-        if(isMotionMediaSource(src))continue;
-        sources.add(src);await requestPreparedPhoto439(src).ready;
-        if(sources.size>=3)return;
+    try{
+      for(const i of candidates){
+        if(!active())return;
+        const stage=stages[i];if(!stage||!hasRealPhoto(stage))continue;
+        const locked=!preview&&stageLocked476(i);
+        const urls=locked?(i===current+1||i===index?[stage.src,stage.silhouetteFill]:[stage.silhouetteFill]):[stage.src];
+        for(const candidate of urls){
+          if(!active())return;
+          const src=safeStageMediaUrl290(candidate);
+          if(!src||sources.has(src)||(i===index&&!locked))continue;
+          sources.add(src);
+          if(isVideoSource(src)){if(!videoPosterInfoCache228.has(src))try{await getVideoPosterDataUrl228(src);}catch{}}
+          else if(!isMotionMediaSource(src)){
+            const item=requestPreparedPhoto439(src);if(item.loaded===undefined)await item.ready;
+            // A large decoded image is more valuable than speculative neighbors.
+            if(item.pixels>=6000000)return;
+          }
+          if(sources.size>=3)return;
+        }
       }
-    }
+    }finally{warmPopout();}
   },100);
 }
 function releaseMainVideoAfterTransition228(){
@@ -11161,6 +11185,7 @@ const mobilePopout551=()=>Math.min(window.innerWidth||Infinity,window.screen?.wi
 // The saved cutout remains untouched. Only a detached, single-use animation
 // image is prepared. Resize unusually large static PNGs while the game is idle.
 function primePopout551(stage,entry,source){
+  const generation555=photoWarmGeneration439;
   if(entry.image||entry.prime||transitioning||spinning||document.hidden||document.documentElement.classList.contains('transition-lock'))return;
   const job=(async()=>{
     const image=new Image();image.decoding='async';
@@ -11171,13 +11196,13 @@ function primePopout551(stage,entry,source){
     const limit=Math.min(1,maxEdge/Math.max(w,h),Math.sqrt(4000000/(w*h)));
     // Do not rasterize animated or zoomed compositions, nor start canvas work
     // while an upgrade is already running. The full-resolution image is ready.
-    if(!mobilePopout551()||limit>=.95||!/^data:image\/png[;,]/i.test(source)||hasComposition411(stage.composition411)||transitioning||spinning||document.documentElement.classList.contains('transition-lock'))return;
+    if(generation555!==photoWarmGeneration439||!mobilePopout551()||limit>=.95||!/^data:image\/png[;,]/i.test(source)||hasComposition411(stage.composition411)||transitioning||spinning||document.documentElement.classList.contains('transition-lock'))return;
     const canvas=document.createElement('canvas');
     try{
       canvas.width=Math.max(1,Math.round(w*limit));canvas.height=Math.max(1,Math.round(h*limit));
       const ctx=canvas.getContext('2d');if(!ctx)return;ctx.imageSmoothingQuality='high';ctx.drawImage(image,0,0,canvas.width,canvas.height);
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-      if(!blob||popoutPrepared541.get(stage)!==entry||entry.image!==image)return;
+      if(!blob||generation555!==photoWarmGeneration439||popoutPrepared541.get(stage)!==entry||entry.image!==image)return;
       const optimized=new Image();optimized.decoding='async';
       if(await prepareCardImage379(optimized,await blobToDataImage(blob))&&popoutPrepared541.get(stage)===entry&&entry.image===image)entry.image=optimized;
     }finally{canvas.width=canvas.height=0;}
@@ -11188,11 +11213,11 @@ function takePopoutImage551(stage){
   if(!image||image.isConnected||!image.complete||!image.naturalWidth)return null;
   entry.image=null;return image;
 }
-async function preparePopout541(stage){
+async function preparePopout541(stage,warmGeneration555=null){
   if(!popoutStrength541(stage))return null;
   const src=stage.backgroundAlternateSrc335,settings=normEdit404(stage.editSettings404),key=JSON.stringify(settings);
   let entry=popoutPrepared541.get(stage);if(!entry||entry.src!==src||entry.key!==key){entry={src,key,promise:editedSource404(src,settings)};popoutPrepared541.set(stage,entry);while(popoutPrepared541.size>2)popoutPrepared541.delete(popoutPrepared541.keys().next().value);}
-  try{const source=await entry.promise;if(popoutPrepared541.get(stage)===entry)primePopout551(stage,entry,source);return source;}catch(error){if(popoutPrepared541.get(stage)===entry)popoutPrepared541.delete(stage);console.warn('3D 피사체 준비 실패',error);return null;}
+  try{const source=await entry.promise;if(popoutPrepared541.get(stage)===entry&&(warmGeneration555===null||warmGeneration555===photoWarmGeneration439))primePopout551(stage,entry,source);return source;}catch(error){if(popoutPrepared541.get(stage)===entry)popoutPrepared541.delete(stage);console.warn('3D 피사체 준비 실패',error);return null;}
 }
 async function finalUpgradeTransition(oldSrc,options={}){
   const replayMode=!!options.replay;
@@ -17103,7 +17128,7 @@ window.addEventListener('keydown',e=>{
 });
 function showSiteAlert(message){$('siteAlertMessage').textContent=message;openWindow('siteAlert');$('siteAlertOk')?.focus();}
 function enterFreePlay418(difficulty='normal'){challengeGeneral394=true;chosenChallengeMode418=difficulty;gameDifficulty=difficulty;}
-function applyFreeSkip465(targetIndex){
+function applyFreeSkip465(targetIndex,preparedPhoto555=null){
   if(!challengeGeneral394)enterFreePlay418(chosenChallengeMode418||'normal');
   const initialUnlock=firstUnlockPending476();
   if(initialUnlock)firstCardUnlocked476=true;
@@ -17112,7 +17137,7 @@ function applyFreeSkip465(targetIndex){
   current=targetIndex;viewed=targetIndex;highestReached=Math.max(highestReached,current);
   notifyCheckpointArrival532(previousHighest532);
   if(initialUnlock&&stages.length===1)completeChallengeRecord465(false);
-  syncFreeChallengeRecord465();draw();saveData();
+  syncFreeChallengeRecord465();draw(preparedPhoto555);saveData();
   if(challengeResult394?.freeMode465&&current===stages.length-1)showChallengeResult394();
 }
 function launchChallengeGame418(){
