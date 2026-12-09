@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 561차</title>
+<title>사진 강화 게임 562차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 561차">
+<meta name="generator" content="사진 강화 게임 562차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -9152,12 +9152,16 @@ function syncLuckyButton466(){
  if(spinning||transitioning||visibleWindow())return;
  const state=luckyState466();if(state?.entered){luckySetMain466(true);paintLuckyCount467();return;}
  const run=challengeRun394;run.lucky466={count:attempts,entered:true};checkpointChallenge394();
- luckyAnimating466=true;luckyCountReveal467=false;paintLuckyCount467();luckyControls466(true);setGameBusy(true);
+ luckyAnimating466=true;luckyCountReveal467=false;paintLuckyCount467();luckyControls466(true);setGameBusy(true,{preserveSuccess:true});
  const wait=()=>new Promise(r=>setTimeout(r,90));
  (async()=>{try{
-  // Let the existing card / failure effect finish before the separate golden sweep.
+  // 562: an automatic wheel handoff is not a user action. Preserve the
+  // residual success presentation (including its own audio) until it settles.
+  const successSequence=residualSuccessSequence557;
+  if(successSequence)await successSequence.settled;
+  // Retain the existing failure-effect handoff for unsuccessful attempts.
   for(let i=0;i<20&&document.querySelector('.screen-success-fx,.vfx-fail,.downgrade-flash,.success-banner');i++)await wait();
-  if(challengeRun394!==run||!luckyEligible466())return;
+  if(challengeRun394!==run||!luckyEligible466()||viewed!==current)return;
   const btn=$('challenge');if(!btn)return;btn.classList.add('lucky-sweep466');luckySound466([440,660,880,1320],.047);
   await new Promise(r=>setTimeout(r,320));luckySetMain466(true);luckyCountReveal467=true;paintLuckyCount467();
   await new Promise(r=>setTimeout(r,380));
@@ -9905,7 +9909,7 @@ function decorateChallengeStats394(card){
 }
 
 function syncChallengeCloseDisabled324(){const disabled=!!spinning||!!transitioning;document.querySelectorAll('#modal .challenge-close').forEach(button=>{button.disabled=disabled;button.setAttribute('aria-disabled',String(disabled));});}
-function setGameBusy(busy){if(busy)discardResidualSuccess557();spinning=!!busy;document.querySelectorAll('header .header-icons button').forEach(button=>{button.disabled=!!busy;button.setAttribute('aria-disabled',String(!!busy));});document.documentElement.classList.toggle('game-busy',!!busy);syncChallengeCloseDisabled324();syncChallengeControls394();if(!busy){if(luckyActiveBonus466){luckyActiveBonus466=null;updateProbabilityStats435();}queueLuckyButton466();}}
+function setGameBusy(busy,{preserveSuccess=false}={}){if(busy&&!preserveSuccess)discardResidualSuccess557();spinning=!!busy;document.querySelectorAll('header .header-icons button').forEach(button=>{button.disabled=!!busy;button.setAttribute('aria-disabled',String(!!busy));});document.documentElement.classList.toggle('game-busy',!!busy);syncChallengeCloseDisabled324();syncChallengeControls394();if(!busy){if(luckyActiveBonus466){luckyActiveBonus466=null;updateProbabilityStats435();}queueLuckyButton466();}}
 // 291차 보안: 사진/동영상은 앱이 만든 data URL만 화면에 연결한다.
 // 사용자 제공 주소를 innerHTML 또는 외부 네트워크 URL로 직접 해석하지 않는다.
 function safeStageMediaUrl290(value,expectedFamily='any'){
@@ -10743,9 +10747,10 @@ const SUCCESS_SKIP545=Symbol('success presentation skipped');
 function beginSuccessSequence545(){
   discardResidualSuccess557();activeSuccessSequence545?.close();
   const controller=new AbortController(),callbacks=new Set(),audioNodes=new Set(),animations=new Set();
-  let freshPress=false,closed=false,resolveSkip;
+  let freshPress=false,closed=false,resolveSkip,resolveSettled;
   const skippedPromise=new Promise(resolve=>{resolveSkip=resolve;});
-  const seq={get skipped(){return controller.signal.aborted;},signal:controller.signal,
+  const settled=new Promise(resolve=>{resolveSettled=resolve;});
+  const seq={settled,get skipped(){return controller.signal.aborted;},signal:controller.signal,
     onSkip(fn){if(seq.skipped){try{fn();}catch{}}else callbacks.add(fn);return ()=>callbacks.delete(fn);},
     skip(showFinal=true){if(closed||seq.skipped)return;controller.abort();resolveSkip(SUCCESS_SKIP545);for(const fn of [...callbacks])try{fn(showFinal);}catch{}callbacks.clear();for(const a of animations)try{a.cancel();}catch{}for(const n of audioNodes)try{n.stop();}catch{}audioNodes.clear();},
     async step(promise){if(seq.skipped)throw SUCCESS_SKIP545;const value=await Promise.race([Promise.resolve(promise),skippedPromise]);if(value===SUCCESS_SKIP545||seq.skipped)throw SUCCESS_SKIP545;return value;},
@@ -10760,7 +10765,7 @@ function beginSuccessSequence545(){
       // A press that started during the locked animation must not activate a newly enabled button.
       if(freshPress){let timer;const clear=()=>{clearTimeout(timer);window.removeEventListener('pointerdown',clear,true);window.removeEventListener('click',stale,true);};const stale=e=>{if(e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}clear();};window.addEventListener('pointerdown',clear,true);window.addEventListener('click',stale,true);timer=setTimeout(clear,1000);}
     },
-    close(){if(closed)return;closed=true;seq.releaseInput();callbacks.clear();if(residualSuccessSequence557===seq)residualSuccessSequence557=null;}
+    close(){if(closed)return;closed=true;seq.releaseInput();callbacks.clear();if(residualSuccessSequence557===seq)residualSuccessSequence557=null;resolveSettled();}
   };
   const down=e=>{if(e.button===0||e.pointerType!=='mouse'){freshPress=true;e.stopImmediatePropagation();}};
   const click=e=>{if(e.button!==0)return;e.preventDefault();e.stopImmediatePropagation();if(freshPress||e.detail===0)seq.skip();freshPress=false;};
