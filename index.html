@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 540차</title>
+<title>사진 강화 게임 549차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 540차">
+<meta name="generator" content="사진 강화 게임 549차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -6694,7 +6694,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   min-width:0!important;margin:0!important;text-align:center!important;white-space:nowrap!important;
   overflow:hidden!important;text-overflow:ellipsis!important;pointer-events:none!important;z-index:1!important;
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#specialSuccessModal442) .photo-preview-header-left-actions>button,
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#specialSuccessModal442) .photo-preview-header-left-actions>button:not(#batchPopoutUndo541),
 :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#specialSuccessModal442) .photo-preview-header-actions>button,
 :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#specialSuccessModal442) .photo-preview-header>button,
 :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,
@@ -6712,7 +6712,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#specialSuccessModal442) .photo-preview-header{min-height:36px!important;height:36px!important;}
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#specialSuccessModal442) .photo-preview-header-left-actions,
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#specialSuccessModal442) .photo-preview-header-actions{gap:4px!important;}
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#specialSuccessModal442) .photo-preview-header-left-actions>button,
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#specialSuccessModal442) .photo-preview-header-left-actions>button:not(#batchPopoutUndo541),
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#specialSuccessModal442) .photo-preview-header-actions>button,
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#batchBackgroundModal412,#challengeModeModal418,#specialSuccessModal442) .photo-preview-header>button,
   :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,
@@ -8770,6 +8770,29 @@ body.light-mode #optionmodal .option-slider534:focus-visible{outline:2px solid #
 #archiveConditions539 summary{cursor:pointer;font-weight:600;text-align:center;}#archiveConditionsBody539{padding-top:7px;}
 #archiveConditionsBody539 p{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font-size:12px;}
 </style>
+<style id="541-background-popout">
+:is(#backgroundRemovalModal335,#batchBackgroundModal412) .popout-mode541{flex:none;display:grid;gap:7px;padding:8px;border:1px solid var(--border,#8899bb40);border-radius:12px;background:var(--panel2);color:var(--text);text-align:center;min-width:0}
+:is(#backgroundRemovalModal335,#batchBackgroundModal412) .popout-mode541[hidden],.popout-strength541[hidden],#batchPopoutUndo541[hidden]{display:none!important}
+.popout-choices541{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+:is(#backgroundRemovalModal335,#batchBackgroundModal412) .popout-choices541 button{appearance:none;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:36px;padding:7px 4px;border:1px solid var(--border,#8899bb55);border-radius:10px;background:#33425f;color:#edf2ff;font:inherit;font-size:13px;font-weight:700;box-shadow:none;cursor:pointer}
+:is(#backgroundRemovalModal335,#batchBackgroundModal412) .popout-choices541 button[aria-pressed=true]{background:#6351a3!important;color:#fff!important;border-color:#a291e2!important}
+.light-mode :is(#backgroundRemovalModal335,#batchBackgroundModal412) .popout-choices541 button:not([aria-pressed=true]){background:#e5ebf4!important;color:#24344f!important;border-color:#cbd5e1!important}
+.popout-choices541 svg{width:16px;height:16px;flex:none}.popout-strength541{display:grid;gap:4px}.popout-strength541 label{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700}.popout-strength541 input{width:100%;margin:0;accent-color:#8b75dc;cursor:pointer}.popout-mode541 small{font-size:11px;line-height:1.35;color:var(--muted)}
+#batchBackgroundModal412 .batch-rows412{min-height:48px;max-height:180px;overflow:auto;flex:1 1 auto;overscroll-behavior:contain}
+#batchBackgroundModal412 .batch-compare412 img{max-height:min(46dvh,480px);object-fit:contain}
+@media(max-width:600px){#batchBackgroundModal412 .batch-compare412 img{max-height:34dvh}}
+#batchBackgroundModal412 #batchPopoutUndo541:not([hidden]){appearance:none;display:flex!important;flex:0 0 auto!important;width:max-content!important;min-width:0!important;max-width:none!important;height:40px!important;min-height:40px!important;max-height:40px!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;margin:0!important;padding:0 7px!important;gap:4px!important;white-space:nowrap!important;line-height:1!important;font-size:12px!important;font-weight:400!important;border-radius:8px!important;border:1px solid var(--border,#ffffff25)!important;background:var(--panel2)!important;color:var(--text)!important;box-shadow:none!important}
+#batchBackgroundModal412 #batchPopoutUndo541 svg{display:block;width:16px;height:16px;flex:0 0 16px}
+#batchBackgroundModal412 #batchPopoutUndo541 span{display:block;flex:0 0 auto;line-height:1;white-space:nowrap}
+@media(max-width:600px){#batchBackgroundModal412 #batchPopoutUndo541:not([hidden]){height:36px!important;min-height:36px!important;max-height:36px!important;padding-inline:6px!important;font-size:11px!important;gap:3px!important}}
+/* Reserve symmetrical title space for the text action without moving the title off center. */
+#batchBackgroundModal412 .photo-preview-header:has(#batchPopoutUndo541:not([hidden]))>#batchBackgroundTitle412{max-width:calc(100% - 200px)!important;white-space:normal!important;overflow:visible!important;}
+#batchBackgroundModal412 .photo-preview-header:has(#batchPopoutUndo541:not([hidden]))>#batchBackgroundTitle412>span:last-child{min-width:0;overflow-wrap:normal;word-break:keep-all;white-space:normal;}
+@media(max-width:390px){#batchBackgroundModal412 .photo-preview-header:has(#batchPopoutUndo541:not([hidden]))>#batchBackgroundTitle412{max-width:calc(100% - 176px)!important;font-size:12px!important;gap:3px!important}}
+#batchBackgroundOpen412 span,#photoPreviewBgRemove335 span{white-space:nowrap;font-size:clamp(9px,2.4vw,12px)}
+.final-upgrade-shell .popout-host541{position:absolute;pointer-events:none;z-index:40;overflow:visible;isolation:isolate;contain:none;clip-path:none;}
+.final-upgrade-shell .popout-subject541{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:var(--set-photo-fit410,cover);object-position:center;transform-origin:50% 50%;pointer-events:none;background-color:transparent;will-change:transform,filter;}
+</style>
 </head><body><script>document.body.classList.toggle("light-mode",document.documentElement.dataset.initialTheme395==="light");</script>
 <div aria-live="polite" id="silhouetteProgress">
 <div class="sp-card">
@@ -8804,7 +8827,7 @@ body.light-mode #optionmodal .option-slider534:focus-visible{outline:2px solid #
   <button id="applyProbabilityBatch352" class="probability-batch-apply352" type="button">적용</button>
   </div>
 </div>
-<section class="probability-batch-control352 edit-settings-panel436" id="quickEdit533"></section><section class="probability-batch-control352 edit-settings-panel436" id="rulesEdit527"><div class="probability-toolbar435"><strong>강화 규칙</strong><div class="tier-theme-actions436"><small id="rulesSummary527"></small><button id="rulesOpen527" class="probability-batch-apply352" type="button">설정</button></div></div></section><div id="editSearch517" hidden><div class="edit-search-row517"><div class="edit-search-field517"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="editQuery517" type="search" placeholder="파일명 또는 문구 검색" autocomplete="off" aria-label="파일명 또는 문구 검색"><button id="editQueryClear517" type="button" title="검색어 지우기" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><button id="editFilter517" type="button" aria-expanded="false" aria-controls="editFilterMenu517"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg><span>필터</span></button></div><div id="editFilterMenu517" hidden><button type="button" data-filter517="all" aria-pressed="true"><span>전체 사진</span><span class="filter-check517">✓</span></button><button type="button" data-filter517="audioMissing" aria-pressed="false"><span>성공 효과음 없음</span><span class="filter-check517"></span></button><button type="button" data-filter517="audioReady" aria-pressed="false"><span>성공 효과음 있음</span><span class="filter-check517"></span></button><button type="button" data-filter517="specialMissing" aria-pressed="false"><span>특별 연출 음성 없음</span><span class="filter-check517"></span></button><button type="button" data-filter517="specialReady" aria-pressed="false"><span>특별 연출 음성 있음</span><span class="filter-check517"></span></button><button type="button" data-filter517="captionMissing" aria-pressed="false"><span>문구 없음</span><span class="filter-check517"></span></button><button type="button" data-filter517="captionReady" aria-pressed="false"><span>문구 있음</span><span class="filter-check517"></span></button></div></div><div id="editSortBar516" hidden><span id="editSortCount516" aria-live="polite">사진 0개</span><div class="edit-sort-actions516"><button type="button" id="editSortUndo516" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><span>정렬 취소</span></button><button type="button" id="editSortAll516" aria-expanded="false" aria-controls="editSortMenu516"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>정렬</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div id="editListHeader435" class="edit-columns435 edit-list-header435" hidden><span>단계</span><span class="edit-thumb-header438"><span id="editThumbLabel517">사진 및 문구</span><button id="editThumbToggle438" type="button" aria-pressed="false" aria-label="사진 썸네일 숨기기" title="사진 썸네일 숨기기"></button></span><span>확률</span><span>색상</span><span></span></div><div class="editlist" id="editlist"></div><div id="editEmpty517" hidden>검색 조건에 맞는 사진이 없습니다.</div><div id="photoImportTools505" class="photo-import-tools505"><button type="button" id="editUrl505" class="probability-batch-apply352">🔗 이미지 주소로 추가</button><button type="button" id="autoCaption505" class="auto-toggle436" aria-pressed="false">파일명 자동 입력 OFF</button></div></div><button id="closeEdit">닫기</button><div id="editBulkFooter405" class="edit-bulk-footer405" hidden><div class="edit-bulk-head507"><span id="editBulkCount507" aria-live="polite">0개 선택됨</span><button id="editClear507" type="button">선택 해제 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="edit-bulk-tools507"><button type="button" id="editReplace435"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6M15 7h.01"/></svg><span>교체</span></button><button type="button" id="editDuplicate435"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>복제</span></button><button type="button" id="editCaptionBatch517" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M12 6v13m-4 0h8M4 6v3m16-3v3"/></svg><span>문구</span></button><button type="button" id="batchBackgroundOpen412" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg><span>배경 제거</span></button><button type="button" id="editAudio505" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg><span>효과음</span></button><button type="button" id="editDeleteSelected405"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>삭제</span></button></div><div class="edit-bulk-tools507 edit-bulk-move516"><button type="button" id="editMoveFirst516" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16M12 20V8m-6 6 6-6 6 6"/></svg><span>맨 앞으로</span></button><button type="button" id="editMoveLast516" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M12 4v12m-6-6 6 6 6-6"/></svg><span>맨 뒤로</span></button><button type="button" id="editMovePosition516" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 4h1v5M3 9h2M3 13h2l-2 3h2v2H3"/></svg><span>위치 지정</span></button><button type="button" id="editMoveSort516" aria-expanded="false" aria-controls="editSortMenu516"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>선택 정렬</span></button></div></div><div id="editSortMenu516" role="group" aria-label="정렬 방식" hidden><button type="button" data-sort516="file-asc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l3-3 3 3M7 4v16M14 10l3-6 3 6m-5-2h4m-5 6h6l-6 6h6"/></svg><span>파일명 오름차순</span></button><button type="button" data-sort516="file-desc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l3 3 3-3M7 20V4M14 10l3-6 3 6m-5-2h4m-5 6h6l-6 6h6"/></svg><span>파일명 내림차순</span></button><button type="button" data-sort516="caption-asc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l3-3 3 3M7 4v16M13 5h8m-8 7h6m-6 7h4"/></svg><span>문구 오름차순</span></button><button type="button" data-sort516="caption-desc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l3 3 3-3M7 20V4M13 5h4m-4 7h6m-6 7h8"/></svg><span>문구 내림차순</span></button><button type="button" data-sort516="reverse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>현재 순서 뒤집기</span></button><button type="button" data-sort516="random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 7 14 14 14h2m-4-4 4 4-4 4M3 19h2c2 0 4-2 6-6m2-3c2-4 4-5 6-5h2m-4-4 4 4-4 4"/></svg><span>무작위 정렬</span></button></div></div></div></div>
+<section class="probability-batch-control352 edit-settings-panel436" id="quickEdit533"></section><section class="probability-batch-control352 edit-settings-panel436" id="rulesEdit527"><div class="probability-toolbar435"><strong>강화 규칙</strong><div class="tier-theme-actions436"><small id="rulesSummary527"></small><button id="rulesOpen527" class="probability-batch-apply352" type="button">설정</button></div></div></section><div id="editSearch517" hidden><div class="edit-search-row517"><div class="edit-search-field517"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="editQuery517" type="search" placeholder="파일명 또는 문구 검색" autocomplete="off" aria-label="파일명 또는 문구 검색"><button id="editQueryClear517" type="button" title="검색어 지우기" aria-label="검색어 지우기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><button id="editFilter517" type="button" aria-expanded="false" aria-controls="editFilterMenu517"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg><span>필터</span></button></div><div id="editFilterMenu517" hidden><button type="button" data-filter517="all" aria-pressed="true"><span>전체 사진</span><span class="filter-check517">✓</span></button><button type="button" data-filter517="audioMissing" aria-pressed="false"><span>성공 효과음 없음</span><span class="filter-check517"></span></button><button type="button" data-filter517="audioReady" aria-pressed="false"><span>성공 효과음 있음</span><span class="filter-check517"></span></button><button type="button" data-filter517="specialMissing" aria-pressed="false"><span>특별 연출 음성 없음</span><span class="filter-check517"></span></button><button type="button" data-filter517="specialReady" aria-pressed="false"><span>특별 연출 음성 있음</span><span class="filter-check517"></span></button><button type="button" data-filter517="popoutMissing" aria-pressed="false"><span>3D 연출 없음</span><span class="filter-check517"></span></button><button type="button" data-filter517="popoutReady" aria-pressed="false"><span>3D 연출 있음</span><span class="filter-check517"></span></button><button type="button" data-filter517="captionMissing" aria-pressed="false"><span>문구 없음</span><span class="filter-check517"></span></button><button type="button" data-filter517="captionReady" aria-pressed="false"><span>문구 있음</span><span class="filter-check517"></span></button></div></div><div id="editSortBar516" hidden><span id="editSortCount516" aria-live="polite">사진 0개</span><div class="edit-sort-actions516"><button type="button" id="editSortUndo516" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><span>정렬 취소</span></button><button type="button" id="editSortAll516" aria-expanded="false" aria-controls="editSortMenu516"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>정렬</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div id="editListHeader435" class="edit-columns435 edit-list-header435" hidden><span>단계</span><span class="edit-thumb-header438"><span id="editThumbLabel517">사진 및 문구</span><button id="editThumbToggle438" type="button" aria-pressed="false" aria-label="사진 썸네일 숨기기" title="사진 썸네일 숨기기"></button></span><span>확률</span><span>색상</span><span></span></div><div class="editlist" id="editlist"></div><div id="editEmpty517" hidden>검색 조건에 맞는 사진이 없습니다.</div><div id="photoImportTools505" class="photo-import-tools505"><button type="button" id="editUrl505" class="probability-batch-apply352">🔗 이미지 주소로 추가</button><button type="button" id="autoCaption505" class="auto-toggle436" aria-pressed="false">파일명 자동 입력 OFF</button></div></div><button id="closeEdit">닫기</button><div id="editBulkFooter405" class="edit-bulk-footer405" hidden><div class="edit-bulk-head507"><span id="editBulkCount507" aria-live="polite">0개 선택됨</span><button id="editClear507" type="button">선택 해제 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="edit-bulk-tools507"><button type="button" id="editReplace435"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6M15 7h.01"/></svg><span>교체</span></button><button type="button" id="editDuplicate435"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>복제</span></button><button type="button" id="editCaptionBatch517" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M12 6v13m-4 0h8M4 6v3m16-3v3"/></svg><span>문구</span></button><button type="button" id="batchBackgroundOpen412" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg><span>배경 제거·3D</span></button><button type="button" id="editAudio505" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg><span>효과음</span></button><button type="button" id="editDeleteSelected405"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>삭제</span></button></div><div class="edit-bulk-tools507 edit-bulk-move516"><button type="button" id="editMoveFirst516" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16M12 20V8m-6 6 6-6 6 6"/></svg><span>맨 앞으로</span></button><button type="button" id="editMoveLast516" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M12 4v12m-6-6 6 6 6-6"/></svg><span>맨 뒤로</span></button><button type="button" id="editMovePosition516" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 4h1v5M3 9h2M3 13h2l-2 3h2v2H3"/></svg><span>위치 지정</span></button><button type="button" id="editMoveSort516" aria-expanded="false" aria-controls="editSortMenu516"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>선택 정렬</span></button></div></div><div id="editSortMenu516" role="group" aria-label="정렬 방식" hidden><button type="button" data-sort516="file-asc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l3-3 3 3M7 4v16M14 10l3-6 3 6m-5-2h4m-5 6h6l-6 6h6"/></svg><span>파일명 오름차순</span></button><button type="button" data-sort516="file-desc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l3 3 3-3M7 20V4M14 10l3-6 3 6m-5-2h4m-5 6h6l-6 6h6"/></svg><span>파일명 내림차순</span></button><button type="button" data-sort516="caption-asc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l3-3 3 3M7 4v16M13 5h8m-8 7h6m-6 7h4"/></svg><span>문구 오름차순</span></button><button type="button" data-sort516="caption-desc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l3 3 3-3M7 20V4M13 5h4m-4 7h6m-6 7h8"/></svg><span>문구 내림차순</span></button><button type="button" data-sort516="reverse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>현재 순서 뒤집기</span></button><button type="button" data-sort516="random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 7 14 14 14h2m-4-4 4 4-4 4M3 19h2c2 0 4-2 6-6m2-3c2-4 4-5 6-5h2m-4-4 4 4-4 4"/></svg><span>무작위 정렬</span></button></div></div></div></div>
 <div class="modal photo-preview-modal" id="captionBatch517" role="dialog" aria-modal="true" aria-labelledby="captionBatchTitle517"><div class="modalbox photo-preview-box"><div class="photo-preview-header"><div class="photo-preview-header-left-actions"><button id="captionUndo517" type="button" title="직전 문구 편집 취소" aria-label="직전 문구 편집 취소"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><span>실행 취소</span></button></div><strong id="captionBatchTitle517" class="common-modal-title392">문구 일괄 편집</strong><div class="photo-preview-header-actions"><button id="captionClose517" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="caption-content517"><div class="caption-tabs517" role="group" aria-label="편집 방식"><button type="button" data-mode517="template" aria-pressed="true">양식 적용</button><button type="button" data-mode517="replace" aria-pressed="false">찾아 바꾸기</button><button type="button" data-mode517="paste" aria-pressed="false">일괄 입력</button></div><div id="captionTemplatePanel517"><label for="captionPattern517">문구 양식</label><textarea id="captionPattern517" rows="3" maxlength="4000">{문구}</textarea><div class="caption-tokens517"><button type="button" data-token517="번호">+ 번호</button><button type="button" data-token517="문구">+ 문구</button><button type="button" data-token517="파일명">+ 파일명</button><button type="button" data-token517="단계">+ 단계</button></div><div class="caption-number517"><label>시작 번호<input id="captionStart517" type="number" inputmode="numeric" step="1" value="1"></label><label>번호 방향<select id="captionDirection517"><option value="asc">오름차순</option><option value="desc">내림차순</option></select></label><label>최소 자릿수<select id="captionDigits517"><option value="1">1자리</option><option value="2">2자리</option><option value="3">3자리</option></select></label></div></div><div id="captionReplacePanel517" hidden><label for="captionFind517">찾을 문구</label><textarea id="captionFind517" rows="2"></textarea><label for="captionReplace517">바꿀 문구</label><textarea id="captionReplace517" rows="2" placeholder="비워두면 해당 문구 삭제"></textarea></div><div id="captionPastePanel517" hidden><label for="captionPaste517">사진 순서에 맞춰 한 줄씩 입력</label><textarea id="captionPaste517" rows="5" placeholder="한 줄에 사진 한 장의 문구"></textarea><small>선택한 사진의 실제 리스트 순서로 적용합니다. 빈 줄과 입력하지 않은 항목은 기존 문구를 유지합니다.</small></div><div class="caption-preview-head517"><strong>변경 미리보기</strong><span id="captionTargetCount517"></span></div><div id="captionPreview517" aria-label="변경 미리보기"></div><small id="captionNotice517" role="status"></small></div><div class="caption-actions517"><button id="captionCancel517" type="button">취소</button><button id="captionReset517" type="button">초기화</button><button id="captionApply517" type="button">적용</button></div></div></div>
 <div class="modal photo-preview-modal" id="setRatioModal410" role="dialog" aria-modal="true" aria-labelledby="setRatioTitle410">
   <div class="modalbox photo-preview-box">
@@ -8821,10 +8844,11 @@ body.light-mode #optionmodal .option-slider534:focus-visible{outline:2px solid #
 </div>
 <div class="modal photo-preview-modal" id="batchBackgroundModal412" role="dialog" aria-modal="true" aria-labelledby="batchBackgroundTitle412">
   <div class="modalbox photo-preview-box">
-    <div class="photo-preview-header"><div class="photo-preview-header-left-actions"></div><strong id="batchBackgroundTitle412" class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">✨</span><span>일괄 배경 제거</span></strong><div class="photo-preview-header-actions"><button type="button" id="batchBackgroundClose412" aria-label="닫기" title="닫기"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    <div class="photo-preview-header"><div class="photo-preview-header-left-actions"><button type="button" id="batchPopoutUndo541" hidden title="실행 취소" aria-label="실행 취소"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg><span>실행 취소</span></button></div><strong id="batchBackgroundTitle412" class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">✨</span><span>일괄 배경 제거·3D</span></strong><div class="photo-preview-header-actions"><button type="button" id="batchBackgroundClose412" aria-label="닫기" title="닫기"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
     <div class="batch-content412">
       <div class="background-removal-status335" role="status"><div class="background-removal-statusline335"><span id="batchBackgroundMessage412">준비 중</span><strong id="batchBackgroundPercent412">0%</strong></div><div class="background-removal-track335"><div id="batchBackgroundFill412"></div></div><small id="batchBackgroundDetail412">사진은 이 기기에서 처리됩니다.</small></div>
       <div class="batch-compare412" id="batchBackgroundCompare412" hidden><div><strong>원본</strong><img id="batchBackgroundOriginal412" alt="원본 사진"></div><div><strong>배경 제거 결과</strong><img id="batchBackgroundResult412" alt="배경 제거 결과"></div></div>
+      <section id="batchPopoutMode541" class="popout-mode541" hidden><div class="popout-choices541"><button type="button" data-mode541="cutout" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3M12 12l2 2"/></svg>배경 제거</button><button type="button" data-mode541="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3D 연출</button></div><div class="popout-strength541" hidden><label>추가 확대율 <strong>30%</strong></label><input type="range" min="10" max="50" step="5" value="30" aria-label="피사체 추가 확대율"></div><small>평상시 배경을 제거한 사진 표시</small></section>
       <div class="batch-rows412" id="batchBackgroundRows412"></div>
     </div>
     <div class="modal-actions"><button id="batchBackgroundCancel412" type="button">중단</button><button id="batchBackgroundApply412" type="button" disabled>선택 적용 (0)</button></div>
@@ -8869,7 +8893,7 @@ body.light-mode #optionmodal .option-slider534:focus-visible{outline:2px solid #
 
 <div class="modal background-removal-modal335" id="backgroundRemovalModal335" role="dialog" aria-modal="true" aria-labelledby="backgroundRemovalTitle335">
   <div class="modalbox background-removal-box335">
-    <div class="background-removal-header335"><h2 id="backgroundRemovalTitle335">✨ AI 배경 제거</h2><button id="backgroundRemovalClose335" type="button" aria-label="배경 제거 창 닫기"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="background-removal-header335"><h2 id="backgroundRemovalTitle335">✨ 배경 제거·3D</h2><button id="backgroundRemovalClose335" type="button" aria-label="배경 제거 창 닫기"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <p class="background-removal-intro335">사진은 이 기기에서 처리되며 원본은 그대로 보존됩니다. 처음 사용할 때 AI 모델(약 176MB)을 다운로드합니다.</p>
     <div class="background-removal-compare335">
       <div class="background-removal-preview335"><strong>원본</strong><div class="background-removal-imagebox335"><img id="backgroundRemovalOriginal335" alt="원본 사진"></div></div>
@@ -8880,6 +8904,7 @@ body.light-mode #optionmodal .option-slider534:focus-visible{outline:2px solid #
       <div class="background-removal-track335"><div id="backgroundRemovalFill335"></div></div>
       <small id="backgroundRemovalDetail335">사진을 서버로 전송하지 않습니다.</small>
     </div>
+    <section id="singlePopoutMode541" class="popout-mode541" hidden><div class="popout-choices541"><button type="button" data-mode541="cutout" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3M12 12l2 2"/></svg>배경 제거</button><button type="button" data-mode541="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3D 연출</button></div><div class="popout-strength541" hidden><label>추가 확대율 <strong>30%</strong></label><input type="range" min="10" max="50" step="5" value="30" aria-label="피사체 추가 확대율"></div><small>평상시 배경을 제거한 사진 표시</small></section>
     <div class="background-removal-actions335"><button id="backgroundRemovalCancel335" type="button">취소</button><button id="backgroundRemovalApply335" type="button" disabled>적용하고 실루엣 재생성</button></div>
   </div>
 </div>
@@ -8923,7 +8948,7 @@ const placeholderSVG=(label='사진')=>`data:image/svg+xml;charset=UTF-8,${encod
 const DEFAULT_STAGE_PROBABILITIES=[90,80,70,60,50,40,30,20,10];
 function defaultStageProbability(index){return Number.isInteger(index)&&index>=0?(DEFAULT_STAGE_PROBABILITIES[index]??10):10;}
 function createEmptyStage(index){return {name:`${index+1}단계`,src:placeholderSVG(index===0?'START':'사진 추가'),prob:defaultStageProbability(index)};}
-const PHOTO_STAGE_FIELDS=['originalFileName505','specialDialogue442','specialVoice442','fixedPalette436','caption','photoId','src','editBase404','editSettings404','composition411','backgroundAlternateSrc335','backgroundRemovedActive335','silhouette','silhouetteFill','silhouetteFailed','silhouetteStatus','silhouetteProgress','silhouetteVersion','showSilhouetteOutline','themeColor','themeGradient','customSolidColors','customGradients','photoColorMode293','autoThemeColors293','autoThemeCandidates293','autoThemeSelectedColors293','manualResetColors293','autoThemeSource293','successAudio294','successAudioCardId294'];
+const PHOTO_STAGE_FIELDS=['originalFileName505','specialDialogue442','specialVoice442','fixedPalette436','caption','photoId','src','editBase404','editSettings404','composition411','backgroundAlternateSrc335','backgroundRemovedActive335','popoutStrength541','silhouette','silhouetteFill','silhouetteFailed','silhouetteStatus','silhouetteProgress','silhouetteVersion','showSilhouetteOutline','themeColor','themeGradient','customSolidColors','customGradients','photoColorMode293','autoThemeColors293','autoThemeCandidates293','autoThemeSelectedColors293','manualResetColors293','autoThemeSource293','successAudio294','successAudioCardId294'];
 function reorderStagePhotos(order){
   if(!Array.isArray(order)||order.length!==stages.length)return false;
   if(order.some(index=>!Number.isInteger(index)||index<0||index>=stages.length)||new Set(order).size!==stages.length)return false;
@@ -10223,7 +10248,7 @@ function draw(preparedOverride443=null){if(typeof scheduleDifficulty527==='funct
         if(transitioning||viewed!==i||stageLocked476(i)||(i>0&&!hasRealPhoto(stages[i-1]))||!hasRealPhoto(stages[i]))return;
         const targetIndex=i,previousSrc=stages[Math.max(0,targetIndex-1)].src;
         transitioning=true;setTransitionLock(true);window.__mediaTransitionHold228=true;
-        let replayPlayback=null,replaySucceeded=false;
+        let replayPlayback=null,replaySucceeded=false;const sequence545=beginSuccessSequence545();
         const startReplayVideoAtLanding=(landedVideo)=>{
           const replayVideo=landedVideo||document.querySelector('#path .stage-view video.photo');
           if(!replayVideo||!replayVideo.isConnected||!isVideoSource(stages[targetIndex]?.src))return;
@@ -10256,7 +10281,7 @@ function draw(preparedOverride443=null){if(typeof scheduleDifficulty527==='funct
               sourceRect:replaySource.rect,
               sourceVars:replaySource.vars,
               sourcePathHeight:replaySource.pathHeight,
-              onLanding:startReplayVideoAtLanding
+              onLanding:startReplayVideoAtLanding,sequence545
             }))===true;
           }
         }catch(err){
@@ -10267,10 +10292,7 @@ function draw(preparedOverride443=null){if(typeof scheduleDifficulty527==='funct
           // The target video was reset and started by onLanding at the exact
           // completion of the 400ms landing animation. Success FX continue above it.
           window.__mediaTransitionHold228=true;
-          playStageSuccessEffects(targetIndex+1);
-          const fxProgress=typeof tierProgressForRank==='function'?tierProgressForRank(targetIndex+1):0;
-          const fxDuration=Math.round(1250+fxProgress*1350);
-          await new Promise(resolve=>setTimeout(resolve,fxDuration+80));
+          await finishSuccessPresentation545(sequence545,targetIndex+1,{preview:true});
           window.__mediaTransitionHold228=false;
         }else if(restoredMainVideo&&replayPlayback&&!replayPlayback.wasPlaying){
           window.__mediaTransitionHold228=false;
@@ -10279,7 +10301,7 @@ function draw(preparedOverride443=null){if(typeof scheduleDifficulty527==='funct
         }else{
           releaseMainVideoAfterTransition228();
         }
-        transitioning=false;setTransitionLock(false);restoredMainVideo?.__revealLoadedVideo440?.();
+        sequence545.close();transitioning=false;setTransitionLock(false);restoredMainVideo?.__revealLoadedVideo440?.();
       },2000);
     });
     card.addEventListener('pointermove',e=>{if(replayTimer&&Math.hypot(e.clientX-pressX,e.clientY-pressY)>18)cancelReplayPress()});
@@ -10653,6 +10675,56 @@ function scheduleStagePhotoFit(){requestAnimationFrame(()=>{fitStagePhotoLayout(
 window.addEventListener('resize',scheduleStagePhotoFit,{passive:true});
 window.addEventListener('orientationchange',()=>setTimeout(scheduleStagePhotoFit,80),{passive:true});
 window.visualViewport?.addEventListener('resize',scheduleStagePhotoFit,{passive:true});
+// 545: one cancellable presentation scope for success, first unlock, replay and special preview.
+let activeSuccessSequence545=null,successAudioOwner545=null;
+const SUCCESS_SKIP545=Symbol('success presentation skipped');
+function beginSuccessSequence545(){
+  activeSuccessSequence545?.close();
+  const controller=new AbortController(),callbacks=new Set(),audioNodes=new Set(),animations=new Set();
+  let freshPress=false,closed=false,resolveSkip;
+  const skippedPromise=new Promise(resolve=>{resolveSkip=resolve;});
+  const seq={get skipped(){return controller.signal.aborted;},signal:controller.signal,
+    onSkip(fn){if(seq.skipped){try{fn();}catch{}}else callbacks.add(fn);return ()=>callbacks.delete(fn);},
+    skip(){if(closed||seq.skipped)return;controller.abort();resolveSkip(SUCCESS_SKIP545);for(const fn of [...callbacks])try{fn();}catch{}callbacks.clear();for(const a of animations)try{a.cancel();}catch{}for(const n of audioNodes)try{n.stop();}catch{}audioNodes.clear();},
+    async step(promise){if(seq.skipped)throw SUCCESS_SKIP545;const value=await Promise.race([Promise.resolve(promise),skippedPromise]);if(value===SUCCESS_SKIP545||seq.skipped)throw SUCCESS_SKIP545;return value;},
+    wait(ms){return new Promise(resolve=>{if(seq.skipped||ms<=0){resolve();return;}let timer;const done=()=>{clearTimeout(timer);off();resolve();};const off=seq.onSkip(done);timer=setTimeout(done,ms);});},
+    animate(node,frames,options){const a=node.animate(frames,options);animations.add(a);a.finished.then(()=>animations.delete(a),()=>animations.delete(a));return a;},
+    audio(fn){if(seq.skipped)return;const previous=successAudioOwner545;successAudioOwner545=seq;try{return fn();}finally{successAudioOwner545=previous;}},
+    trackAudio(node){audioNodes.add(node);node.addEventListener?.('ended',()=>audioNodes.delete(node),{once:true});},
+    laterAudio(fn,ms){if(seq.skipped)return;let timer;const off=seq.onSkip(()=>clearTimeout(timer));timer=setTimeout(()=>{off();seq.audio(fn);},ms);},
+    close(){if(closed)return;closed=true;window.removeEventListener('pointerdown',down,true);window.removeEventListener('click',click,true);callbacks.clear();if(activeSuccessSequence545===seq)activeSuccessSequence545=null;}
+  };
+  const down=e=>{if(e.button===0||e.pointerType!=='mouse'){freshPress=true;e.stopImmediatePropagation();}};
+  const click=e=>{if(e.button!==0)return;e.preventDefault();e.stopImmediatePropagation();if(freshPress||e.detail===0)seq.skip();freshPress=false;};
+  window.addEventListener('pointerdown',down,true);window.addEventListener('click',click,true);
+  activeSuccessSequence545=seq;return seq;
+}
+// Space shares the same cancellation scope as pointer input, including special dialogue.
+// Keep consuming a held skip key until release, even after the scope has closed.
+let successSpaceHeld546=false;
+const isSuccessSpace546=e=>e.code==='Space'||e.key===' '||e.key==='Spacebar';
+window.addEventListener('keydown',e=>{
+  if(!isSuccessSpace546(e)||(!activeSuccessSequence545&&!successSpaceHeld546))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const fresh=!successSpaceHeld546&&!e.repeat;successSpaceHeld546=true;
+  if(fresh)activeSuccessSequence545?.skip();
+},true);
+window.addEventListener('keyup',e=>{
+  if(!isSuccessSpace546(e)||!successSpaceHeld546)return;
+  successSpaceHeld546=false;e.preventDefault();e.stopImmediatePropagation();
+},true);
+window.addEventListener('blur',()=>{successSpaceHeld546=false;});
+function trackSuccessAudio545(node){successAudioOwner545?.trackAudio(node);return node;}
+function scheduleSuccessAudio545(sequence,fn,ms){if(sequence)sequence.laterAudio(fn,ms);else setTimeout(fn,ms);}
+async function finishSuccessPresentation545(sequence,rank,{final=false,preview=false}={}){
+  try{
+    if(sequence.skipped){if(final)finishChallengeCelebration394(challengeResult394);return;}
+    playStageSuccessEffects(rank,sequence);
+    if(final)celebrateFinal(sequence);
+    const t=tierProgressForRank(rank);
+    await sequence.wait(preview?Math.round(1330+t*1350):Math.max(final?2050:0,1700+t*1700));
+  }finally{sequence.close();}
+}
 function setTransitionLock(on){document.documentElement.classList.toggle('transition-lock',on);document.body.classList.toggle('transition-lock',on);syncChallengeCloseDisabled324?.();}
 function transitionBlock(e){if(transitioning){e.preventDefault();e.stopPropagation();}}
 window.addEventListener('touchmove',transitionBlock,{passive:false});window.addEventListener('wheel',transitionBlock,{passive:false});window.addEventListener('keydown',e=>{if(transitioning&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))e.preventDefault();});
@@ -10937,7 +11009,7 @@ function takePreparedPhoto439(item){
 function warmAdjacentPhotos439(index,preview=false){
   clearTimeout(photoWarmTimer439);const generation=++photoWarmGeneration439;
   const total=stages.length;
-  const candidates=preview?[(index+total-1)%total,(index+1)%total]:[index+1,index-1,current+1];
+  const candidates=preview?[(index+total-1)%total,(index+1)%total]:[...new Set([current,index-1,index+1,current+1])];
   photoWarmTimer439=setTimeout(async()=>{
     const sources=new Set();
     for(const i of candidates){
@@ -10945,6 +11017,7 @@ function warmAdjacentPhotos439(index,preview=false){
       if(preview&&visibleWindow()!=='photoPreviewModal')return;
       if(!preview&&visibleWindow())return;
       const stage=stages[i];if(!stage||!hasRealPhoto(stage))continue;
+      if(!preview&&(i===current||i===index-1)&&popoutStrength541(stage))void preparePopout541(stage);
       const locked=!preview&&stageLocked476(i);
       const urls=locked&&i===current+1?[stage.src,stage.silhouetteFill]:[locked?stage.silhouetteFill:stage.src];
       for(const candidate of urls){
@@ -11041,6 +11114,16 @@ function updateSilhouetteProgressDOM228(photoId,mode,progress=0){
   }
 }
 
+function popoutStrength541(stage){const n=Number(stage?.popoutStrength541);return Number.isFinite(n)&&n>=10&&n<=50&&/^data:image\//i.test(stage?.backgroundAlternateSrc335||'')&&!stage.backgroundRemovedActive335?Math.round(n/5)*5:0;}
+function backgroundMode541(stage){return stage?.backgroundRemovedActive335===true&&/^data:image\//i.test(stage.backgroundAlternateSrc335||'')?'cutout':popoutStrength541(stage)?'3d':'original';}
+function backgroundPair541(stage){const active=editImageSource404(stage),alt=stage.backgroundAlternateSrc335||'';return stage.backgroundRemovedActive335===true&&alt?{original:alt,cutout:active}:{original:active,cutout:alt};}
+const popoutPrepared541=new Map();
+async function preparePopout541(stage){
+  if(!popoutStrength541(stage))return null;
+  const src=stage.backgroundAlternateSrc335,settings=normEdit404(stage.editSettings404),key=JSON.stringify(settings);
+  let entry=popoutPrepared541.get(stage);if(!entry||entry.src!==src||entry.key!==key){entry={src,key,promise:editedSource404(src,settings)};popoutPrepared541.set(stage,entry);while(popoutPrepared541.size>2)popoutPrepared541.delete(popoutPrepared541.keys().next().value);}
+  try{return await entry.promise;}catch(error){if(popoutPrepared541.get(stage)===entry)popoutPrepared541.delete(stage);console.warn('3D 피사체 준비 실패',error);return null;}
+}
 async function finalUpgradeTransition(oldSrc,options={}){
   const replayMode=!!options.replay;
   const path=$('path');
@@ -11592,28 +11675,29 @@ async function closeGameBeforeCardTransition441(){
 }
 async function unlockFirstCard476(){
   if(!firstUnlockPending476()||spinning||transitioning)return;
-  const card=stages[0];firstUnlockAnimating476=true;transitioning=true;setGameBusy(true);setTransitionLock(true);window.__mediaTransitionHold228=true;
+  const card=stages[0];const sequence545=beginSuccessSequence545();firstUnlockAnimating476=true;transitioning=true;setGameBusy(true);setTransitionLock(true);window.__mediaTransitionHold228=true;
   try{
     if(visibleWindow()==='challengeModeModal418')await closeWindow('challengeModeModal418',{force:true});
     await waitReplayFrames234(2);
     const source=await captureReplayTransitionSource(0,{first:true});
     if(!source?.stack||stages[0]!==card)throw Error('첫 카드 준비 실패');
-    const success=await finalUpgradeTransition(card.src,{firstUnlock476:true,previousIndex:0,nextIndex:0,sourceStackSnapshot:source.stack,sourceRect:source.rect,sourceVars:source.vars,sourcePathHeight:source.pathHeight});
+    const success=await finalUpgradeTransition(card.src,{firstUnlock476:true,previousIndex:0,nextIndex:0,sourceStackSnapshot:source.stack,sourceRect:source.rect,sourceVars:source.vars,sourcePathHeight:source.pathHeight,sequence545});
     if(!success)throw Error('첫 카드 연출 실패');
     firstCardUnlocked476=true;
     // The guaranteed initial unlock is not a random challenge attempt.
     const newRun=startChallengeRecord465();
     if(stages.length===1){completeChallengeRecord465(true);}
     else if(newRun){checkpointChallenge394();persistChallengeMedia394(challengeRun394,stages);}
-    playStageSuccessEffects(1);
-    if(stages.length===1)celebrateFinal();
-  }catch(error){console.error('첫 카드 해금 실패',error);firstCardUnlocked476=false;toast('첫 카드 연출을 준비하지 못했습니다. 다시 시도해 주세요.');}
+    void finishSuccessPresentation545(sequence545,1,{final:stages.length===1});
+  }catch(error){sequence545.close();console.error('첫 카드 해금 실패',error);firstCardUnlocked476=false;toast('첫 카드 연출을 준비하지 못했습니다. 다시 시도해 주세요.');}
   finally{firstUnlockAnimating476=false;transitioning=false;setTransitionLock(false);setGameBusy(false);draw();saveData();releaseMainVideoAfterTransition228();}
 }
 async function advanceWithFade(oldSrc,advanceCount452=1){
   // 모든 성공 단계 상승은 동일한 전체 카드 확대·공중 체류·착지 연출을 사용한다.
   // 게임 판정과 미니게임 선택·실행 로직은 그대로 두고 전환 후 연출만 공통 처리한다.
   transitioning=true;setTransitionLock(true);
+  const sequence545=beginSuccessSequence545();
+  try{
   normalizeStageState();
   // All minigames share this handoff. The result fade is asynchronous; do not
   // mount the high-z transition shell while the result dialog is still visible.
@@ -11621,11 +11705,11 @@ async function advanceWithFade(oldSrc,advanceCount452=1){
   const target452=Math.min(stages.length-1,current+Math.max(1,Math.min(3,Math.floor(Number(advanceCount452)||1))));
   while(current<target452){
     const before452=current,previousHighest532=highestReached;
-    await finalUpgradeTransition(oldSrc);
+    await finalUpgradeTransition(oldSrc,{sequence545});
     if(current<=before452){if(advanceCount452>1)throw new Error('연속 강화 전환 실패');break;}
     notifyCheckpointArrival532(previousHighest532);
     if(current<target452){
-      playStageSuccessEffects(current+1);
+      if(!sequence545.skipped)playStageSuccessEffects(current+1,sequence545);
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
       oldSrc=stages[current].src;setTransitionLock(true);
     }
@@ -11636,8 +11720,8 @@ async function advanceWithFade(oldSrc,advanceCount452=1){
   const challengeButton=$('challenge');
   if(challengeButton)challengeButton.disabled=current===stages.length-1&&(!challengeResult394||challengeCelebrating394);
   const targetRank=Math.min(stages.length,current+1);
-  playStageSuccessEffects(targetRank);
-  if(targetRank===stages.length)celebrateFinal();
+  void finishSuccessPresentation545(sequence545,targetRank,{final:targetRank===stages.length});
+  }catch(error){sequence545.close();transitioning=false;setTransitionLock(false);throw error;}
 }
 async function retreatWithFade(oldSrc,failureProb=50){
   window.__downgradeFailureFxPlayed259=false;
@@ -11689,7 +11773,7 @@ async function retreatWithFade(oldSrc,failureProb=50){
   }
 }
 
-function celebrateFinal(){const layer=document.createElement('div');layer.className='final-celebration';layer.innerHTML='<div class="fireworks"></div><div class="final-message"><div class="final-emoji">🏆✨🎉</div><h1>최종 목표 달성!</h1><p>모든 단계를 돌파했습니다!</p><div class="final-sub">축하합니다!</div></div>';document.body.append(layer);const fw=layer.querySelector('.fireworks');const finalFxColors253=(tierFxPalette(10).theme.colors||['#ffe16a']);layer.style.setProperty('--final-primary',tierFxPalette(10).theme.primary);layer.style.setProperty('--final-glow',tierFxPalette(10).theme.glow);for(let burst=0;burst<5;burst++){setTimeout(()=>{if(!layer.isConnected)return;let cx=Math.random()*100,cy=10+Math.random()*75;for(let i=0;i<26;i++){let dot=document.createElement('i');dot.style.left=cx+'%';dot.style.top=cy+'%';dot.style.color=finalFxColors253[i%finalFxColors253.length];dot.style.setProperty('--dx',(Math.random()*240-120)+'px');dot.style.setProperty('--dy',(Math.random()*240-120)+'px');dot.style.animationDelay=(Math.random()*.15)+'s';fw.append(dot);}setTimeout(()=>fw.innerHTML='',1800);},burst*150);}const result=challengeResult394;setTimeout(()=>{layer.remove();finishChallengeCelebration394(result);},2050);}
+function celebrateFinal(sequence545=null){const layer=document.createElement('div');layer.className='final-celebration';layer.innerHTML='<div class="fireworks"></div><div class="final-message"><div class="final-emoji">🏆✨🎉</div><h1>최종 목표 달성!</h1><p>모든 단계를 돌파했습니다!</p><div class="final-sub">축하합니다!</div></div>';document.body.append(layer);const fw=layer.querySelector('.fireworks');const finalFxColors253=(tierFxPalette(10).theme.colors||['#ffe16a']);layer.style.setProperty('--final-primary',tierFxPalette(10).theme.primary);layer.style.setProperty('--final-glow',tierFxPalette(10).theme.glow);for(let burst=0;burst<5;burst++){setTimeout(()=>{if(!layer.isConnected)return;let cx=Math.random()*100,cy=10+Math.random()*75;for(let i=0;i<26;i++){let dot=document.createElement('i');dot.style.left=cx+'%';dot.style.top=cy+'%';dot.style.color=finalFxColors253[i%finalFxColors253.length];dot.style.setProperty('--dx',(Math.random()*240-120)+'px');dot.style.setProperty('--dy',(Math.random()*240-120)+'px');dot.style.animationDelay=(Math.random()*.15)+'s';fw.append(dot);}setTimeout(()=>fw.innerHTML='',1800);},burst*150);}const result=challengeResult394;let completed=false,timer;const finish=()=>{if(completed)return;completed=true;clearTimeout(timer);layer.remove();finishChallengeCelebration394(result);};timer=setTimeout(finish,2050);sequence545?.onSkip(finish);}
 
 let photoPreviewCurrentIndex=-1;
 let previewVideoPrepareToken228=0;
@@ -11778,8 +11862,8 @@ function setPhotoPreviewStage(index,preparedPhoto=null){
     const staticImage=!videoStage&&!isGifSource(stage.src);backgroundButton.hidden=false;
     const hasAlternate=typeof stage.backgroundAlternateSrc335==='string'&&/^data:image\//i.test(stage.backgroundAlternateSrc335);
     const isRemoved=stage.backgroundRemovedActive335===true&&hasAlternate;
-    backgroundButton.querySelector('span').textContent=isRemoved?'원본 복원':'배경 제거';
-    backgroundButton.title=!staticImage?'GIF·동영상은 배경 제거를 지원하지 않습니다.':isRemoved?'원본 복원':hasAlternate?'누끼 적용':'배경 제거';
+    backgroundButton.querySelector('span').textContent='배경 제거·3D';
+    backgroundButton.title=!staticImage?'GIF·동영상은 배경 제거를 지원하지 않습니다.':'배경 제거·3D';
     backgroundButton.setAttribute('aria-label',backgroundButton.title);
     backgroundButton.disabled=!staticImage||window.__silhouetteRegenerationBusy335===true;
   }
@@ -11799,7 +11883,7 @@ function navigatePhotoPreview(direction){
     if(setPhotoPreviewStage(index))return;
   }
 }
-async function openPhotoPreview(index){
+async function openPhotoPreview(index,{tool=""}={}){
   if(challengeActive394())return;
   const stage=stages[index];
   if(!hasRealPhoto(stage)){replacePhoto(index);return;}
@@ -11835,6 +11919,7 @@ async function openPhotoPreview(index){
   const requestStillCurrent=()=>requestToken===photoPreviewOpenRequestToken325&&
     stages[index]===stage&&String(stages[index]?.src||'')===source;
   const finishPreviewReveal=()=>{
+    if(tool==='sound')window.openPreviewSound542?.(true);
     modal.querySelector('.photo-preview-box').scrollTop=0;
     history.pushState({gameWindow:true,photoPreview:true},'');
     windowHistoryActive=true;
@@ -11983,13 +12068,20 @@ function createEditRow386(s,i,real,isFinalStage){
     ? `<div class="prob-wrap prob-final" aria-label="마지막 단계에는 적용되지 않음"><span>—</span></div>`
     : `<div class="prob-wrap"><input class="prob" type="number" inputmode="decimal" step="1" autocomplete="off" min="0" max="100" value="${Math.max(0,Math.min(100,Number(s.prob)||0))}" aria-label="성공 확률"></div>`;
   let row=document.createElement('div');row.className='editrow edit-columns435';row.dataset.index=i;row.draggable=false;
-  row.innerHTML=`<div class="stage-number" aria-label="${i+1}단계">${i+1}</div><div class="thumb-toggle ${real?'has-photo':'empty'}" role="button" tabindex="0" aria-label="${real?'사진 미리보기':'사진 추가'}">${real?'':'사진 추가'}</div><div class="edit-photo-info517">${real?`<input type="text" class="edit-caption507" maxlength="4000" placeholder="사진 문구 입력" aria-label="${i+1}단계 사진 문구" autocomplete="off">`:``}<div class="edit-status517"><span class="edit-audio517" role="img" aria-label="성공 효과음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span><span class="edit-special517" role="img" aria-label="특별 성공 연출"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg></span></div></div>${probabilityControl}<button class="stage-color-button editor-color-swatch523" type="button" title="단계 색상 편집" aria-label="${i+1}단계 색상 편집"></button><button class="order-toggle" type="button" title="길게 눌러 사진 순서 변경" aria-label="길게 눌러 사진 순서 변경">☰</button>`;
+  row.innerHTML=`<div class="stage-number" aria-label="${i+1}단계">${i+1}</div><div class="thumb-toggle ${real?'has-photo':'empty'}" role="button" tabindex="0" aria-label="${real?'사진 미리보기':'사진 추가'}">${real?'':'사진 추가'}</div><div class="edit-photo-info517">${real?`<input type="text" class="edit-caption507" maxlength="4000" placeholder="사진 문구 입력" aria-label="${i+1}단계 사진 문구" autocomplete="off">`:``}<div class="edit-status517"><button type="button" class="edit-audio517" aria-label="성공 효과음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button><button type="button" class="edit-special517" aria-label="특별 성공 연출"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg></button><button type="button" class="edit-popout542" aria-label="3D 연출"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5ZM3 8l9 5 9-5M12 13v8"/></svg></button></div></div>${probabilityControl}<button class="stage-color-button editor-color-swatch523" type="button" title="단계 색상 편집" aria-label="${i+1}단계 색상 편집"></button><button class="order-toggle" type="button" title="길게 눌러 사진 순서 변경" aria-label="길게 눌러 사진 순서 변경">☰</button>`;
   const thumb=row.querySelector('.thumb-toggle');
   const warm=()=>{const source=safeStageMediaUrl290(stages[i]?.src);if(source&&!isMotionMediaSource(source)&&!editThumbsHidden438)requestPreparedPhoto439(source);};
   thumb.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')warm();});
   thumb.onclick=()=>{if(real)openPhotoPreview(i);else replacePhoto(i)};
   thumb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();thumb.click()}};
   row.querySelector('.stage-color-button').onclick=()=>openStageColorEditor253(i);
+  for(const [selector,tool] of [['.edit-audio517','sound'],['.edit-special517','special'],['.edit-popout542','bg']]){
+    const btn=row.querySelector(selector);btn.onclick=async event=>{event.stopPropagation();if(challengeActive394()||visibleWindow()!=='editmodal')return;const stage=row.__editRow386.stage,index=stages.indexOf(stage);if(index<0||!hasRealPhoto(stage))return;
+      if(tool==='special'){openWindow('specialSuccessModal442');selectSpecial508(index);}
+      else if(tool==='bg'){await window.openBackgroundSettings542?.(index);}
+      else{await openPhotoPreview(index,{tool:'sound'});}
+    };
+  }
   const prob=row.querySelector('.prob');
   if(prob){
     const updateProb=()=>{if(probabilitySettings435.auto)return;const n=normalizeProbabilityInput501(prob.value);if(n===null)return;const live=row.__editRow386.stage;live.prob=n;const stats=$('gameStats');if(stats&&viewed===i&&current===i&&i<stages.length-1){const strong=stats.querySelector('div:first-child strong');if(strong){strong.textContent=live.prob+'%';colorChallengeProbability394(strong,live.prob);}}};
@@ -12096,7 +12188,7 @@ function updateEditSelection405(){
   for(const row of rows){const thumb=row.querySelector('.thumb-toggle');let badge=thumb.querySelector('.selection-order435');const order=ordered.get(row.__editRow386.stage);if(order){row.querySelector('.stage-number').dataset.selection517=String(order);if(!badge){badge=document.createElement('span');badge.className='selection-order435';thumb.append(badge);}if(badge.textContent!==String(order))badge.textContent=String(order);}else{badge?.remove();delete row.querySelector('.stage-number').dataset.selection517;}}
   const count=$('editBulkCount507'),label=`${editSelection405.size}개 선택됨`;if(count.textContent!==label)count.textContent=label;
   for(const [id,label] of [['editReplace435','교체'],['editDuplicate435','복제'],['editCaptionBatch517','문구 일괄 편집'],['batchBackgroundOpen412','일괄 배경 제거'],['editAudio505','효과음 일괄 등록'],['editDeleteSelected405','삭제']]){const button=$(id),aria=editSelection405.size+'개 항목 '+label;if(button.getAttribute('aria-label')!==aria)button.setAttribute('aria-label',aria);}
-  const open=$('batchBackgroundOpen412'),disabled=!editSelection405.size||challengeActive394();if(open.disabled!==disabled)open.disabled=disabled;const restoring=editSelection405.size>0&&Array.from(editSelection405).every(stage=>stage.backgroundRemovedActive335===true&&/^data:image\//i.test(stage.backgroundAlternateSrc335||''));const bgLabel=restoring?'원본 복원':'배경 제거';open.querySelector('span').textContent=bgLabel;open.setAttribute('aria-label',editSelection405.size+'개 항목 '+bgLabel);
+  const open=$('batchBackgroundOpen412'),disabled=!editSelection405.size||challengeActive394();if(open.disabled!==disabled)open.disabled=disabled;const restoring=editSelection405.size>0&&Array.from(editSelection405).every(stage=>backgroundMode541(stage)!=='original'&&/^data:image\//i.test(stage.backgroundAlternateSrc335||''));const bgLabel=restoring?'원본 복원':'배경 제거·3D';open.querySelector('span').textContent=bgLabel;open.setAttribute('aria-label',editSelection405.size+'개 항목 '+bgLabel);
   $('editCaptionBatch517').disabled=disabled;
   syncEditSort516(rows.length);
 }
@@ -12531,14 +12623,14 @@ function initEditSort516(){
 let editQuery517='',editFilter517='all',captionTargets517=[],captionMode517='template',captionUndoRecord517=null;
 function visibleEditRows517(){return Array.from($('editlist').children).filter(row=>row.__editRow386&&!row.hidden);}
 function captionSearchKey517(value){return String(value??'').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,' ').trim();}
-function editStatus517(stage){return {audio:!!(stage?.successAudio294?.dataUrl&&(!stage.successAudioCardId294||stage.successAudioCardId294===stage.photoId)&&(!stage.successAudio294.cardId||stage.successAudio294.cardId===stage.photoId)),voice:!!validVoice442(stage),caption:!!String(stage?.caption??'').trim(),special:!!(String(stage?.specialDialogue442??'').trim()||validVoice442(stage))};}
+function editStatus517(stage){return {audio:!!(stage?.successAudio294?.dataUrl&&(!stage.successAudioCardId294||stage.successAudioCardId294===stage.photoId)&&(!stage.successAudio294.cardId||stage.successAudio294.cardId===stage.photoId)),voice:!!validVoice442(stage),popout:!!popoutStrength541(stage),caption:!!String(stage?.caption??'').trim(),special:!!(String(stage?.specialDialogue442??'').trim()||validVoice442(stage))};}
 function refreshEditFilter517(rows){
   const query=captionSearchKey517(editQuery517),search=$('editSearch517');search.hidden=!rows.length;
   $('editQueryClear517').hidden=!editQuery517;
   for(const row of rows){const stage=row.__editRow386.stage,st=editStatus517(stage);const match=!query||[stage.caption,stage.originalFileName505].some(v=>captionSearchKey517(v).includes(query));
-    const ok=editFilter517==='all'||editFilter517==='audioMissing'&&!st.audio||editFilter517==='audioReady'&&st.audio||editFilter517==='specialMissing'&&!st.voice||editFilter517==='specialReady'&&st.voice||editFilter517==='captionMissing'&&!st.caption||editFilter517==='captionReady'&&st.caption;
+    const ok=editFilter517==='all'||editFilter517==='audioMissing'&&!st.audio||editFilter517==='audioReady'&&st.audio||editFilter517==='specialMissing'&&!st.voice||editFilter517==='specialReady'&&st.voice||editFilter517==='popoutMissing'&&!st.popout||editFilter517==='popoutReady'&&st.popout||editFilter517==='captionMissing'&&!st.caption||editFilter517==='captionReady'&&st.caption;
     row.hidden=!(match&&ok);
-    for(const [el,ready,label] of [[row.querySelector('.edit-audio517'),st.audio,'성공 효과음'],[row.querySelector('.edit-special517'),st.special,'특별 성공 연출']]){el.dataset.ready=String(ready);el.title=label+(ready?' 등록됨':' 미등록');el.setAttribute('aria-label',el.title);}
+    for(const [el,ready,label] of [[row.querySelector('.edit-audio517'),st.audio,'성공 효과음'],[row.querySelector('.edit-special517'),st.special,'특별 성공 연출'],[row.querySelector('.edit-popout542'),st.popout,'3D 연출']]){el.dataset.ready=String(ready);el.title=label+(ready?(el.classList.contains('edit-popout542')?' 적용됨 · '+popoutStrength541(stage)+'%':' 등록됨'):' 미등록');el.setAttribute('aria-label',el.title);el.disabled=!hasRealPhoto(stage)||(el.classList.contains('edit-popout542')&&(isVideoSource(stage.src)||isGifSource(stage.src)));}
   }
   $('editEmpty517').hidden=!rows.length||rows.some(row=>!row.hidden);
 }
@@ -12975,7 +13067,7 @@ function resetPhotoSilhouette(stage,photoId,{preserveBackgroundChoice=false}={})
   stage.silhouetteStatus='pending';stage.silhouetteProgress=0;stage.silhouetteVersion=0;
   stage.showSilhouetteOutline=false;
   syncSilhouetteSave469();
-  if(!preserveBackgroundChoice){delete stage.backgroundAlternateSrc335;delete stage.backgroundRemovedActive335;delete stage.editBase404;delete stage.editSettings404;delete stage.composition411;}
+  if(!preserveBackgroundChoice){delete stage.backgroundAlternateSrc335;delete stage.backgroundRemovedActive335;delete stage.popoutStrength541;delete stage.editBase404;delete stage.editSettings404;delete stage.composition411;}
 }
 async function processSilhouetteJob(job){
   let target=findStageByPhotoIdentity(job.photoId);
@@ -13371,29 +13463,29 @@ function removeStages405(indexes){
   }
   probabilityStructureChanged435();draw();saveData();
 }
-let audioCtx=null,tickFrame=null,lastWheelAngle=null,tickAccum=0,tickDirection=1;function audioStart(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})}catch(err){console.warn('오디오를 초기화하지 못했습니다.',err)}}function tone(freq,dur,type='sine',gain=.05){if(!audioCtx||!sfxOn)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain*sfxVolume,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}
+let audioCtx=null,tickFrame=null,lastWheelAngle=null,tickAccum=0,tickDirection=1;function audioStart(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})}catch(err){console.warn('오디오를 초기화하지 못했습니다.',err)}}function tone(freq,dur,type='sine',gain=.05){if(!audioCtx||!sfxOn)return;let o=trackSuccessAudio545(audioCtx.createOscillator()),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain*sfxVolume,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}
 function upgradeWhoosh(pitchScale=1){
   if(!audioCtx||!sfxOn)return;
   const ctx=audioCtx,t=ctx.currentTime,dur=.92;
   const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate),data=buffer.getChannelData(0);
   for(let i=0;i<data.length;i++){const p=i/data.length;data[i]=(Math.random()*2-1)*Math.sin(Math.PI*p)*(.35+.65*p);}
-  const noise=ctx.createBufferSource();noise.buffer=buffer;
+  const noise=trackSuccessAudio545(ctx.createBufferSource());noise.buffer=buffer;
   const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.Q.value=.7;
   filter.frequency.setValueAtTime(260*pitchScale,t);filter.frequency.exponentialRampToValueAtTime(2100*pitchScale,t+dur*.82);filter.frequency.exponentialRampToValueAtTime(700*pitchScale,t+dur);
   const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.19*1.10*sfxVolume,t+.18);gain.gain.exponentialRampToValueAtTime(.0001,t+dur);
   noise.connect(filter);filter.connect(gain);gain.connect(ctx.destination);noise.start(t);noise.stop(t+dur);
-  const osc=ctx.createOscillator(),og=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(180*pitchScale,t);osc.frequency.exponentialRampToValueAtTime(620*pitchScale,t+.72);osc.frequency.exponentialRampToValueAtTime(420*pitchScale,t+dur);og.gain.setValueAtTime(.0001,t);og.gain.linearRampToValueAtTime(.075*1.10*sfxVolume,t+.2);og.gain.exponentialRampToValueAtTime(.0001,t+dur);osc.connect(og);og.connect(ctx.destination);osc.start(t);osc.stop(t+dur);
+  const osc=trackSuccessAudio545(ctx.createOscillator()),og=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(180*pitchScale,t);osc.frequency.exponentialRampToValueAtTime(620*pitchScale,t+.72);osc.frequency.exponentialRampToValueAtTime(420*pitchScale,t+dur);og.gain.setValueAtTime(.0001,t);og.gain.linearRampToValueAtTime(.075*1.10*sfxVolume,t+.2);og.gain.exponentialRampToValueAtTime(.0001,t+dur);osc.connect(og);og.connect(ctx.destination);osc.start(t);osc.stop(t+dur);
 }
 function upgradeImpactSound(pitchScale=1){
   if(!audioCtx||!sfxOn)return;
   const ctx=audioCtx,t=ctx.currentTime,dur=.72;
   const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate),data=buffer.getChannelData(0);
   for(let i=0;i<data.length;i++){const p=i/data.length;data[i]=(Math.random()*2-1)*Math.exp(-p*13);}
-  const noise=ctx.createBufferSource();noise.buffer=buffer;
+  const noise=trackSuccessAudio545(ctx.createBufferSource());noise.buffer=buffer;
   const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.setValueAtTime(480*pitchScale,t);filter.frequency.exponentialRampToValueAtTime(95*pitchScale,t+.34);
   const ng=ctx.createGain();ng.gain.setValueAtTime(.0001,t);ng.gain.linearRampToValueAtTime(.55*1.10*sfxVolume,t+.012);ng.gain.exponentialRampToValueAtTime(.0001,t+dur);noise.connect(filter);filter.connect(ng);ng.connect(ctx.destination);noise.start(t);noise.stop(t+dur);
-  const boom=ctx.createOscillator(),bg=ctx.createGain();boom.type='sine';boom.frequency.setValueAtTime(105*pitchScale,t);boom.frequency.exponentialRampToValueAtTime(42*pitchScale,t+.48);bg.gain.setValueAtTime(.0001,t);bg.gain.linearRampToValueAtTime(.48*1.10*sfxVolume,t+.014);bg.gain.exponentialRampToValueAtTime(.0001,t+.58);boom.connect(bg);bg.connect(ctx.destination);boom.start(t);boom.stop(t+.6);
-  const crack=ctx.createOscillator(),cg=ctx.createGain();crack.type='triangle';crack.frequency.setValueAtTime(920*pitchScale,t);crack.frequency.exponentialRampToValueAtTime(180*pitchScale,t+.16);cg.gain.setValueAtTime(.0001,t);cg.gain.linearRampToValueAtTime(.13*1.10*sfxVolume,t+.006);cg.gain.exponentialRampToValueAtTime(.0001,t+.19);crack.connect(cg);cg.connect(ctx.destination);crack.start(t);crack.stop(t+.2);
+  const boom=trackSuccessAudio545(ctx.createOscillator()),bg=ctx.createGain();boom.type='sine';boom.frequency.setValueAtTime(105*pitchScale,t);boom.frequency.exponentialRampToValueAtTime(42*pitchScale,t+.48);bg.gain.setValueAtTime(.0001,t);bg.gain.linearRampToValueAtTime(.48*1.10*sfxVolume,t+.014);bg.gain.exponentialRampToValueAtTime(.0001,t+.58);boom.connect(bg);bg.connect(ctx.destination);boom.start(t);boom.stop(t+.6);
+  const crack=trackSuccessAudio545(ctx.createOscillator()),cg=ctx.createGain();crack.type='triangle';crack.frequency.setValueAtTime(920*pitchScale,t);crack.frequency.exponentialRampToValueAtTime(180*pitchScale,t+.16);cg.gain.setValueAtTime(.0001,t);cg.gain.linearRampToValueAtTime(.13*1.10*sfxVolume,t+.006);cg.gain.exponentialRampToValueAtTime(.0001,t+.19);crack.connect(cg);cg.connect(ctx.destination);crack.start(t);crack.stop(t+.2);
 }
 function raceNoise(time,dur,volume,filterHz){if(!audioCtx||!sfxOn)return;let b=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*dur),audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);let src=audioCtx.createBufferSource();src.buffer=b;let f=audioCtx.createBiquadFilter();f.type='lowpass';f.frequency.value=filterHz;let g=audioCtx.createGain();g.gain.setValueAtTime(.001,time);g.gain.linearRampToValueAtTime(volume*sfxVolume,time+.008);g.gain.exponentialRampToValueAtTime(.001,time+dur);src.connect(f);f.connect(g);g.connect(audioCtx.destination);src.start(time);src.stop(time+dur)}
 function playHorseCrowdCheer(level=.45,duration=1.05){
@@ -13616,13 +13708,17 @@ function tierProgressForRank(rank){
 function tierPitchScale(rank){
   return 1 + tierProgressForRank(rank)*.36;
 }
-function playStageSuccessEffects(targetRank){
+function playStageSuccessEffects(targetRank,sequence545=null){
   const rank=Math.max(1,Math.min(stages.length,Number(targetRank)||1));
   const progress=tierProgressForRank(rank);
   // 성공 시점과 길게 눌러 다시 재생할 때 반드시 같은 효과 묶음을 사용한다.
-  successFX(100,false,rank);
+  if(sequence545?.skipped)return;
+  const selector='.screen-success-fx,.frame-effect.success,.success-banner';
+  const before=sequence545?new Set(document.querySelectorAll(selector)):null;
+  successFX(100,false,rank,sequence545);
   screenSuccessFX(progress,'success',rank);
-  tierFX(rank);
+  tierFX(rank,sequence545);
+  if(sequence545){const nodes=[...document.querySelectorAll(selector)].filter(node=>!before.has(node));sequence545.onSkip(()=>nodes.forEach(node=>node.remove()));}
 }
 const STAGE_SOLID_PRESETS253=[
   {id:'bronze',name:'1단계 브론즈',color:'#4b2e20'},
@@ -13746,18 +13842,18 @@ function screenSuccessFX(power=0.25,variant='success',rank=current+1){
   }
   setTimeout(()=>layer.remove(),1700+t*1700);
 }
-function tierFX(targetTier=current+1){
+function tierFX(targetTier=current+1,sequence545=null){
   const tier=Math.max(1,Math.min(stages.length,Number(targetTier)||1));
   const t=tierProgressForRank(tier),pitch=tierPitchScale(tier),base=220*pitch;
   audioStart();
   const notes=2+Math.round(2*t);
   for(let i=0;i<notes;i++){
     const frequency=base*(1+i*.25);
-    setTimeout(()=>tone(frequency,.16+i*.025,i%2?'sine':'triangle',.08),i*95);
+    scheduleSuccessAudio545(sequence545,()=>tone(frequency,.16+i*.025,i%2?'sine':'triangle',.08),i*95);
   }
   addFrameEffect('success',Math.round(8+18*t),tier);
 }
-function successFX(prob=100,showText=false,targetRank=Math.min(stages.length,current+2)){
+function successFX(prob=100,showText=false,targetRank=Math.min(stages.length,current+2),sequence545=null){
   const rank=Math.max(1,Math.min(stages.length,Number(targetRank)||1));
   const chanceIntensity=Math.max(0,Math.min(1,(100-Number(prob||0))/100));
   const t=Math.max(tierProgressForRank(rank),chanceIntensity);
@@ -13765,7 +13861,7 @@ function successFX(prob=100,showText=false,targetRank=Math.min(stages.length,cur
   document.querySelectorAll('.success-banner').forEach(node=>node.remove());
   addFrameEffect('success',Math.round(8+12*t),rank);
   const notes=Math.round(3+7*t);
-  for(let i=0;i<notes;i++)setTimeout(()=>{
+  for(let i=0;i<notes;i++)scheduleSuccessAudio545(sequence545,()=>{
     tone((280+i*(22+15*t))*pitch,.18+t*.08,'triangle',(.05+t*.025)*1.10);
     if(t>.45)tone((460+i*28)*pitch,.18+t*.08,'sine',(.025+t*.018)*1.10);
   },i*(85-25*t));
@@ -18914,7 +19010,10 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
     const liveSourcePhoto=mediaOf(sourceStack);
     const previousSrc=stages[previousIndex]?.src||oldSrc||liveSourcePhoto?.currentSrc||liveSourcePhoto?.src;
     const nextSrc=stages[nextIndex]?.src;
+    const popoutPower=first?0:popoutStrength541(stages[previousIndex]),popoutTask=popoutPower?preparePopout541(stages[previousIndex]):null;
+    let popoutHost=null,popoutSubject=null;
     if(!path||!sourceStack||!liveSourcePhoto||!previousSrc||!nextSrc){if(!replay&&!first){current=nextIndex;viewed=current;settleChallengeSuccess394();draw();}return false;}
+    const ownSequence=!options.sequence545,sequence545=options.sequence545||beginSuccessSequence545();
     // Preload the destination card's custom success sound before the landing moment.
     try{window.prepareCardSuccessAudio294?.(nextIndex);}catch(error){console.warn('커스텀 성공 효과음 사전 준비 실패',error);}
 
@@ -18989,7 +19088,25 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       if(!await waitImage(targetPhoto,9000))throw Error('도착 사진 준비 실패');
       window.__pathHeightAnimating252=false;try{fitStagePhotoLayout();}catch{}await frames(2);
       const targetRect=destinationStack.getBoundingClientRect(),targetGeo=geometry(destinationStack,targetRect);
-      const target=mount(destinationStack,targetRect,targetGeo,nextIndex,nextVisualSrc,readCustomVars(destinationStack),true,false);shell=target.node;
+      if(outgoing&&popoutTask&&!sequence545.skipped){
+        try{
+          const cutout=await Promise.race([popoutTask,wait(500).then(()=>null)]);
+          if(cutout){
+            const host=document.createElement('div'),img=document.createElement('img');host.className='popout-host541';img.className='popout-subject541';img.alt='';img.decoding='async';host.setAttribute('aria-hidden','true');
+            positionBox(host,'photo');host.style.setProperty('clip-path','none','important');host.style.setProperty('z-index','40','important');host.style.setProperty('opacity','1','important');host.style.setProperty('visibility','hidden','important');
+            img.src=cutout;host.append(img);outgoing.stack.append(host);
+            if(await waitImage(img,800)){
+              const cs=getComputedStyle(outgoing.img);img.style.setProperty('object-fit',cs.objectFit,'important');img.style.setProperty('object-position',cs.objectPosition,'important');img.style.setProperty('opacity','1','important');
+              applyComposition411(host,stages[previousIndex],img);popoutHost=host;popoutSubject=img;
+            }else host.remove();
+          }
+        }catch(error){console.warn('3D 피사체 준비 실패',error);popoutHost?.remove();popoutHost=popoutSubject=null;}
+      }
+      const hasPopout=!!(popoutHost&&popoutSubject);
+      // 549: only the outgoing 3D + incoming special presentation needs an early reveal.
+      const popoutSpecial549=hasPopout&&!repeatSuccess451&&!!(String(stages[nextIndex]?.specialDialogue442||'').trim()||validVoice442(stages[nextIndex]));
+      const target=mount(destinationStack,targetRect,targetGeo,nextIndex,nextVisualSrc,readCustomVars(destinationStack),!hasPopout||popoutSpecial549,false);shell=target.node;
+      if(hasPopout)shell.style.setProperty('opacity','0','important');
       if(!await waitImage(target.img,4000))throw Error('전환 사진 준비 실패');
       // 480: use the source's fitted photo frame on ascent, then resize to the actual destination frame on landing.
       // The next caption is measured at its final real height, even if only ??? is painted.
@@ -19001,8 +19118,10 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         if(c){startValues['cap-x']=p.left;startValues['cap-y']=p.top+p.height+(c.top-targetGeo.photo.top-targetGeo.photo.height);startValues['cap-w']=p.width;}
       }
       applyGeometry(shell,startValues);
-      const startOrigin=`50% ${first?startValues.h/2:sourceRect.height/2}px`;
+      const motionOriginY=first?startValues.h/2:sourceRect.height/2;
+      const startOrigin=`50% ${motionOriginY}px`;
       target.motion.style.setProperty('transform-origin',startOrigin,'important');
+      if(hasPopout)outgoing.motion.style.setProperty('transform-origin',startOrigin,'important');
       // 480's zoom curve, timings, blur, and fixed action-row slot are unchanged.
       const viewportW=window.visualViewport?.width||window.innerWidth,viewportH=window.visualViewport?.height||window.innerHeight;
       const sourceAspect=sourceRect.width/Math.max(1,sourceRect.height),mobile=viewportW<=767;
@@ -19010,24 +19129,67 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       const mobileScale=sourceAspect<.72?1.50:sourceAspect<.9?1.48:sourceAspect<1.15?1.46:1.44;
       const viewportCap=Math.min(Math.max(1,viewportW-24)/Math.max(1,sourceRect.width),Math.max(1,viewportH-24)/Math.max(1,sourceRect.height));
       const scale=mobile?Math.min(mobileScale,Math.max(1.42,viewportCap)):Math.min(desktopScale,Math.max(1.36,viewportCap));
-      const liftDuration=repeatSuccess451?200:1000,holdDuration=repeatSuccess451?0:200,landDuration=repeatSuccess451?300:400;
-      const liftFrames=[{transform:'translate3d(0,0,0) scale(1)'},{transform:`translate3d(0,0,0) scale(${scale})`}];
-      if(replay)await window.restartReplayCardAnimations254?.(outgoing?.stack||target.stack);
-      shell.style.removeProperty('visibility');
-      const lift=target.motion.animate(liftFrames,{duration:liftDuration,easing:'cubic-bezier(.18,.72,.25,1)',fill:'forwards'});
-      const outgoingLift=outgoing?.motion.animate(liftFrames,{duration:liftDuration,easing:'cubic-bezier(.18,.72,.25,1)',fill:'forwards'});
-      const outgoingFade=outgoing?.motion.animate([{opacity:1},{opacity:0}],{duration:liftDuration,easing:'linear',fill:'forwards'});
-      audioStart();upgradeWhoosh(tierPitchScale(nextIndex+1));
-      await Promise.all([lift.finished.catch(()=>{}),outgoingLift?.finished.catch(()=>{}),outgoingFade?.finished.catch(()=>{})]);
-      outgoingShell?.remove();outgoingShell=null;
-      if(!repeatSuccess451){await wait(holdDuration);await runSpecialSuccess442(stages[nextIndex],nextIndex+1,destinationStack);}
-      await frames(1);
+      // 548: outgoing card stays opaque throughout lift and hold. The same
+      // normal lift curve drives the foreground, and landing reveals the next card.
+      const peakTransform=`translate3d(0,0,0) scale(${scale})`;
+      const liftDuration=hasPopout?1000:repeatSuccess451?200:1000;
+      const holdDuration=hasPopout?200:repeatSuccess451?0:200,landDuration=hasPopout?400:repeatSuccess451?300:400;
+      const liftEasing='cubic-bezier(.18,.72,.25,1)';
+      const popoutDepth=popoutPower/30;
+      const shadowY=Math.round(4*popoutDepth),shadowBlur=Math.round(8*popoutDepth);
+      const dimAmount=Math.min(.08,.05*popoutDepth);
+      const subjectPose=d=>({transform:`scale(${1+popoutPower/100*d})`,filter:`drop-shadow(0 ${shadowY*d}px ${shadowBlur*d}px rgba(0,0,0,${.6*d}))`});
+      const backgroundPose=d=>({filter:`brightness(${1-dimAmount*d})`});
+      try{
+      if(sequence545.skipped)throw SUCCESS_SKIP545;
+      const liftFrames=[{transform:'translate3d(0,0,0) scale(1)'},{transform:peakTransform}];
+      if(replay)await sequence545.step(window.restartReplayCardAnimations254?.(outgoing?.stack||target.stack));
+      if(hasPopout){
+        popoutHost.style.setProperty('visibility','visible','important');
+        popoutHost.dataset.active541='1';
+      }else shell.style.removeProperty('visibility');
+      const lift=sequence545.animate(target.motion,liftFrames,{duration:liftDuration,easing:liftEasing,fill:'forwards'});
+      const outgoingLift=outgoing?sequence545.animate(outgoing.motion,liftFrames,{duration:liftDuration,easing:liftEasing,fill:'forwards'}):null;
+      const outgoingFade=outgoing&&!hasPopout?sequence545.animate(outgoing.motion,[{opacity:1},{opacity:0}],{duration:liftDuration,easing:'linear',fill:'forwards'}):null;
+      const popoutLift=hasPopout?sequence545.animate(popoutSubject,[subjectPose(0),subjectPose(1)],{duration:liftDuration,easing:liftEasing,fill:'forwards'}):null;
+      const backgroundLift=hasPopout?sequence545.animate(outgoing.img,[backgroundPose(0),backgroundPose(1)],{duration:liftDuration,easing:liftEasing,fill:'forwards'}):null;
+      sequence545.audio(()=>{audioStart();upgradeWhoosh(tierPitchScale(nextIndex+1));});
+      await sequence545.step(Promise.all([lift.finished.catch(()=>{}),outgoingLift?.finished.catch(()=>{}),outgoingFade?.finished.catch(()=>{}),popoutLift?.finished.catch(()=>{}),backgroundLift?.finished.catch(()=>{})]));
+      if(!hasPopout){outgoingShell?.remove();outgoingShell=null;}
+      if(popoutSpecial549){
+        // Reuse the existing hold window for a crossfade at peak scale. Keep the
+        // outgoing foreground fully opaque within its fading composite.
+        shell.style.removeProperty('opacity');shell.style.removeProperty('visibility');
+        const specialFade=sequence545.animate(outgoing.motion,[{opacity:1},{opacity:0}],{duration:holdDuration,easing:'linear',fill:'forwards'});
+        await sequence545.step(specialFade.finished.catch(()=>{}));
+        outgoingShell?.remove();outgoingShell=null;
+      }else await sequence545.step(sequence545.wait(holdDuration));
+      if(!repeatSuccess451&&!sequence545.skipped)await runSpecialSuccess442(stages[nextIndex],nextIndex+1,destinationStack,sequence545);
+      if(sequence545.skipped)throw SUCCESS_SKIP545;
+      await sequence545.step(frames(1));
       const finalRect=destinationStack.getBoundingClientRect(),finalGeo=geometry(destinationStack,finalRect),finalValues=values(finalRect,finalGeo);
-      const geometryAnimation=Object.keys(startValues).some(k=>Math.abs(startValues[k]-finalValues[k])>=.25)?shell.animate([frame(startValues),frame(finalValues)],{duration:landDuration,easing,fill:'forwards'}):null;
-      const land=target.motion.animate([{transform:`translate3d(0,0,0) scale(${scale})`,filter:'drop-shadow(0 38px 75px #000)'},{transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}],{duration:landDuration,easing,fill:'forwards'});
-      const blur=target.img.animate([{filter:'blur(6px)'},{filter:'blur(0px)'}],{duration:landDuration,easing,fill:'forwards'});
-      const silhouetteBlur=target.silhouette?.animate([{filter:'blur(6px)'},{filter:'blur(0px)'}],{duration:landDuration,easing,fill:'forwards'});
-      await Promise.all([geometryAnimation?.finished.catch(()=>{}),land.finished.catch(()=>{}),blur.finished.catch(()=>{}),silhouetteBlur?.finished.catch(()=>{})]);
+      const geometryAnimation=Object.keys(startValues).some(k=>Math.abs(startValues[k]-finalValues[k])>=.25)?sequence545.animate(shell,[frame(startValues),frame(finalValues)],{duration:landDuration,easing,fill:'forwards'}):null;
+      const land=sequence545.animate(target.motion,[{transform:peakTransform,filter:'drop-shadow(0 38px 75px #000)'},{transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}],{duration:landDuration,easing,fill:'forwards'});
+      let popoutLand=null,backgroundLand=null,oldLand=null,oldFade=null,oldGeometry=null;
+      if(hasPopout&&!popoutSpecial549){
+        // Both cards use the same landing geometry and motion, so different
+        // photo ratios/caption heights do not cause a second jump at the crossfade.
+        shell.style.removeProperty('visibility');shell.style.removeProperty('opacity');
+        const oldValues=values(sourceRect,sourceGeo);
+        oldGeometry=Object.keys(oldValues).some(k=>Math.abs(oldValues[k]-finalValues[k])>=.25)?sequence545.animate(outgoing.node,[frame(oldValues),frame(finalValues)],{duration:landDuration,easing,fill:'forwards'}):null;
+        oldLand=sequence545.animate(outgoing.motion,[{transform:peakTransform,filter:'drop-shadow(0 38px 75px #000)'},{transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}],{duration:landDuration,easing,fill:'forwards'});
+        popoutLand=sequence545.animate(popoutSubject,[subjectPose(1),subjectPose(0)],{duration:landDuration,easing,fill:'forwards'});
+        backgroundLand=sequence545.animate(outgoing.img,[backgroundPose(1),backgroundPose(0)],{duration:landDuration,easing,fill:'forwards'});
+        // The cutout stays fully opaque inside the outgoing composite; only
+        // that whole composite fades, never the cutout on its own.
+        oldFade=sequence545.animate(outgoing.motion,[{opacity:1},{opacity:0}],{duration:landDuration,easing:'linear',fill:'forwards'});
+      }
+      const blur=hasPopout&&!popoutSpecial549?null:sequence545.animate(target.img,[{filter:'blur(6px)'},{filter:'blur(0px) brightness(1)'}],{duration:landDuration,easing,fill:'forwards'});
+      const silhouetteBlur=(hasPopout&&!popoutSpecial549)||!target.silhouette?null:sequence545.animate(target.silhouette,[{filter:'blur(6px)'},{filter:'blur(0px)'}],{duration:landDuration,easing,fill:'forwards'});
+      await sequence545.step(Promise.all([geometryAnimation?.finished.catch(()=>{}),land.finished.catch(()=>{}),blur?.finished.catch(()=>{}),silhouetteBlur?.finished.catch(()=>{}),popoutLand?.finished.catch(()=>{}),backgroundLand?.finished.catch(()=>{}),oldLand?.finished.catch(()=>{}),oldFade?.finished.catch(()=>{}),oldGeometry?.finished.catch(()=>{})]));
+      }catch(error){if(!sequence545.skipped&&error!==SUCCESS_SKIP545)throw error;}
+      // Both natural and skipped playback use the exact same committed landing and callbacks.
+      outgoingShell?.remove();outgoingShell=null;
       pathAnimations.splice(0).forEach(a=>{try{a.cancel();}catch{}});
       const landedVideo=targetVideoRecord?.node||destinationStack?.querySelector(':scope > video.photo')||null;
       restoreVideo(targetVideoRecord);targetVideoRecord=null;
@@ -19038,13 +19200,16 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       if(replay&&typeof options.onLanding==='function'){
         try{options.onLanding(landedVideo);}catch(error){console.warn('착지 후 동영상 시작 콜백 실패',error);}
       }
+      if(sequence545.skipped)return true;
       const impact=document.createElement('div');impact.className='final-upgrade-impact';const impactTheme253=tierFxPalette(nextIndex+1).theme;impact.style.setProperty('--impact-color',impactTheme253.primary);impact.style.setProperty('--impact-glow',impactTheme253.glow);impact.style.setProperty('--impact-gradient',impactTheme253.mode==='gradient'?impactTheme253.repeatGradient:impactTheme253.frameGradient);document.body.append(impact);
       // 286: the success impact flash and sound remain, but no body-level shake is applied;
       // moving body would also move the fixed action buttons and the card's reference position.
-      audioStart();upgradeImpactSound(tierPitchScale(nextIndex+1));
+      sequence545.onSkip(()=>impact.remove());
+      sequence545.audio(()=>{audioStart();upgradeImpactSound(tierPitchScale(nextIndex+1));tone(58*tierPitchScale(nextIndex+1),.22,'sine',.13*1.10);});
       try{window.playCardSuccessAudio294?.(nextIndex);}catch(error){console.warn('카드별 성공 효과음 재생 실패',error);}
-      tone(58*tierPitchScale(nextIndex+1),.22,'sine',.13*1.10);setTimeout(()=>tone(880*tierPitchScale(nextIndex+1),.12,'triangle',.09*1.10),45);setTimeout(()=>tone(1320*tierPitchScale(nextIndex+1),.24,'sine',.08*1.10),100);setTimeout(()=>tone(1760*tierPitchScale(nextIndex+1),.3,'triangle',.06*1.10),165);setTimeout(()=>impact.remove(),750);
-      await wait(100);return true;
+      sequence545.onSkip(()=>{for(const player of [...(window.__successAudioPlayers295||[])]){try{player.pause();player.currentTime=0;}catch{}window.__successAudioPlayers295.delete(player);}});
+      sequence545.laterAudio(()=>tone(880*tierPitchScale(nextIndex+1),.12,'triangle',.09*1.10),45);sequence545.laterAudio(()=>tone(1320*tierPitchScale(nextIndex+1),.24,'sine',.08*1.10),100);sequence545.laterAudio(()=>tone(1760*tierPitchScale(nextIndex+1),.3,'triangle',.06*1.10),165);setTimeout(()=>impact.remove(),750);
+      await sequence545.wait(100);return true;
     }catch(error){
       console.error('252차 강화 전환 오류',error);
       if(!replay){successStatsIndex445=null;current=nextIndex;viewed=current;if(first)firstCardUnlocked476=false;else settleChallengeSuccess394();draw();}
@@ -19058,7 +19223,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       window.__pathHeightAnimating252=false;
       try{fitStagePhotoLayout();}catch{}
       if(!replay&&successStatsIndex445!==null)refreshLandedStats445();
-      setTransitionLock(false);if(!replay)releaseMainVideoAfterTransition228();
+      setTransitionLock(false);if(!replay)releaseMainVideoAfterTransition228();if(ownSequence)sequence545.close();
     }
   };
 
@@ -24561,16 +24726,18 @@ function fitDesktopPreview384(){
    const showColor=()=>{if(colorViewOpen())return;setPanel('');document.activeElement?.blur();stopAudioPreview508();modal.classList.add('preview-color-view511');colorView.hidden=false;$('photoPreviewTitle').textContent='색상 설정';area.hidden=true;fileNameRow.hidden=true;renderModeControls();history.pushState({gameWindow:true,nested:true,windowId:'photoPreviewModal',colorView511:true},'');scheduleDesktopPreviewFit384();};
    const hideColor=()=>{if(!colorViewOpen())return;document.activeElement?.blur();modal.classList.remove('preview-color-view511');colorView.hidden=true;const source=stages[photoPreviewCurrentIndex]?.src;$('photoPreviewTitle').textContent=`${photoPreviewCurrentIndex+1}단계 ${isVideoSource(source)?'동영상':isGifSource(source)?'GIF':'사진'}`;area.hidden=false;fileNameRow.hidden=false;restorePreviewManualPalette353();scheduleDesktopPreviewFit384();};
    window.previewColorViewOpen511=colorViewOpen;window.hidePreviewColor511=hideColor;
-   let activePanel='';
+   let activePanel='',soundShortcut542=false;
    const setPanel=key=>{if(activePanel===key)return;document.activeElement?.blur();stopAudioPreview508();flushPhotoPreviewCaptionSave422();activePanel=key;toolbar.hidden=!!key;panel.hidden=!key;Object.entries(sections).forEach(([name,node])=>node.hidden=name!==key);$('previewPanelTitle510').textContent={caption:'사진 문구',sound:'성공 효과음'}[key]||'';captionRemove.hidden=key!=='caption';body.scrollTop=0;scheduleDesktopPreviewFit384();};
-   window.resetPreviewTools510=()=>setPanel('');
-   window.closePreviewInlinePanel513=()=>{if(!activePanel)return false;setPanel('');return true;};
-   $('previewPanelBack510').onclick=$('previewPanelDone510').onclick=()=>setPanel('');
-   for(const [key,label,id] of [['caption','문구','previewCaptionTool510'],['color','색상','previewColorTool510'],['edit','사진 편집','photoPreviewEdit404'],['bg','배경 제거','photoPreviewBgRemove335'],['sound','효과음','previewSoundTool510'],['special','특별 연출','specialOpen442']]){
+   window.resetPreviewTools510=()=>{soundShortcut542=false;setPanel('');};
+   window.openPreviewSound542=(shortcut=false)=>{soundShortcut542=shortcut;setPanel('sound');};
+   const finishInline542=()=>{const shortcut=soundShortcut542;soundShortcut542=false;setPanel('');if(shortcut)closeWindow('photoPreviewModal');};
+   window.closePreviewInlinePanel513=()=>{if(!activePanel)return false;finishInline542();return true;};
+   $('previewPanelBack510').onclick=$('previewPanelDone510').onclick=finishInline542;
+   for(const [key,label,id] of [['caption','문구','previewCaptionTool510'],['color','색상','previewColorTool510'],['edit','사진 편집','photoPreviewEdit404'],['bg','배경 제거·3D','photoPreviewBgRemove335'],['sound','효과음','previewSoundTool510'],['special','특별 연출','specialOpen442']]){
      const button=document.createElement('button');button.type='button';button.id=id;button.className='preview-tool510';button.innerHTML=icon(key)+'<span>'+label+'</span>';toolbar.append(button);if(key==='color')button.onclick=showColor;else if(sections[key])button.onclick=()=>setPanel(key);
    }
    $('photoPreviewEdit404').disabled=$('photoPreviewBgRemove335').disabled=true;
-   $('photoPreviewBgRemove335').title='배경 제거';
+   $('photoPreviewBgRemove335').title='배경 제거·3D';
    const specialStatus=document.createElement('small');specialStatus.id='specialStatus442';specialStatus.hidden=true;area.append(specialStatus);
    $('previewPrev510').onclick=()=>navigatePhotoPreview(-1);$('previewNext510').onclick=()=>navigatePhotoPreview(1);
    window.syncPreviewTools510=()=>{const i=photoPreviewCurrentIndex;counter.textContent=`${i+1} / ${stages.length}`;const multiple=stages.filter(hasRealPhoto).length>1;$('previewPrev510').disabled=$('previewNext510').disabled=!multiple;};
@@ -24948,6 +25115,13 @@ function fitDesktopPreview384(){
   let objectUrl=null;
   let resultDataUrl=null;
   let activeSourceSnapshot=null;
+  let singleMode541='cutout',singlePower541=30,batchUndo541=null;
+  const modePanel541=(id,mode,power,visible=true)=>{const panel=$335(id);if(!panel)return;panel.hidden=!visible;for(const b of panel.querySelectorAll('[data-mode541]'))b.setAttribute('aria-pressed',String(b.dataset.mode541===mode));panel.querySelector('.popout-strength541').hidden=mode!=='3d';const range=panel.querySelector('input');range.value=power;panel.querySelector('strong').textContent=power+'%';panel.querySelector('small').textContent=mode==='3d'?'평상시 원본 유지 · 성공 시 3D 연출':mode==='original'?'원본 복원 · 3D 연출 해제':'평상시 배경을 제거한 사진 표시';};
+  function syncSingle541(){modePanel541('singlePopoutMode541',singleMode541,singlePower541,!!resultDataUrl);const b=$335('backgroundRemovalApply335');if(b){b.disabled=!resultDataUrl;b.textContent=singleMode541==='3d'?'3D 적용':'선택 적용';}const cancel=$335('backgroundRemovalCancel335');if(cancel)cancel.textContent=activeSourceSnapshot&&backgroundMode541(activeSourceSnapshot.stage)!=='original'?'원본 복원':'취소';}
+  for(const b of $335('singlePopoutMode541').querySelectorAll('[data-mode541]'))b.onclick=()=>{singleMode541=b.dataset.mode541;syncSingle541();};
+  $335('singlePopoutMode541').querySelector('input').oninput=e=>{singlePower541=+e.target.value;syncSingle541();};
+  for(const b of $335('batchPopoutMode541').querySelectorAll('[data-mode541]'))b.onclick=()=>{if(batch412?.phase!=='review')return;batch412.mode=b.dataset.mode541;updateBatchControls412(batch412);};
+  $335('batchPopoutMode541').querySelector('input').oninput=e=>{if(batch412?.phase!=='review')return;batch412.power=+e.target.value;updateBatchControls412(batch412);};
   let transformersRuntimePromise=null;
   let animeModel=null;
   let backgroundProvider='wasm';
@@ -24961,7 +25135,7 @@ function fitDesktopPreview384(){
   const cleanPreviewUrl=()=>{if(objectUrl){try{URL.revokeObjectURL(objectUrl);}catch{}objectUrl=null;}};
   const resetModalState=()=>{
     const modal=$335(modalId);if(modal)modal.style.visibility='';
-    cleanPreviewUrl();resultDataUrl=null;activeSourceSnapshot=null;activeRun=null;
+    cleanPreviewUrl();resultDataUrl=null;activeSourceSnapshot=null;activeRun=null;singleMode541='cutout';singlePower541=30;modePanel541('singlePopoutMode541','cutout',30,false);
     const original=$335('backgroundRemovalOriginal335'),result=$335('backgroundRemovalResult335');
     if(original)original.removeAttribute('src');if(result){result.removeAttribute('src');result.hidden=true;}
     const apply=$335('backgroundRemovalApply335');if(apply)apply.disabled=true;
@@ -24991,8 +25165,8 @@ function fitDesktopPreview384(){
     const hasAlternate=typeof stage.backgroundAlternateSrc335==='string'&&/^data:image\//i.test(stage.backgroundAlternateSrc335);
     if(hasAlternate){
       const isRemoved=stage.backgroundRemovedActive335===true;
-      button.querySelector('span').textContent=isRemoved?'원본 복원':'배경 제거';
-      button.title=isRemoved?'원본 복원':'누끼 적용';
+      button.querySelector('span').textContent='배경 제거·3D';
+      button.title='배경 제거·3D';
       button.setAttribute('aria-label',button.title);
       button.dataset.aiState='alternate-ready';
       return;
@@ -25003,7 +25177,7 @@ function fitDesktopPreview384(){
       ready:'AI 모델 준비 완료 · 바로 배경을 제거할 수 있습니다.',
       error:'AI 모델 준비 실패 · 눌러 다시 시도할 수 있습니다.'
     };
-    button.querySelector('span').textContent='배경 제거';
+    button.querySelector('span').textContent='배경 제거·3D';
     button.title=labels[engineReadiness335]||labels.idle;
     button.setAttribute('aria-label',button.title);
     button.dataset.aiState=engineReadiness335;
@@ -25254,7 +25428,8 @@ function fitDesktopPreview384(){
   async function startRemoval(index){
     const stage=stages[index];
     if(!stage||!hasRealPhoto(stage)||isVideoSource(stage.src)||isGifSource(stage.src))return;
-    const source=editImageSource404(stage);
+    const pair=backgroundPair541(stage),source=pair.original;
+    singleMode541=backgroundMode541(stage)==='3d'?'3d':'cutout';singlePower541=popoutStrength541(stage)||30;
     if(!/^data:image\//i.test(source)){toast('이 사진의 원본 데이터를 확인할 수 없습니다.');return;}
     if(activeRun||batch412){toast('이미 배경 제거 작업이 진행 중입니다.');return;}
     const token={index,stage,photoId:String(stage.photoId||''),source,controller:new AbortController()};
@@ -25275,6 +25450,7 @@ function fitDesktopPreview384(){
       }
       if(activeRun!==token||token.controller.signal.aborted)return;
       if(modal)modal.style.visibility='';
+      if(/^data:image\//i.test(pair.cutout)){resultDataUrl=pair.cutout;if(result){result.src=pair.cutout;result.hidden=false;}syncSingle541();setProgress('기존 배경 제거 결과',100,'AI 재처리 없이 기존 데이터를 사용합니다.');requestAnimationFrame(syncBackgroundRemovalCompareSize335);return;}
       const blob=await backgroundInputBlob335(source);
       if(engineReadiness335==='ready')setProgress('AI 모델 준비 완료',100,'준비된 IS-Net-Anime 모델을 재사용해 사진 분석을 시작합니다.');
       else if(engineReadiness335!=='loading')setProgress('IS-Net-Anime 모델을 준비하고 있습니다…',0,'애니메이션·일러스트 분할 모델을 이 기기에서 불러옵니다.');
@@ -25296,7 +25472,7 @@ function fitDesktopPreview384(){
       cleanPreviewUrl();objectUrl=URL.createObjectURL(resultPack.blob);
       if(result){result.onload=()=>requestAnimationFrame(syncBackgroundRemovalCompareSize335);result.src=objectUrl;result.hidden=false;}
       requestAnimationFrame(syncBackgroundRemovalCompareSize335);
-      if(apply)apply.disabled=false;
+      syncSingle541();
       setProgress('배경 제거 완료',100,`투명 PNG 준비 완료 · ${resultPack.width||'원본'} × ${resultPack.height||'원본'}px · ${resultPack.provider==='webgpu'?'GPU':'WASM'} 처리`);
     }catch(error){
       if(modal)modal.style.visibility='';
@@ -25308,25 +25484,27 @@ function fitDesktopPreview384(){
     }
   }
 
-  async function applyBackgroundSource335(stage,newSource,alternateSource,removedActive){
+  async function applyBackgroundSource335(stage,newSource,alternateSource,removedActive,power=0){
       const photoId=stage.photoId,displaySource=stage.src;
       const settings=normEdit404(stage.editSettings404);
-      const effective=await editedSource404(newSource,settings);
+      const effective=newSource===editImageSource404(stage)?stage.src:await editedSource404(newSource,settings);
       if(challengeActive394()||!stages.includes(stage)||stage.photoId!==photoId||stage.src!==displaySource)return null;
       const changed=effective!==stage.src;
       if(stage.editSettings404)stage.editBase404=newSource;
       stage.backgroundAlternateSrc335=alternateSource;
       stage.backgroundRemovedActive335=!!removedActive;
+      if(!removedActive&&power>=10&&power<=50)stage.popoutStrength541=power;else delete stage.popoutStrength541;
+      popoutPrepared541.delete(stage);
       editMediaChanged404(stage,effective);
       return {photoId,effective,changed};
   }
-  async function regenerateSilhouetteForStage(index,stage,newSource,alternateSource,removedActive){
+  async function regenerateSilhouetteForStage(index,stage,newSource,alternateSource,removedActive,power=0){
     if(window.__silhouetteRegenerationBusy335)return {skipped:true};
     window.__silhouetteRegenerationBusy335=true;
     try{
-      const applied=await applyBackgroundSource335(stage,newSource,alternateSource,removedActive);
+      const applied=await applyBackgroundSource335(stage,newSource,alternateSource,removedActive,power);
       if(!applied)return {skipped:true};
-      const {photoId,effective,changed}=applied;index=stages.indexOf(stage);
+      const {photoId,effective,changed}=applied;index=stages.indexOf(stage);editDraft404.enabled=true;
       draw();saveData();
       if($335('photoPreviewModal')?.classList.contains('show'))setPhotoPreviewStage(index);
       else{photoPreviewCurrentIndex=index;setPhotoPreviewStage(index);}
@@ -25340,33 +25518,20 @@ function fitDesktopPreview384(){
     }
   }
 
-  async function applyGeneratedResult(){
-    const snapshot=activeSourceSnapshot;
-    if(!snapshot||!resultDataUrl)return;
+  async function applyGeneratedResult(restore=false){
+    const snapshot=activeSourceSnapshot;if(!snapshot||!resultDataUrl)return;
     const live=stages[snapshot.index];
-    if(live!==snapshot.stage||String(live.photoId||'')!==snapshot.photoId||live.src!==snapshot.displaySource){
-      toast('사진이 변경되어 배경 제거 결과를 적용하지 않았습니다.');closeAndCancel();return;
-    }
-    const original=snapshot.source,removed=resultDataUrl;
-    // Apply immediately, then let the new silhouette progress popup remain visible over the photo.
-    const silhouetteTask=regenerateSilhouetteForStage(snapshot.index,live,removed,original,true);
+    if(live!==snapshot.stage||String(live.photoId||'')!==snapshot.photoId||live.src!==snapshot.displaySource){toast('사진이 변경되어 결과를 적용하지 않았습니다.');closeAndCancel();return;}
+    const original=snapshot.source,removed=resultDataUrl,cutout=!restore&&singleMode541==='cutout',power=!restore&&singleMode541==='3d'?singlePower541:0;
+    const silhouetteTask=regenerateSilhouetteForStage(snapshot.index,live,cutout?removed:original,cutout?original:removed,cutout,power);
     activeRun=null;closeWindow(modalId);resetModalState();
-    setPhotoPreviewStage(snapshot.index);
-    void silhouetteTask.catch(error=>console.warn('누끼 적용 후 실루엣 재생성 실패',error));
+    try{await silhouetteTask;setPhotoPreviewStage(snapshot.index);}catch(error){console.warn('사진 효과 적용 실패',error);toast('사진 효과를 적용하지 못했습니다.');}
   }
-
-  async function toggleBackgroundChoice(){
-    const index=Number(photoPreviewCurrentIndex),stage=stages[index];
+  async function toggleBackgroundChoice(requestedIndex=photoPreviewCurrentIndex){
+    const index=Number(requestedIndex),stage=stages[index];
     if(challengeActive394()||window.__silhouetteRegenerationBusy335||!Number.isInteger(index)||!stage||!hasRealPhoto(stage)||isVideoSource(stage.src)||isGifSource(stage.src))return;
-    if(stage.backgroundAlternateSrc335&&/^data:image\//i.test(stage.backgroundAlternateSrc335)){
-      const oldActive=editImageSource404(stage),alternate=stage.backgroundAlternateSrc335;
-      await regenerateSilhouetteForStage(index,stage,alternate,oldActive,!stage.backgroundRemovedActive335);
-      setPhotoPreviewStage(index);
-      return;
-    }
-    requestStorageRetentionForAI335();
-    resetModalState();
-    await startRemoval(index);
+    if(activeRun||batch412)return;
+    requestStorageRetentionForAI335();resetModalState();await startRemoval(index);
   }
 
   // Batch uses the same loaded model, input validation, non-destructive edit path and silhouette queue.
@@ -25386,13 +25551,18 @@ function fitDesktopPreview384(){
     const cancel=$335('batchBackgroundCancel412'),apply=$335('batchBackgroundApply412');
     cancel.textContent=session.phase==='running'?(session.stopped?'중단 중…':'중단'):session.phase==='applying'?'적용 중…':selectionToggleLabel405(selected,eligible.length);
     cancel.disabled=session.phase==='applying'||(session.phase==='running'&&session.stopped)||(session.phase!=='running'&&(!review||!eligible.length));
-    apply.disabled=!review||!selected;apply.textContent=`${session.restoring?'원본 복원':'선택 적용'} (${selected})`;
+    apply.disabled=!review||!selected;apply.textContent=`${session.mode==='original'?'원본 복원':session.mode==='3d'?'3D 적용':'선택 적용'} (${selected})`;
+    if(session.phase==='applied'){cancel.disabled=false;cancel.textContent='닫기';}
+    modePanel541('batchPopoutMode541',session.mode,session.power,review);
+    $335('batchPopoutUndo541').hidden=!(batchUndo541&&batchUndo541.every(v=>stages.includes(v.stage)&&v.stage.photoId===v.id&&v.stage.src===v.afterSrc&&v.stage.backgroundAlternateSrc335===v.afterAlt&&v.stage.backgroundRemovedActive335===v.afterRemoved&&popoutStrength541(v.stage)===v.afterPower&&v.stage.editSettings404===v.settings));
+    for(const item of eligible)updateBatchRow412(item);
     $335('batchBackgroundClose412').disabled=session.phase==='applying';
     for(const item of session.items){if(item.checkbox){item.checkbox.disabled=!review||item.status!=='ready';item.checkbox.checked=!!item.checked;}}
   }
   function updateBatchRow412(item){
     const labels={waiting:'대기 중',processing:'처리 중',ready:'완료',skipped:'건너뜀',failed:'실패',stopped:'중단',applying:'적용 중',applied:'적용 완료',warning:'실루엣 실패'};
     item.label.textContent=item.status==='skipped'?(item.stage.backgroundRemovedActive335===true?'건너뜀 · 이미 제거됨':'건너뜀 · 미지원'):labels[item.status]||item.status;
+    if(item.status==='ready'&&batch412?.phase==='review'&&batch412.mode==='3d'){const before=popoutStrength541(item.stage);item.label.textContent=(before?before+'%':'완료')+' → '+batch412.power+'%';}
     item.label.title=item.detail||'';
     item.button.disabled=['waiting','processing','applying'].includes(item.status);
     item.checkbox.checked=!!item.checked;
@@ -25428,16 +25598,15 @@ function fitDesktopPreview384(){
     button.onclick=()=>{if(item.status==='ready')showBatchCompare412(session,item);else if(item.detail)$335('batchBackgroundDetail412').textContent=`${item.index+1}단계 · ${item.detail}`;};
     $335('batchBackgroundRows412').append(row);updateBatchRow412(item);
   }
-  function liveBatchItem412(item){return !challengeActive394()&&stages.includes(item.stage)&&item.stage.photoId===item.photoId&&item.stage.src===item.displaySource&&editImageSource404(item.stage)===item.source;}
+  function liveBatchItem412(item){return !challengeActive394()&&stages.includes(item.stage)&&item.stage.photoId===item.photoId&&item.stage.src===item.displaySource&&backgroundPair541(item.stage).original===item.source;}
   async function runBatchBackground412(session){
     for(const item of session.items){
       if(session.stopped)break;
       if(item.status!=='waiting')continue;
       if(!liveBatchItem412(item)){setBatchStatus412(item,'skipped','사진이 변경되었습니다.');continue;}
-      if(item.stage.backgroundRemovedActive335===true){setBatchStatus412(item,'skipped','이미 배경이 제거된 사진입니다.');continue;}
       if(!hasRealPhoto(item.stage)||isVideoSource(item.stage.src)||isGifSource(item.stage.src)||!/^data:image\//i.test(item.source)){setBatchStatus412(item,'skipped','지원하는 정지 사진이 아닙니다.');continue;}
       // Restored original with a previously computed alternate: use the existing cutout, never run AI twice.
-      if(/^data:image\//i.test(item.stage.backgroundAlternateSrc335||'')){item.result=item.stage.backgroundAlternateSrc335;setBatchStatus412(item,'ready','기존 배경 제거 결과를 재사용합니다.');continue;}
+      if(/^data:image\//i.test(item.cutout||'')){item.result=item.cutout;setBatchStatus412(item,'ready','기존 배경 제거 결과를 재사용합니다.');continue;}
       setBatchStatus412(item,'processing');session.processing=item;
       batchProgress412(session,0,`${item.index+1}단계 사진 준비 중`);
       try{
@@ -25467,16 +25636,17 @@ function fitDesktopPreview384(){
   }
   function startBatchBackground412(){
     if(batch412||activeRun||window.__silhouetteRegenerationBusy335||challengeActive394()||visibleWindow()!=='editmodal')return;
-    const items=stages.flatMap((stage,index)=>editSelection405.has(stage)?[{stage,index,photoId:stage.photoId,displaySource:stage.src,source:editImageSource404(stage),status:'waiting',checked:false,result:null}]:[]);
+    const items=stages.flatMap((stage,index)=>editSelection405.has(stage)?[{stage,index,photoId:stage.photoId,displaySource:stage.src,source:backgroundPair541(stage).original,cutout:backgroundPair541(stage).cutout,status:'waiting',checked:false,result:null}]:[]);
     if(!items.length)return;
-    const restoring=items.every(item=>item.stage.backgroundRemovedActive335===true&&/^data:image\//i.test(item.stage.backgroundAlternateSrc335||''));
-    const session=batch412={items,restoring,phase:restoring?'review':'running',controller:new AbortController(),stopped:false,viewing:null,url:null};
-    $335('batchBackgroundTitle412').querySelector('span:last-child').textContent=restoring?'일괄 원본 복원':'일괄 배경 제거';
-    $335('batchBackgroundCompare412').querySelector('div:last-child strong').textContent=restoring?'복원 결과':'배경 제거 결과';
+    const restoring=items.every(item=>backgroundMode541(item.stage)!=='original'&&/^data:image\//i.test(item.cutout||''));
+    const session=batch412={items,restoring,mode:restoring?'original':items.every(item=>backgroundMode541(item.stage)==='3d')?'3d':'cutout',power:popoutStrength541(items[0].stage)||30,phase:restoring?'review':'running',controller:new AbortController(),stopped:false,viewing:null,url:null};
+    $335('batchBackgroundTitle412').querySelector('span:last-child').textContent=restoring?'일괄 원본 복원':'일괄 배경 제거·3D';
+    $335('batchBackgroundCompare412').querySelector(':scope > div:last-child > strong').textContent='배경 제거 결과';
+    $335('batchBackgroundCompare412').querySelector(':scope > div:first-child > strong').textContent='원본';
     $335('batchBackgroundRows412').replaceChildren();clearBatchCompare412(session);
     items.forEach(item=>makeBatchRow412(session,item));clearEditSelection405();updateBatchControls412(session);batchProgress412(session,0,'선택한 사진을 한 장씩 처리합니다. 원본은 적용 전까지 변경하지 않습니다.');
     openWindow(batchModal412);requestAnimationFrame(()=>measurePreviewTitle404(batchModal412));
-    if(restoring){for(const item of items){item.result=item.stage.backgroundAlternateSrc335;setBatchStatus412(item,'ready','원본 복원 준비 완료');}updateBatchControls412(session);batchProgress412(session,0,'복원할 사진을 선택하세요.');showBatchCompare412(session,items[0]);return;}
+    if(restoring){for(const item of items){item.result=item.cutout;setBatchStatus412(item,'ready','기존 배경 제거 결과');}updateBatchControls412(session);batchProgress412(session,0,'복원하거나 적용 방식을 변경할 사진을 선택하세요.');showBatchCompare412(session,items[0]);return;}
     requestStorageRetentionForAI335();void runBatchBackground412(session).catch(error=>{console.warn('일괄 배경 제거 실패',error);if(batch412===session){session.phase='review';for(const item of items)if(['waiting','processing'].includes(item.status))setBatchStatus412(item,'failed',error?.message);updateBatchControls412(session);batchProgress412(session,0,error?.message||'처리 실패');}});
   }
   function stopBatchBackground412(session){
@@ -25494,7 +25664,7 @@ function fitDesktopPreview384(){
     const session=batch412;if(!session||session.phase!=='review'||challengeActive394())return;
     const selected=session.items.filter(item=>item.status==='ready'&&item.checked);
     if(!selected.length)return;
-    session.phase='applying';session.applyCount=selected.length;session.appliedCount=0;
+    session.phase='applying';session.applyCount=selected.length;session.appliedCount=0;const undo=[];
     clearBatchCompare412(session);updateBatchControls412(session);batchProgress412(session,0,'선택한 결과를 적용하고 변경된 실루엣만 재생성합니다.');
     window.__silhouetteRegenerationBusy335=true;let success=0,warnings=0,failed=0;
     try{
@@ -25504,9 +25674,12 @@ function fitDesktopPreview384(){
           if(!liveBatchItem412(item))throw new Error('사진이 변경되었습니다.');
           const removed=item.result instanceof Blob?await blobToDataImage(item.result):item.result;
           if(!liveBatchItem412(item))throw new Error('사진이 변경되었습니다.');
-          const applied=await applyBackgroundSource335(item.stage,removed,item.source,!session.restoring);
+          const stage=item.stage,keys=['src','editBase404','backgroundAlternateSrc335','backgroundRemovedActive335','popoutStrength541','silhouette','silhouetteFill','silhouetteFailed','silhouetteStatus','silhouetteProgress','silhouetteVersion','showSilhouetteOutline'];
+          const before=Object.fromEntries(keys.filter(k=>Object.hasOwn(stage,k)).map(k=>[k,stage[k]]));
+          const cutout=session.mode==='cutout';
+          const applied=await applyBackgroundSource335(stage,cutout?removed:item.source,cutout?item.source:removed,cutout,session.mode==='3d'?session.power:0);
           if(!applied)throw new Error('사진이 변경되었습니다.');
-          editDraft404.enabled=true;success++;
+          editDraft404.enabled=true;success++;undo.push({stage,id:stage.photoId,keys,before,afterSrc:stage.src,afterAlt:stage.backgroundAlternateSrc335,afterRemoved:stage.backgroundRemovedActive335,afterPower:popoutStrength541(stage),settings:stage.editSettings404});
           const result=applied.changed?await enqueueSilhouette(()=>processSilhouetteJob({photoId:applied.photoId,src:applied.effective,deferSave412:true})):{success:true};
           if(result?.success===false){warnings++;setBatchStatus412(item,'warning','사진은 적용되었지만 실루엣을 다시 생성해야 합니다.');}
           else setBatchStatus412(item,'applied');
@@ -25516,15 +25689,18 @@ function fitDesktopPreview384(){
       }
     }finally{
       window.__silhouetteRegenerationBusy335=false;
-      if(success){clearEditSelection405();draw();saveData();}
+      if(success){batchUndo541=undo;clearEditSelection405();draw();saveData();}
       session.phase='applied';batchProgress412(session,0,`적용 ${success} · 실패 ${failed} · 실루엣 실패 ${warnings}`);updateBatchControls412(session);
-      if(!failed&&!warnings&&success){closeWindow(batchModal412);toast(`${success}개 사진에 ${session.restoring?'원본 복원':'배경 제거'}을 적용했습니다.`);}
+      if(success)toast(`${success}개 사진에 ${session.mode==='original'?'원본 복원':session.mode==='3d'?'3D 연출':'배경 제거'} 적용`);
     }
   }
+  $335('batchPopoutUndo541').onclick=()=>{const session=batch412,undo=batchUndo541;if(!session||!undo||$335('batchPopoutUndo541').hidden||session.phase==='applying'||session.phase==='running'||challengeActive394())return;
+    batchUndo541=null;for(const v of undo){if(v.stage.src!==v.before.src)editMediaChanged404(v.stage,v.before.src);for(const k of v.keys){if(Object.hasOwn(v.before,k))v.stage[k]=v.before[k];else delete v.stage[k];}popoutPrepared541.delete(v.stage);}editDraft404.enabled=true;draw();saveData();closeWindow(batchModal412);renderEdit();toast('일괄 적용을 실행 취소했습니다.');};
   $335('batchBackgroundOpen412').addEventListener('click',startBatchBackground412);
   $335('batchBackgroundCancel412').addEventListener('click',()=>{
     const session=batch412;if(!session)return;
     if(session.phase==='running'){stopBatchBackground412(session);return;}
+    if(session.phase==='applied'){closeWindow(batchModal412);return;}
     if(session.phase!=='review')return;
     const eligible=session.items.filter(item=>item.status==='ready');
     const select=!eligible.some(item=>item.checked);
@@ -25536,8 +25712,9 @@ function fitDesktopPreview384(){
   $335(batchModal412).addEventListener('click',event=>{if(isBackdropClick528(event,$335(batchModal412)))closeWindow(batchModal412);});
   window.addEventListener('resize',()=>{if($335(batchModal412).classList.contains('show'))measurePreviewTitle404(batchModal412);},{passive:true});
 
-  $335('photoPreviewBgRemove335')?.addEventListener('click',()=>{void toggleBackgroundChoice().catch(error=>{console.error('배경 전환 실패',error);toast(error.message||'배경을 전환하지 못했습니다.');});});
-  $335('backgroundRemovalCancel335')?.addEventListener('click',closeAndCancel);
+  window.openBackgroundSettings542=index=>toggleBackgroundChoice(index).catch(error=>{console.error('배경 전환 실패',error);toast(error.message||'배경을 전환하지 못했습니다.');});
+  $335('photoPreviewBgRemove335')?.addEventListener('click',()=>{void window.openBackgroundSettings542(photoPreviewCurrentIndex);});
+  $335('backgroundRemovalCancel335')?.addEventListener('click',()=>{if(resultDataUrl&&activeSourceSnapshot&&backgroundMode541(activeSourceSnapshot.stage)!=='original'){void applyGeneratedResult(true);}else closeAndCancel();});
   $335('backgroundRemovalClose335')?.addEventListener('click',closeAndCancel);
   $335('backgroundRemovalApply335')?.addEventListener('click',()=>{void applyGeneratedResult();});
   $335(modalId)?.addEventListener('click',event=>{if(isBackdropClick528(event,$335(modalId)))closeAndCancel();});
@@ -27086,13 +27263,18 @@ offerChallengeResume394().then(restoreEditDraft404);
 #editmodal #editlist .editrow.edit-columns435 .order-toggle{height:30px!important;}
 #editmodal .edit-photo-info517{display:flex;flex-direction:column;gap:3px;width:100%;min-width:0;align-items:stretch;}
 #editmodal .edit-status517{display:flex;align-items:center;gap:7px;color:var(--muted);min-height:14px;}
-#editmodal .edit-status517 span{display:inline-flex;align-items:center;opacity:.55;}
+#editmodal #editlist .edit-status517 button{appearance:none;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important;opacity:.55;cursor:pointer;line-height:1!important;touch-action:manipulation;}
+#editmodal #editlist .edit-status517 button:focus-visible{outline:2px solid #83b5ed!important;outline-offset:2px;}
+#editmodal #editlist .edit-status517 button:not(:disabled):hover{opacity:1;}
+#editmodal #editlist .edit-status517 button:disabled{cursor:default;opacity:.4;}
 #editmodal .edit-status517 svg{width:13px;height:13px;display:block;}
-#editmodal .edit-status517 [data-ready="true"]{opacity:1;}
-#editmodal .edit-status517 .edit-audio517[data-ready="true"]{color:#83cda4;}
-#editmodal .edit-status517 .edit-special517[data-ready="true"]{color:#c3a0f4;}
-.light-mode #editmodal .edit-status517 .edit-audio517[data-ready="true"]{color:#21734c;}
-.light-mode #editmodal .edit-status517 .edit-special517[data-ready="true"]{color:#7842ac;}
+#editmodal #editlist .edit-status517 button[data-ready="true"]{opacity:1;}
+#editmodal #editlist .edit-status517 .edit-audio517[data-ready="true"]{color:#83cda4!important;}
+#editmodal #editlist .edit-status517 .edit-special517[data-ready="true"]{color:#c3a0f4!important;}
+.light-mode #editmodal #editlist .edit-status517 .edit-audio517[data-ready="true"]{color:#21734c!important;}
+.light-mode #editmodal #editlist .edit-status517 .edit-special517[data-ready="true"]{color:#7842ac!important;}
+#editmodal #editlist .edit-status517 .edit-popout542[data-ready="true"]{color:#76b7ee!important;}
+.light-mode #editmodal #editlist .edit-status517 .edit-popout542[data-ready="true"]{color:#2466a6!important;}
 #editmodal #editlist.thumbs-hidden438 .edit-status517 svg{width:16px;height:16px;}
 #editmodal #editlist.thumbs-hidden438 .editrow{padding-block:3px!important;}
 #editmodal #editlist.thumbs-hidden438 .stage-number{position:relative;}
@@ -27269,14 +27451,15 @@ function playVoice442(v,waitForEnd=true){
   try{Promise.resolve(audio.play()).then(()=>{if(done)return;if(!waitForEnd)resolve();else if(Number.isFinite(audio.duration)){clearTimeout(timer);timer=setTimeout(end,Math.max(1000,audio.duration*1000+2000));}}).catch(end);}catch{end();}
  });
 }
-async function runSpecialSuccess442(stage,rank,targetStack){
+async function runSpecialSuccess442(stage,rank,targetStack,sequence545=null){
  const dialogue=String(stage?.specialDialogue442||'').trim(),voice=validVoice442(stage);
- if(!dialogue&&!voice)return;
+ if((!dialogue&&!voice)||sequence545?.skipped)return;
  const dim=document.createElement('div');dim.className='special-dim442';document.body.append(dim);
  let band=null,cap=null,skipped=false,activeAnimation=null,holdTimer=null,finishHold=null;
- // The tap only skips this special sequence, never the surrounding card transition.
- const skip=event=>{event.preventDefault();event.stopImmediatePropagation();if(skipped)return;skipped=true;try{activeAnimation?.cancel();}catch{}finishHold?.();releaseVoice442();};
- document.addEventListener('click',skip,true);
+ // When nested in a success presentation, one tap ends both the dialogue and the surrounding animation.
+ const skip=event=>{event?.preventDefault();event?.stopImmediatePropagation();if(skipped)return;skipped=true;try{activeAnimation?.cancel();}catch{}finishHold?.();releaseVoice442();};
+ const unsubscribe=sequence545?sequence545.onSkip(()=>skip()):null;
+ if(!sequence545)document.addEventListener('click',skip,true);
  const animateSpecial=async(node,frames,ms)=>{if(skipped||!node)return;try{const animation=node.animate(frames,{duration:ms,easing:'ease-in-out',fill:'forwards'});activeAnimation=animation;await animation.finished.catch(()=>{});if(activeAnimation===animation)activeAnimation=null;}catch{}};
  const holdSpecial=ms=>new Promise(resolve=>{if(skipped){resolve();return;}finishHold=()=>{clearTimeout(holdTimer);holdTimer=null;finishHold=null;resolve();};holdTimer=setTimeout(finishHold,ms);});
  window.specialDuck442=.25;bgmAudio.volume=mainBgmGain459();
@@ -27309,7 +27492,7 @@ async function runSpecialSuccess442(stage,rank,targetStack){
   if(skipped)return;
   if(cap)await animateSpecial(cap,[{opacity:1},{opacity:0}],200);
   if(!skipped&&band)await animateSpecial(band,[{transform:'translate(0,-50%)'},{transform:'translate(-100%,-50%)'}],400);
- }finally{document.removeEventListener('click',skip,true);finishHold?.();releaseVoice442();band?.remove();dim.remove();window.specialDuck442=1;bgmAudio.volume=mainBgmGain459();}
+ }finally{unsubscribe?.();if(!sequence545)document.removeEventListener('click',skip,true);finishHold?.();releaseVoice442();band?.remove();dim.remove();window.specialDuck442=1;bgmAudio.volume=mainBgmGain459();}
 }
 // 505: common audio import for preset BGM and both card audio fields.
 const audioMime505={mp3:'audio/mpeg',mp2:'audio/mpeg',mpga:'audio/mpeg',wav:'audio/wav',wave:'audio/wav',ogg:'audio/ogg',oga:'audio/ogg',opus:'audio/ogg',m4a:'audio/mp4',m4b:'audio/mp4',mp4:'audio/mp4',aac:'audio/aac',adts:'audio/aac',flac:'audio/flac',weba:'audio/webm',webm:'audio/webm',aif:'audio/aiff',aiff:'audio/aiff',aifc:'audio/aiff',caf:'audio/x-caf',wma:'audio/x-ms-wma',amr:'audio/amr',au:'audio/basic',snd:'audio/basic',mka:'audio/x-matroska',ac3:'audio/ac3',ec3:'audio/eac3',alac:'audio/mp4','3gp':'audio/3gpp','3g2':'audio/3gpp2'};
@@ -27425,14 +27608,14 @@ $('specialVoiceRemove442').onclick=()=>{stopAudioPreview508();if(specialCard442)
 $('specialVoiceListen442').onclick=()=>toggleAudioPreview508($('specialVoiceListen442'),validVoice442(specialCard442),.3825*Math.min(1,Math.max(0,Number($('sfxVolume')?.value||0)/100)),sfxOn);
 $('specialPreview442').onclick=async()=>{
  const index=specialIndex442;if(transitioning||index<0||(index>0&&!hasRealPhoto(stages[index-1]))||!hasRealPhoto(stages[index]))return;
- stopAudioPreview508();releaseVoice442();const saved={current,viewed,highestReached,attempts,firstCardUnlocked476};const modal=$('specialSuccessModal442');transitioning=true;setTransitionLock(true);window.__mediaTransitionHold228=true;modal.style.setProperty('visibility','hidden','important');
+ stopAudioPreview508();releaseVoice442();const saved={current,viewed,highestReached,attempts,firstCardUnlocked476};const modal=$('specialSuccessModal442');const sequence545=beginSuccessSequence545();transitioning=true;setTransitionLock(true);window.__mediaTransitionHold228=true;modal.style.setProperty('visibility','hidden','important');
  try{
    firstCardUnlocked476=true;highestReached=Math.max(highestReached,index);current=index;viewed=index;draw();await prepareStageForFirstSkip324(index);await waitReplayFrames234(2);
    const source=await captureReplayTransitionSource(Math.max(0,index-1),{first:index===0});if(!source?.stack)throw Error('이전 카드 준비 실패');
-   await finalUpgradeTransition(stages[Math.max(0,index-1)].src,{replay:true,firstUnlock476:index===0,previousIndex:Math.max(0,index-1),nextIndex:index,sourceStackSnapshot:source.stack,sourceRect:source.rect,sourceVars:source.vars,sourcePathHeight:source.pathHeight});
-   playStageSuccessEffects(index+1);await wait442(Math.round(1330+tierProgressForRank(index+1)*1350));
+   await finalUpgradeTransition(stages[Math.max(0,index-1)].src,{replay:true,firstUnlock476:index===0,previousIndex:Math.max(0,index-1),nextIndex:index,sourceStackSnapshot:source.stack,sourceRect:source.rect,sourceVars:source.vars,sourcePathHeight:source.pathHeight,sequence545});
+   await finishSuccessPresentation545(sequence545,index+1,{preview:true});
  }catch(e){console.warn('특별 연출 미리 보기 실패',e);toast('연출 미리 보기를 준비하지 못했습니다.');}
- finally{current=saved.current;viewed=saved.viewed;highestReached=saved.highestReached;attempts=saved.attempts;firstCardUnlocked476=saved.firstCardUnlocked476;transitioning=false;setTransitionLock(false);window.__mediaTransitionHold228=false;draw();releaseMainVideoAfterTransition228();modal.style.removeProperty('visibility');syncSpecial442();}
+ finally{sequence545.close();current=saved.current;viewed=saved.viewed;highestReached=saved.highestReached;attempts=saved.attempts;firstCardUnlocked476=saved.firstCardUnlocked476;transitioning=false;setTransitionLock(false);window.__mediaTransitionHold228=false;draw();releaseMainVideoAfterTransition228();modal.style.removeProperty('visibility');syncSpecial442();}
 };
 // One shared keyboard contract, preserving dedicated dialog/rename confirmation handlers.
 const composingText508=new WeakSet();
