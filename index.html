@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 557차</title>
+<title>사진 강화 게임 560차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 557차">
+<meta name="generator" content="사진 강화 게임 560차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -3992,6 +3992,10 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 .stage-caption[data-caption-measure481] > .caption-text-227 > :is(.caption-fill-360,.caption-outline-360) {
   position:absolute!important;left:0!important;right:0!important;top:50%!important;bottom:auto!important;
   height:auto!important;transform:translateY(-50%)!important;margin:0!important;
+}
+/* Masked gradient rim consists of absolutely positioned copies. Reserve the actual mask text's line box. */
+.stage-caption[data-caption-measure481] > .caption-text-227 > .caption-outline-360[data-caption-rim-mode375="gradient-dilate"]::before {
+  content:attr(data-caption-rim-text375);display:block;visibility:hidden;pointer-events:none;white-space:inherit;overflow-wrap:inherit;word-break:inherit;text-wrap:inherit;
 }
 /* A consistent black keyline improves legibility at every tier without changing the tier glow color. */
 :is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage .stage-caption .caption-text-227,
@@ -8987,7 +8991,7 @@ const placeholderSVG=(label='사진')=>`data:image/svg+xml;charset=UTF-8,${encod
 const DEFAULT_STAGE_PROBABILITIES=[90,80,70,60,50,40,30,20,10];
 function defaultStageProbability(index){return Number.isInteger(index)&&index>=0?(DEFAULT_STAGE_PROBABILITIES[index]??10):10;}
 function createEmptyStage(index){return {name:`${index+1}단계`,src:placeholderSVG(index===0?'START':'사진 추가'),prob:defaultStageProbability(index)};}
-const PHOTO_STAGE_FIELDS=['originalFileName505','specialDialogue442','specialVoice442','fixedPalette436','caption','photoId','src','editBase404','editSettings404','composition411','backgroundAlternateSrc335','backgroundRemovedActive335','popoutStrength541','silhouette','silhouetteFill','silhouetteFailed','silhouetteStatus','silhouetteProgress','silhouetteVersion','showSilhouetteOutline','themeColor','themeGradient','customSolidColors','customGradients','photoColorMode293','autoThemeColors293','autoThemeCandidates293','autoThemeSelectedColors293','manualResetColors293','autoThemeSource293','successAudio294','successAudioCardId294'];
+const PHOTO_STAGE_FIELDS=['originalFileName505','specialDialogue442','specialVoice442','specialStyle558','specialFont558','fixedPalette436','caption','photoId','src','editBase404','editSettings404','composition411','backgroundAlternateSrc335','backgroundRemovedActive335','popoutStrength541','silhouette','silhouetteFill','silhouetteFailed','silhouetteStatus','silhouetteProgress','silhouetteVersion','showSilhouetteOutline','themeColor','themeGradient','customSolidColors','customGradients','photoColorMode293','autoThemeColors293','autoThemeCandidates293','autoThemeSelectedColors293','manualResetColors293','autoThemeSource293','successAudio294','successAudioCardId294'];
 function reorderStagePhotos(order){
   if(!Array.isArray(order)||order.length!==stages.length)return false;
   if(order.some(index=>!Number.isInteger(index)||index<0||index>=stages.length)||new Set(order).size!==stages.length)return false;
@@ -17812,6 +17816,49 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       frame.style.setProperty('z-index','20','important');
     }
   }
+  function createCaptionGlyphs560(originalText){
+    const text=document.createElement('span');
+    text.className='caption-text-227';
+    text.dataset.captionText360=originalText;
+    text.style.setProperty('position','relative','important');
+    text.style.setProperty('z-index','2','important');
+    text.style.setProperty('display','block','important');
+    text.style.setProperty('width','100%','important');
+    text.style.setProperty('color','transparent','important');
+    text.style.setProperty('-webkit-text-fill-color','transparent','important');
+    text.style.setProperty('-webkit-text-stroke','0px transparent','important');
+    text.style.setProperty('text-shadow','none','important');
+    text.style.setProperty('background','none','important');
+    text.style.setProperty('-webkit-background-clip','border-box','important');
+    text.style.setProperty('background-clip','border-box','important');
+
+    const outline=document.createElement('span');
+    outline.className='caption-outline-360';
+    outline.setAttribute('aria-hidden','true');
+    outline.textContent=originalText;
+    Object.assign(outline.style,{
+      position:'absolute',inset:'0',display:'block',width:'100%',height:'100%',
+      color:'transparent',pointerEvents:'none',textAlign:'inherit',whiteSpace:'inherit',overflowWrap:'inherit'
+    });
+    outline.style.setProperty('z-index','0','important');
+    outline.style.setProperty('-webkit-text-fill-color','transparent','important');
+    outline.style.setProperty('paint-order','stroke fill','important');
+    outline.style.setProperty('text-shadow','none','important');
+
+    const fill=document.createElement('span');
+    fill.className='caption-fill-360';
+    fill.textContent=originalText;
+    Object.assign(fill.style,{
+      position:'relative',display:'block',width:'100%',color:'#ffffff',textAlign:'inherit',whiteSpace:'inherit',overflowWrap:'inherit'
+    });
+    fill.style.setProperty('z-index','1','important');
+    fill.style.setProperty('-webkit-text-fill-color','#ffffff','important');
+    fill.style.setProperty('-webkit-text-stroke','0px transparent','important');
+    fill.style.setProperty('text-shadow','none','important');
+    text.append(outline,fill);
+    return text;
+  }
+  window.createCaptionGlyphs560=createCaptionGlyphs560;
   let captionObserver188=null;
   function mirrorBadgeCaption188(root=null){
     // Scoped calls measure a transient preview/replay clone only. They must not
@@ -17859,45 +17906,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         caption.style.setProperty('filter','none','important');
         // Never copy the badge's pill pseudo-layer: the caption is a rectangular
         // card section and must use the matching .stage.rank-N .stage-caption CSS.
-        const text=document.createElement('span');
-        text.className='caption-text-227';
-        text.dataset.captionText360=originalText;
-        text.style.setProperty('position','relative','important');
-        text.style.setProperty('z-index','2','important');
-        text.style.setProperty('display','block','important');
-        text.style.setProperty('width','100%','important');
-        text.style.setProperty('color','transparent','important');
-        text.style.setProperty('-webkit-text-fill-color','transparent','important');
-        text.style.setProperty('-webkit-text-stroke','0px transparent','important');
-        text.style.setProperty('text-shadow','none','important');
-        text.style.setProperty('background','none','important');
-        text.style.setProperty('-webkit-background-clip','border-box','important');
-        text.style.setProperty('background-clip','border-box','important');
-
-        const outline=document.createElement('span');
-        outline.className='caption-outline-360';
-        outline.setAttribute('aria-hidden','true');
-        outline.textContent=originalText;
-        Object.assign(outline.style,{
-          position:'absolute',inset:'0',display:'block',width:'100%',height:'100%',
-          color:'transparent',pointerEvents:'none',textAlign:'inherit',whiteSpace:'inherit',overflowWrap:'inherit'
-        });
-        outline.style.setProperty('z-index','0','important');
-        outline.style.setProperty('-webkit-text-fill-color','transparent','important');
-        outline.style.setProperty('paint-order','stroke fill','important');
-        outline.style.setProperty('text-shadow','none','important');
-
-        const fill=document.createElement('span');
-        fill.className='caption-fill-360';
-        fill.textContent=originalText;
-        Object.assign(fill.style,{
-          position:'relative',display:'block',width:'100%',color:'#ffffff',textAlign:'inherit',whiteSpace:'inherit',overflowWrap:'inherit'
-        });
-        fill.style.setProperty('z-index','1','important');
-        fill.style.setProperty('-webkit-text-fill-color','#ffffff','important');
-        fill.style.setProperty('-webkit-text-stroke','0px transparent','important');
-        fill.style.setProperty('text-shadow','none','important');
-        text.append(outline,fill);
+        const text=createCaptionGlyphs560(originalText);
         caption.append(text);
       }
       const text=caption.querySelector(':scope > .caption-text-227');
@@ -20596,6 +20605,57 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
     }
     node.dataset.themeRank256=String(rank);
   };
+  const applyCaptionRim560=(outline,fill,node,theme,rank,gradient,rimProfile)=>{
+    if(!outline)return;
+    outline.style.setProperty('display','block','important');
+    outline.style.setProperty('paint-order','stroke fill','important');
+    const captionTextForRim=fill?.textContent ?? node.dataset.captionText360 ?? outline.textContent ?? '';
+    if(rank<=7&&!gradient){
+      // Restore the original HTML backing text if this node previously used gradient copies.
+      if(outline.dataset.captionRimMode375==='gradient-dilate'){
+        outline.replaceChildren();
+        outline.textContent=captionTextForRim;
+        delete outline.dataset.captionRimMode375;
+        delete outline.dataset.captionRimText375;
+      }
+      // Solid tiers and gradient tiers share the same 32-point / 2.25px expansion.
+      outline.style.setProperty('--caption-rim-color-379',rimProfile?'var(--theme-detail-rim-color-380)':captionBackingColor360);
+      outline.style.setProperty('color','var(--caption-rim-color-379)','important');
+      outline.style.setProperty('-webkit-text-fill-color','var(--caption-rim-color-379)','important');
+      outline.style.setProperty('-webkit-text-stroke','0px transparent','important');
+      outline.style.setProperty('text-shadow',captionBackingShadow360,'important');
+    }else{
+      // Gradient tiers use 32 displaced gradient-text copies, matching the solid-tier
+      // silhouette expansion without the browser's sharp 4.5px text-stroke join.
+      ensureGradientCaptionBacking375(outline,captionTextForRim);
+      outline.style.setProperty('--caption-outline-paint-381',rank>=8?'var(--detail-flow-paint-381)':theme.frameGradient);
+
+      outline.style.setProperty('color','transparent','important');
+      outline.style.setProperty('-webkit-text-fill-color','transparent','important');
+      outline.style.setProperty('-webkit-text-stroke','0px transparent','important');
+      outline.style.setProperty('text-shadow','none','important');
+    }
+    // The outline node is now only a common wrapper; the actual text paint lives in
+    // its single solid glyph (ranks 1-7) or synchronized gradient copies (ranks 8-10).
+    outline.style.setProperty('background-image','none','important');
+    outline.style.setProperty('background-size','100% 100%','important');
+    outline.style.setProperty('background-position','0% 50%','important');
+    outline.style.setProperty('background-repeat','no-repeat','important');
+    outline.style.setProperty('-webkit-background-clip','border-box','important');
+    outline.style.setProperty('background-clip','border-box','important');
+    outline.style.setProperty('animation','none','important');
+    outline.style.setProperty('filter',rank<=7&&gradient&&rimProfile
+      ?`brightness(calc(var(--rim-surface-brightness-sync-282,1) / ${rimProfile.baseBrightness}))`:'none','important');
+  };
+  window.applySpecialCaptionRim560=(host,node,theme,rank,visualRank=rank)=>{
+    const colors=(theme.gradientColors?.length?theme.gradientColors:theme.colors)||[theme.primary];
+    const gradient=theme.mode==='gradient'&&colors.length>1;
+    const rimProfile=rank>=3&&rank<=7?rimSurfaceProfile(clampVisual(Math.max(rank,visualRank))):null;
+    applyVars(host,theme,rank,null,visualRank);
+    syncDiagonalFlow381(host,'--detail-flow-phase-381',8500,rank>=8);
+    syncRimSurfaceGlow282(host,rimProfile,hex(theme.primary));
+    applyCaptionRim560(node.querySelector(':scope > .caption-outline-360'),node.querySelector(':scope > .caption-fill-360'),node,theme,rank,gradient,rimProfile);
+  };
   const syncRimClock=(stack,enabled)=>{
     if(!stack)return;
     if(stack.dataset.staticRimClock256==='1')return;
@@ -20726,47 +20786,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         node.style.setProperty('text-shadow','none','important');
         const outline=q(':scope > .caption-outline-360',node);
         const fill=q(':scope > .caption-fill-360',node);
-        if(outline){
-          outline.style.setProperty('display','block','important');
-          outline.style.setProperty('paint-order','stroke fill','important');
-          const captionTextForRim=fill?.textContent ?? node.dataset.captionText360 ?? outline.textContent ?? '';
-          if(rank<=7&&!gradient){
-            // Restore the original HTML backing text if this node previously used gradient copies.
-            if(outline.dataset.captionRimMode375==='gradient-dilate'){
-              outline.replaceChildren();
-              outline.textContent=outline.dataset.captionRimText375||captionTextForRim;
-              delete outline.dataset.captionRimMode375;
-              delete outline.dataset.captionRimText375;
-            }
-            // Solid tiers and gradient tiers share the same 32-point / 2.25px expansion.
-            outline.style.setProperty('--caption-rim-color-379',rimProfile?'var(--theme-detail-rim-color-380)':captionBackingColor360);
-            outline.style.setProperty('color','var(--caption-rim-color-379)','important');
-            outline.style.setProperty('-webkit-text-fill-color','var(--caption-rim-color-379)','important');
-            outline.style.setProperty('-webkit-text-stroke','0px transparent','important');
-            outline.style.setProperty('text-shadow',captionBackingShadow360,'important');
-          }else{
-            // Gradient tiers use 32 displaced gradient-text copies, matching the solid-tier
-            // silhouette expansion without the browser's sharp 4.5px text-stroke join.
-            ensureGradientCaptionBacking375(outline,captionTextForRim);
-            outline.style.setProperty('--caption-outline-paint-381',rank>=8?'var(--detail-flow-paint-381)':theme.frameGradient);
-
-            outline.style.setProperty('color','transparent','important');
-            outline.style.setProperty('-webkit-text-fill-color','transparent','important');
-            outline.style.setProperty('-webkit-text-stroke','0px transparent','important');
-            outline.style.setProperty('text-shadow','none','important');
-          }
-          // The outline node is now only a common wrapper; the actual text paint lives in
-          // its single solid glyph (ranks 1-7) or synchronized gradient copies (ranks 8-10).
-          outline.style.setProperty('background-image','none','important');
-          outline.style.setProperty('background-size','100% 100%','important');
-          outline.style.setProperty('background-position','0% 50%','important');
-          outline.style.setProperty('background-repeat','no-repeat','important');
-          outline.style.setProperty('-webkit-background-clip','border-box','important');
-          outline.style.setProperty('background-clip','border-box','important');
-          outline.style.setProperty('animation','none','important');
-          outline.style.setProperty('filter',rank<=7&&gradient&&rimProfile
-            ?`brightness(calc(var(--rim-surface-brightness-sync-282,1) / ${rimProfile.baseBrightness}))`:'none','important');
-        }
+        applyCaptionRim560(outline,fill,node,theme,rank,gradient,rimProfile);
         if(fill){
           fill.style.setProperty('position',caption.hasAttribute('data-caption-measure481')?'absolute':'relative','important');
           fill.style.setProperty('z-index','1','important');
@@ -22260,6 +22280,8 @@ function fitDesktopPreview384(){
         validateBackupTree291(value);
       }
       if(stage.name!==undefined&&(typeof stage.name!=='string'||stage.name.length>120))throw new Error(`${index+1}단계의 이름이 너무 길거나 올바르지 않습니다.`);
+      if(stage.specialStyle558!==undefined&&!['basic','cinema','impact'].includes(stage.specialStyle558))throw new Error('특별 성공 연출 스타일이 올바르지 않습니다.');
+      if(stage.specialFont558!==undefined&&!['auto','sans','impact','serif'].includes(stage.specialFont558))throw new Error('특별 성공 연출 글꼴이 올바르지 않습니다.');
       if(stage.specialDialogue442!==undefined&&(typeof stage.specialDialogue442!=='string'||stage.specialDialogue442.length>4000))throw new Error('특별 성공 연출 대사가 올바르지 않습니다.');
       if(stage.caption!==undefined&&(typeof stage.caption!=='string'||stage.caption.length>4000))throw new Error(`${index+1}단계의 문구가 너무 길거나 올바르지 않습니다.`);
       if(stage.prob!==undefined){const probability=Number(stage.prob);if(!Number.isFinite(probability)||probability<0||probability>100)throw new Error(`${index+1}단계의 성공 확률이 올바르지 않습니다.`);stage.prob=probability;}
@@ -27368,7 +27390,37 @@ offerChallengeResume394().then(restoreEditDraft404);
 #editmodal #presetBgmControl442{--batch-align352:center;align-items:center!important;display:flex;gap:8px}#presetBgmControl442>strong,#presetBgmStatus442{align-self:center!important;margin-block:0!important;line-height:1.3!important}#presetBgmControl442>strong{font-size:13px;font-weight:750;white-space:nowrap}#presetBgmStatus442{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}
 
 .pb442-modal{inset:var(--header-height,58px) 0 0!important;align-items:center!important;justify-content:center!important;z-index:11000!important}.pb442-modal .modalbox{height:auto!important;max-height:calc(var(--ui-viewport-height,100dvh) - var(--header-height,58px) - 16px)!important;width:min(480px,96vw);overflow:auto;padding:14px!important;display:flex;flex-direction:column;gap:10px}.pb442-head{position:relative;min-height:38px;display:flex;align-items:center;justify-content:center}.pb442-head h2{font-size:19px;margin:0!important}.pb442-head button{position:absolute;right:0;top:0;width:34px;height:34px;border-radius:9px;background:#344362;color:#fff;font-size:20px}.pb442-modal .preview-tool-panel295{width:100%;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--panel2);border:1px solid #9ca9c333;border-radius:13px}.pb442-modal strong{font-size:15px}.pb442-mode{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.pb442-action,.pb442-mode button,.pb442-row button,.pb442-modal .success-audio-upload295,.pb442-modal .success-audio-row295 button{background:#344362;color:#fff;padding:8px;border-radius:9px;font-size:13px;font-weight:750;border:1px solid #95a5c333;cursor:pointer}.pb442-mode button.selected442,.pb442-row button.selected442{background:#6953a8;color:white}.pb442-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pb442-row button{min-width:62px}.pb442-modal button:disabled{opacity:.4;cursor:default}.pb442-modal .success-audio-row295{display:flex;align-items:center;gap:5px}.pb442-modal .success-audio-name295{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.pb442-modal .success-audio-upload295{white-space:nowrap;font-size:11px}.pb442-modal .success-audio-upload295 input{display:none}.pb442-modal .success-audio-row295 button{font-size:11px;white-space:nowrap}.pb442-modal textarea{width:100%;min-height:80px;border:1px solid #8796ba55;background:var(--panel);color:var(--text);border-radius:9px;padding:10px;resize:vertical;font:inherit;text-align:center}.pb442-modal [hidden]{display:none!important}.pb442-modal .preview-caption-heading422>strong{text-align:center}.pb442-modal .preview-caption-heading422 button:last-child{justify-self:end}.pb442-modal .preview-caption-heading422 button{background:transparent;font-size:19px;color:inherit}.pb442-modal .preview-caption-heading422 button:first-child{color:#e56c7c}.pb442-modal .preview-caption-heading422 button:last-child{color:#4cbb87}.light-mode .pb442-modal .preview-tool-panel295{background:#f1f4fa}.light-mode .pb442-modal textarea{background:#fff;color:#18213a}.light-mode .pb442-action,.light-mode .pb442-mode button:not(.selected442),.light-mode .pb442-row button:not(.selected442),.light-mode .pb442-modal .success-audio-upload295,.light-mode .pb442-modal .success-audio-row295 button{background:#e0e6f1;color:#18213a}.pb442-modal #bgmColor442{width:100%;height:32px;border-radius:99px;border:1px solid #8796ba88}.pb442-modal #bgmCustom442{display:flex;flex-direction:column;gap:10px}#specialPreview442{background:#6953a8;color:white;padding:12px}
-.special-dim442{position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:30001;pointer-events:none}.special-band442.stage{position:fixed!important;left:0!important;top:50%!important;width:100vw!important;height:auto!important;min-height:0!important;max-width:none!important;transform:translate(100%,-50%);padding:0!important;margin:0!important;z-index:30002!important;overflow:visible!important;pointer-events:none!important;filter:none!important;box-shadow:none!important;background:transparent!important;border:none!important;display:block!important;opacity:1!important}.special-band442 .special-band-paint442{position:absolute;inset:0;opacity:.6}.special-band442 .photo-stack{position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-width:none!important;transform:none!important;background:none!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;filter:none!important;overflow:visible!important}.special-band442 .photo-stack>:not(.stage-caption){display:none!important;visibility:hidden!important;opacity:0!important}.special-band442 .photo-stack:before,.special-band442 .photo-stack:after,.special-band442:before,.special-band442:after,.special-band442 .card-divider381,.special-band442 .photo-palette-underlay-255,.special-band442 .photo-caption-divider-254,.special-band442 .stage-caption:before,.special-band442 .stage-caption:after{display:none!important;content:none!important}.special-band442 .stage-caption{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:12px 20px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:center!important;white-space:pre-wrap!important;word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:balance;max-height:86vh;overflow:hidden!important;min-height:clamp(112px,23svh,240px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;font-size:clamp(28px,min(8vw,7.5svh),76px)!important;line-height:1.3!important;padding:clamp(18px,3.5svh,48px) clamp(16px,4vw,64px)!important}.special-band442 .caption-text-227,.special-band442 .caption-fill-360,.special-band442 .caption-outline-360{font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;white-space:pre-wrap!important;word-break:keep-all!important;overflow-wrap:break-word!important;text-wrap:balance!important}
+/* 560: shared card caption rim; periodic interior paint and static full-palette edges. */
+.special-dim442{position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:30001;pointer-events:none}
+.special-band442{position:fixed;left:0;top:50%;width:100vw;max-width:none;margin:0;padding:0;z-index:30002;transform:translate(100%,-50%);pointer-events:none;overflow:visible;isolation:isolate;box-sizing:border-box;--special-paint558:#657eaa;--special-edge558:linear-gradient(90deg,#657eaa,#657eaa);--special-font558:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;--special-weight558:900;--special-spacing558:-.025em}
+.special-band442 .special-band-paint442{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--special-paint558)}
+.special-band442 .special-band-paint442::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,15,24,.42),rgba(8,15,24,.17),rgba(8,15,24,.48));pointer-events:none}
+.special-band442[data-style558="basic"] .special-band-paint442{opacity:.78}
+.special-band442[data-style558="cinema"] .special-band-paint442{opacity:.96;background:linear-gradient(90deg,rgba(8,15,24,.58),rgba(8,15,24,.76) 32%,rgba(8,15,24,.88) 50%,rgba(8,15,24,.76) 68%,rgba(8,15,24,.58)),var(--special-paint558)}
+.special-band442[data-style558="cinema"] .special-band-paint442::before{background:none}
+.special-band442 .special-band-paint442::after{content:"";position:absolute;inset:0;background:var(--special-edge558) top/100% 2px no-repeat,var(--special-edge558) bottom/100% 2px no-repeat}
+.special-band442[data-style558="impact"] .special-band-paint442{inset:4px -2px;transform:skewY(-2.7deg);background:linear-gradient(90deg,rgba(7,13,21,.94),rgba(13,22,34,.79) 50%,rgba(7,13,21,.94)),var(--special-paint558)}
+.special-band442[data-style558="impact"] .special-band-paint442::before{background:none}
+.special-band442[data-style558="impact"] .special-band-paint442::after{background:var(--special-edge558) top/100% 2px no-repeat,var(--special-edge558) bottom/100% 2px no-repeat,var(--special-edge558) left 10px top 7px/12% 3px no-repeat,var(--special-edge558) right 10px bottom 7px/12% 3px no-repeat}
+.special-band442 .special-dialogue558{position:relative;box-sizing:border-box;width:100%;min-height:clamp(112px,23svh,240px);max-height:86svh;padding:clamp(18px,3.5svh,48px) clamp(16px,4vw,64px);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-family:var(--special-font558);font-weight:var(--special-weight558);font-size:clamp(28px,min(8vw,7.5svh),76px);line-height:1.28;letter-spacing:var(--special-spacing558);text-align:center;text-shadow:0 1px 1px #080e18,0 2px 2px rgba(4,8,15,.82);opacity:0}
+.special-band442 .special-dialogue-text558{display:block;flex:1;min-width:0;max-width:100%;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;color:inherit;font:inherit;letter-spacing:inherit;text-align:center;background:none;text-shadow:none;-webkit-text-fill-color:transparent;-webkit-text-stroke:0 transparent;paint-order:stroke fill}
+.special-band442 .special-dialogue-text558 :is(.caption-fill-360,.caption-outline-360,.caption-rim-copy-375){font:inherit;letter-spacing:inherit;word-break:inherit;overflow-wrap:inherit;text-wrap:inherit;white-space:inherit;text-align:inherit}
+.special-band442 .special-band-flow559{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.special-band442 .special-band-flow559>span{position:absolute;inset:0 auto 0 0;width:200%;background:var(--special-flow559) 0 0/50% 100% repeat-x;opacity:.42;transform:translateX(0);animation:specialBandFlow559 11s linear infinite;will-change:transform}
+.special-band442[data-style558="cinema"] .special-band-flow559>span{opacity:.27}
+.special-band442[data-style558="impact"] .special-band-flow559>span{opacity:.34}
+.special-band442 .special-band-paint442::after{z-index:1;pointer-events:none}
+@keyframes specialBandFlow559{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.special-band442[data-font558="sans"]{--special-font558:"Noto Sans KR","Noto Sans CJK KR","Noto Sans CJK JP","NanumGothic","Malgun Gothic",system-ui,sans-serif;--special-weight558:900;--special-spacing558:-.025em}
+.special-band442[data-font558="impact"]{--special-font558:"Black Han Sans","Noto Sans KR","Noto Sans CJK KR","Noto Sans CJK JP","Arial Black","Malgun Gothic",system-ui,sans-serif;--special-weight558:1000;--special-spacing558:-.045em}
+.special-band442[data-font558="serif"]{--special-font558:"Noto Serif KR","Noto Serif CJK KR","NanumMyeongjo","Noto Serif CJK JP","Yu Mincho","Batang",serif;--special-weight558:800;--special-spacing558:.015em}
+#specialSuccessModal442 .special-design558{display:flex;flex-direction:column;gap:7px}
+#specialSuccessModal442 .special-design-label558{text-align:left;font-size:13px;font-weight:750;color:var(--text)}
+#specialSuccessModal442 .special-design-row558{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+#specialSuccessModal442 .special-design-row558.font558{grid-template-columns:repeat(4,minmax(0,1fr))}
+#specialSuccessModal442 .special-design-row558>button{appearance:none;box-sizing:border-box;display:flex;justify-content:center;align-items:center;min-width:0;width:100%;min-height:35px;padding:5px 2px;margin:0;border-radius:9px;border:1px solid #95a5c344;background:var(--panel2);color:var(--text);font:inherit;font-size:clamp(10px,2.8vw,13px);font-weight:750;line-height:1.15;white-space:normal;cursor:pointer;box-shadow:none}
+#specialSuccessModal442 .special-design-row558>button[aria-pressed="true"]{background:#6953a8!important;color:#fff!important;border-color:#a696e5!important}
+.light-mode #specialSuccessModal442 .special-design-row558>button:not([aria-pressed="true"]){background:var(--panel2);color:var(--text);border-color:#95a5c366}
 /* 451: reuse the original edge/impact alpha. No full-screen persistent tint. */
 #audioAura.custom-bgm-gradient442,#audioImpactFlash.custom-bgm-gradient442{filter:url(#bgmEffectGradient446)}
 </style>
@@ -27568,7 +27620,7 @@ offerChallengeResume394().then(restoreEditDraft404);
 </style>
 <div id="audioBatch505" class="modal pb442-modal" role="dialog" aria-modal="true" aria-labelledby="audioBatchTitle505"><div class="modalbox"><div class="pb442-head"><h2 id="audioBatchTitle505">효과음 일괄 등록</h2><button type="button" id="audioBatchClose505" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><small id="audioBatchCount505"></small><section class="preview-tool-panel295"><strong>등록 대상</strong><div class="pb442-mode"><button type="button" data-target505="success">성공 효과음</button><button type="button" data-target505="special">특별 성공 연출 음성</button></div></section><section class="preview-tool-panel295"><strong>연결 방식</strong><div class="pb442-mode"><button type="button" data-method505="name">파일명·문구 기준</button><button type="button" data-method505="order">선택 순서 기준</button></div><small id="audioBatchHint505"></small></section><button type="button" class="audio-drop505" id="audioDrop505"><strong>음성 파일 추가</strong><small>클릭 · 드래그 앤 드롭</small></button><input type="file" id="audioBatchFiles505" multiple><button type="button" class="pb442-action" id="audioBatchDone505">닫기</button></div></div>
 <div id="imageUrl505" class="modal pb442-modal" role="dialog" aria-modal="true" aria-labelledby="imageUrlTitle505"><div class="modalbox"><div class="pb442-head"><h2 id="imageUrlTitle505">이미지 주소로 추가</h2><button type="button" id="imageUrlClose505" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><small>한 줄에 하나씩 이미지 주소를 입력하세요.</small><textarea id="imageUrlInput505" placeholder="https://example.com/image.jpg" rows="5" spellcheck="false"></textarea><button type="button" class="pb442-action" id="imageUrlAdd505">사진 추가</button></div></div>
-<div id="specialSuccessModal442" class="modal"><div class="modalbox photo-preview-box"><div class="photo-preview-header"><div class="photo-preview-header-left-actions"><button type="button" class="photo-preview-action delete" id="specialClear508" title="특별 성공 연출 전체 삭제" aria-label="특별 성공 연출 전체 삭제"></button></div><strong id="specialTitle513" class="common-modal-title392">특별 성공 연출</strong><div class="photo-preview-header-actions"><button type="button" id="specialClose442" aria-label="닫기" title="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><div id="specialCardNav508" class="preview-card-nav510"><button id="specialPrev508" type="button" aria-label="이전 사진">‹</button><div id="specialCardHost508"></div><button id="specialNext508" type="button" aria-label="다음 사진">›</button></div><small id="specialCount508"></small><section class="preview-tool-panel295"><div class="preview-caption-heading422"><button type="button" id="specialTextRemove442" title="제거" aria-label="대사 삭제"></button><strong>대사</strong><button type="button" id="specialTextConfirm442" aria-label="확인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div><textarea id="specialText442" maxlength="4000" placeholder="특별 성공 연출에 표시할 대사를 입력하세요."></textarea></section><section class="preview-tool-panel295"><strong>캐릭터 음성</strong><div class="success-audio-row295"><span class="success-audio-name295" id="specialVoiceName442">등록된 음성 없음</span><label class="success-audio-upload295">음성 파일 선택<input type="file" id="specialVoiceFile442" accept="audio/*"></label><button type="button" id="specialVoiceListen442">미리 듣기</button><button type="button" id="specialVoiceRemove442" aria-label="음성 삭제"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button></div></section><button type="button" class="pb442-action" id="specialPreview442">연출 미리 보기</button></div></div>
+<div id="specialSuccessModal442" class="modal"><div class="modalbox photo-preview-box"><div class="photo-preview-header"><div class="photo-preview-header-left-actions"><button type="button" class="photo-preview-action delete" id="specialClear508" title="특별 성공 연출 전체 삭제" aria-label="특별 성공 연출 전체 삭제"></button></div><strong id="specialTitle513" class="common-modal-title392">특별 성공 연출</strong><div class="photo-preview-header-actions"><button type="button" id="specialClose442" aria-label="닫기" title="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><div id="specialCardNav508" class="preview-card-nav510"><button id="specialPrev508" type="button" aria-label="이전 사진">‹</button><div id="specialCardHost508"></div><button id="specialNext508" type="button" aria-label="다음 사진">›</button></div><small id="specialCount508"></small><section class="preview-tool-panel295"><div class="preview-caption-heading422"><button type="button" id="specialTextRemove442" title="제거" aria-label="대사 삭제"></button><strong>대사</strong><button type="button" id="specialTextConfirm442" aria-label="확인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div><textarea id="specialText442" maxlength="4000" placeholder="특별 성공 연출에 표시할 대사를 입력하세요."></textarea></section><section class="preview-tool-panel295 special-design558"><strong>문구 디자인</strong><span class="special-design-label558">연출 스타일</span><div class="special-design-row558" role="group" aria-label="연출 스타일"><button type="button" data-special-style558="basic" aria-pressed="false">기존 개선형</button><button type="button" data-special-style558="cinema" aria-pressed="true">시네마틱</button><button type="button" data-special-style558="impact" aria-pressed="false">강렬한 연출</button></div><span class="special-design-label558">글꼴</span><div class="special-design-row558 font558" role="group" aria-label="글꼴"><button type="button" data-special-font558="auto" aria-pressed="true">자동</button><button type="button" data-special-font558="sans" aria-pressed="false">고딕</button><button type="button" data-special-font558="impact" aria-pressed="false">강렬한 고딕</button><button type="button" data-special-font558="serif" aria-pressed="false">명조</button></div></section><section class="preview-tool-panel295"><strong>캐릭터 음성</strong><div class="success-audio-row295"><span class="success-audio-name295" id="specialVoiceName442">등록된 음성 없음</span><label class="success-audio-upload295">음성 파일 선택<input type="file" id="specialVoiceFile442" accept="audio/*"></label><button type="button" id="specialVoiceListen442">미리 듣기</button><button type="button" id="specialVoiceRemove442" aria-label="음성 삭제"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button></div></section><button type="button" class="pb442-action" id="specialPreview442">연출 미리 보기</button></div></div>
 <div id="presetBgmModal442" class="modal pb442-modal"><div class="modalbox"><div class="pb442-head"><h2>프리셋 배경음</h2><button type="button" id="presetBgmClose442" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="pb442-mode"><button data-bgm-mode442="default" type="button">기본 배경음</button><button data-bgm-mode442="custom" type="button">직접 설정</button></div><small id="bgmInfo442"></small><div id="bgmCustom442" hidden><section class="preview-tool-panel295"><strong>배경음</strong><div class="success-audio-row295"><span class="success-audio-name295" id="customBgmName442"></span><label class="success-audio-upload295">음성 파일 선택<input type="file" accept="audio/*" id="customBgmFile442"></label><button type="button" id="customBgmListen442">미리 듣기</button><button type="button" id="customBgmRemove442" aria-label="음원 삭제"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button></div></section><section class="preview-tool-panel295" id="bgmColorPanel442"><strong>효과 색상</strong><button type="button" id="bgmColor442" aria-label="효과 색상 편집"></button></section></div></div></div>
 
 <style>body:has(#presetBgmModal442.show) #stageColorPickerModal{z-index:12000!important}</style>
@@ -27625,6 +27677,32 @@ function playVoice442(v,waitForEnd=true){
   try{Promise.resolve(audio.play()).then(()=>{if(done)return;if(!waitForEnd)resolve();else if(Number.isFinite(audio.duration)){clearTimeout(timer);timer=setTimeout(end,Math.max(1000,audio.duration*1000+2000));}}).catch(end);}catch{end();}
  });
 }
+function specialStyle558(stage){return ['basic','cinema','impact'].includes(stage?.specialStyle558)?stage.specialStyle558:'cinema';}
+function specialFont558(stage){return ['auto','sans','impact','serif'].includes(stage?.specialFont558)?stage.specialFont558:'auto';}
+function createSpecialBand558(stage,rank,dialogue){
+ const colorRank=window.getStageColorTierIndex279?.(stage,rank)||Math.min(rank,10);
+ const theme=window.getStageColorTheme253?.(stage,rank)||stageColorTheme253(stage,colorRank);
+ const colors=theme.mode==='gradient'?(theme.gradientColors?.length?theme.gradientColors:theme.colors):[theme.primary];
+ const safeColors=(Array.isArray(colors)?colors:[]).filter(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c));
+ if(!safeColors.length)safeColors.push('#657eaa');
+ const band=document.createElement('div');band.className='special-band442';band.dataset.style558=specialStyle558(stage);
+ const font=specialFont558(stage);band.dataset.font558=font==='auto'?(band.dataset.style558==='impact'?'impact':'sans'):font;
+ band.style.setProperty('--special-paint558',safeColors.length>1?paint442(safeColors):safeColors[0]);
+ band.style.setProperty('--special-edge558',paint442(safeColors.length>1?safeColors:[safeColors[0],safeColors[0]]));
+ const backing=document.createElement('div');backing.className='special-band-paint442';backing.setAttribute('aria-hidden','true');
+ const flow=document.createElement('div');flow.className='special-band-flow559';flow.append(document.createElement('span'));backing.append(flow);
+ const strip=safeColors.length>1?(safeColors[0]===safeColors.at(-1)?safeColors:[...safeColors,safeColors[0]]):[safeColors[0],mixThemeHex253(safeColors[0],'#05070d',.5),safeColors[0]];
+ band.style.setProperty('--special-flow559',paint442(strip));
+ const cap=document.createElement('div');cap.className='special-dialogue558';
+ const text=window.createCaptionGlyphs560(dialogue);text.classList.add('special-dialogue-text558');cap.append(text);band.append(backing,cap);document.body.append(band);
+ const idx=stages.indexOf(stage),visualRank=idx>=0?(window.getStageVisualProgress278?.(idx,stages.length)||colorRank):colorRank;
+ window.applySpecialCaptionRim560(band,text,theme,colorRank,visualRank);
+ // Fit once before animation; measure the white fill, not the displaced outline copies.
+ const fill=text.querySelector(':scope > .caption-fill-360');
+ let size=parseFloat(getComputedStyle(cap).fontSize);const maxHeight=cap.clientHeight-parseFloat(getComputedStyle(cap).paddingTop)-parseFloat(getComputedStyle(cap).paddingBottom);
+ while(fill.scrollHeight>maxHeight+1&&size>10){size=Math.max(10,size*.88);cap.style.fontSize=size+'px';}
+ return {band,cap};
+}
 async function runSpecialSuccess442(stage,rank,targetStack,sequence545=null){
  const dialogue=String(stage?.specialDialogue442||'').trim(),voice=validVoice442(stage);
  if((!dialogue&&!voice)||sequence545?.skipped)return;
@@ -27639,34 +27717,15 @@ async function runSpecialSuccess442(stage,rank,targetStack,sequence545=null){
  window.specialDuck442=.25;bgmAudio.volume=mainBgmGain459();
  try{
   if(dialogue){
-   const colorRank=window.getStageColorTierIndex279?.(stage,rank)||Math.min(rank,10);
-   const theme=window.getStageColorTheme253?.(stage,rank)||stageColorTheme253(stage,colorRank);
-   band=document.createElement('div');band.className='special-band442 stage rank-'+colorRank+' tier-transition-overlay';band.dataset.stageIndex=String(rank-1);band.dataset.colorTier279=String(colorRank);
-   const backing=document.createElement('div');backing.className='special-band-paint442';backing.style.background=theme.mode==='gradient'?paint442(theme.gradientColors?.length?theme.gradientColors:theme.colors):theme.primary;
-   const stack=document.createElement('div');stack.className='photo-stack';stack.dataset.stageIndex=String(rank-1);stack.dataset.colorTier279=String(colorRank);stack.dataset.tier=String(colorRank);
-   cap=document.createElement('div');cap.className='stage-caption';cap.textContent=dialogue;stack.append(cap);band.append(backing,stack);document.body.append(band);
-   band.classList.add('has-caption');
-   try{window.refreshBadgeCaption188?.(band);window.applyStageThemeDOM254?.(band);window.applyStageThemeDOM256?.(band);}catch(e){console.warn('특별 연출 문구 스타일',e);}
-   // The original card caption renderer supplies glyph fill, outline and gradient.
-   // Keep the shared text treatment, not the card surface/frame and its halo.
-   const textStyle=getComputedStyle(cap);for(const key of ['font-family','font-weight','letter-spacing','white-space','text-align'])cap.style.setProperty(key,textStyle.getPropertyValue(key),'important');
-   band.classList.remove('tier-transition-overlay');
-   [...stack.children].forEach(node=>{if(node!==cap)node.remove();});
-   for(const [key,value] of Object.entries({'background':'transparent','background-color':'transparent','background-image':'none','border-radius':'0','box-shadow':'none','width':'100%','margin':'0','padding':'clamp(18px,3.5svh,48px) clamp(16px,4vw,64px)','min-height':'clamp(112px,23svh,240px)','font-size':'clamp(28px,min(8vw,7.5svh),76px)','line-height':'1.3','display':'flex','flex-direction':'column','justify-content':'center','align-items':'stretch','opacity':'0'}))cap.style.setProperty(key,value,'important');
-   // Very long dialogue still fits vertically; ordinary dialogue keeps the larger type.
-   const textLayer=cap.querySelector('.caption-text-227');
-   for(const node of [cap,...cap.querySelectorAll('.caption-text-227,.caption-outline-360,.caption-fill-360')]){node.style.setProperty('word-break','keep-all','important');node.style.setProperty('overflow-wrap','break-word','important');node.style.setProperty('text-wrap','balance','important');}
-   const fitDialogue443=()=>{cap.style.setProperty('font-size','clamp(28px,min(8vw,7.5svh),76px)','important');let size=parseFloat(getComputedStyle(cap).fontSize);while(textLayer&&cap.scrollHeight>cap.clientHeight+1&&size>12){size=Math.max(12,size*.9);cap.style.setProperty('font-size',size+'px','important');}};
-   fitDialogue443();
+   ({band,cap}=createSpecialBand558(stage,rank,dialogue));
    await animateSpecial(band,[{transform:'translate(100%,-50%)'},{transform:'translate(0,-50%)'}],400);if(skipped)return;
-   for(const [key,value] of Object.entries({'width':'100%','max-width':'none','min-width':'0','box-sizing':'border-box','margin':'0','left':'0','right':'0','background-color':'transparent','background-image':'none'}))cap.style.setProperty(key,value,'important');
    cap.style.removeProperty('opacity');await animateSpecial(cap,[{opacity:0},{opacity:1}],200);if(skipped)return;
   }
   if(voice&&sfxOn)await playVoice442(voice);else if(dialogue)await holdSpecial(1500);
   if(skipped)return;
   if(cap)await animateSpecial(cap,[{opacity:1},{opacity:0}],200);
   if(!skipped&&band)await animateSpecial(band,[{transform:'translate(0,-50%)'},{transform:'translate(-100%,-50%)'}],400);
- }finally{unsubscribe?.();if(!sequence545)document.removeEventListener('click',skip,true);finishHold?.();releaseVoice442();band?.remove();dim.remove();window.specialDuck442=1;bgmAudio.volume=mainBgmGain459();}
+ }finally{unsubscribe?.();if(!sequence545)document.removeEventListener('click',skip,true);finishHold?.();releaseVoice442();if(band){for(const animation of band.getAnimations({subtree:true}))animation.cancel();band.remove();}dim.remove();window.specialDuck442=1;bgmAudio.volume=mainBgmGain459();}
 }
 // 505: common audio import for preset BGM and both card audio fields.
 const audioMime505={mp3:'audio/mpeg',mp2:'audio/mpeg',mpga:'audio/mpeg',wav:'audio/wav',wave:'audio/wav',ogg:'audio/ogg',oga:'audio/ogg',opus:'audio/ogg',m4a:'audio/mp4',m4b:'audio/mp4',mp4:'audio/mp4',aac:'audio/aac',adts:'audio/aac',flac:'audio/flac',weba:'audio/webm',webm:'audio/webm',aif:'audio/aiff',aiff:'audio/aiff',aifc:'audio/aiff',caf:'audio/x-caf',wma:'audio/x-ms-wma',amr:'audio/amr',au:'audio/basic',snd:'audio/basic',mka:'audio/x-matroska',ac3:'audio/ac3',ec3:'audio/eac3',alac:'audio/mp4','3gp':'audio/3gpp','3g2':'audio/3gpp2'};
@@ -27760,14 +27819,16 @@ function specialNeighbor508(direction){
 function navigateSpecial508(direction){const index=specialNeighbor508(direction);if(index>=0)selectSpecial508(index);}
 
 window.refreshSpecialUI442=()=>{const st=stages[photoPreviewCurrentIndex];const label=$('specialStatus442');if(!label)return;label.textContent=[st?.specialDialogue442?'대사 등록됨':'',validVoice442(st)?'음성 등록됨':''].filter(Boolean).join(' · ')||'등록된 특별 성공 연출 없음';};
-function syncSpecial442(){const st=specialCard442;if(!st)return;$('specialCount508').textContent=`${specialIndex442+1} / ${stages.length}`;$('specialPrev508').disabled=specialNeighbor508(-1)<0;$('specialNext508').disabled=specialNeighbor508(1)<0;$('specialClear508').disabled=!st.specialDialogue442&&!validVoice442(st);$('specialVoiceName442').textContent=validVoice442(st)?.name||'등록된 음성 없음';$('specialVoiceListen442').disabled=!validVoice442(st);$('specialVoiceRemove442').disabled=!validVoice442(st);$('specialPreview442').disabled=specialIndex442<0||(specialIndex442>0&&!hasRealPhoto(stages[specialIndex442-1]))||(!st.specialDialogue442&&!validVoice442(st));window.refreshSpecialUI442();}
+function syncSpecial442(){const st=specialCard442;if(!st)return;
+ const modal=$('specialSuccessModal442');modal.querySelectorAll('[data-special-style558]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.specialStyle558===specialStyle558(st))));modal.querySelectorAll('[data-special-font558]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.specialFont558===specialFont558(st))));$('specialCount508').textContent=`${specialIndex442+1} / ${stages.length}`;$('specialPrev508').disabled=specialNeighbor508(-1)<0;$('specialNext508').disabled=specialNeighbor508(1)<0;$('specialClear508').disabled=!st.specialDialogue442&&!validVoice442(st)&&st.specialStyle558===undefined&&st.specialFont558===undefined;$('specialVoiceName442').textContent=validVoice442(st)?.name||'등록된 음성 없음';$('specialVoiceListen442').disabled=!validVoice442(st);$('specialVoiceRemove442').disabled=!validVoice442(st);$('specialPreview442').disabled=specialIndex442<0||(specialIndex442>0&&!hasRealPhoto(stages[specialIndex442-1]))||(!st.specialDialogue442&&!validVoice442(st));window.refreshSpecialUI442();}
 function saveSpecial442(){if(!specialCard442)return;editDraft404.enabled=true;saveData();syncSpecial442();}
+$('specialSuccessModal442').querySelectorAll('[data-special-style558],[data-special-font558]').forEach(b=>b.onclick=()=>{if(!specialCard442||transitioning)return;if(b.dataset.specialStyle558)specialCard442.specialStyle558=b.dataset.specialStyle558;else specialCard442.specialFont558=b.dataset.specialFont558;saveSpecial442();});
 $('specialOpen442').onclick=()=>{const index=photoPreviewCurrentIndex;if(!hasRealPhoto(stages[index]))return;openWindow('specialSuccessModal442');selectSpecial508(index);};
 $('specialClose442').onclick=()=>closeWindow('specialSuccessModal442');
 $('specialSuccessModal442').addEventListener('click',e=>{if(isBackdropClick528(e,$('specialSuccessModal442')))closeWindow('specialSuccessModal442');});
 $('specialPrev508').onclick=()=>navigateSpecial508(-1);$('specialNext508').onclick=()=>navigateSpecial508(1);
 $('specialClear508').innerHTML=configTrashSvg329;
-$('specialClear508').onclick=()=>{if(!specialCard442||transitioning)return;stopAudioPreview508();delete specialCard442.specialDialogue442;delete specialCard442.specialVoice442;$('specialText442').value='';saveSpecial442();};
+$('specialClear508').onclick=()=>{if(!specialCard442||transitioning)return;stopAudioPreview508();delete specialCard442.specialDialogue442;delete specialCard442.specialVoice442;delete specialCard442.specialStyle558;delete specialCard442.specialFont558;$('specialText442').value='';saveSpecial442();};
 
 let specialSwipe508=null;const specialHost508=$('specialCardHost508');
 specialHost508.addEventListener('touchstart',e=>{specialSwipe508=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
@@ -27782,14 +27843,18 @@ $('specialVoiceRemove442').onclick=()=>{stopAudioPreview508();if(specialCard442)
 $('specialVoiceListen442').onclick=()=>toggleAudioPreview508($('specialVoiceListen442'),validVoice442(specialCard442),.3825*Math.min(1,Math.max(0,Number($('sfxVolume')?.value||0)/100)),sfxOn);
 $('specialPreview442').onclick=async()=>{
  const index=specialIndex442;if(transitioning||index<0||(index>0&&!hasRealPhoto(stages[index-1]))||!hasRealPhoto(stages[index]))return;
- stopAudioPreview508();releaseVoice442();const saved={current,viewed,highestReached,attempts,firstCardUnlocked476};const modal=$('specialSuccessModal442');const sequence545=beginSuccessSequence545();transitioning=true;setTransitionLock(true);window.__mediaTransitionHold228=true;modal.style.setProperty('visibility','hidden','important');
+ stopAudioPreview508();releaseVoice442();const saved={current,viewed,highestReached,attempts,firstCardUnlocked476};const modal=$('specialSuccessModal442');const sequence545=beginSuccessSequence545();transitioning=true;setTransitionLock(true);window.__mediaTransitionHold228=true;
+ // Visibility is inherited and card frames can explicitly override it. Remove the entire modal from paint instead.
+ const modalBox=modal.querySelector('.modalbox'),previewScroll=modalBox?.scrollTop||0;
+ const oldDisplay=modal.style.getPropertyValue('display'),oldDisplayPriority=modal.style.getPropertyPriority('display');
+ modal.style.setProperty('display','none','important');clearSpecialCard508();
  try{
    firstCardUnlocked476=true;highestReached=Math.max(highestReached,index);current=index;viewed=index;draw();await prepareStageForFirstSkip324(index);await waitReplayFrames234(2);
    const source=await captureReplayTransitionSource(Math.max(0,index-1),{first:index===0});if(!source?.stack)throw Error('이전 카드 준비 실패');
    if(!await finalUpgradeTransition(stages[Math.max(0,index-1)].src,{replay:true,firstUnlock476:index===0,previousIndex:Math.max(0,index-1),nextIndex:index,sourceStackSnapshot:source.stack,sourceRect:source.rect,sourceVars:source.vars,sourcePathHeight:source.pathHeight,sequence545}))throw Error("특별 연출 전환 실패");
    await finishSuccessPresentation545(sequence545,index+1,{preview:true});
  }catch(e){console.warn('특별 연출 미리 보기 실패',e);toast('연출 미리 보기를 준비하지 못했습니다.');}
- finally{if(residualSuccessSequence557!==sequence545)sequence545.close();current=saved.current;viewed=saved.viewed;highestReached=saved.highestReached;attempts=saved.attempts;firstCardUnlocked476=saved.firstCardUnlocked476;transitioning=false;setTransitionLock(false);window.__mediaTransitionHold228=false;draw();releaseMainVideoAfterTransition228();modal.style.removeProperty('visibility');syncSpecial442();}
+ finally{if(residualSuccessSequence557!==sequence545)sequence545.close();current=saved.current;viewed=saved.viewed;highestReached=saved.highestReached;attempts=saved.attempts;firstCardUnlocked476=saved.firstCardUnlocked476;transitioning=false;setTransitionLock(false);window.__mediaTransitionHold228=false;draw();releaseMainVideoAfterTransition228();if(oldDisplay)modal.style.setProperty('display',oldDisplay,oldDisplayPriority);else modal.style.removeProperty('display');if(modal.classList.contains('show')){renderSpecialCard508();syncSpecial442();if(modalBox)modalBox.scrollTop=previewScroll;}}
 };
 // One shared keyboard contract, preserving dedicated dialog/rename confirmation handlers.
 const composingText508=new WeakSet();
