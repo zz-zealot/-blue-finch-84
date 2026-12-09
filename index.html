@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 549차</title>
+<title>사진 강화 게임 551차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 549차">
+<meta name="generator" content="사진 강화 게임 551차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -8792,6 +8792,37 @@ body.light-mode #optionmodal .option-slider534:focus-visible{outline:2px solid #
 #batchBackgroundOpen412 span,#photoPreviewBgRemove335 span{white-space:nowrap;font-size:clamp(9px,2.4vw,12px)}
 .final-upgrade-shell .popout-host541{position:absolute;pointer-events:none;z-index:40;overflow:visible;isolation:isolate;contain:none;clip-path:none;}
 .final-upgrade-shell .popout-subject541{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:var(--set-photo-fit410,cover);object-position:center;transform-origin:50% 50%;pointer-events:none;background-color:transparent;will-change:transform,filter;}
+/* Offscreen 3D layers do not consume animation frames before their reveal. */
+.popout-render-idle551,.popout-render-idle551 *,.popout-render-idle551::before,.popout-render-idle551::after,.popout-render-idle551 *::before,.popout-render-idle551 *::after{animation-play-state:paused!important;}
+</style>
+<style id="config-manager550">#configmodal .edit-bulk-footer405{display:flex;flex-direction:column;gap:6px;flex:none;width:100%;margin-top:8px;}
+#configmodal .edit-bulk-footer405[hidden],#configmodal #closeEdit[hidden]{display:none!important;}
+#configmodal .edit-bulk-head507{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--border,#ffffff25);padding:0 2px 5px;}
+#configmodal .edit-bulk-tools507{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;}
+#configmodal .edit-bulk-tools507 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0!important;width:100%!important;max-width:none!important;height:54px!important;min-height:54px!important;max-height:54px!important;margin:0!important;padding:4px 1px!important;border-radius:9px!important;background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--border,#ffffff25)!important;box-shadow:none!important;font-size:11px!important;line-height:1.15!important;font-weight:700!important;white-space:nowrap;}
+#configmodal .edit-bulk-tools507 button svg{display:block;width:20px;height:20px;flex:none;}
+#configmodal .edit-bulk-move516{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--border,#ffffff25);padding-top:6px;}
+#configmodal .edit-bulk-tools507 #configDelete550{color:#ff8993!important;}
+.light-mode #configmodal .edit-bulk-tools507 #configDelete550{color:#b3263b!important;}
+#configmodal .config-mode550{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border:1px solid var(--border);border-radius:11px;background:var(--panel2);margin:6px 0;flex:none;}
+#configmodal .config-mode550 button,#configmodal #configSelectedSort550 button,#configmodal #configSelectAll550{appearance:none;margin:0!important;width:auto!important;max-width:none!important;min-width:0!important;min-height:32px!important;padding:6px 8px!important;border-radius:8px!important;border:1px solid transparent!important;box-shadow:none!important;background:transparent!important;color:var(--muted)!important;font:inherit;font-weight:700!important;font-size:12px!important;}
+#configmodal .config-mode550 button[aria-pressed=true]{background:var(--panel)!important;color:var(--text)!important;border-color:var(--border)!important;}
+#configmodal #configManageAll550[hidden],#configmodal #configManageFooter550[hidden],#configmodal #configSelectedSort550[hidden],#configmodal #configlist [hidden]{display:none!important;}
+#configmodal #configManageFooter550 .edit-bulk-tools507{grid-template-columns:repeat(4,minmax(0,1fr));}
+#configmodal #configManageFooter550 button:disabled{opacity:.45!important;cursor:default;}
+#configmodal #configManageAll550{align-self:flex-end;appearance:none;min-height:29px!important;width:auto!important;min-width:0!important;margin:3px 0!important;padding:4px 10px!important;border:1px solid var(--border)!important;border-radius:8px!important;background:var(--panel2)!important;color:var(--text)!important;font:inherit;font-size:12px!important;font-weight:700!important;box-shadow:none!important;}
+#configmodal #configSelectAll550{min-height:26px!important;padding:0 4px!important;}
+#configmodal #configSelectedSort550{display:flex;gap:6px;align-items:center;}
+#configmodal #configSelectedSort550 select{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;font-size:12px;padding:8px;}
+#configmodal #configSelectedSort550 button{background:var(--panel2)!important;border-color:var(--border)!important;color:var(--text)!important;}
+#configmodal:not(.config-manage550) #configlist :is(.config-visibility-toggle,.config-rename-icon328,.config-order-toggle,.config-delete-button328,.config-badge550,.config-load-button328,.config-export-button433),#configmodal.config-manage550 #configlist :is(.config-history539,.config-favorite-toggle328,.config-load-button328,.config-export-button433,.config-delete-button328){display:none!important;}
+#configlist .config-badge550{display:flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:1px solid var(--muted);font-size:11px;font-weight:800;color:var(--muted);}
+#configlist .config-picked550{border-color:#9485ed!important;box-shadow:inset 0 0 0 1px #9485ed!important;}
+#configlist .config-picked550 .config-badge550{background:#8270d6;border-color:#8270d6;color:#fff;}
+#configmodal.config-manage550 #configlist .config-saved-row{user-select:none;-webkit-user-select:none;}
+#configmodal.config-manage550 #configlist input{user-select:text;-webkit-user-select:text;}
+#configmodal.config-manage550 #closeconfigs{background:var(--panel2)!important;color:var(--text)!important;}
+#configmodal.config-manage550 #configlist .config-order-toggle{touch-action:none;}
 </style>
 </head><body><script>document.body.classList.toggle("light-mode",document.documentElement.dataset.initialTheme395==="light");</script>
 <div aria-live="polite" id="silhouetteProgress">
@@ -8914,7 +8945,7 @@ body.light-mode #optionmodal .option-slider534:focus-visible{outline:2px solid #
           <svg class="pointer-flex" viewBox="0 0 28 30" aria-hidden="true" focusable="false">
             <path id="pointerBlade" d="M4 0 H24 C22 10 19 22 14 29 C9 22 6 10 4 0 Z" fill="#e52e3c" stroke="#86121d" stroke-width="1.1" stroke-linejoin="round"/>
           </svg>
-        </div><div class="wheel" id="wheel"><div class="rim-ticks" id="rimTicks"></div><i class="wheel-divider" id="wheelDividerStart" aria-hidden="true"></i><i class="wheel-divider" id="wheelDividerEnd" aria-hidden="true"></i><span class="wheel-label" id="successlabel">성공</span><span class="wheel-label" id="failLabel">실패</span></div></div><div class="slot-prob wheel-prob">현재 성공 확률 ${stages[current].prob}%</div><div class="result" id="result"></div><div class="modal-actions"><button id="closemodal">닫기</button><button class="spin" id="spin">룰렛 돌리기</button></div></div></div><div class="toast" id="toast"></div><div class="modal" id="configmodal"><div class="modalbox"><div class="config-scroll-content345"><div class="config-modal-heading"><button id="configViewToggle" type="button" class="config-view-toggle" aria-label="숨김 목록 보기" title="숨김 목록 보기"></button><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">📂</span><span>저장된 설정</span></h2><div class="config-heading-actions"><button id="configExportOpen" type="button" aria-label="설정 내보내기" title="설정 내보내기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 17v3h16v-3"/></svg></button><button id="configImportOpen" type="button" aria-label="설정 가져오기" title="설정 가져오기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></button></div></div><p id="configListDescription">브라우저에 저장된 설정 목록입니다.</p><p id="configStorageInfo" style="margin-top:-4px"><span id="configStorageUsage478" class="config-storage-usage478">저장 공간 확인 중…</span><span id="configStorageProtection478" class="config-storage-protection478"><span id="configStorageStatus478" aria-live="polite">보호 상태 확인 중…</span><button id="configStorageRequest478" type="button" onclick="void requestConfigStorageProtection478()" hidden>보호 요청</button></span></p><div class="config-list-controls328" id="configListControls328"><input id="configSearch328" type="search" placeholder="프리셋 이름 검색…" aria-label="현재 목록에서 프리셋 검색"/><div class="config-list-control-row328"><select id="configFavoriteFilter328" aria-label="현재 목록 즐겨찾기 필터"><option value="all">전체 프리셋</option><option value="favorites">즐겨찾기만</option></select><select id="configSort328" aria-label="현재 목록 정렬"><option value="manual">사용자 순서</option><option value="saved">최근 저장순</option><option value="used">최근 사용순</option><option value="name">이름순</option><option value="difficulty-asc">난이도 낮은 순</option><option value="difficulty-desc">난이도 높은 순</option></select></div></div><button type="button" id="historyUnlinked539" hidden></button><div id="configlist" style="text-align:left;max-height:55vh;overflow:auto"></div></div><div class="modal-actions"><button id="configExportSelected433" type="button" hidden>내보내기</button><button id="closeconfigs">닫기</button></div></div></div><div class="modal" id="inputDialogModal" role="dialog" aria-modal="true" aria-labelledby="inputDialogTitle"><div class="modalbox"><div class="input-dialog-header518"><h2 id="inputDialogTitle">입력</h2><button id="inputDialogClose518" type="button" aria-label="닫기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="inputDialogDescription">값을 입력하세요.</p><div class="input-field-wrap519"><input id="inputDialogField" type="text" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:13px 14px;border-radius:12px;border:1px solid #ffffff30;background:#10182b;color:var(--text);font:inherit;text-align:center;font-size:16px"/><div class="input-stepper519" hidden><button type="button" id="inputUp519" aria-label="값 증가"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" id="inputDown519" aria-label="값 감소"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div class="modal-actions"><button id="inputDialogCancel" type="button">취소</button><button class="spin" id="inputDialogConfirm" type="button">확인</button></div></div></div><div class="modal" id="optionmodal" role="dialog" aria-modal="true" aria-labelledby="optionTitle534"><div class="modalbox"><div class="option-header534"><h2 id="optionTitle534" class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">⚙️</span><span>옵션</span></h2><button type="button" id="optionCloseTop534" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="option-content534"><section class="option-section534"><h3>화면 설정</h3><div class="option-card534"><div class="option-line534 option-theme534"><span class="option-label534"><span id="themeIcon534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span>테마</span></span><div class="option-theme-segments534" role="group" aria-label="테마 선택"><button type="button" data-theme534="light" aria-pressed="true">라이트</button><button type="button" data-theme534="dark" aria-pressed="false">다크</button><button type="button" data-theme534="system" aria-pressed="false">기기 설정</button></div></div></div></section><section class="option-section534"><h3>사운드 설정</h3><div class="option-card534"><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m2.8-8a7 7 0 0 1 0 10"/></svg><span>효과음</span></span><span class="option-percent534" id="sfxVolumeLabel">100%</span><button type="button" class="option-switch534" id="sfxToggle" role="switch" aria-label="효과음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="sfxVolume" type="range" min="0" max="100" value="100" aria-label="효과음 볼륨"/></div><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 18V5l11-2v13M9 5l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span>배경음</span></span><span class="option-percent534" id="bgmVolumeLabel">100%</span><button type="button" class="option-switch534" id="bgmToggle" role="switch" aria-label="배경음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="bgmVolume" type="range" min="0" max="100" value="100" aria-label="배경음 볼륨"/><div class="option-source534"><span>배경음 선택</span><button id="bgmSourceToggle445" type="button" disabled>기본 배경음</button></div></div><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 7h12c2 0 3.1 1.6 3.5 3.7l1 5.2c.4 2.1-1.8 3.5-3.4 2.1L16 15H8l-3.1 3c-1.6 1.4-3.8 0-3.4-2.1l1-5.2C2.9 8.6 4 7 6 7Z"/><path d="M7 9v5m-2.5-2.5h5m6.5 0h.01m3 0h.01"/></svg><span>미니게임 배경음</span></span><span class="option-percent534" id="miniMusicLabel459">100%</span><button type="button" class="option-switch534" id="miniMusicToggle459" role="switch" aria-label="미니게임 배경음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="miniMusicVolume459" type="range" min="0" max="100" value="100" aria-label="미니게임 배경음 볼륨"/></div><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><span>영상음</span></span><span class="option-percent534" id="videoVolumeLabel">100%</span><button type="button" class="option-switch534" id="videoToggle" role="switch" aria-label="영상음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="videoVolume" type="range" min="0" max="100" value="100" aria-label="영상음 볼륨"/></div></div></section><section class="option-section534"><h3>연출 설정</h3><div class="option-card534 option-effects534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Zm7-1v4m-2-2h4M4 17v4m-2-2h4"/></svg><span>테두리 효과</span></span><button type="button" class="option-switch534" id="bgmGlow442" role="switch" aria-label="테두리 효과" aria-checked="true">ON</button></div><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 8v8m18-8v8M1 10v4m22-4v4"/></svg><span>흔들림 효과</span></span><button type="button" class="option-switch534" id="bgmShake442" role="switch" aria-label="흔들림 효과" aria-checked="true">ON</button></div></div></section></div><div class="modal-actions"><button id="closeOptions" type="button">닫기</button></div></div></div>
+        </div><div class="wheel" id="wheel"><div class="rim-ticks" id="rimTicks"></div><i class="wheel-divider" id="wheelDividerStart" aria-hidden="true"></i><i class="wheel-divider" id="wheelDividerEnd" aria-hidden="true"></i><span class="wheel-label" id="successlabel">성공</span><span class="wheel-label" id="failLabel">실패</span></div></div><div class="slot-prob wheel-prob">현재 성공 확률 ${stages[current].prob}%</div><div class="result" id="result"></div><div class="modal-actions"><button id="closemodal">닫기</button><button class="spin" id="spin">룰렛 돌리기</button></div></div></div><div class="toast" id="toast"></div><div class="modal" id="configmodal"><div class="modalbox"><div class="config-scroll-content345"><div class="config-modal-heading"><button id="configViewToggle" type="button" class="config-view-toggle" aria-label="숨김 목록 보기" title="숨김 목록 보기"></button><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">📂</span><span>저장된 설정</span></h2><div class="config-heading-actions"><button id="configExportOpen" type="button" aria-label="설정 내보내기" title="설정 내보내기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 17v3h16v-3"/></svg></button><button id="configImportOpen" type="button" aria-label="설정 가져오기" title="설정 가져오기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></button></div></div><p id="configListDescription">브라우저에 저장된 설정 목록입니다.</p><p id="configStorageInfo" style="margin-top:-4px"><span id="configStorageUsage478" class="config-storage-usage478">저장 공간 확인 중…</span><span id="configStorageProtection478" class="config-storage-protection478"><span id="configStorageStatus478" aria-live="polite">보호 상태 확인 중…</span><button id="configStorageRequest478" type="button" onclick="void requestConfigStorageProtection478()" hidden>보호 요청</button></span></p><div class="config-mode550" role="group" aria-label="프리셋 모드"><button type="button" id="configNormal550" aria-pressed="true">일반 모드</button><button type="button" id="configManage550" aria-pressed="false">관리 모드</button></div><div class="config-list-controls328" id="configListControls328"><input id="configSearch328" type="search" placeholder="프리셋 이름 검색…" aria-label="현재 목록에서 프리셋 검색"/><div class="config-list-control-row328"><select id="configFavoriteFilter328" aria-label="현재 목록 즐겨찾기 필터"><option value="all">전체 프리셋</option><option value="favorites">즐겨찾기만</option></select><select id="configSort328" aria-label="현재 목록 정렬"><option value="manual">사용자 순서</option><option value="saved">최근 저장순</option><option value="used">최근 사용순</option><option value="name">이름순</option><option value="difficulty-asc">난이도 낮은 순</option><option value="difficulty-desc">난이도 높은 순</option><option value="count">단계 수 많은 순</option><option value="size">용량 큰 순</option></select></div></div><button type="button" id="configManageAll550" hidden>전체 선택</button><button type="button" id="historyUnlinked539" hidden></button><div id="configlist" style="text-align:left;max-height:55vh;overflow:auto"></div></div><div id="configManageFooter550" class="edit-bulk-footer405" hidden><div class="edit-bulk-head507"><span id="configCount550" aria-live="polite">0개 선택됨</span><button type="button" id="configSelectAll550">전체 선택</button></div><div class="edit-bulk-tools507"><button type="button" id="configRename550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>이름 변경</span></button><button type="button" id="configDuplicate550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>복제</span></button><button type="button" id="configHide550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M2 12s3.6-7 10-7 10 7 10 7M2 12s3.6 7 10 7c2 0 4-.7 5-1.5"/></svg><span>숨기기</span></button><button type="button" id="configDelete550"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>삭제</span></button></div><div class="edit-bulk-tools507 edit-bulk-move516"><button type="button" id="configFirst550" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16M12 20V8m-6 6 6-6 6 6"/></svg><span>맨 앞으로</span></button><button type="button" id="configLast550" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M12 4v12m-6-6 6 6 6-6"/></svg><span>맨 뒤로</span></button><button type="button" id="configPosition550" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 4h1v5M3 9h2M3 13h2l-2 3h2v2H3"/></svg><span>위치 지정</span></button><button type="button" id="configSortSelected550" aria-expanded="false" aria-controls="configSelectedSort550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>선택 정렬</span></button></div><div id="configSelectedSort550" hidden><select id="configSelectedSortValue550" aria-label="선택 정렬 방식"><option value="selected">선택한 순서</option><option value="asc">이름 오름차순</option><option value="desc">이름 내림차순</option><option value="reverse">현재 순서 뒤집기</option><option value="random">무작위</option></select><button type="button" id="configSortApply550">적용</button></div></div><div class="modal-actions"><button id="configExportSelected433" type="button" hidden>내보내기</button><button id="closeconfigs">닫기</button></div></div></div><div class="modal" id="inputDialogModal" role="dialog" aria-modal="true" aria-labelledby="inputDialogTitle"><div class="modalbox"><div class="input-dialog-header518"><h2 id="inputDialogTitle">입력</h2><button id="inputDialogClose518" type="button" aria-label="닫기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="inputDialogDescription">값을 입력하세요.</p><div class="input-field-wrap519"><input id="inputDialogField" type="text" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:13px 14px;border-radius:12px;border:1px solid #ffffff30;background:#10182b;color:var(--text);font:inherit;text-align:center;font-size:16px"/><div class="input-stepper519" hidden><button type="button" id="inputUp519" aria-label="값 증가"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" id="inputDown519" aria-label="값 감소"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div class="modal-actions"><button id="inputDialogCancel" type="button">취소</button><button class="spin" id="inputDialogConfirm" type="button">확인</button></div></div></div><div class="modal" id="optionmodal" role="dialog" aria-modal="true" aria-labelledby="optionTitle534"><div class="modalbox"><div class="option-header534"><h2 id="optionTitle534" class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">⚙️</span><span>옵션</span></h2><button type="button" id="optionCloseTop534" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="option-content534"><section class="option-section534"><h3>화면 설정</h3><div class="option-card534"><div class="option-line534 option-theme534"><span class="option-label534"><span id="themeIcon534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span>테마</span></span><div class="option-theme-segments534" role="group" aria-label="테마 선택"><button type="button" data-theme534="light" aria-pressed="true">라이트</button><button type="button" data-theme534="dark" aria-pressed="false">다크</button><button type="button" data-theme534="system" aria-pressed="false">기기 설정</button></div></div></div></section><section class="option-section534"><h3>사운드 설정</h3><div class="option-card534"><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m2.8-8a7 7 0 0 1 0 10"/></svg><span>효과음</span></span><span class="option-percent534" id="sfxVolumeLabel">100%</span><button type="button" class="option-switch534" id="sfxToggle" role="switch" aria-label="효과음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="sfxVolume" type="range" min="0" max="100" value="100" aria-label="효과음 볼륨"/></div><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 18V5l11-2v13M9 5l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span>배경음</span></span><span class="option-percent534" id="bgmVolumeLabel">100%</span><button type="button" class="option-switch534" id="bgmToggle" role="switch" aria-label="배경음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="bgmVolume" type="range" min="0" max="100" value="100" aria-label="배경음 볼륨"/><div class="option-source534"><span>배경음 선택</span><button id="bgmSourceToggle445" type="button" disabled>기본 배경음</button></div></div><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 7h12c2 0 3.1 1.6 3.5 3.7l1 5.2c.4 2.1-1.8 3.5-3.4 2.1L16 15H8l-3.1 3c-1.6 1.4-3.8 0-3.4-2.1l1-5.2C2.9 8.6 4 7 6 7Z"/><path d="M7 9v5m-2.5-2.5h5m6.5 0h.01m3 0h.01"/></svg><span>미니게임 배경음</span></span><span class="option-percent534" id="miniMusicLabel459">100%</span><button type="button" class="option-switch534" id="miniMusicToggle459" role="switch" aria-label="미니게임 배경음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="miniMusicVolume459" type="range" min="0" max="100" value="100" aria-label="미니게임 배경음 볼륨"/></div><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><span>영상음</span></span><span class="option-percent534" id="videoVolumeLabel">100%</span><button type="button" class="option-switch534" id="videoToggle" role="switch" aria-label="영상음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="videoVolume" type="range" min="0" max="100" value="100" aria-label="영상음 볼륨"/></div></div></section><section class="option-section534"><h3>연출 설정</h3><div class="option-card534 option-effects534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Zm7-1v4m-2-2h4M4 17v4m-2-2h4"/></svg><span>테두리 효과</span></span><button type="button" class="option-switch534" id="bgmGlow442" role="switch" aria-label="테두리 효과" aria-checked="true">ON</button></div><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 8v8m18-8v8M1 10v4m22-4v4"/></svg><span>흔들림 효과</span></span><button type="button" class="option-switch534" id="bgmShake442" role="switch" aria-label="흔들림 효과" aria-checked="true">ON</button></div></div></section></div><div class="modal-actions"><button id="closeOptions" type="button">닫기</button></div></div></div>
 <div aria-labelledby="siteAlertTitle" aria-modal="true" class="modal" id="siteAlert" role="dialog"><div class="modalbox"><h2 id="siteAlertTitle">🔒 도전할 수 없습니다</h2><p id="siteAlertMessage">도전하려면 현재 단계와 다음 단계의 사진을 모두 추가하세요.</p><button id="siteAlertOk" type="button">확인</button></div></div>
 <input accept="image/*,.gif,video/*,.mp4,.webm,.mov,.m4v,.ogv" id="homePhotoPicker" type="file"/><input accept="image/*,.gif,video/*,.mp4,.webm,.mov,.m4v,.ogv" id="bulkPhotoPicker" type="file" multiple/>
 <script id="230-video-sound-settings-init">
@@ -10997,7 +11028,7 @@ function requestPreparedPhoto439(source){
   });trimPreparedPhotos439(source);return item;
 }
 function clearMediaCaches439(){
-  clearTimeout(photoWarmTimer439);photoWarmGeneration439++;preparedPhotos439.clear();pendingMainPhoto379=null;
+  clearTimeout(photoWarmTimer439);photoWarmGeneration439++;preparedPhotos439.clear();popoutPrepared541.clear();pendingMainPhoto379=null;
   for(const stage of catalogThumbBudget439.keys())gradeCatalogThumbs384.delete(stage);
   catalogThumbBudget439.clear();
 }
@@ -11118,11 +11149,42 @@ function popoutStrength541(stage){const n=Number(stage?.popoutStrength541);retur
 function backgroundMode541(stage){return stage?.backgroundRemovedActive335===true&&/^data:image\//i.test(stage.backgroundAlternateSrc335||'')?'cutout':popoutStrength541(stage)?'3d':'original';}
 function backgroundPair541(stage){const active=editImageSource404(stage),alt=stage.backgroundAlternateSrc335||'';return stage.backgroundRemovedActive335===true&&alt?{original:alt,cutout:active}:{original:active,cutout:alt};}
 const popoutPrepared541=new Map();
+const mobilePopout551=()=>Math.min(window.innerWidth||Infinity,window.screen?.width||Infinity)<=767||window.matchMedia?.('(pointer: coarse)').matches;
+// The saved cutout remains untouched. Only a detached, single-use animation
+// image is prepared. Resize unusually large static PNGs while the game is idle.
+function primePopout551(stage,entry,source){
+  if(!mobilePopout551()||entry.image||entry.prime||transitioning||spinning||document.documentElement.classList.contains('transition-lock'))return;
+  const job=(async()=>{
+    const image=new Image();image.decoding='async';
+    if(!await prepareCardImage379(image,source)||popoutPrepared541.get(stage)!==entry)return;
+    entry.image=image;
+    const w=image.naturalWidth,h=image.naturalHeight;
+    const maxEdge=Math.max(2048,Math.min(3072,Math.ceil(Math.max(innerWidth,innerHeight)*Math.min(devicePixelRatio||1,3))));
+    const limit=Math.min(1,maxEdge/Math.max(w,h),Math.sqrt(4000000/(w*h)));
+    // Do not rasterize animated or zoomed compositions, nor start canvas work
+    // while an upgrade is already running. The full-resolution image is ready.
+    if(limit>=.95||!/^data:image\/png[;,]/i.test(source)||hasComposition411(stage.composition411)||transitioning||spinning||document.documentElement.classList.contains('transition-lock'))return;
+    const canvas=document.createElement('canvas');
+    try{
+      canvas.width=Math.max(1,Math.round(w*limit));canvas.height=Math.max(1,Math.round(h*limit));
+      const ctx=canvas.getContext('2d');if(!ctx)return;ctx.imageSmoothingQuality='high';ctx.drawImage(image,0,0,canvas.width,canvas.height);
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if(!blob||popoutPrepared541.get(stage)!==entry||entry.image!==image)return;
+      const optimized=new Image();optimized.decoding='async';
+      if(await prepareCardImage379(optimized,await blobToDataImage(blob))&&popoutPrepared541.get(stage)===entry&&entry.image===image)entry.image=optimized;
+    }finally{canvas.width=canvas.height=0;}
+  })();entry.prime=job;job.catch(()=>{}).finally(()=>{if(entry.prime===job)entry.prime=null;});
+}
+function takePopoutImage551(stage){
+  const entry=popoutPrepared541.get(stage),image=entry?.image;
+  if(!image||image.isConnected||!image.complete||!image.naturalWidth)return null;
+  entry.image=null;return image;
+}
 async function preparePopout541(stage){
   if(!popoutStrength541(stage))return null;
   const src=stage.backgroundAlternateSrc335,settings=normEdit404(stage.editSettings404),key=JSON.stringify(settings);
   let entry=popoutPrepared541.get(stage);if(!entry||entry.src!==src||entry.key!==key){entry={src,key,promise:editedSource404(src,settings)};popoutPrepared541.set(stage,entry);while(popoutPrepared541.size>2)popoutPrepared541.delete(popoutPrepared541.keys().next().value);}
-  try{return await entry.promise;}catch(error){if(popoutPrepared541.get(stage)===entry)popoutPrepared541.delete(stage);console.warn('3D 피사체 준비 실패',error);return null;}
+  try{const source=await entry.promise;if(popoutPrepared541.get(stage)===entry)primePopout551(stage,entry,source);return source;}catch(error){if(popoutPrepared541.get(stage)===entry)popoutPrepared541.delete(stage);console.warn('3D 피사체 준비 실패',error);return null;}
 }
 async function finalUpgradeTransition(oldSrc,options={}){
   const replayMode=!!options.replay;
@@ -11720,7 +11782,7 @@ async function advanceWithFade(oldSrc,advanceCount452=1){
   const challengeButton=$('challenge');
   if(challengeButton)challengeButton.disabled=current===stages.length-1&&(!challengeResult394||challengeCelebrating394);
   const targetRank=Math.min(stages.length,current+1);
-  void finishSuccessPresentation545(sequence545,targetRank,{final:targetRank===stages.length});
+  void finishSuccessPresentation545(sequence545,targetRank,{final:targetRank===stages.length}).finally(()=>{if(mobilePopout551()&&!transitioning&&!spinning&&!visibleWindow()&&popoutStrength541(stages[current]))warmAdjacentPhotos439(current);});
   }catch(error){sequence545.close();transitioning=false;setTransitionLock(false);throw error;}
 }
 async function retreatWithFade(oldSrc,failureProb=50){
@@ -12224,20 +12286,20 @@ function bindEditRowSelection405(row){
 // 475차: 터치는 선택 여부와 관계없이 길게 누른 뒤에만 쓸어 선택/해제한다.
 function initEditSwipeSelection475(){
   const list=$('editlist');
-  const scroll=list.closest('.edit-scroll-content345')||list;
+  bindListSwipe550({list,scroll:list.closest('.edit-scroll-content345')||list,rowSelector:'#editlist .editrow',rows:visibleEditRows517,key:row=>row.__editRow386?.stage,allowed:()=>visibleWindow()==='editmodal'&&!challengeActive394(),selection:editSelection405,getCancel:()=>editDragCancel405,setCancel:v=>editDragCancel405=v,getLayout:()=>editSwipeLayout475,setLayout:v=>editSwipeLayout475=v,setAnchor:v=>editAnchor506=v,sync:updateEditSelection405});
+}
+function bindListSwipe550({list,scroll,rowSelector,rows,key,allowed,selection,getCancel,setCancel,getLayout,setLayout,setAnchor,sync}){
   const excluded='button,input,select,textarea,a,.thumb-toggle,[contenteditable],.prob-wrap';
   const holdDelay=350, threshold=7;
   let drag=null, suppressClickUntil=0;
-  const rows=()=>visibleEditRows517();
-  function allowed(){return visibleWindow()==='editmodal'&&!challengeActive394();}
-  function valid(current){return drag&&allowed()&&current.length===drag.order.length&&current.every((row,i)=>row.__editRow386.stage===drag.order[i]);}
+  function valid(current){return drag&&allowed()&&current.length===drag.order.length&&current.every((row,i)=>key(row)===drag.order[i]);}
   function stop(){
     if(!drag)return;
     if(drag.active)suppressClickUntil=performance.now()+500;
     clearTimeout(drag.timer);cancelAnimationFrame(drag.frame);
     drag=null;
-    if(editDragCancel405===stop)editDragCancel405=null;
-    if(editSwipeLayout475!==null){editSwipeLayout475=null;updateEditSelection405();}
+    if(getCancel()===stop)setCancel(null);
+    if(getLayout()!==null){setLayout(null);sync();}
   }
   function activate(){
     if(!drag||drag.active)return;
@@ -12245,24 +12307,24 @@ function initEditSwipeSelection475(){
     clearTimeout(drag.timer);drag.timer=0;
     drag.active=true;
     // 선택 표시만 즉시 갱신하고, 도구 영역의 높이는 손을 뗄 때까지 고정한다.
-    editSwipeLayout475=drag.hadSelection;
+    setLayout(drag.hadSelection);
     const first=drag.order[drag.first];
-    editAnchor506=first;
-    if(drag.select)editSelection405.add(first);else editSelection405.delete(first);
-    updateEditSelection405();
+    setAnchor(first);
+    if(drag.select)selection.add(first);else selection.delete(first);
+    sync();
   }
   function begin(target,x,y,id,kind){
     if(drag||!allowed()||!(target instanceof Element)||target.closest(excluded))return false;
-    const row=target.closest('#editlist .editrow');
-    if(!row?.__editRow386)return false;
-    editDragCancel405?.();
-    const order=rows().map(row=>row.__editRow386.stage);
-    const first=order.indexOf(row.__editRow386.stage);
+    const row=target.closest(rowSelector);
+    if(!row||key(row)==null)return false;
+    getCancel()?.();
+    const order=rows().map(row=>key(row));
+    const first=order.indexOf(key(row));
     if(first<0)return false;
     suppressClickUntil=0;
-    const hadSelection=editSelection405.size>0;
-    drag={id,kind,startX:x,startY:y,x,y,first,last:first,order,hadSelection,select:!editSelection405.has(order[first]),active:false,frame:0,timer:0,scrollStart:scroll.scrollTop};
-    editDragCancel405=stop;
+    const hadSelection=selection.size>0;
+    drag={id,kind,startX:x,startY:y,x,y,first,last:first,order,hadSelection,select:!selection.has(order[first]),active:false,frame:0,timer:0,scrollStart:scroll.scrollTop};
+    setCancel(stop);
     // 터치 스크롤은 선택 여부와 무관하게 허용한다. 마우스의 기존 조작은 유지한다.
     if(kind==='touch'||!hadSelection)drag.timer=setTimeout(()=>{
       if(drag&&Math.abs(scroll.scrollTop-drag.scrollStart)<2)activate();else stop();
@@ -12280,13 +12342,13 @@ function initEditSwipeSelection475(){
     const from=drag.last,step=hit>=from?1:-1;
     let changed=false;
     for(let i=from;;i+=step){
-      const stage=current[i].__editRow386.stage;
-      if(drag.select){if(!editSelection405.has(stage)){editSelection405.add(stage);changed=true;}}
-      else if(editSelection405.delete(stage))changed=true;
+      const stage=key(current[i]);
+      if(drag.select){if(!selection.has(stage)){selection.add(stage);changed=true;}}
+      else if(selection.delete(stage))changed=true;
       if(i===hit)break;
     }
     drag.last=hit;
-    if(changed)updateEditSelection405();
+    if(changed)sync();
   }
   function tick(){
     if(!drag?.active)return;
@@ -12361,7 +12423,7 @@ function initEditSwipeSelection475(){
   document.addEventListener('pointercancel',event=>{if(drag?.kind==='pointer'&&event.pointerId===drag.id)stop();});
   scroll.addEventListener('scroll',()=>{if(drag&&!drag.active&&(drag.kind==='touch'||!drag.hadSelection)&&Math.abs(scroll.scrollTop-drag.scrollStart)>=2)stop();},{passive:true});
   list.addEventListener('contextmenu',event=>{
-    if(event.target instanceof Element&&event.target.closest('.editrow')&&!event.target.closest(excluded))event.preventDefault();
+    if(event.target instanceof Element&&event.target.closest(rowSelector)&&!event.target.closest(excluded))event.preventDefault();
   },true);
   window.addEventListener('blur',stop);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
@@ -16282,12 +16344,12 @@ setEditThumbsHidden438(false);
 const configViewToggle=$('configViewToggle');
 if(configViewToggle&&!configViewToggle.dataset.bound266){
   configViewToggle.dataset.bound266='1';
-  configViewToggle.addEventListener('click',()=>{captureConfigViewState328();showHiddenConfigs=!showHiddenConfigs;renderConfigs();});
+  configViewToggle.addEventListener('click',()=>{captureConfigViewState328();clearConfigSelection550();showHiddenConfigs=!showHiddenConfigs;renderConfigs();});
 }
 ['configSearch328','configFavoriteFilter328','configSort328'].forEach(id=>{
   const control=$(id);if(!control||control.dataset.bound328)return;control.dataset.bound328='1';
   const eventName=id==='configSearch328'?'input':'change';
-  control.addEventListener(eventName,()=>{const before={...configViewState328[configViewKey328()]};captureConfigViewState328();const after=configViewState328[configViewKey328()];if(before.query===after.query&&before.favoriteFilter===after.favoriteFilter&&before.sort===after.sort)return;if(id==='configSearch328'){if(!configSearchFrame415)configSearchFrame415=requestAnimationFrame(()=>{configSearchFrame415=0;if($('configmodal').classList.contains('show'))renderConfigRows328();});}else renderConfigRows328();});
+  control.addEventListener(eventName,()=>{const before={...configViewState328[configViewKey328()]};captureConfigViewState328();const after=configViewState328[configViewKey328()];if(before.query===after.query&&before.favoriteFilter===after.favoriteFilter&&before.sort===after.sort)return;clearConfigSelection550();if(after.sort==='size')void warmConfigSizes550();if(id==='configSearch328'){if(!configSearchFrame415)configSearchFrame415=requestAnimationFrame(()=>{configSearchFrame415=0;if($('configmodal').classList.contains('show'))renderConfigRows328();});}else renderConfigRows328();});
 });
 const configViewState328={visible:{query:'',favoriteFilter:'all',sort:'manual'},hidden:{query:'',favoriteFilter:'all',sort:'manual'}};
 const configThumbUrls328=new Map();
@@ -16329,6 +16391,8 @@ function configListItems328(){
   else if(state.sort==='used')list.sort((a,b)=>getConfigSortTime328(b.lastUsedAt,0)-getConfigSortTime328(a.lastUsedAt,0));
   else if(state.sort==='name')list.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ko'));
   else if(state.sort==='difficulty-asc'||state.sort==='difficulty-desc')list.sort((a,b)=>comparePresetDifficulty533(a,b,state.sort==='difficulty-desc'));
+  else if(state.sort==='count')list.sort((a,b)=>(b.stageCount||b.stages?.length||0)-(a.stageCount||a.stages?.length||0));
+  else if(state.sort==='size')list.sort((a,b)=>(configStoredSizeCache332.get(String(b.id))??-1)-(configStoredSizeCache332.get(String(a.id))??-1));
   return list;
 }
 function loadConfigThumb328(config,image,placeholder){
@@ -16401,10 +16465,53 @@ function observeConfigThumb328(row,config,image,placeholder,sizeInfo){
 }
 const configLoadSvg346 = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 10v6m-3-3 3 3 3-3"/></svg>';
 let selectedConfigId391=null,configLoadBusy391=false,configSingleExportBusy433=false;
+
+let configManage550=false,configBusy550=false,configAnchor550=null,configDragCancel550=null,configSwipeLayout550=null,configClipboard550=null,configSizeBusy550=false;
+const configSelection550=new Set();
+function configRows550(){return Array.from($('configlist').querySelectorAll('.config-saved-row'));}
+function configContext550(e){return configManage550&&!configBusy550&&visibleWindow()==='configmodal'&&(!e||!isTextEntry505(e.target)&&!isTextEntry505(document.activeElement));}
+function clearConfigSelection550(){configDragCancel550?.();configSelection550.clear();configAnchor550=null;$('configSelectedSort550').hidden=true;$('configSortSelected550').setAttribute('aria-expanded','false');syncConfigManage550();}
+function syncConfigManage550(){
+ const root=$('configmodal'),rows=configRows550(),live=new Set(rows.map(r=>r.dataset.configId));for(const id of configSelection550)if(!live.has(id))configSelection550.delete(id);
+ root.classList.toggle('config-manage550',configManage550);$('configNormal550').setAttribute('aria-pressed',String(!configManage550));$('configManage550').setAttribute('aria-pressed',String(configManage550));
+ const indices=new Map(Array.from(configSelection550,(id,i)=>[id,i+1]));for(const row of rows){const n=indices.get(row.dataset.configId);row.classList.toggle('config-picked550',configManage550&&!!n);row.querySelector('.config-badge550').textContent=n||'';}
+ const n=configSelection550.size,selected=configSwipeLayout550??(n>0);$('configManageFooter550').hidden=!(configManage550&&selected);$('configCount550').textContent=`${n}개 선택됨`;$('configSelectAll550').textContent=n?'전체 해제':'전체 선택';$('configManageAll550').hidden=!configManage550||selected;$('configManageAll550').disabled=configBusy550||!rows.length;
+ if(configManage550){$('configExportSelected433').hidden=true;$('closeconfigs').textContent=selected?'선택 해제':'닫기';$('closeconfigs').classList.remove('config-load-selected391');$('closeconfigs').disabled=configBusy550;}
+ for(const id of ['configRename550','configDuplicate550','configHide550','configDelete550','configFirst550','configLast550','configPosition550','configSortSelected550','configSelectAll550','configSortApply550'])$(id).disabled=configBusy550||!n||(id==='configRename550'&&n!==1)||(id==='configSortSelected550'&&n<2);
+ $('configHide550').lastElementChild.textContent=showHiddenConfigs?'숨김 해제':'숨기기';$('configNormal550').disabled=$('configManage550').disabled=configBusy550;
+ for(const id of ['configViewToggle','configExportOpen','configImportOpen','configSearch328','configFavoriteFilter328','configSort328'])$(id).disabled=configBusy550;
+}
+function toggleConfigSelection550(id,shift=false){if(!configContext550())return;const order=configRows550().map(r=>r.dataset.configId);if(shift){const anchor=order.includes(configAnchor550)?configAnchor550:Array.from(configSelection550).at(-1)||id;const a=order.indexOf(anchor),b=order.indexOf(id);if(a>=0&&b>=0){const step=b>=a?1:-1;for(let i=a;;i+=step){configSelection550.add(order[i]);if(i===b)break;}configAnchor550=anchor;}}else{if(configSelection550.has(id))configSelection550.delete(id);else configSelection550.add(id);configAnchor550=id;}syncConfigManage550();}
+function setConfigManage550(on){if(configBusy550)return;clearConfigSelection550();configManage550=on;selectedConfigId391=null;if(on){configViewState328[configViewKey328()].sort='manual';applyConfigViewState328();}renderConfigRows328();}
+function configSelectAll550(){configDragCancel550?.();configSelection550.clear();for(const r of configRows550())configSelection550.add(r.dataset.configId);configAnchor550=Array.from(configSelection550)[0]||null;syncConfigManage550();}
+function configScope550(list){return list.filter(c=>!!c.hidden===showHiddenConfigs);}
+function configManual550(){configViewState328[configViewKey328()].sort='manual';applyConfigViewState328();}
+function configSaveMeta550(list){localStorage.setItem(CONFIG_KEY,JSON.stringify(list));}
+function configReorder550(fn){if(!configContext550()||!configSelection550.size)return;try{const list=readConfigs(),scope=configScope550(list),next=fn(scope);if(!next||next.length!==scope.length)return;let i=0;configSaveMeta550(list.map(c=>!!c.hidden===showHiddenConfigs?next[i++]:c));configManual550();renderConfigRows328();toast('설정 순서를 변경했습니다.');}catch(e){console.error(e);toast('설정 순서를 저장하지 못했습니다.');}}
+function configMove550(pos){configReorder550(scope=>{const picked=scope.filter(c=>configSelection550.has(String(c.id))),rest=scope.filter(c=>!configSelection550.has(String(c.id)));if(!picked.length||!rest.length)return null;rest.splice(Math.max(0,Math.min(rest.length,pos-1)),0,...picked);return rest;});}
+async function configPosition550(){if(!configContext550())return;const snapshot=configScope550(readConfigs()).map(c=>String(c.id)),selected=Array.from(configSelection550),max=snapshot.length-selected.length+1;if(max<=1)return;const result=await showInputDialog({kind:'preset-order550',title:'위치 지정',description:`선택한 ${selected.length}개를 묶어서 이동할 시작 위치 (1~${max})를 입력하세요.`,type:'number',value:String(Math.min(snapshot.findIndex(id=>selected.includes(id))+1,max)),min:1,max,step:1,confirmText:'이동'});if(result===null||!configContext550())return;if(snapshot.join('|')!==configScope550(readConfigs()).map(c=>String(c.id)).join('|')||selected.join('|')!==Array.from(configSelection550).join('|')){toast('목록 또는 선택이 변경되었습니다.');return;}const n=Number(result);if(Number.isInteger(n)&&n>=1&&n<=max)configMove550(n);else toast(`1~${max} 사이의 정수를 입력해주세요.`);}
+function configSortSelected550(){const mode=$('configSelectedSortValue550').value;configReorder550(scope=>{const slots=scope.flatMap((c,i)=>configSelection550.has(String(c.id))?[i]:[]);const picked=slots.map(i=>scope[i]);if(mode==='selected')picked.sort((a,b)=>Array.from(configSelection550).indexOf(String(a.id))-Array.from(configSelection550).indexOf(String(b.id)));else if(mode==='reverse')picked.reverse();else if(mode==='random'){for(let i=picked.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[picked[i],picked[j]]=[picked[j],picked[i]];}}else{const collator=new Intl.Collator('ko',{numeric:true,sensitivity:'base'});picked.sort((a,b)=>(mode==='desc'?-1:1)*collator.compare(a.name,b.name));}const next=scope.slice();slots.forEach((slot,i)=>next[slot]=picked[i]);return next;});$('configSelectedSort550').hidden=true;$('configSortSelected550').setAttribute('aria-expanded','false');}
+async function configPacked550(meta){if(Array.isArray(meta.stages)){const record=await packConfigImages(meta);return record;}const record=await configDBRequest('readonly','get',String(meta.id));if(!record||!Array.isArray(record.stages))throw Error('복제할 저장 데이터가 없습니다.');return record;}
+function configTransaction550(action,values){return openConfigDB().then(db=>new Promise((resolve,reject)=>{let tx;try{tx=db.transaction(CONFIG_DB_STORE,'readwrite');const store=tx.objectStore(CONFIG_DB_STORE);for(const value of values)action==='put'?store.put(value):store.delete(value);}catch(e){try{tx?.abort();}catch{}reject(e);return;}tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('저장 작업에 실패했습니다.'));}));}
+async function configCopy550(source,adjacent=true){if(!configContext550()||!source.length)return;configBusy550=true;syncConfigManage550();const records=[],copies=[],names=new Set(readConfigs().map(c=>c.name));let committed=false;try{for(const item of source){const meta=item.meta||item;const record=item.record||await configPacked550(meta);const id='preset-'+createPhotoIdentity(),base=String(meta.name||'이름 없는 설정')+' (복사본)',savedAt=new Date().toLocaleString();let name=base,suffix=2;while(names.has(name))name=base+' '+suffix++;names.add(name);const copy={...meta,id,name,savedAt,savedAtMs:Date.now(),lastUsedAt:0,storageVersion:2};delete copy.stages;records.push({...record,id,name,savedAt});copies.push({original:String(meta.id),meta:copy});}await configTransaction550('put',records);committed=true;const current=readConfigs();const byId=new Map(copies.map(c=>[c.original,c.meta]));if(adjacent&&copies.some(c=>!current.some(m=>String(m.id)===c.original)))throw Error('원본 목록이 변경되었습니다.');const next=adjacent?current.flatMap(c=>byId.has(String(c.id))?[c,byId.get(String(c.id))]:[c]):[...current,...copies.map(c=>c.meta)];configSaveMeta550(next);committed=false;configSelection550.clear();for(const c of copies)configSelection550.add(String(c.meta.id));configManual550();renderConfigRows328();toast(`${copies.length}개 프리셋을 ${adjacent?'복제':'붙여넣기'}했습니다.`);void updateStorageInfo();}catch(e){if(committed)try{await configTransaction550('delete',records.map(r=>r.id));}catch{}console.error(e);toast(e?.message||'프리셋을 복제하지 못했습니다.');}finally{configBusy550=false;syncConfigManage550();}}
+async function configDelete550(){if(!configContext550()||!configSelection550.size||!confirm(`${configSelection550.size}개 설정을 삭제할까요?`))return;const ids=new Set(configSelection550);configBusy550=true;syncConfigManage550();try{const list=readConfigs(),picked=list.filter(c=>ids.has(String(c.id)));configSaveMeta550(list.filter(c=>!ids.has(String(c.id))));try{await configTransaction550('delete',picked.filter(c=>!Array.isArray(c.stages)||c.storageVersion===2).map(c=>String(c.id)));}catch(e){configSaveMeta550(list);throw e;}for(const id of ids){configStoredSizeCache332.delete(id);configThumbMediaKinds329.delete(id);configThumbTargets329.delete(id);const url=configThumbUrls328.get(id);if(url){URL.revokeObjectURL(url);configThumbUrls328.delete(id);}}clearConfigSelection550();renderConfigRows328();void updateStorageInfo();toast('선택한 설정을 삭제했습니다.');}catch(e){console.error(e);toast('설정을 삭제하지 못했습니다.');}finally{configBusy550=false;syncConfigManage550();}}
+async function warmConfigSizes550(){if(configSizeBusy550)return;configSizeBusy550=true;try{for(const c of configListItems328()){if(!$('configmodal').classList.contains('show')||configViewState328[configViewKey328()].sort!=='size')break;await getSavedConfigSizeBytes332(c);}if($('configmodal').classList.contains('show')&&configViewState328[configViewKey328()].sort==='size')renderConfigRows328();}finally{configSizeBusy550=false;}}
+function initConfigManage550(){
+ $('configManageAll550').onclick=configSelectAll550;$('configNormal550').onclick=()=>setConfigManage550(false);$('configManage550').onclick=()=>setConfigManage550(true);$('configSelectAll550').onclick=()=>configSelection550.size?clearConfigSelection550():configSelectAll550();
+ $('configRename550').onclick=()=>{if(configSelection550.size===1)configRows550().find(r=>configSelection550.has(r.dataset.configId))?.querySelector('.config-rename-icon328')?.click();};
+ $('configDuplicate550').onclick=()=>void configCopy550(readConfigs().filter(c=>configSelection550.has(String(c.id))));$('configDelete550').onclick=configDelete550;
+ $('configHide550').onclick=()=>{if(!configContext550())return;try{configSaveMeta550(readConfigs().map(c=>configSelection550.has(String(c.id))?{...c,hidden:!showHiddenConfigs}:c));clearConfigSelection550();renderConfigRows328();}catch(e){toast('숨김 상태를 저장하지 못했습니다.');}};
+ $('configFirst550').onclick=()=>configMove550(1);$('configLast550').onclick=()=>configMove550(Infinity);$('configPosition550').onclick=configPosition550;$('configSortSelected550').onclick=()=>{const el=$('configSelectedSort550');el.hidden=!el.hidden;$('configSortSelected550').setAttribute('aria-expanded',String(!el.hidden));};$('configSortApply550').onclick=configSortSelected550;
+ const list=$('configlist');bindListSwipe550({list,scroll:list.closest('.config-scroll-content345')||list,rowSelector:'#configlist .config-saved-row',rows:configRows550,key:r=>r.dataset.configId,allowed:()=>configContext550(),selection:configSelection550,getCancel:()=>configDragCancel550,setCancel:v=>configDragCancel550=v,getLayout:()=>configSwipeLayout550,setLayout:v=>configSwipeLayout550=v,setAnchor:v=>configAnchor550=v,sync:syncConfigManage550});
+ document.addEventListener('keydown',e=>{if(!configContext550(e)||e.defaultPrevented||e.altKey)return;const key=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&key==='a'){e.preventDefault();e.stopImmediatePropagation();configSelectAll550();}else if(key==='delete'&&!e.ctrlKey&&!e.metaKey&&configSelection550.size){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)void configDelete550();}else if(key==='escape'&&configSelection550.size){e.preventDefault();e.stopImmediatePropagation();clearConfigSelection550();}},true);
+ document.addEventListener('copy',e=>{if(!configContext550(e)||!configSelection550.size||!e.clipboardData)return;const selected=Array.from(configSelection550).map(id=>readConfigs().find(c=>String(c.id)===id)).filter(Boolean);const marker='photo-strength-presets:'+createPhotoIdentity();try{e.clipboardData.setData('text/plain',marker);}catch{return;}e.preventDefault();const promise=Promise.all(selected.map(async meta=>({meta,record:await configPacked550(meta)}))).catch(e=>{console.warn(e);return null;});configClipboard550={marker,promise};toast(`${selected.length}개 프리셋 복사`);});
+ document.addEventListener('paste',async e=>{if(!configContext550(e)||!configClipboard550||e.clipboardData?.getData('text/plain')!==configClipboard550.marker)return;e.preventDefault();const source=await configClipboard550.promise;if(!source){toast('복사한 데이터를 읽지 못했습니다.');return;}if(configContext550())void configCopy550(source,false);});
+}
+
 function syncConfigSelection391(){
   const rows=Array.from($('configlist').querySelectorAll('.config-saved-row'));
   if(!rows.some(row=>row.dataset.configId===selectedConfigId391))selectedConfigId391=null;
-  rows.forEach(row=>row.classList.toggle('config-selected391',row.dataset.configId===selectedConfigId391));
+  rows.forEach(row=>row.classList.toggle('config-selected391',!configManage550&&row.dataset.configId===selectedConfigId391));
   const button=$('closeconfigs');
   button.textContent=selectedConfigId391===null?'닫기':'불러오기';
   button.classList.toggle('config-load-selected391',selectedConfigId391!==null);
@@ -16412,6 +16519,7 @@ function syncConfigSelection391(){
   const exportButton=$('configExportSelected433');
   exportButton.hidden=selectedConfigId391===null;
   exportButton.disabled=configLoadBusy391||configSingleExportBusy433;
+  syncConfigManage550();
 }
 function activateSelectedExport433(){
   if(configLoadBusy391||configSingleExportBusy433||selectedConfigId391===null)return;
@@ -16421,6 +16529,7 @@ function activateSelectedExport433(){
 }
 function activateSelectedConfig391(){
   if(configLoadBusy391)return;
+  if(configManage550){if(configBusy550)return;if(configSelection550.size){clearConfigSelection550();return;}closeWindow('configmodal');return;}
   if(selectedConfigId391===null){closeWindow('configmodal');return;}
   const row=Array.from($('configlist').querySelectorAll('.config-saved-row')).find(row=>row.dataset.configId===selectedConfigId391);
   if(row)row.querySelector('.config-load-button328')?.click();
@@ -16442,13 +16551,14 @@ function renderConfigRows328(){
     empty.textContent=state.query?'검색 결과가 없습니다.':state.favoriteFilter==='favorites'?'즐겨찾기한 설정이 없습니다.':showHiddenConfigs?'숨겨진 설정이 없습니다.':'저장된 설정이 없습니다.';
     box.append(empty);syncConfigSelection391();return;
   }
-  const canDrag=state.sort==='manual'&&!String(state.query||'').trim()&&state.favoriteFilter==='all';
+  const canDrag=configManage550&&state.sort==='manual'&&!String(state.query||'').trim()&&state.favoriteFilter==='all';
   list.forEach(c=>{
     const row=document.createElement('div');row.className='config-saved-row';row.dataset.configId=String(c.id);
     const visibility=document.createElement('button');visibility.type='button';visibility.className='config-visibility-toggle';
     visibility.innerHTML=showHiddenConfigs?configEyeSvg266:configEyeOffSvg266;
     visibility.title=showHiddenConfigs?'숨김 해제':'목록에서 숨기기';visibility.setAttribute('aria-label',visibility.title);
     visibility.addEventListener('click',()=>{
+      if(configBusy550)return;
       try{const updated=readConfigs(),target=updated.find(item=>String(item.id)===String(c.id));if(!target)return;target.hidden=!showHiddenConfigs;localStorage.setItem(CONFIG_KEY,JSON.stringify(updated));renderConfigRows328();}
       catch(error){console.error('설정 숨김 상태 저장 실패',error);toast('숨김 상태를 저장하지 못했습니다.');}
     });
@@ -16462,6 +16572,7 @@ function renderConfigRows328(){
     const rename=document.createElement('button');rename.type='button';rename.className='config-rename-icon328';rename.innerHTML=configPencilSvg328;rename.title='이름 변경';rename.setAttribute('aria-label',`${name.textContent} 이름 변경`);
     let renameInput=null,finishRename=null;
     rename.addEventListener('click',()=>{
+      if(configBusy550)return;
       if(renameInput){finishRename(true);return;}
       const input=document.createElement('input');input.type='text';input.className=name.className;input.value=String(c.name||'');input.setAttribute('aria-label','설정 이름');
       const cancel=document.createElement('button');cancel.type='button';cancel.className='config-rename-icon328 inline-cancel407';cancel.title='취소';cancel.setAttribute('aria-label','이름 변경 취소');cancel.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -16527,15 +16638,16 @@ function renderConfigRows328(){
     });
     const orderHandle=document.createElement('button');orderHandle.type='button';orderHandle.className='config-order-toggle';orderHandle.textContent='☰';
     orderHandle.title=canDrag?'설정 순서 변경':'수동 순서에서만 순서를 변경할 수 있습니다.';orderHandle.setAttribute('aria-label','저장된 설정 순서 변경');orderHandle.disabled=!canDrag;
-    row.append(visibility,thumb,info,historyButton,favorite,exportOne,load,del,orderHandle);box.append(row);
+    const badge=document.createElement('span');badge.className='config-badge550';badge.setAttribute('aria-hidden','true');row.append(badge,visibility,thumb,info,historyButton,favorite,exportOne,load,del,orderHandle);box.append(row);
     const rowBodyClick=event=>!event.target.closest('button,input,select,a,textarea,label');
     row.addEventListener('click',event=>{
-      if(configLoadBusy391||!rowBodyClick(event)||event.detail>1)return;
+      if(configLoadBusy391||configBusy550||!rowBodyClick(event)||event.detail>1)return;
+      if(configManage550){toggleConfigSelection550(String(c.id),event.shiftKey);return;}
       selectedConfigId391=selectedConfigId391===String(c.id)?null:String(c.id);
       syncConfigSelection391();
     });
     row.addEventListener('dblclick',event=>{
-      if(configLoadBusy391||!rowBodyClick(event))return;
+      if(configManage550||configLoadBusy391||!rowBodyClick(event))return;
       event.preventDefault();selectedConfigId391=String(c.id);syncConfigSelection391();load.click();
     });
     observeConfigThumb328(row,c,image,placeholder,sizeInfo);
@@ -16571,19 +16683,20 @@ async function renderConfigs(){
   if(viewToggle){viewToggle.innerHTML=showHiddenConfigs?configEyeSvg266:configEyeOffSvg266;viewToggle.setAttribute('aria-label',showHiddenConfigs?'일반 저장 목록으로 돌아가기':'숨김 목록 보기');viewToggle.title=showHiddenConfigs?'일반 저장 목록으로 돌아가기':'숨김 목록 보기';}
   const description=$('configListDescription');if(description)description.textContent=showHiddenConfigs?'숨겨 둔 설정 목록입니다. 이 목록의 검색·즐겨찾기·정렬은 숨긴 설정에만 적용됩니다.':'브라우저에 저장된 일반 설정 목록입니다. 이 목록의 검색·즐겨찾기·정렬은 표시 중인 설정에만 적용됩니다.';
   applyConfigViewState328();renderConfigRows328();
-  openWindow('configmodal',{replace:true});queuePresetRatings533();await updateStorageInfo();
+  openWindow('configmodal',{replace:true});queuePresetRatings533();if(configViewState328[configViewKey328()].sort==='size')void warmConfigSizes550();await updateStorageInfo();
 }
 function bindConfigDrag(row,handle){
   const list=$('configlist');if(!list)return;
   // 345차에서 실제 overflow는 목록 자체가 아니라 이 바깥 래퍼로 이동했다.
   const scrollBox=list.closest('.config-scroll-content345')||list;
-  let pointerId=null,lastX=0,lastY=0,active=false,raf=0;
+  let pointerId=null,lastX=0,lastY=0,active=false,raf=0,group=[];
   const stopAuto=()=>{if(raf)cancelAnimationFrame(raf);raf=0;};
   const placeAtPointer=()=>{
     const target=document.elementFromPoint(lastX,lastY)?.closest('#configlist .config-saved-row');
     if(!target||target===row)return;
     const rect=target.getBoundingClientRect();
-    list.insertBefore(row,lastY<rect.top+rect.height/2?target:target.nextSibling);
+    if(group.includes(target))return;
+    const after=lastY>=rect.top+rect.height/2;let anchor=after?target.nextSibling:target;while(anchor&&group.includes(anchor))anchor=anchor.nextSibling;for(const member of group)list.insertBefore(member,anchor);
     list.querySelectorAll('.config-drop-target').forEach(el=>el.classList.remove('config-drop-target'));
     target.classList.add('config-drop-target');
   };
@@ -16618,14 +16731,15 @@ function bindConfigDrag(row,handle){
         localStorage.setItem(CONFIG_KEY,JSON.stringify(old));
       }catch(error){console.error('설정 순서 저장 실패',error);toast('설정 순서를 저장하지 못했습니다.');}
     }
-    row.classList.remove('config-dragging');active=false;pointerId=null;
+    group.forEach(el=>el.classList.remove('config-dragging'));group=[];active=false;pointerId=null;syncConfigManage550();
   };
   const up=e=>{if(e.pointerId===pointerId)finish();};
   const cancel=e=>{if(e.pointerId===pointerId)finish();};
   handle.addEventListener('pointerdown',e=>{
     if(e.pointerType==='mouse'&&e.button!==0)return;
+    if(!configManage550||configBusy550||handle.disabled)return;
     e.preventDefault();pointerId=e.pointerId;lastX=e.clientX;lastY=e.clientY;active=true;
-    row.classList.add('config-dragging');raf=requestAnimationFrame(autoScroll);
+    group=configSelection550.has(row.dataset.configId)?configRows550().filter(el=>configSelection550.has(el.dataset.configId)):[row];group.forEach(el=>el.classList.add('config-dragging'));raf=requestAnimationFrame(autoScroll);
     document.addEventListener('pointermove',move,{passive:false});
     document.addEventListener('pointerup',up);document.addEventListener('pointercancel',cancel);
   });
@@ -16938,7 +17052,7 @@ function closeWindow(id=visibleWindow(),{fromPopstate=false,force=false}={}){
     if(photoEditorBusy404()&&!force){if(fromPopstate)history.pushState({gameWindow:true,nested:true,windowId:id},'');return;}
     closePhotoEditorState404();
   }
-  if(id==='configmodal'){selectedConfigId391=null;syncConfigSelection391();}
+  if(id==='configmodal'){if(configBusy550&&!force)return;if(configManage550&&configSelection550.size&&!force){clearConfigSelection550();if(fromPopstate){history.pushState({gameWindow:true,nested:!!modalParentStack294.length,windowId:id},'');windowHistoryActive=true;}return;}configManage550=false;configSelection550.clear();configAnchor550=null;configDragCancel550?.();selectedConfigId391=null;syncConfigSelection391();}
   if(id==='modal'&&(spinning||transitioning)&&!fromPopstate&&!force)return;
   $(id)?.classList.remove('show');
   if(id==='modal'){stopMiniMusic459();const gameBox=$('modal')?.querySelector('.modalbox');gameBox?.rpsCleanup489?.();resetDesktopGameFit503(gameBox);}
@@ -17027,6 +17141,7 @@ $('editIcon').onclick=()=>{
 };
 $('closeEdit').onclick=()=>closeWindow('editmodal');
 initEditSelection405();
+initConfigManage550();
 $('editmodal').addEventListener('click',e=>{if(isBackdropClick528(e,$('editmodal'))){clearEditSelection405();closeWindow('editmodal');}});
 $('closePhotoPreview').onclick=()=>closeWindow('photoPreviewModal');
 $('photoPreviewDelete').onclick=deletePhotoFromPreview;
@@ -19092,9 +19207,9 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         try{
           const cutout=await Promise.race([popoutTask,wait(500).then(()=>null)]);
           if(cutout){
-            const host=document.createElement('div'),img=document.createElement('img');host.className='popout-host541';img.className='popout-subject541';img.alt='';img.decoding='async';host.setAttribute('aria-hidden','true');
+            const host=document.createElement('div'),img=takePopoutImage551(stages[previousIndex])||document.createElement('img');host.className='popout-host541';img.className='popout-subject541';img.alt='';img.decoding='async';host.setAttribute('aria-hidden','true');
             positionBox(host,'photo');host.style.setProperty('clip-path','none','important');host.style.setProperty('z-index','40','important');host.style.setProperty('opacity','1','important');host.style.setProperty('visibility','hidden','important');
-            img.src=cutout;host.append(img);outgoing.stack.append(host);
+            if(!img.getAttribute('src'))img.src=cutout;host.append(img);outgoing.stack.append(host);
             if(await waitImage(img,800)){
               const cs=getComputedStyle(outgoing.img);img.style.setProperty('object-fit',cs.objectFit,'important');img.style.setProperty('object-position',cs.objectPosition,'important');img.style.setProperty('opacity','1','important');
               applyComposition411(host,stages[previousIndex],img);popoutHost=host;popoutSubject=img;
@@ -19106,7 +19221,9 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       // 549: only the outgoing 3D + incoming special presentation needs an early reveal.
       const popoutSpecial549=hasPopout&&!repeatSuccess451&&!!(String(stages[nextIndex]?.specialDialogue442||'').trim()||validVoice442(stages[nextIndex]));
       const target=mount(destinationStack,targetRect,targetGeo,nextIndex,nextVisualSrc,readCustomVars(destinationStack),!hasPopout||popoutSpecial549,false);shell=target.node;
+      const mobileOptimized551=hasPopout&&mobilePopout551();
       if(hasPopout)shell.style.setProperty('opacity','0','important');
+      if(mobileOptimized551){shell.classList.add('popout-render-idle551');destinationCard?.classList.add('popout-render-idle551');}
       if(!await waitImage(target.img,4000))throw Error('전환 사진 준비 실패');
       // 480: use the source's fitted photo frame on ascent, then resize to the actual destination frame on landing.
       // The next caption is measured at its final real height, even if only ??? is painted.
@@ -19148,18 +19265,21 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         popoutHost.style.setProperty('visibility','visible','important');
         popoutHost.dataset.active541='1';
       }else shell.style.removeProperty('visibility');
-      const lift=sequence545.animate(target.motion,liftFrames,{duration:liftDuration,easing:liftEasing,fill:'forwards'});
+      // The incoming shell is completely hidden until the 3D reveal. Its peak
+      // transform is identical without running a second invisible animation.
+      if(mobileOptimized551)target.motion.style.transform=peakTransform;
+      const lift=mobileOptimized551?null:sequence545.animate(target.motion,liftFrames,{duration:liftDuration,easing:liftEasing,fill:'forwards'});
       const outgoingLift=outgoing?sequence545.animate(outgoing.motion,liftFrames,{duration:liftDuration,easing:liftEasing,fill:'forwards'}):null;
       const outgoingFade=outgoing&&!hasPopout?sequence545.animate(outgoing.motion,[{opacity:1},{opacity:0}],{duration:liftDuration,easing:'linear',fill:'forwards'}):null;
       const popoutLift=hasPopout?sequence545.animate(popoutSubject,[subjectPose(0),subjectPose(1)],{duration:liftDuration,easing:liftEasing,fill:'forwards'}):null;
       const backgroundLift=hasPopout?sequence545.animate(outgoing.img,[backgroundPose(0),backgroundPose(1)],{duration:liftDuration,easing:liftEasing,fill:'forwards'}):null;
       sequence545.audio(()=>{audioStart();upgradeWhoosh(tierPitchScale(nextIndex+1));});
-      await sequence545.step(Promise.all([lift.finished.catch(()=>{}),outgoingLift?.finished.catch(()=>{}),outgoingFade?.finished.catch(()=>{}),popoutLift?.finished.catch(()=>{}),backgroundLift?.finished.catch(()=>{})]));
+      await sequence545.step(Promise.all([lift?.finished.catch(()=>{}),outgoingLift?.finished.catch(()=>{}),outgoingFade?.finished.catch(()=>{}),popoutLift?.finished.catch(()=>{}),backgroundLift?.finished.catch(()=>{})]));
       if(!hasPopout){outgoingShell?.remove();outgoingShell=null;}
       if(popoutSpecial549){
         // Reuse the existing hold window for a crossfade at peak scale. Keep the
         // outgoing foreground fully opaque within its fading composite.
-        shell.style.removeProperty('opacity');shell.style.removeProperty('visibility');
+        shell.classList.remove('popout-render-idle551');shell.style.removeProperty('opacity');shell.style.removeProperty('visibility');
         const specialFade=sequence545.animate(outgoing.motion,[{opacity:1},{opacity:0}],{duration:holdDuration,easing:'linear',fill:'forwards'});
         await sequence545.step(specialFade.finished.catch(()=>{}));
         outgoingShell?.remove();outgoingShell=null;
@@ -19174,7 +19294,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       if(hasPopout&&!popoutSpecial549){
         // Both cards use the same landing geometry and motion, so different
         // photo ratios/caption heights do not cause a second jump at the crossfade.
-        shell.style.removeProperty('visibility');shell.style.removeProperty('opacity');
+        shell.classList.remove('popout-render-idle551');shell.style.removeProperty('visibility');shell.style.removeProperty('opacity');
         const oldValues=values(sourceRect,sourceGeo);
         oldGeometry=Object.keys(oldValues).some(k=>Math.abs(oldValues[k]-finalValues[k])>=.25)?sequence545.animate(outgoing.node,[frame(oldValues),frame(finalValues)],{duration:landDuration,easing,fill:'forwards'}):null;
         oldLand=sequence545.animate(outgoing.motion,[{transform:peakTransform,filter:'drop-shadow(0 38px 75px #000)'},{transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}],{duration:landDuration,easing,fill:'forwards'});
@@ -19195,6 +19315,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       restoreVideo(targetVideoRecord);targetVideoRecord=null;
       landedVideo?.__revealLoadedVideo440?.(true);
       shell.remove();shell=null;path.classList.remove('upgrade-destination-paint-lock444');unhideTarget(destinationStack,wasTargetHidden);
+      destinationCard?.classList.remove('popout-render-idle551');
       if(destinationCard&&!wasDestinationCardHidden)destinationCard.classList.remove('final-upgrade-destination-card-hidden');
       if(!replay)refreshLandedStats445();
       if(replay&&typeof options.onLanding==='function'){
@@ -19219,6 +19340,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       restoreInlineProperty(path,'height',originalPathHeight,originalPathHeightPriority);
       restoreVideo(targetVideoRecord);if(shell?.isConnected)shell.remove();outgoingShell?.remove();path?.classList.remove('upgrade-destination-paint-lock444');
       if(destinationStack?.isConnected&&!wasTargetHidden)destinationStack.classList.remove('final-upgrade-destination-hidden');
+      destinationCard?.classList.remove('popout-render-idle551');
       if(destinationCard?.isConnected&&!wasDestinationCardHidden)destinationCard.classList.remove('final-upgrade-destination-card-hidden');
       window.__pathHeightAnimating252=false;
       try{fitStagePhotoLayout();}catch{}
