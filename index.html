@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 555차</title>
+<title>사진 강화 게임 556차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 555차">
+<meta name="generator" content="사진 강화 게임 556차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -11528,8 +11528,8 @@ async function finalUpgradeTransition(oldSrc,options={}){
       }
     }
     const land=motion.animate([
-      {transform:`translate3d(0,0,0) scale(${scale})`,filter:'drop-shadow(0 38px 75px #000)'},
-      {transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}
+      {transform:`translate3d(0,0,0) scale(${scale})`},
+      {transform:'translate3d(0,0,0) scale(1)'}
     ],{duration:landDuration,easing:'cubic-bezier(.08,.88,.18,1)',fill:'forwards'});
     const shellLand=shell.animate([
       {left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'},
@@ -19316,9 +19316,9 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       await sequence545.step(frames(1));
       const finalRect=destinationStack.getBoundingClientRect(),finalGeo=geometry(destinationStack,finalRect),finalValues=values(finalRect,finalGeo);
       const geometryAnimation=Object.keys(startValues).some(k=>Math.abs(startValues[k]-finalValues[k])>=.25)?sequence545.animate(shell,[frame(startValues),frame(finalValues)],{duration:landDuration,easing,fill:'forwards'}):null;
-      // 554 diagnostic: omit only the large landing card filter in 3D transitions.
-      // Keep the cutout shadow, brightness, opacity, geometry and timings unchanged.
-      const landingCardFrames554=hasPopout?[{transform:peakTransform},{transform:'translate3d(0,0,0) scale(1)'}]:[{transform:peakTransform,filter:'drop-shadow(0 38px 75px #000)'},{transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}];
+      // 556: use the same filter-free landing motion for ordinary and 3D success.
+      // Keep the cutout shadow, photo blur, opacity, geometry and timings unchanged.
+      const landingCardFrames554=[{transform:peakTransform},{transform:'translate3d(0,0,0) scale(1)'}];
       const land=sequence545.animate(target.motion,landingCardFrames554,{duration:landDuration,easing,fill:'forwards'});
       let popoutLand=null,shadowLand=null,backgroundLand=null,oldLand=null,oldFade=null,oldGeometry=null;
       if(hasPopout&&!popoutSpecial549){
