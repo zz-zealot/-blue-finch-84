@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 560차</title>
+<title>사진 강화 게임 561차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 560차">
+<meta name="generator" content="사진 강화 게임 561차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -3765,12 +3765,13 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 /* One shared caption frame for live cards, preview cards, and transition clones. */
 :is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage.has-caption .photo-stack,
 .final-upgrade-shell.stage.has-caption .photo-stack,
-.tier-transition-overlay.stage.has-caption .photo-stack { padding-bottom:0!important; }
+.tier-transition-overlay.stage.has-caption .photo-stack { padding-bottom:5px!important; }
 :is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage.has-caption .photo-stack>.stage-caption,
 .final-upgrade-shell.stage.has-caption .photo-stack>.stage-caption,
 .tier-transition-overlay.stage.has-caption .photo-stack>.stage-caption {
   width:calc(100% - 10px)!important;max-width:calc(100% - 10px)!important;
   margin:0 5px!important;border-radius:0 0 13px 13px!important;
+  overflow:hidden!important;clip-path:inset(0 round 0 0 13px 13px)!important;-webkit-clip-path:inset(0 round 0 0 13px 13px)!important;
   background-clip:padding-box!important;-webkit-background-clip:padding-box!important;
 }
 
@@ -4419,7 +4420,7 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 .photo-palette-underlay-255{
   position:absolute!important;inset:0!important;z-index:0!important;
   display:block!important;overflow:hidden!important;border-radius:inherit!important;
-  clip-path:inset(4px round 14px)!important;-webkit-clip-path:inset(4px round 14px)!important;
+  clip-path:inset(5px round 13px)!important;-webkit-clip-path:inset(5px round 13px)!important;
   pointer-events:none!important;opacity:1!important;
   background-repeat:no-repeat!important;background-position:0% 0%;
 }
@@ -10613,7 +10614,7 @@ function fitStagePhotoLayout(){
         const innerWidth=Math.max(1,availableWidth-frameInset*2);
         stack.style.setProperty('width',availableWidth.toFixed(2)+'px','important');
         stack.style.setProperty('padding-top',frameInset+'px','important');
-        stack.style.setProperty('padding-bottom',caption?'0px':frameInset+'px','important');
+        stack.style.setProperty('padding-bottom',frameInset+'px','important');
         stack.style.setProperty('padding-left','0px','important');stack.style.setProperty('padding-right','0px','important');
         if(caption){
           stack.style.setProperty('height','auto','important');stack.style.setProperty('min-height','0','important');stack.style.setProperty('max-height','none','important');
@@ -23779,7 +23780,7 @@ function fitDesktopPreview384(){
     stack.style.setProperty('width',px(width),'important');
     stack.style.setProperty('max-width','none','important');
     stack.style.setProperty('padding-top',px(frameInset),'important');
-    stack.style.setProperty('padding-bottom',caption?'0px':px(frameInset),'important');
+    stack.style.setProperty('padding-bottom',px(frameInset),'important');
     applyStageMediaGeometry386(stack,media,null,caption,mediaW,mediaW/ratio,frameInset,frameInset);
     return {width:card.offsetWidth,height:card.offsetHeight};
   };
@@ -23877,7 +23878,7 @@ function fitDesktopPreview384(){
     stack.style.setProperty('min-height','0','important');
     stack.style.setProperty('max-height','none','important');
     stack.style.setProperty('padding-top',px(frameInset),'important');
-    stack.style.setProperty('padding-bottom',caption?'0px':px(frameInset),'important');
+    stack.style.setProperty('padding-bottom',px(frameInset),'important');
     stack.style.setProperty('padding-left','0px','important');
     stack.style.setProperty('padding-right','0px','important');
     stack.style.setProperty('margin-left','auto','important');
