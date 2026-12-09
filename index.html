@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>사진 강화 게임 552차</title>
+<title>사진 강화 게임 553차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1830,7 +1830,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 강화 게임 552차">
+<meta name="generator" content="사진 강화 게임 553차">
 
 <style id="328-preset-library-styles">
 #configmodal .config-list-controls328{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:5px 0 8px;min-width:0;}
@@ -8797,8 +8797,11 @@ body.light-mode #optionmodal .option-slider534:focus-visible{outline:2px solid #
 #batchBackgroundModal412 .photo-preview-header:has(#batchPopoutUndo541:not([hidden]))>#batchBackgroundTitle412>span:last-child{min-width:0;overflow-wrap:normal;word-break:keep-all;white-space:normal;}
 @media(max-width:390px){#batchBackgroundModal412 .photo-preview-header:has(#batchPopoutUndo541:not([hidden]))>#batchBackgroundTitle412{max-width:calc(100% - 176px)!important;font-size:12px!important;gap:3px!important}}
 #batchBackgroundOpen412 span,#photoPreviewBgRemove335 span{white-space:nowrap;font-size:clamp(9px,2.4vw,12px)}
-.final-upgrade-shell .popout-host541{position:absolute;pointer-events:none;z-index:40;overflow:visible;isolation:isolate;contain:none;clip-path:none;}
-.final-upgrade-shell .popout-subject541{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:var(--set-photo-fit410,cover);object-position:center;transform-origin:50% 50%;pointer-events:none;background-color:transparent;will-change:transform,filter;}
+.final-upgrade-shell .popout-host541{position:absolute;pointer-events:none;z-index:40;overflow:visible;contain:none;clip-path:none;transform-origin:50% 50%;will-change:transform;}
+/* Keep the foreground outside the card frame and give the filter a stable padded surface. */
+.final-upgrade-shell .popout-shadow553{position:absolute;inset:calc(-1 * var(--popout-pad553));overflow:visible;contain:none;clip-path:none;pointer-events:none;will-change:filter;}
+.final-upgrade-shell .popout-subject541{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:var(--set-photo-fit410,cover);object-position:center;transform-origin:50% 50%;pointer-events:none;background-color:transparent;will-change:auto;}
+.final-upgrade-shell .popout-shadow553>.popout-subject541{inset:var(--popout-pad553);width:calc(100% - 2 * var(--popout-pad553));height:calc(100% - 2 * var(--popout-pad553));clip-path:none;overflow:visible;}
 /* Offscreen 3D layers do not consume animation frames before their reveal. */
 .popout-render-idle551,.popout-render-idle551 *,.popout-render-idle551::before,.popout-render-idle551::after,.popout-render-idle551 *::before,.popout-render-idle551 *::after{animation-play-state:paused!important;}
 </style>
@@ -11158,7 +11161,7 @@ const mobilePopout551=()=>Math.min(window.innerWidth||Infinity,window.screen?.wi
 // The saved cutout remains untouched. Only a detached, single-use animation
 // image is prepared. Resize unusually large static PNGs while the game is idle.
 function primePopout551(stage,entry,source){
-  if(!mobilePopout551()||entry.image||entry.prime||transitioning||spinning||document.documentElement.classList.contains('transition-lock'))return;
+  if(entry.image||entry.prime||transitioning||spinning||document.hidden||document.documentElement.classList.contains('transition-lock'))return;
   const job=(async()=>{
     const image=new Image();image.decoding='async';
     if(!await prepareCardImage379(image,source)||popoutPrepared541.get(stage)!==entry)return;
@@ -11168,7 +11171,7 @@ function primePopout551(stage,entry,source){
     const limit=Math.min(1,maxEdge/Math.max(w,h),Math.sqrt(4000000/(w*h)));
     // Do not rasterize animated or zoomed compositions, nor start canvas work
     // while an upgrade is already running. The full-resolution image is ready.
-    if(limit>=.95||!/^data:image\/png[;,]/i.test(source)||hasComposition411(stage.composition411)||transitioning||spinning||document.documentElement.classList.contains('transition-lock'))return;
+    if(!mobilePopout551()||limit>=.95||!/^data:image\/png[;,]/i.test(source)||hasComposition411(stage.composition411)||transitioning||spinning||document.documentElement.classList.contains('transition-lock'))return;
     const canvas=document.createElement('canvas');
     try{
       canvas.width=Math.max(1,Math.round(w*limit));canvas.height=Math.max(1,Math.round(h*limit));
@@ -11787,7 +11790,7 @@ async function advanceWithFade(oldSrc,advanceCount452=1){
   const challengeButton=$('challenge');
   if(challengeButton)challengeButton.disabled=current===stages.length-1&&(!challengeResult394||challengeCelebrating394);
   const targetRank=Math.min(stages.length,current+1);
-  void finishSuccessPresentation545(sequence545,targetRank,{final:targetRank===stages.length}).finally(()=>{if(mobilePopout551()&&!transitioning&&!spinning&&!visibleWindow()&&popoutStrength541(stages[current]))warmAdjacentPhotos439(current);});
+  void finishSuccessPresentation545(sequence545,targetRank,{final:targetRank===stages.length}).finally(()=>{if(!transitioning&&!spinning&&!visibleWindow()&&popoutStrength541(stages[current]))warmAdjacentPhotos439(current);});
   }catch(error){sequence545.close();transitioning=false;setTransitionLock(false);throw error;}
 }
 async function retreatWithFade(oldSrc,failureProb=50){
@@ -12243,16 +12246,16 @@ function updateEditSelection405(){
   }
   const shown=visibleEditRows517();
   const full=shown.length>0&&shown.length===editSelection405.size;
-  all.textContent='전체 선택';all.hidden=full;all.disabled=!shown.length||challengeActive394();all.setAttribute('aria-pressed',String(full));$('editClear507').hidden=!editSelection405.size;
+  if(all.textContent!=='전체 선택')all.textContent='전체 선택';if(all.hidden!==full)all.hidden=full;all.disabled=!shown.length||challengeActive394();all.setAttribute('aria-pressed',String(full));$('editClear507').hidden=!editSelection405.size;
   const selected=editSwipeLayout475??(editSelection405.size>0);
   if(close.hidden!==selected)close.hidden=selected;
   footer.hidden=false;footer.classList.toggle('has-selection552',selected);
   const batchAudio=$('editAudio505'),importTools=$('photoImportTools505');if(batchAudio){batchAudio.disabled=!editSelection405.size||challengeActive394();}if(importTools&&importTools.hidden!==selected)importTools.hidden=selected;
   const ordered=new Map(Array.from(editSelection405,(stage,i)=>[stage,i+1]));
-  for(const row of rows){const thumb=row.querySelector('.thumb-toggle');let badge=thumb.querySelector('.selection-order435');const order=ordered.get(row.__editRow386.stage);if(order){row.querySelector('.stage-number').dataset.selection517=String(order);if(!badge){badge=document.createElement('span');badge.className='selection-order435';thumb.append(badge);}if(badge.textContent!==String(order))badge.textContent=String(order);}else{badge?.remove();delete row.querySelector('.stage-number').dataset.selection517;}}
+  for(const row of rows){const thumb=row.querySelector('.thumb-toggle');let badge=thumb.querySelector('.selection-order435');const order=ordered.get(row.__editRow386.stage);if(order){const number=row.querySelector('.stage-number');if(number.dataset.selection517!==String(order))number.dataset.selection517=String(order);if(!badge){badge=document.createElement('span');badge.className='selection-order435';thumb.append(badge);}if(badge.textContent!==String(order))badge.textContent=String(order);}else{badge?.remove();delete row.querySelector('.stage-number').dataset.selection517;}}
   const count=$('editBulkCount507'),label=editSelection405.size?`${editSelection405.size}개 선택됨`:`사진 ${shown.length}개`;if(count.textContent!==label)count.textContent=label;
   for(const [id,label] of [['editReplace435','교체'],['editDuplicate435','복제'],['editCaptionBatch517','문구 일괄 편집'],['batchBackgroundOpen412','일괄 배경 제거'],['editAudio505','효과음 일괄 등록'],['editDeleteSelected405','삭제']]){const button=$(id),aria=editSelection405.size+'개 항목 '+label;if(button.getAttribute('aria-label')!==aria)button.setAttribute('aria-label',aria);}
-  const open=$('batchBackgroundOpen412'),disabled=!editSelection405.size||challengeActive394();if(open.disabled!==disabled)open.disabled=disabled;const restoring=editSelection405.size>0&&Array.from(editSelection405).every(stage=>backgroundMode541(stage)!=='original'&&/^data:image\//i.test(stage.backgroundAlternateSrc335||''));const bgLabel=restoring?'원본 복원':'배경 제거·3D';open.querySelector('span').textContent=bgLabel;open.setAttribute('aria-label',editSelection405.size+'개 항목 '+bgLabel);
+  const open=$('batchBackgroundOpen412'),disabled=!editSelection405.size||challengeActive394();if(open.disabled!==disabled)open.disabled=disabled;const restoring=editSelection405.size>0&&Array.from(editSelection405).every(stage=>backgroundMode541(stage)!=='original'&&/^data:image\//i.test(stage.backgroundAlternateSrc335||''));const bgLabel=restoring?'원본 복원':'배경 제거·3D';const bgText=open.querySelector('span'),bgAria=editSelection405.size+'개 항목 '+bgLabel;if(bgText.textContent!==bgLabel)bgText.textContent=bgLabel;if(open.getAttribute('aria-label')!==bgAria)open.setAttribute('aria-label',bgAria);
   $('editCaptionBatch517').disabled=disabled;
   syncEditSort516(rows.length);
 }
@@ -12693,8 +12696,8 @@ function refreshEditFilter517(rows){
   $('editQueryClear517').hidden=!editQuery517;
   for(const row of rows){const stage=row.__editRow386.stage,st=editStatus517(stage);const match=!query||[stage.caption,stage.originalFileName505].some(v=>captionSearchKey517(v).includes(query));
     const ok=editFilter517==='all'||editFilter517==='audioMissing'&&!st.audio||editFilter517==='audioReady'&&st.audio||editFilter517==='specialMissing'&&!st.voice||editFilter517==='specialReady'&&st.voice||editFilter517==='popoutMissing'&&!st.popout||editFilter517==='popoutReady'&&st.popout||editFilter517==='captionMissing'&&!st.caption||editFilter517==='captionReady'&&st.caption;
-    row.hidden=!(match&&ok);
-    for(const [el,ready,label] of [[row.querySelector('.edit-audio517'),st.audio,'성공 효과음'],[row.querySelector('.edit-special517'),st.special,'특별 성공 연출'],[row.querySelector('.edit-popout542'),st.popout,'3D 연출']]){el.dataset.ready=String(ready);el.title=label+(ready?(el.classList.contains('edit-popout542')?' 적용됨 · '+popoutStrength541(stage)+'%':' 등록됨'):' 미등록');el.setAttribute('aria-label',el.title);el.disabled=!hasRealPhoto(stage)||(el.classList.contains('edit-popout542')&&(isVideoSource(stage.src)||isGifSource(stage.src)));}
+    if(row.hidden!==( !(match&&ok)))row.hidden=!(match&&ok);
+    for(const [el,ready,label] of [[row.querySelector('.edit-audio517'),st.audio,'성공 효과음'],[row.querySelector('.edit-special517'),st.special,'특별 성공 연출'],[row.querySelector('.edit-popout542'),st.popout,'3D 연출']]){const isPopout=el.classList.contains('edit-popout542'),title=label+(ready?(isPopout?' 적용됨 · '+popoutStrength541(stage)+'%':' 등록됨'):' 미등록'),disabled=!hasRealPhoto(stage)||(isPopout&&(isVideoSource(stage.src)||isGifSource(stage.src)));if(el.dataset.ready!==String(ready))el.dataset.ready=String(ready);if(el.title!==title)el.title=title;if(el.getAttribute('aria-label')!==title)el.setAttribute('aria-label',title);if(el.disabled!==disabled)el.disabled=disabled;}
   }
   $('editEmpty517').hidden=!rows.length||rows.some(row=>!row.hidden);
 }
@@ -16355,6 +16358,9 @@ if(configViewToggle&&!configViewToggle.dataset.bound266){
 const configViewState328={visible:{query:'',favoriteFilter:'all',sort:'manual'},hidden:{query:'',favoriteFilter:'all',sort:'manual'}};
 const configThumbUrls328=new Map();
 const configThumbPending328=new Set();
+const configThumbJobs553=[];let configThumbActive553=0;
+function pumpConfigThumb553(){while(configThumbActive553<2&&configThumbJobs553.length){const job=configThumbJobs553.shift();configThumbActive553++;Promise.resolve().then(job.run).then(job.resolve,job.reject).finally(()=>{configThumbActive553--;pumpConfigThumb553();});}}
+function queueConfigThumb553(run){return new Promise((resolve,reject)=>{configThumbJobs553.push({run,resolve,reject});pumpConfigThumb553();});}
 const configThumbTargets329=new Map();
 const configThumbMediaKinds329=new Map();
 let configThumbObserver328=null,configSearchFrame415=0;
@@ -16432,7 +16438,7 @@ function loadConfigThumb328(config,image,placeholder){
   if(cached){applyUrl(cached);configThumbTargets329.delete(id);return;}
   if(configThumbPending328.has(id))return;
   configThumbPending328.add(id);
-  getConfigThumbnailBlob329(config).then(blob=>{
+  queueConfigThumb553(()=>currentTargets().length?getConfigThumbnailBlob329(config):null).then(blob=>{
     if(!readConfigs().some(item=>String(item.id)===id))return;
     if(!blob){if(configThumbMediaKinds329.get(id)==='video'||config.__thumbnailMediaKind329==='video')showVideoFallback();return;}
     let url=configThumbUrls328.get(id);
@@ -16475,11 +16481,11 @@ function clearConfigSelection550(){configDragCancel550?.();configSelection550.cl
 function syncConfigManage550(){
  const root=$('configmodal'),rows=configRows550(),live=new Set(rows.map(r=>r.dataset.configId));for(const id of configSelection550)if(!live.has(id))configSelection550.delete(id);
  root.classList.toggle('config-manage550',configManage550);$('configNormal550').setAttribute('aria-pressed',String(!configManage550));$('configManage550').setAttribute('aria-pressed',String(configManage550));
- const indices=new Map(Array.from(configSelection550,(id,i)=>[id,i+1]));for(const row of rows){const n=indices.get(row.dataset.configId);row.classList.toggle('config-picked550',configManage550&&!!n);row.querySelector('.config-badge550').textContent=n||'';}
- const n=configSelection550.size,selected=configSwipeLayout550??(n>0),full=rows.length>0&&n===rows.length,footer=$('configManageFooter550');footer.hidden=!configManage550;footer.classList.toggle('has-selection552',selected);$('configCount550').textContent=n?`${n}개 선택됨`:`프리셋 ${rows.length}개`;$('configSelectAll550').textContent='전체 선택';$('configSelectAll550').hidden=full;$('configSelectAll550').disabled=configBusy550||!rows.length;$('configClear552').hidden=!n;$('configClear552').disabled=configBusy550;$('closeconfigs').parentElement.hidden=configManage550&&selected;
+ const indices=new Map(Array.from(configSelection550,(id,i)=>[id,i+1]));for(const row of rows){const n=indices.get(row.dataset.configId);row.classList.toggle('config-picked550',configManage550&&!!n);const badge=row.querySelector('.config-badge550'),label=n?String(n):'';if(badge.textContent!==label)badge.textContent=label;}
+ const n=configSelection550.size,selected=configSwipeLayout550??(n>0),full=rows.length>0&&n===rows.length,footer=$('configManageFooter550');footer.hidden=!configManage550;footer.classList.toggle('has-selection552',selected);const count=$('configCount550'),countLabel=n?`${n}개 선택됨`:`프리셋 ${rows.length}개`;if(count.textContent!==countLabel)count.textContent=countLabel;const all=$('configSelectAll550');if(all.textContent!=='전체 선택')all.textContent='전체 선택';$('configSelectAll550').hidden=full;$('configSelectAll550').disabled=configBusy550||!rows.length;$('configClear552').hidden=!n;$('configClear552').disabled=configBusy550;$('closeconfigs').parentElement.hidden=configManage550&&selected;
  if(configManage550){$('configExportSelected433').hidden=true;$('closeconfigs').textContent='닫기';$('closeconfigs').classList.remove('config-load-selected391');$('closeconfigs').disabled=configBusy550;}
  for(const id of ['configRename550','configDuplicate550','configHide550','configDelete550','configFirst550','configLast550','configPosition550','configSortSelected550','configSortApply550'])$(id).disabled=configBusy550||!n||(id==='configRename550'&&n!==1)||(id==='configSortSelected550'&&n<2);
- $('configHide550').lastElementChild.textContent=showHiddenConfigs?'숨김 해제':'숨기기';$('configNormal550').disabled=$('configManage550').disabled=configBusy550;
+ const hideLabel=showHiddenConfigs?'숨김 해제':'숨기기',hideText=$('configHide550').lastElementChild;if(hideText.textContent!==hideLabel)hideText.textContent=hideLabel;$('configNormal550').disabled=$('configManage550').disabled=configBusy550;
  for(const id of ['configViewToggle','configExportOpen','configImportOpen','configSearch328','configFavoriteFilter328','configSort328'])$(id).disabled=configBusy550;
 }
 function toggleConfigSelection550(id,shift=false){if(!configContext550())return;const order=configRows550().map(r=>r.dataset.configId);if(shift){const anchor=order.includes(configAnchor550)?configAnchor550:Array.from(configSelection550).at(-1)||id;const a=order.indexOf(anchor),b=order.indexOf(id);if(a>=0&&b>=0){const step=b>=a?1:-1;for(let i=a;;i+=step){configSelection550.add(order[i]);if(i===b)break;}configAnchor550=anchor;}}else{if(configSelection550.has(id))configSelection550.delete(id);else configSelection550.add(id);configAnchor550=id;}syncConfigManage550();}
@@ -16491,7 +16497,7 @@ function configSaveMeta550(list){localStorage.setItem(CONFIG_KEY,JSON.stringify(
 function configReorder550(fn){if(!configContext550()||!configSelection550.size)return;try{const list=readConfigs(),scope=configScope550(list),next=fn(scope);if(!next||next.length!==scope.length)return;let i=0;configSaveMeta550(list.map(c=>!!c.hidden===showHiddenConfigs?next[i++]:c));configManual550();renderConfigRows328();toast('설정 순서를 변경했습니다.');}catch(e){console.error(e);toast('설정 순서를 저장하지 못했습니다.');}}
 function configMove550(pos){configReorder550(scope=>{const picked=scope.filter(c=>configSelection550.has(String(c.id))),rest=scope.filter(c=>!configSelection550.has(String(c.id)));if(!picked.length||!rest.length)return null;rest.splice(Math.max(0,Math.min(rest.length,pos-1)),0,...picked);return rest;});}
 async function configPosition550(){if(!configContext550())return;const snapshot=configScope550(readConfigs()).map(c=>String(c.id)),selected=Array.from(configSelection550),max=snapshot.length-selected.length+1;if(max<=1)return;const result=await showInputDialog({kind:'preset-order550',title:'위치 지정',description:`선택한 ${selected.length}개를 묶어서 이동할 시작 위치 (1~${max})를 입력하세요.`,type:'number',value:String(Math.min(snapshot.findIndex(id=>selected.includes(id))+1,max)),min:1,max,step:1,confirmText:'이동'});if(result===null||!configContext550())return;if(snapshot.join('|')!==configScope550(readConfigs()).map(c=>String(c.id)).join('|')||selected.join('|')!==Array.from(configSelection550).join('|')){toast('목록 또는 선택이 변경되었습니다.');return;}const n=Number(result);if(Number.isInteger(n)&&n>=1&&n<=max)configMove550(n);else toast(`1~${max} 사이의 정수를 입력해주세요.`);}
-function configSortSelected550(){const mode=$('configSelectedSortValue550').value;configReorder550(scope=>{const slots=scope.flatMap((c,i)=>configSelection550.has(String(c.id))?[i]:[]);const picked=slots.map(i=>scope[i]);if(mode==='selected')picked.sort((a,b)=>Array.from(configSelection550).indexOf(String(a.id))-Array.from(configSelection550).indexOf(String(b.id)));else if(mode==='reverse')picked.reverse();else if(mode==='random'){for(let i=picked.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[picked[i],picked[j]]=[picked[j],picked[i]];}}else{const collator=new Intl.Collator('ko',{numeric:true,sensitivity:'base'});picked.sort((a,b)=>(mode==='desc'?-1:1)*collator.compare(a.name,b.name));}const next=scope.slice();slots.forEach((slot,i)=>next[slot]=picked[i]);return next;});$('configSelectedSort550').hidden=true;$('configSortSelected550').setAttribute('aria-expanded','false');}
+function configSortSelected550(){const mode=$('configSelectedSortValue550').value;configReorder550(scope=>{const slots=scope.flatMap((c,i)=>configSelection550.has(String(c.id))?[i]:[]);const picked=slots.map(i=>scope[i]);if(mode==='selected'){const order=new Map(Array.from(configSelection550,(id,i)=>[id,i]));picked.sort((a,b)=>order.get(String(a.id))-order.get(String(b.id)));}else if(mode==='reverse')picked.reverse();else if(mode==='random'){for(let i=picked.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[picked[i],picked[j]]=[picked[j],picked[i]];}}else{const collator=new Intl.Collator('ko',{numeric:true,sensitivity:'base'});picked.sort((a,b)=>(mode==='desc'?-1:1)*collator.compare(a.name,b.name));}const next=scope.slice();slots.forEach((slot,i)=>next[slot]=picked[i]);return next;});$('configSelectedSort550').hidden=true;$('configSortSelected550').setAttribute('aria-expanded','false');}
 async function configPacked550(meta){if(Array.isArray(meta.stages)){const record=await packConfigImages(meta);return record;}const record=await configDBRequest('readonly','get',String(meta.id));if(!record||!Array.isArray(record.stages))throw Error('복제할 저장 데이터가 없습니다.');return record;}
 function configTransaction550(action,values){return openConfigDB().then(db=>new Promise((resolve,reject)=>{let tx;try{tx=db.transaction(CONFIG_DB_STORE,'readwrite');const store=tx.objectStore(CONFIG_DB_STORE);for(const value of values)action==='put'?store.put(value):store.delete(value);}catch(e){try{tx?.abort();}catch{}reject(e);return;}tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error||Error('저장 작업에 실패했습니다.'));}));}
 async function configCopy550(source,adjacent=true){if(!configContext550()||!source.length)return;configBusy550=true;syncConfigManage550();const records=[],copies=[],names=new Set(readConfigs().map(c=>c.name));let committed=false;try{for(const item of source){const meta=item.meta||item;const record=item.record||await configPacked550(meta);const id='preset-'+createPhotoIdentity(),base=String(meta.name||'이름 없는 설정')+' (복사본)',savedAt=new Date().toLocaleString();let name=base,suffix=2;while(names.has(name))name=base+' '+suffix++;names.add(name);const copy={...meta,id,name,savedAt,savedAtMs:Date.now(),lastUsedAt:0,storageVersion:2};delete copy.stages;records.push({...record,id,name,savedAt});copies.push({original:String(meta.id),meta:copy});}await configTransaction550('put',records);committed=true;const current=readConfigs();const byId=new Map(copies.map(c=>[c.original,c.meta]));if(adjacent&&copies.some(c=>!current.some(m=>String(m.id)===c.original)))throw Error('원본 목록이 변경되었습니다.');const next=adjacent?current.flatMap(c=>byId.has(String(c.id))?[c,byId.get(String(c.id))]:[c]):[...current,...copies.map(c=>c.meta)];configSaveMeta550(next);committed=false;configSelection550.clear();for(const c of copies)configSelection550.add(String(c.meta.id));configManual550();renderConfigRows328();toast(`${copies.length}개 프리셋을 ${adjacent?'복제':'붙여넣기'}했습니다.`);void updateStorageInfo();}catch(e){if(committed)try{await configTransaction550('delete',records.map(r=>r.id));}catch{}console.error(e);toast(e?.message||'프리셋을 복제하지 못했습니다.');}finally{configBusy550=false;syncConfigManage550();}}
@@ -18838,7 +18844,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
     raf=requestAnimationFrame(()=>requestAnimationFrame(update));
   };
   if(typeof ResizeObserver==='function')resizeObserver=new ResizeObserver(queue);
-  const mutationObserver=new MutationObserver(queue);
+  const mutationObserver=new MutationObserver(records=>{if(records.some(record=>{const target=record.target;return !target.closest?.('.frame-effect,.photo-sheen,.tier-outer-glow')&&(record.addedNodes.length||record.removedNodes.length);}))queue();});
   mutationObserver.observe(path,{childList:true,subtree:true});
   window.addEventListener('resize',queue,{passive:true});
   window.addEventListener('orientationchange',queue,{passive:true});
@@ -19119,7 +19125,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
     const previousSrc=stages[previousIndex]?.src||oldSrc||liveSourcePhoto?.currentSrc||liveSourcePhoto?.src;
     const nextSrc=stages[nextIndex]?.src;
     const popoutPower=first?0:popoutStrength541(stages[previousIndex]),popoutTask=popoutPower?preparePopout541(stages[previousIndex]):null;
-    let popoutHost=null,popoutSubject=null;
+    let popoutHost=null,popoutSubject=null,popoutShadow=null;
     if(!path||!sourceStack||!liveSourcePhoto||!previousSrc||!nextSrc){if(!replay&&!first){current=nextIndex;viewed=current;settleChallengeSuccess394();draw();}return false;}
     const ownSequence=!options.sequence545,sequence545=options.sequence545||beginSuccessSequence545();
     // Preload the destination card's custom success sound before the landing moment.
@@ -19200,23 +19206,24 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         try{
           const cutout=await Promise.race([popoutTask,wait(500).then(()=>null)]);
           if(cutout){
-            const host=document.createElement('div'),img=takePopoutImage551(stages[previousIndex])||document.createElement('img');host.className='popout-host541';img.className='popout-subject541';img.alt='';img.decoding='async';host.setAttribute('aria-hidden','true');
+            const host=document.createElement('div'),shadow=document.createElement('div'),img=takePopoutImage551(stages[previousIndex])||document.createElement('img');host.className='popout-host541';shadow.className='popout-shadow553';host.style.setProperty('--popout-pad553',`${Math.ceil(3*Math.round(8*popoutPower/30)+Math.round(4*popoutPower/30)+8)}px`);img.className='popout-subject541';img.alt='';img.decoding='async';host.setAttribute('aria-hidden','true');
             positionBox(host,'photo');host.style.setProperty('clip-path','none','important');host.style.setProperty('z-index','40','important');host.style.setProperty('opacity','1','important');host.style.setProperty('visibility','hidden','important');
-            if(!img.getAttribute('src'))img.src=cutout;host.append(img);outgoing.stack.append(host);
+            if(!img.getAttribute('src'))img.src=cutout;shadow.append(img);host.append(shadow);outgoing.motion.append(host);
             if(await waitImage(img,800)){
               const cs=getComputedStyle(outgoing.img);img.style.setProperty('object-fit',cs.objectFit,'important');img.style.setProperty('object-position',cs.objectPosition,'important');img.style.setProperty('opacity','1','important');
-              applyComposition411(host,stages[previousIndex],img);popoutHost=host;popoutSubject=img;
+              applyComposition411(host,stages[previousIndex],img);popoutHost=host;popoutSubject=img;popoutShadow=shadow;
             }else host.remove();
           }
-        }catch(error){console.warn('3D 피사체 준비 실패',error);popoutHost?.remove();popoutHost=popoutSubject=null;}
+        }catch(error){console.warn('3D 피사체 준비 실패',error);popoutHost?.remove();popoutHost=popoutSubject=popoutShadow=null;}
       }
       const hasPopout=!!(popoutHost&&popoutSubject);
       // 549: only the outgoing 3D + incoming special presentation needs an early reveal.
       const popoutSpecial549=hasPopout&&!repeatSuccess451&&!!(String(stages[nextIndex]?.specialDialogue442||'').trim()||validVoice442(stages[nextIndex]));
       const target=mount(destinationStack,targetRect,targetGeo,nextIndex,nextVisualSrc,readCustomVars(destinationStack),!hasPopout||popoutSpecial549,false);shell=target.node;
-      const mobileOptimized551=hasPopout&&mobilePopout551();
+      const hiddenTargetOptimized553=hasPopout;
       if(hasPopout)shell.style.setProperty('opacity','0','important');
-      if(mobileOptimized551){shell.classList.add('popout-render-idle551');destinationCard?.classList.add('popout-render-idle551');}
+      if(hiddenTargetOptimized553)shell.classList.add('popout-render-idle551');
+      destinationCard?.classList.add('popout-render-idle551');
       if(!await waitImage(target.img,4000))throw Error('전환 사진 준비 실패');
       // 480: use the source's fitted photo frame on ascent, then resize to the actual destination frame on landing.
       // The next caption is measured at its final real height, even if only ??? is painted.
@@ -19248,7 +19255,8 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       const popoutDepth=popoutPower/30;
       const shadowY=Math.round(4*popoutDepth),shadowBlur=Math.round(8*popoutDepth);
       const dimAmount=Math.min(.08,.05*popoutDepth);
-      const subjectPose=d=>({transform:`scale(${1+popoutPower/100*d})`,filter:`drop-shadow(0 ${shadowY*d}px ${shadowBlur*d}px rgba(0,0,0,${.6*d}))`});
+      const subjectPose=d=>({transform:`scale(${1+popoutPower/100*d})`});
+      const shadowPose=d=>({filter:`drop-shadow(0 ${shadowY*d}px ${shadowBlur*d}px rgba(0,0,0,${.6*d}))`});
       const backgroundPose=d=>({filter:`brightness(${1-dimAmount*d})`});
       try{
       if(sequence545.skipped)throw SUCCESS_SKIP545;
@@ -19260,14 +19268,15 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       }else shell.style.removeProperty('visibility');
       // The incoming shell is completely hidden until the 3D reveal. Its peak
       // transform is identical without running a second invisible animation.
-      if(mobileOptimized551)target.motion.style.transform=peakTransform;
-      const lift=mobileOptimized551?null:sequence545.animate(target.motion,liftFrames,{duration:liftDuration,easing:liftEasing,fill:'forwards'});
+      if(hiddenTargetOptimized553)target.motion.style.transform=peakTransform;
+      const lift=hiddenTargetOptimized553?null:sequence545.animate(target.motion,liftFrames,{duration:liftDuration,easing:liftEasing,fill:'forwards'});
       const outgoingLift=outgoing?sequence545.animate(outgoing.motion,liftFrames,{duration:liftDuration,easing:liftEasing,fill:'forwards'}):null;
       const outgoingFade=outgoing&&!hasPopout?sequence545.animate(outgoing.motion,[{opacity:1},{opacity:0}],{duration:liftDuration,easing:'linear',fill:'forwards'}):null;
-      const popoutLift=hasPopout?sequence545.animate(popoutSubject,[subjectPose(0),subjectPose(1)],{duration:liftDuration,easing:liftEasing,fill:'forwards'}):null;
+      const popoutLift=hasPopout?sequence545.animate(popoutHost,[subjectPose(0),subjectPose(1)],{duration:liftDuration,easing:liftEasing,fill:'forwards'}):null;
+      const shadowLift=hasPopout?sequence545.animate(popoutShadow,[shadowPose(0),shadowPose(1)],{duration:liftDuration,easing:liftEasing,fill:'forwards'}):null;
       const backgroundLift=hasPopout?sequence545.animate(outgoing.img,[backgroundPose(0),backgroundPose(1)],{duration:liftDuration,easing:liftEasing,fill:'forwards'}):null;
       sequence545.audio(()=>{audioStart();upgradeWhoosh(tierPitchScale(nextIndex+1));});
-      await sequence545.step(Promise.all([lift?.finished.catch(()=>{}),outgoingLift?.finished.catch(()=>{}),outgoingFade?.finished.catch(()=>{}),popoutLift?.finished.catch(()=>{}),backgroundLift?.finished.catch(()=>{})]));
+      await sequence545.step(Promise.all([lift?.finished.catch(()=>{}),outgoingLift?.finished.catch(()=>{}),outgoingFade?.finished.catch(()=>{}),popoutLift?.finished.catch(()=>{}),shadowLift?.finished.catch(()=>{}),backgroundLift?.finished.catch(()=>{})]));
       if(!hasPopout){outgoingShell?.remove();outgoingShell=null;}
       if(popoutSpecial549){
         // Reuse the existing hold window for a crossfade at peak scale. Keep the
@@ -19283,7 +19292,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       const finalRect=destinationStack.getBoundingClientRect(),finalGeo=geometry(destinationStack,finalRect),finalValues=values(finalRect,finalGeo);
       const geometryAnimation=Object.keys(startValues).some(k=>Math.abs(startValues[k]-finalValues[k])>=.25)?sequence545.animate(shell,[frame(startValues),frame(finalValues)],{duration:landDuration,easing,fill:'forwards'}):null;
       const land=sequence545.animate(target.motion,[{transform:peakTransform,filter:'drop-shadow(0 38px 75px #000)'},{transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}],{duration:landDuration,easing,fill:'forwards'});
-      let popoutLand=null,backgroundLand=null,oldLand=null,oldFade=null,oldGeometry=null;
+      let popoutLand=null,shadowLand=null,backgroundLand=null,oldLand=null,oldFade=null,oldGeometry=null;
       if(hasPopout&&!popoutSpecial549){
         // Both cards use the same landing geometry and motion, so different
         // photo ratios/caption heights do not cause a second jump at the crossfade.
@@ -19291,7 +19300,8 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         const oldValues=values(sourceRect,sourceGeo);
         oldGeometry=Object.keys(oldValues).some(k=>Math.abs(oldValues[k]-finalValues[k])>=.25)?sequence545.animate(outgoing.node,[frame(oldValues),frame(finalValues)],{duration:landDuration,easing,fill:'forwards'}):null;
         oldLand=sequence545.animate(outgoing.motion,[{transform:peakTransform,filter:'drop-shadow(0 38px 75px #000)'},{transform:'translate3d(0,0,0) scale(1)',filter:'drop-shadow(0 0 0 #0000)'}],{duration:landDuration,easing,fill:'forwards'});
-        popoutLand=sequence545.animate(popoutSubject,[subjectPose(1),subjectPose(0)],{duration:landDuration,easing,fill:'forwards'});
+        popoutLand=sequence545.animate(popoutHost,[subjectPose(1),subjectPose(0)],{duration:landDuration,easing,fill:'forwards'});
+        shadowLand=sequence545.animate(popoutShadow,[shadowPose(1),shadowPose(0)],{duration:landDuration,easing,fill:'forwards'});
         backgroundLand=sequence545.animate(outgoing.img,[backgroundPose(1),backgroundPose(0)],{duration:landDuration,easing,fill:'forwards'});
         // The cutout stays fully opaque inside the outgoing composite; only
         // that whole composite fades, never the cutout on its own.
@@ -19299,7 +19309,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       }
       const blur=hasPopout&&!popoutSpecial549?null:sequence545.animate(target.img,[{filter:'blur(6px)'},{filter:'blur(0px) brightness(1)'}],{duration:landDuration,easing,fill:'forwards'});
       const silhouetteBlur=(hasPopout&&!popoutSpecial549)||!target.silhouette?null:sequence545.animate(target.silhouette,[{filter:'blur(6px)'},{filter:'blur(0px)'}],{duration:landDuration,easing,fill:'forwards'});
-      await sequence545.step(Promise.all([geometryAnimation?.finished.catch(()=>{}),land.finished.catch(()=>{}),blur?.finished.catch(()=>{}),silhouetteBlur?.finished.catch(()=>{}),popoutLand?.finished.catch(()=>{}),backgroundLand?.finished.catch(()=>{}),oldLand?.finished.catch(()=>{}),oldFade?.finished.catch(()=>{}),oldGeometry?.finished.catch(()=>{})]));
+      await sequence545.step(Promise.all([geometryAnimation?.finished.catch(()=>{}),land.finished.catch(()=>{}),blur?.finished.catch(()=>{}),silhouetteBlur?.finished.catch(()=>{}),popoutLand?.finished.catch(()=>{}),shadowLand?.finished.catch(()=>{}),backgroundLand?.finished.catch(()=>{}),oldLand?.finished.catch(()=>{}),oldFade?.finished.catch(()=>{}),oldGeometry?.finished.catch(()=>{})]));
       }catch(error){if(!sequence545.skipped&&error!==SUCCESS_SKIP545)throw error;}
       // Both natural and skipped playback use the exact same committed landing and callbacks.
       outgoingShell?.remove();outgoingShell=null;
