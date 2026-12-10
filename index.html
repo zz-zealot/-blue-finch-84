@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 605차</title>
+<title>사진 해금 게임 607차</title>
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1831,7 +1831,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 605차">
+<meta name="generator" content="사진 해금 게임 607차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -9580,7 +9580,7 @@ function applyGameMode576(value){
   gameMode576=normalizeGameMode576(value);
   const reveal=gameMode576==='reveal',button=$('addstage');if(!reveal&&$('path')?.dataset.revealFit584==='1'){disposeRevealFrame584();$('path').style.removeProperty('height');$('path').style.removeProperty('min-height');delete $('path').dataset.revealFit584;}
   document.documentElement.dataset.gameMode576=gameMode576;const playPanel590=$('playSettings590');if(playPanel590)playPanel590.hidden=!reveal;
-  document.title='사진 해금 게임 605차';
+  document.title='사진 해금 게임 607차';
   if(button){button.dataset.mode576=gameMode576;button.querySelector('.mode-value576').textContent='⇄ '+(reveal?'공개 모드':'강화 모드');button.setAttribute('aria-label','게임 모드 전환: '+(reveal?'공개 모드':'강화 모드'));}
   renderSetTitle403();
   if($('backgroundRemovalTitle335'))$('backgroundRemovalTitle335').textContent=reveal?'✨ 배경 제거':'✨ 배경 제거·3D';
@@ -12106,7 +12106,30 @@ async function retreatWithFade(oldSrc,failureProb=50){
   }
 }
 
-function celebrateFinal(sequence545=null,onFinish=null){const layer=document.createElement('div');layer.className='final-celebration';layer.innerHTML='<div class="fireworks"></div><div class="final-message"><div class="final-emoji">🏆✨🎉</div><h1>최종 목표 달성!</h1><p>모든 단계를 돌파했습니다!</p><div class="final-sub">축하합니다!</div></div>';document.body.append(layer);const fw=layer.querySelector('.fireworks');const finalFxColors253=(tierFxPalette(10).theme.colors||['#ffe16a']);layer.style.setProperty('--final-primary',tierFxPalette(10).theme.primary);layer.style.setProperty('--final-glow',tierFxPalette(10).theme.glow);for(let burst=0;burst<5;burst++){setTimeout(()=>{if(!layer.isConnected)return;let cx=Math.random()*100,cy=10+Math.random()*75;for(let i=0;i<26;i++){let dot=document.createElement('i');dot.style.left=cx+'%';dot.style.top=cy+'%';dot.style.color=finalFxColors253[i%finalFxColors253.length];dot.style.setProperty('--dx',(Math.random()*240-120)+'px');dot.style.setProperty('--dy',(Math.random()*240-120)+'px');dot.style.animationDelay=(Math.random()*.15)+'s';fw.append(dot);}setTimeout(()=>fw.innerHTML='',1800);},burst*150);}const result=challengeResult394;let completed=false,timer;const finish=(show=true)=>{if(completed)return;completed=true;clearTimeout(timer);layer.remove();if(onFinish){if(show)onFinish();}else finishChallengeCelebration394(result,show);};timer=setTimeout(finish,2050);sequence545?.onSkip(finish);}
+// 607차: 강화·공개 모드 공통 최종 축하 팬페어. 기존 효과음 ON/OFF·볼륨과 연출 스킵 수명을 따른다.
+function playFinalFanfare607(sequence545=null){
+  if(!sfxOn)return;
+  audioStart();
+  const notes=[
+    [523.25,0,.24,.050,'triangle'],
+    [659.25,105,.25,.052,'triangle'],
+    [783.99,210,.27,.054,'triangle'],
+    [1046.50,330,.30,.058,'triangle'],
+    [1318.51,455,.32,.060,'sine'],
+    [1567.98,585,.36,.060,'triangle']
+  ];
+  for(const [frequency,delay,duration,gain,type] of notes){
+    scheduleSuccessAudio545(sequence545,()=>tone(frequency,duration,type,gain),delay);
+  }
+  scheduleSuccessAudio545(sequence545,()=>{
+    tone(523.25,.56,'sine',.035);
+    tone(659.25,.56,'triangle',.043);
+    tone(783.99,.56,'triangle',.046);
+    tone(1046.50,.62,'sine',.052);
+    tone(1318.51,.48,'triangle',.030);
+  },790);
+}
+function celebrateFinal(sequence545=null,onFinish=null){const layer=document.createElement('div');layer.className='final-celebration';layer.innerHTML='<div class="fireworks"></div><div class="final-message"><div class="final-emoji">🏆✨🎉</div><h1>최종 목표 달성!</h1><p>모든 단계를 돌파했습니다!</p><div class="final-sub">축하합니다!</div></div>';document.body.append(layer);playFinalFanfare607(sequence545);const fw=layer.querySelector('.fireworks');const finalFxColors253=(tierFxPalette(10).theme.colors||['#ffe16a']);layer.style.setProperty('--final-primary',tierFxPalette(10).theme.primary);layer.style.setProperty('--final-glow',tierFxPalette(10).theme.glow);for(let burst=0;burst<5;burst++){setTimeout(()=>{if(!layer.isConnected)return;let cx=Math.random()*100,cy=10+Math.random()*75;for(let i=0;i<26;i++){let dot=document.createElement('i');dot.style.left=cx+'%';dot.style.top=cy+'%';dot.style.color=finalFxColors253[i%finalFxColors253.length];dot.style.setProperty('--dx',(Math.random()*240-120)+'px');dot.style.setProperty('--dy',(Math.random()*240-120)+'px');dot.style.animationDelay=(Math.random()*.15)+'s';fw.append(dot);}setTimeout(()=>fw.innerHTML='',1800);},burst*150);}const result=challengeResult394;let completed=false,timer;const finish=(show=true)=>{if(completed)return;completed=true;clearTimeout(timer);layer.remove();if(onFinish){if(show)onFinish();}else finishChallengeCelebration394(result,show);};timer=setTimeout(finish,2050);sequence545?.onSkip(finish);}
 
 let photoPreviewCurrentIndex=-1;
 let previewVideoPrepareToken228=0;
@@ -12722,7 +12745,8 @@ function revealLaunch579(){if(revealStageComplete583(revealState579())){revealNe
 function revealAnalysis586(){const targets=revealTargets579(),probs=targets.map(s=>fairRps590()?Array(revealCount579(s)).fill(100/3):revealProbs579(s)),restore=revealSet577.restore?revealSet577.chance/100:0,key=JSON.stringify([probs,restore,revealSet577.play590||'normal',revealSet577.prob590||'custom',rpsMode590()&&!fairRps590()?revealDraw590():0]);const base={key,total:probs.reduce((n,p)=>n+p.length,0),version586:1};if(!revealReady579()||!base.total)return {...base,label:'미분석',color:'var(--muted)',key:''};let mean=meanReveal587(probs,restore);if(!Number.isFinite(mean))return {...base,label:'극한',color:'#ff697b',limited:true,lowerBound:3000};const levels=typeof difficultyLevels528==='function'?difficultyLevels528():[[30,'매우 쉬움','#5bc98c'],[100,'쉬움','#a3cf68'],[300,'보통','#77a8ed'],[1000,'어려움','#b69af8'],[3000,'매우 어려움','#f0a354'],[Infinity,'극한','#ff697b']];const level=levels.find(x=>mean<x[0])||levels.at(-1);return {...base,label:level[1],color:level[2],mean};}
 function revealEstimateText586(a){return a.impossible?'성공 확률 0% 구간이 있어 완료할 수 없습니다.':a.mean!=null?'예상 평균 도전 '+Math.round(a.mean).toLocaleString('ko-KR')+'회':a.limited?'예상 평균 도전 3,000회 이상':'예상 평균 도전 —';}
 function renderRevealDifficulty579(){ensurePeekControls588();ensureContinuous592();if(typeof refreshRevealQuick587==='function'&&$('quickInfo533')?.firstElementChild)refreshRevealQuick587();const b=$('difficulty527');if(!b)return;const a=revealAnalysis586();for(const e of [b,$('infoDifficulty527')])if(e){e.textContent=a.label;e.style.color=a.color;e.style.setProperty('--difficulty-color527',a.color);}if($('rulesSummary527'))$('rulesSummary527').textContent=revealSet577.restore?`복구 ${revealSet577.chance}%`:'복구 OFF';if($('infoDifficultyNote527'))$('infoDifficultyNote527').textContent=a.impossible?'성공 확률 0% 구간이 있습니다.':!a.key?'사진을 추가하면 자동 분석됩니다.':'현재 구성의 예상 난이도 · 구간별 성공·복구 확률 및 보상 반영';if($('infoRules527'))$('infoRules527').innerHTML='<div class="info-rules-title536">공개 규칙</div><div class="rule-row527"><span>복구 확률</span><b>'+(revealSet577.restore?revealSet577.chance+'%':'OFF')+'</b></div><div class="rule-row527"><span>전체 공개 구간</span><b>'+a.total+'구간</b></div>';if($('infoStages536'))$('infoStages536').textContent=revealPhotos579().length+'단계';if($('infoAttempts536'))$('infoAttempts536').textContent=a.impossible?'완료 불가':a.mean!=null?Math.round(a.mean).toLocaleString('ko-KR')+'회':a.limited?'3,000회 이상':'—';if($('infoAttempts536')){$('infoAttempts536').style.setProperty('color',a.color,'important');$('infoAttempts536').style.setProperty('--info-rating536',a.color);}if($('infoTime536'))$('infoTime536').textContent=a.mean!=null&&Number.isFinite(a.mean*5)?formatChallengeTime394(a.mean*5000):'—';if($('infoLower536'))$('infoLower536').hidden=true;const c=$('infoCriteria528');if(c&&typeof difficultyCriteria528==='function'&&c.dataset.label!=='reveal:'+a.label){const wasOpen=c.querySelector('details')?.open;c.innerHTML=difficultyCriteria528(a.label).replace('전체 단계 수, 성공 확률, 강등·방어권 규칙 및 미니게임 보상을 종합하여 판정합니다.','전체 공개 구간 수, 구간별 성공 확률 및 실패 시 복구 확률에 따른 기대 도전 횟수로 판정합니다.');c.dataset.label='reveal:'+a.label;if(wasOpen)c.firstElementChild.open=true;}if($('analysisAssumptions531'))$('analysisAssumptions531').textContent='수동 스킵 없이 시작하며 휠·플링코 보상을 평균화한 근사값입니다. 예상 시간은 1회당 5초 기준입니다.';if($('challengeFreeToggle465'))$('challengeFreeToggle465').setAttribute('aria-checked',String(challengeGeneral394));if($('challengeFreeDescription465'))$('challengeFreeDescription465').textContent=challengeGeneral394?'사진 편집 및 공개 구간 스킵이 가능합니다.':'정식 도전 중 편집이 제한됩니다.';}
-// 605차: 공개 모드 최종 공개 시 강화 모드와 동일한 축하 연출 후 결과 창을 자동 표시한다.
+// 606차: 공개 모드 최종 공개 시 축하 팬페어 효과음 추가. 공개 모드 최종 공개 시 강화 모드와 동일한 축하 연출 후 결과 창을 자동 표시한다.
+// 607차: 최종 축하 팬페어를 강화 모드에도 적용하고, 마지막 단계 스킵 시에도 축하 연출 후 결과 창을 표시한다.
 function showRevealResult586(r){if(!r.finished)return;const a=r.analysis586||revealAnalysis586(),now=revealAnalysis586(),changed=a.key!==now.key;const conditions=a=>{try{const [probs,restore,play590,prob590,draw590]=JSON.parse(a.key);return {probs,restore:restore>0,chance:restore*100,play590,prob590,draw590};}catch{return null;}};r.resultSaveId539 ||= 'reveal-'+r.started+'-'+r.finished;const result={gameMode576:'reveal',resultSaveId539:r.resultSaveId539,presetId539:loadedPresetId539,presetName539:loadedPresetName440,setTitle403,finishedAt539:r.finished,elapsedMs:Math.max(0,r.finished-r.started-(r.pausedMs583||0)),analysis527:a,configChanged527:changed,freeMode465:r.free586||challengeGeneral394,total:revealPhotos579().length,finalStage:revealPhotos579().length,totalSegments587:revealDoneCount579(r),trials:r.wins+r.losses+(r.draws590||0),wins:r.wins,losses:r.losses,draws590:r.draws590||0,drawStages590:r.drawStages590||{},drawSegments590:r.drawSegments590||{},play590:r.play590||revealSet577.play590||'normal',prob590:r.prob590||revealSet577.prob590||'custom',restores:r.restores,skips:r.skips,singleSkips586:r.singleSkips586||0,stageSkips586:r.stageSkips586||0,rewardSegments588:r.rewardSegments588||0,wheelDraws588:r.wheelDraws588||0,wheelUps588:r.wheelUps588||0,wheelSkips588:r.wheelSkips588||0,plinkoExtra588:r.plinkoExtra588||0,detail524:r.detail524||{stages:{},games:{},covered:0,bestWin:0,bestLoss:0},segments586:r.segments586||{},startConditions539:conditions(a),endConditions539:conditions(now)};renderRevealArchived587(result,false);}
 
 
@@ -17821,7 +17845,13 @@ function applyFreeSkip465(targetIndex,preparedPhoto555=null){
   notifyCheckpointArrival532(previousHighest532);
   if(initialUnlock&&stages.length===1)completeChallengeRecord465(false);
   syncFreeChallengeRecord465();draw(preparedPhoto555);saveData();
-  if(challengeResult394?.freeMode465&&current===stages.length-1)showChallengeResult394();
+  // 607차: 강화 모드에서 마지막 단계로 스킵한 경우에도 최종 축하 후 결과 창을 표시한다.
+  if(challengeResult394?.freeMode465&&current===stages.length-1){
+    challengeCelebrating394=true;
+    const finalSequence=beginSuccessSequence545();
+    celebrateFinal(finalSequence);
+    void finalSequence.wait(2050).finally(()=>finalSequence.close());
+  }
 }
 function launchChallengeGame418(){
   if(gameMode576==='reveal')return revealLaunch579();
