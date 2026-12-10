@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 621차</title>
-<!-- 621차: 게임 모드 전환 시 이전 차수로 덮어쓰던 브라우저 제목 수정. -->
+<title>사진 해금 게임 622차</title>
+<!-- 622차: 공개 모드 가위바위보 연출 스킵 시 결과 표시 시간 유지. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1858,7 +1858,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 621차">
+<meta name="generator" content="사진 해금 게임 622차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -12879,9 +12879,9 @@ var rpsContinuous592,rpsHistory592=false,rpsBackIgnore592=false;function pushRps
 function startRps590(){const r=revealState579(),actions=$('gameActions'),f=revealView579?.frame;if(!f||!actions||spinning||transitioning||visibleWindow()||actions.querySelector('.rps-actions590'))return;audioStart();pushRpsHistory592();endPeek588(f);setGameBusy(true,{preserveSuccess:true});const original=[...actions.children];const controls=document.createElement('div');controls.className='rps-actions590';const layer=document.createElement('div');layer.className='rps-overlay590';layer.innerHTML='<div class="rps-side590"><span>나</span><b class="rps-hand489">✊</b></div><div class="rps-middle590"><b class="rps-chant489">VS</b><strong class="rps-result590" aria-live="polite"></strong></div><div class="rps-side590"><span>상대</span><b class="rps-hand489">✊</b></div>';const [mine,opp]=layer.querySelectorAll('.rps-hand489'),chant=layer.querySelector('.rps-chant489'),status=layer.querySelector('.rps-result590');f.append(layer);actions.classList.add('rps-active590');actions.append(controls);syncRevealAudio584(f);let phase='select',timers=[],round=null;const clear=()=>{timers.forEach(clearTimeout);timers=[];};const valid=()=>r===revealRun579&&f.isConnected&&controls.isConnected;const later=(fn,ms)=>timers.push(setTimeout(()=>{if(valid())fn();else{cleanup();releaseRpsHistory592();}},ms));const cleanup=()=>{clear();layer.remove();controls.remove();actions.classList.remove('rps-active590');document.removeEventListener('keydown',key,true);if(window.cancelRps592===cancelChoice)window.cancelRps592=null;if(spinning)setGameBusy(false);};const cancelChoice=()=>{if(phase!=='select')return false;phase='finished';cleanup();draw();releaseRpsHistory592();return true;};window.cancelRps592=cancelChoice;const pulse=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);};const beat=()=>{pulse(mine,'rps-beat489');pulse(opp,'rps-beat489');};const hit=word=>{chant.textContent=word;pulse(chant,'rps-hit491');rpsStrike491();};const button=(text,fn,cls='secondary')=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=text;b.onclick=fn;controls.append(b);return b;};
  function showChoices(){controls.replaceChildren();RPS_HANDS489.forEach((h,i)=>{const b=button('',()=>play(i));const icon=document.createElement('span');icon.textContent=h;b.append(icon,document.createTextNode(RPS_NAMES489[i]));});controls.classList.remove('rps-skip590');phase='select';}
  async function finish(){if(phase!=='shown'||!valid())return;phase='finished';const {outcome,prob}=round;cleanup();if(outcome==='draw'){r.draws590=(r.draws590||0)+1;const stage=stages.indexOf(revealTargets579()[r.target])+1,k=stage+':'+(r.part+1);const ds=r.drawStages590||=( {} );ds[stage]=(ds[stage]||0)+1;const dp=r.drawSegments590||=( {} );dp[k]=(dp[k]||0)+1;attempts++;if(r.bonus588?.count===attempts-1)r.bonus588.count=attempts;draw();saveData();if(r===revealRun579&&rpsMode590()&&!revealStageComplete583(r))startRps590();else releaseRpsHistory592();return;}const won=outcome==='win';revealBegin579(won,'rps');attempts++;try{if(won)await revealAdvance579();else await revealFailure579(revealPending579?.restore,prob);releaseRpsHistory592();}catch(e){console.error('메인 가위바위보 처리 오류',e);revealPending579=null;releaseRpsHistory592();draw();}}
- function show(){if(phase!=='chant')return;clear();phase='shown';mine.classList.remove('rps-beat489');opp.classList.remove('rps-beat489');mine.textContent=RPS_HANDS489[round.selected];opp.textContent=RPS_HANDS489[round.other];hit('보!');status.dataset.outcome=round.outcome;status.textContent=round.outcome==='win'?'승리!':round.outcome==='lose'?'패배!':'무승부!';later(finish,650);}
- function play(selected){if(phase!=='select'||!valid())return;revealStart586(r);const prob=effectiveProbability466();round={selected,prob,...rpsOutcome590(selected,prob)};phase='chant';controls.replaceChildren();controls.classList.add('rps-skip590');button('연출 스킵하기',()=>{if(phase==='chant')show();if(phase==='shown')void finish();},'primary');mine.textContent=opp.textContent='✊';chant.textContent='';beat();later(()=>{hit('가위!');beat();},550);later(()=>{hit('바위!');beat();},1100);later(show,1650);}
- function key(e){if(!valid())return;if(e.repeat)return;const k=e.key;if(phase==='select'&&k==='Escape'){e.preventDefault();e.stopImmediatePropagation();cancelChoice();return;}if(phase==='select'&&['1','2','3'].includes(k)){e.preventDefault();e.stopImmediatePropagation();play(+k-1);}else if(k===' '&&(phase==='chant'||phase==='shown')){e.preventDefault();e.stopImmediatePropagation();if(phase==='chant')show();if(phase==='shown')void finish();}}
+ function show(){if(phase!=='chant')return;clear();phase='shown';controls.querySelector('button').disabled=true;mine.classList.remove('rps-beat489');opp.classList.remove('rps-beat489');mine.textContent=RPS_HANDS489[round.selected];opp.textContent=RPS_HANDS489[round.other];hit('보!');status.dataset.outcome=round.outcome;status.textContent=round.outcome==='win'?'승리!':round.outcome==='lose'?'패배!':'무승부!';later(finish,650);}
+ function play(selected){if(phase!=='select'||!valid())return;revealStart586(r);const prob=effectiveProbability466();round={selected,prob,...rpsOutcome590(selected,prob)};phase='chant';controls.replaceChildren();controls.classList.add('rps-skip590');button('연출 스킵하기',show,'primary');mine.textContent=opp.textContent='✊';chant.textContent='';beat();later(()=>{hit('가위!');beat();},550);later(()=>{hit('바위!');beat();},1100);later(show,1650);}
+ function key(e){if(!valid())return;if(e.repeat)return;const k=e.key;if(phase==='select'&&k==='Escape'){e.preventDefault();e.stopImmediatePropagation();cancelChoice();return;}if(phase==='select'&&['1','2','3'].includes(k)){e.preventDefault();e.stopImmediatePropagation();play(+k-1);}}
  document.addEventListener('keydown',key,true);showChoices();}
 
 function normalizeRevealSet577(value){return {version582:1,cover:value?.cover==='solid'?'solid':'previous',color:!value?.version582&&String(value?.color||'').toLowerCase()==='#151923'?'auto':revealColorValue582(value?.color),probMode:value?.probMode==='repeat'?'repeat':'continuous',play590:value?.play590==='rps'?'rps':'normal',prob590:value?.prob590==='fair'?'fair':'custom',draw590:Number.isFinite(Number(value?.draw590))?Math.max(0,Math.min(95,Math.round(Number(value.draw590)))):20,restore:value?.restore===true,chance:normalizeProbabilityInput501(value?.chance)??50};}
@@ -29302,7 +29302,12 @@ function routeSelection522(dx,dy){
 function routeSpace521(target){
   if(extraOverlay521()||$('sharedColorPickerModal269')?.classList.contains('show'))return false;
   const win=visibleWindow();
-  if(!win){if(!spinning&&!transitioning)clickAction521($('challenge'));return true;}
+  if(!win){
+    const rpsSkip=$('gameActions')?.querySelector('.rps-skip590 button');
+    if(rpsSkip)clickAction521(rpsSkip);
+    else if(!spinning&&!transitioning)clickAction521($('challenge'));
+    return true;
+  }
   if(win==='challengeModeModal418'){
     if(document.activeElement===$('challengeFreeToggle465'))clickAction521($('challengeFreeToggle465'));
     else if(!spinning&&!transitioning)clickAction521($('challengeModeStart418'));
