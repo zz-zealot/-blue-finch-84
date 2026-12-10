@@ -1,6 +1,6 @@
-/* 사진 해금 게임 607차 — GitHub Pages 오프라인 지원 */
+/* 사진 해금 게임 609차 — GitHub Pages 오프라인 지원 */
 'use strict';
-const SHELL_CACHE = 'photo-strength-game-shell-v607-final-fanfare-skip';
+const SHELL_CACHE = 'photo-strength-game-shell-v609-keyboard-peek-video-sync';
 const RUNTIME_CACHE = 'photo-strength-game-runtime-v351';
 const TRANSFORMERS_ESM_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm';
 const APP_BASE = new URL(self.registration.scope);
