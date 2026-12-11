@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 629차</title>
-<!-- 629차: 공개 모드 첫 도전 버튼 문구를 도전 시작으로 통일. -->
+<title>사진 해금 게임 630차</title>
+<!-- 630차: 새로고침 시 초기 화면과 난이도를 한 번에 표시. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -30,7 +30,8 @@
 })();
 </script>
 <style id="611-critical-first-paint">
-/* Keep the page hidden until its persisted edit state and mode are restored. */
+/* Suppress painting of the complete page, including controls with explicit visibility. */
+html[data-initial-layout395="pending"] body{opacity:0!important;}
 html[data-initial-layout395="pending"] body,
 html[data-initial-layout395="pending"] body *{visibility:hidden!important;}
 /* Header geometry is fixed before the large inline media payload is parsed. */
@@ -1858,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 629차">
+<meta name="generator" content="사진 해금 게임 630차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
