@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 632차</title>
-<!-- 632차: 사진 전체화면에서 난이도 표시 숨김. -->
+<title>사진 해금 게임 633차</title>
+<!-- 633차: 강화 모드 전체화면에서 해금된 원본 미디어만 표시. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1859,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 632차">
+<meta name="generator" content="사진 해금 게임 633차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -24606,7 +24606,7 @@ function fitDesktopPreview384(){
     const all=paths();
     return all.find(isMeasurePath)||all.find(p=>!isMeasurePath(p))||null;
   };
-  function applyStageMediaGeometry386(stack,media,clip,caption,mediaW,mediaH,sideOffset,frameInset){
+  function applyStageMediaGeometry386(stack,media,clip,caption,mediaW,mediaH,sideOffset,frameInset,originalFull633=false){
     if(clip){
       clip.style.setProperty('display','block','important');
       clip.style.setProperty('position','relative','important');
@@ -24635,12 +24635,14 @@ function fitDesktopPreview384(){
       media.style.setProperty('max-width','none','important');
       media.style.setProperty('max-height','none','important');
       media.style.setProperty('aspect-ratio','auto','important');
-      media.style.setProperty('object-fit',cardFit410(),'important');
+      media.style.setProperty('object-fit',originalFull633?'contain':cardFit410(),'important');
       media.style.setProperty('object-position','var(--composition-object-position411,center center)','important');
       media.style.setProperty('margin',clip?'0':'0 auto','important');
-      media.style.setProperty('border-radius',clip?'0':caption?'13px 13px 0 0':'13px','important');
-      media.style.setProperty('clip-path',clip?'none':caption?'inset(0 round 13px 13px 0 0)':'inset(0 round 13px)','important');
-      media.style.setProperty('-webkit-clip-path',clip?'none':caption?'inset(0 round 13px 13px 0 0)':'inset(0 round 13px)','important');
+      const roundedMedia=!clip&&!originalFull633;
+      const mediaClip=roundedMedia?(caption?'inset(0 round 13px 13px 0 0)':'inset(0 round 13px)'):'none';
+      media.style.setProperty('border-radius',roundedMedia?(caption?'13px 13px 0 0':'13px'):'0','important');
+      media.style.setProperty('clip-path',mediaClip,'important');
+      media.style.setProperty('-webkit-clip-path',mediaClip,'important');
     }
     const outline=stack.querySelector(':scope > .unlocked-silhouette-outline');
     if(outline){
@@ -24776,7 +24778,9 @@ function fitDesktopPreview384(){
     const availW=Math.max(1,stage.clientWidth-num(stageStyle.paddingLeft)-num(stageStyle.paddingRight));
     const availH=Math.max(80,viewHeight-num(stageStyle.paddingTop)-num(stageStyle.paddingBottom));
     const {mobile,desktopLandscape}=mainCardViewport513();
-    const frameInset=5;
+    const originalFull633=!measure&&gameMode576==='strength'&&document.documentElement.classList.contains('photo-full592')
+      &&!stack.matches('.locked-silhouette,.empty-photo')&&!!stack.querySelector(':scope > .photo');
+    const frameInset=originalFull633?0:5;
 
     if(stack.classList.contains('empty-photo')){
       const emptyH=availH;
@@ -24819,12 +24823,15 @@ function fitDesktopPreview384(){
       return;
     }
 
-    const ratio=cardRatio410((intrinsicW>0&&intrinsicH>0)?intrinsicW/intrinsicH:(4/5));
+    const intrinsicRatio=(intrinsicW>0&&intrinsicH>0)?intrinsicW/intrinsicH:(4/5);
+    const ratio=originalFull633?intrinsicRatio:cardRatio410(intrinsicRatio);
     // Mobile: the outer card always matches the action-button width; very tall media
     // is contained and centered inside that card without shrinking its outer bounds.
     // Desktop landscape: use available vertical space first, allowing the photo card
     // to grow wider than the button row when the viewport has room.
-    const outerMaxW=mainCardMaxWidth513(availW,ratio);
+    const outerMaxW=originalFull633
+      ?Math.min(path.clientWidth,path.clientHeight*ratio)
+      :mainCardMaxWidth513(availW,ratio);
 
     // Let the caption wrap at the final outer width before reserving its height.
     stack.style.setProperty('display','block','important');
@@ -24846,7 +24853,7 @@ function fitDesktopPreview384(){
     stack.style.setProperty('transform','none','important');
     stack.style.setProperty('transform-origin','center center','important');
 
-    const mediaW=resolveStageMediaWidth386(stack,caption,ratio,outerMaxW,availH,frameInset);
+    const mediaW=originalFull633?outerMaxW:resolveStageMediaWidth386(stack,caption,ratio,outerMaxW,availH,frameInset);
     const mediaH=Math.max(1,mediaW/ratio);
     // The button row defines the maximum available width only. Never stretch
     // a photo frame beyond the real aspect-fitted media size.
@@ -24855,7 +24862,7 @@ function fitDesktopPreview384(){
 
     stack.style.setProperty('width',px(outerW),'important');
     stack.style.setProperty('max-width',mobile?'100%':'none','important');
-    stack.style.setProperty('height','auto','important');
+    stack.style.setProperty('height',originalFull633?px(mediaH):'auto','important');
     stack.style.setProperty('min-height','0','important');
     stack.style.setProperty('max-height','none','important');
     stack.style.setProperty('overflow','visible','important');
@@ -24863,13 +24870,13 @@ function fitDesktopPreview384(){
     stack.style.setProperty('margin-right','auto','important');
     // If a desktop landscape photo is wider than the action row, center it around
     // the stage's midpoint instead of letting flex overflow push it to the right.
-    const desktopWideOverflow=!mobile&&desktopLandscape&&ratio>1.05&&outerW>availW+1;
+    const desktopWideOverflow=!originalFull633&&!mobile&&desktopLandscape&&ratio>1.05&&outerW>availW+1;
     stack.style.setProperty('left',desktopWideOverflow?'50%':'0px','important');
     stack.style.setProperty('transform',desktopWideOverflow?'translateX(-50%)':'none','important');
     stack.style.setProperty('transform-origin','center center','important');
     stack.dataset.stableIntrinsicFit286='1';
 
-    applyStageMediaGeometry386(stack,media,clip,caption,mediaW,mediaH,sideOffset,frameInset);
+    applyStageMediaGeometry386(stack,media,clip,caption,mediaW,mediaH,sideOffset,frameInset,originalFull633);
   };
 
   let fitQueued=false;
@@ -30358,6 +30365,52 @@ html[data-game-mode576] #gameStats .ticket-compact-row271{align-self:center!impo
 @media(max-width:400px){
  #gamePoolTiles627 .game-pool-tile627{font-size:12px;gap:4px;padding-inline:5px;}
  #gamePoolTiles627 .game-pool-state627{font-size:10px;}
+}
+</style>
+<style id="original-photo-fullscreen633">
+html.photo-full592[data-game-mode576="strength"] #path .stage:has(> .photo-stack:not(.locked-silhouette,.empty-photo)),
+html.photo-full592[data-game-mode576="strength"] #path .stage > .photo-stack:not(.locked-silhouette,.empty-photo){
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ outline:0!important;
+ filter:none!important;
+ animation:none!important;
+ transform:none!important;
+ scale:1!important;
+}
+html.photo-full592[data-game-mode576="strength"] #path .stage:has(> .photo-stack:not(.locked-silhouette,.empty-photo) > .photo){
+ position:fixed!important;
+ inset:0!important;
+ width:100vw!important;
+ height:100dvh!important;
+ margin:0!important;
+ padding:0!important;
+ display:grid!important;
+ place-items:center!important;
+}
+html.photo-full592[data-game-mode576="strength"] #path .stage:has(> .photo-stack:not(.locked-silhouette,.empty-photo)) > :not(.photo-stack),
+html.photo-full592[data-game-mode576="strength"] #path .stage > .photo-stack:not(.locked-silhouette,.empty-photo) > :not(.photo),
+html.photo-full592[data-game-mode576="strength"] #path .stage:has(> .photo-stack:not(.locked-silhouette,.empty-photo))::before,
+html.photo-full592[data-game-mode576="strength"] #path .stage:has(> .photo-stack:not(.locked-silhouette,.empty-photo))::after,
+html.photo-full592[data-game-mode576="strength"] #path .stage > .photo-stack:not(.locked-silhouette,.empty-photo)::before,
+html.photo-full592[data-game-mode576="strength"] #path .stage > .photo-stack:not(.locked-silhouette,.empty-photo)::after,
+html.photo-full592[data-game-mode576="strength"]:has(#path .stage > .photo-stack:not(.locked-silhouette,.empty-photo) > .photo) #peekArt593{
+ display:none!important;
+ visibility:hidden!important;
+ pointer-events:none!important;
+ content:none!important;
+}
+html.photo-full592[data-game-mode576="strength"] #path .stage > .photo-stack:not(.locked-silhouette,.empty-photo) > .photo{
+ --composition-image411:none!important;
+ --composition-object-position411:center center!important;
+ background-color:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ outline:0!important;
+ filter:none!important;
+ transform:none!important;
 }
 </style>
 </body>
