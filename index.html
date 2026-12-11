@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 626차</title>
-<!-- 626차: 투시 설정창에서 도구 선택·재활성화 후 터치 표시 복구. -->
+<title>사진 해금 게임 629차</title>
+<!-- 629차: 공개 모드 첫 도전 버튼 문구를 도전 시작으로 통일. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1074,13 +1074,13 @@ html > .tier-transition-overlay.stage > .photo-stack {
   #editmodal .editrow.drop-after { box-shadow:inset 0 -3px 0 #a78bfa!important; }
   #editmodal .editrow.photo-drag-source .thumb-toggle { opacity:.42!important; outline:2px dashed #a78bfa!important; }
 
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) { z-index:120!important; }
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box { background:#080d1b!important; border:1px solid #ffffff22!important;
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) { z-index:120!important; }
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box { background:#080d1b!important; border:1px solid #ffffff22!important;
   }
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header { justify-content:space-between!important; border-bottom:1px solid #ffffff20!important;
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header { justify-content:space-between!important; border-bottom:1px solid #ffffff20!important;
   }
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header strong {  color:#f4f6ff!important; }
-  :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594)) {
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header strong {  color:#f4f6ff!important; }
+  :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594)) {
     flex:0 0 40px!important; width:40px!important; height:40px!important; min-width:40px!important;
     padding:0!important; display:flex!important; align-items:center!important; justify-content:center!important;
     border-radius:11px!important; background:#283450!important; color:#fff!important;
@@ -1858,7 +1858,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 626차">
+<meta name="generator" content="사진 해금 게임 629차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -2757,14 +2757,14 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 <style id="206-photo-preview-edit-controls-and-stage-align">
 /* Preserved source stylesheet: 206-photo-preview-edit-controls-and-stage-align */
 
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{
     display:grid!important;grid-template-columns:40px minmax(0,1fr) auto!important;
     align-items:center!important;gap:9px!important;padding:0 0 8px!important;
   }
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
   }
   :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,
-  :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594)){
+  :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594)){
     display:flex!important;align-items:center!important;justify-content:center!important;
     width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
     padding:0!important;border-radius:11px!important;box-sizing:border-box!important;
@@ -2772,7 +2772,7 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
   }
   :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action.delete{background:#78313b!important;color:#fff!important;border:1px solid #ff7a882e!important;}
   #photoPreviewModal .photo-preview-action.replace{background:#303c58!important;color:#fff!important;border:1px solid #ffffff20!important;}
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;}
   :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action:disabled{opacity:.45!important;pointer-events:none!important;}
   
   #photoPreviewModal .photo-preview-caption-wrap label{font-size:12px!important;font-weight:800!important;color:var(--muted,#a5b0cc)!important;}
@@ -2797,9 +2797,9 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
     contain:paint!important;
   }
   @media(max-width:450px){
-    :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box{padding:10px!important;gap:8px!important;}
-    :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{grid-template-columns:36px minmax(0,1fr) auto!important;gap:6px!important;}
-    :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594)){width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}
+    :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box{padding:10px!important;gap:8px!important;}
+    :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{grid-template-columns:36px minmax(0,1fr) auto!important;gap:6px!important;}
+    :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594)){width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}
     :is(#photoPreviewModal #photoPreviewCaption,#specialSuccessModal442 #specialText442){font-size:13px!important;}
   }
 
@@ -2907,11 +2907,11 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 <style id="212-preview-fullscreen-overlay-sizing">
 /* Preserved source stylesheet: 212-preview-fullscreen-overlay-sizing */
 
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) {
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) {
   max-width:none!important;
   max-height:none!important;
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box {
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box {
   min-width:0!important;
 }
 #photoPreviewModal .photo-preview-image-wrap,
@@ -3039,7 +3039,7 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 </style>
 <style id="215-photo-preview-center-below-header">
 /* 사진 미리보기: 상단 고정 헤더를 제외한 현재 가시 영역의 정중앙 */
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442){
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442){
   padding:8px!important;
 }
 </style>
@@ -3229,9 +3229,9 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 
 /* 233차: 단계별 수동 우측 보정 제거. 모든 문구 프레임은 실제 카드 프레임 좌표를 사용한다. */
 /* Keep preview panel rounded with clear separation from the app header and viewport bottom. */
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442){border-radius:18px!important;}
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box{border-radius:var(--dialog-frame-radius392,16px)!important;}
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box>.photo-preview-header{border-radius:15px 15px 0 0!important;}
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442){border-radius:18px!important;}
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box{border-radius:var(--dialog-frame-radius392,16px)!important;}
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box>.photo-preview-header{border-radius:15px 15px 0 0!important;}
 
 /* Preserved source stylesheet: 230-radius-fullscreen-media-fix */
 
@@ -5485,10 +5485,10 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
 /* Preserved source stylesheet: 274-photo-preview-title-true-center */
 
 /* 274차: 미리보기 제목은 좌우 버튼 폭과 무관하게 창 전체 기준으로 중앙 정렬한다. */
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{
   position:relative!important;
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
   position:absolute!important;
   left:50%!important;
   top:0!important;
@@ -5508,16 +5508,16 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
   pointer-events:none!important;
   z-index:1!important;
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>button,
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>.photo-preview-header-actions{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>button,
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>.photo-preview-header-actions{
   position:relative!important;
   z-index:2!important;
 }
 @media(max-width:450px){
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{max-width:calc(100% - 124px)!important;bottom:5px!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{max-width:calc(100% - 124px)!important;bottom:5px!important;}
 }
 @media(max-height:560px){
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{bottom:3px!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{bottom:3px!important;}
 }
 
 /* Preserved source stylesheet: 275-eyedropper-mobile-import-and-intrinsic-rim-glow */
@@ -6314,7 +6314,7 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
 /* Preserved source stylesheet: 315-preview-natural-flow-layout */
 
 /* 315차 기반 정리: 창 안쪽과 카드 미디어 여백 유지. 406차: 공통 상하 여백을 유지하고 창 내부에서 스크롤. */
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442){
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442){
   position:fixed!important;inset:0!important;z-index:120!important;
   display:none!important;align-items:flex-start!important;justify-content:center!important;
   box-sizing:border-box!important;
@@ -6326,8 +6326,8 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
 }
 :is(#photoPreviewModal,#photoEditor404,#batchBackgroundModal412).show{display:flex!important;align-items:center!important;justify-content:center!important;}
 /* 비율 설정은 짧은 설정 대화상자이므로 헤더 아래 가용 영역 중앙에 배치한다. */
-#setRatioModal410.show{display:flex!important;align-items:center!important;justify-content:center!important;}
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box{
+:is(#setRatioModal410,#gamePoolModal627).show{display:flex!important;align-items:center!important;justify-content:center!important;}
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box{
   display:flex!important;position:relative!important;flex:0 0 auto!important;
   flex-direction:column!important;align-items:stretch!important;
   box-sizing:border-box!important;width:min(960px,calc(100vw - 24px))!important;
@@ -6335,8 +6335,8 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
   min-width:0!important;margin:0 auto!important;padding:0 10px 10px!important;gap:10px!important;
   overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:none;text-align:left!important;
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box::-webkit-scrollbar{display:none;}
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box::-webkit-scrollbar{display:none;}
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{
   position:relative!important;display:grid!important;flex:0 0 auto!important;
   grid-template-columns:40px minmax(0,1fr) auto!important;align-items:center!important;
   min-height:42px!important;height:42px!important;width:100%!important;
@@ -6398,10 +6398,10 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
 #photoPreviewModal #photoPreviewVideo[hidden]{display:none!important;visibility:hidden!important;}
 #photoPreviewModal #photoPreviewVideo:not([hidden]){background:transparent!important;}
 @media(max-width:600px){
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442){padding-left:8px!important;padding-right:8px!important;}
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box{width:calc(100vw - 16px)!important;padding:0 10px 10px!important;gap:10px!important;border-radius:16px!important;}
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{grid-template-columns:36px minmax(0,1fr) auto!important;gap:6px!important;min-height:36px!important;height:36px!important;}
-  :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594)){width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442){padding-left:8px!important;padding-right:8px!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box{width:calc(100vw - 16px)!important;padding:0 10px 10px!important;gap:10px!important;border-radius:16px!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{grid-template-columns:36px minmax(0,1fr) auto!important;gap:6px!important;min-height:36px!important;height:36px!important;}
+  :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594)){width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}
   :is(#photoPreviewModal,#specialSuccessModal442) .preview-tool-panel295{padding:8px 9px!important;gap:6px!important;}
   #photoPreviewModal .photo-preview-caption-wrap{gap:4px!important;}
   :is(#photoPreviewModal #photoPreviewCaption,#specialSuccessModal442 #specialText442){height:54px!important;min-height:46px!important;max-height:90px!important;padding:7px 9px!important;font-size:13px!important;}
@@ -6440,7 +6440,7 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
 #photoPreviewModal #photoPreviewDownloadVideo[hidden]{display:none!important;}
 #photoPreviewModal .photo-preview-action.download{background:#23664b!important;color:#fff!important;border:1px solid #67d7a32e!important;}
 @media(max-width:450px){
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{max-width:calc(100% - 174px)!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{max-width:calc(100% - 174px)!important;}
 }
 </style>
 <style id="324-highlow-batch-and-slot-skip">
@@ -6604,7 +6604,7 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
 :is(#photoPreviewModal .photo-preview-action.bg-remove)[hidden]{display:none!important;}
 @media(max-width:450px){
   #photoPreviewModal .photo-preview-action.bg-remove{width:34px!important;min-width:34px!important;max-width:34px!important;}
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{gap:4px!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{gap:4px!important;}
 }
 #backgroundRemovalModal335 .background-removal-box335{
   width:min(900px,calc(100vw - 24px))!important;max-width:900px!important;max-height:90vh!important;
@@ -6707,54 +6707,54 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 </style>
 <style id="341-preview-header-favorites-final">
 /* 미리보기 헤더: 삭제·교체는 왼쪽에 연속 배치하고 나머지 작업 아이콘은 오른쪽에 둔다. */
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{
   position:relative!important;display:flex!important;flex:0 0 auto!important;
   align-items:center!important;justify-content:space-between!important;
   min-height:42px!important;height:42px!important;width:100%!important;
   padding:0!important;box-sizing:border-box!important;
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions,
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions,
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{
   position:relative!important;z-index:2!important;display:flex!important;
   flex:0 0 auto!important;align-items:center!important;gap:6px!important;
   min-width:0!important;height:100%!important;
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions{justify-content:flex-start!important;}
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{justify-content:flex-end!important;}
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions{justify-content:flex-start!important;}
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{justify-content:flex-end!important;}
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
   position:absolute!important;left:50%!important;top:50%!important;bottom:auto!important;
   transform:translate(-50%,-50%)!important;display:flex!important;align-items:center!important;
   justify-content:center!important;width:max-content!important;max-width:calc(100% - 230px)!important;
   min-width:0!important;margin:0!important;text-align:center!important;white-space:nowrap!important;
   overflow:hidden!important;text-overflow:ellipsis!important;pointer-events:none!important;z-index:1!important;
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions>button:not(#batchPopoutUndo541),
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions>button,
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>button,
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions>button:not(#batchPopoutUndo541),
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions>button,
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>button,
 :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,
-:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
+:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
   display:flex!important;flex:0 0 40px!important;
   width:40px!important;min-width:40px!important;max-width:40px!important;
   height:40px!important;min-height:40px!important;max-height:40px!important;
   align-items:center!important;justify-content:center!important;
   box-sizing:border-box!important;padding:0!important;margin:0!important;
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header button[hidden]{display:none!important;}
-:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){font-size:30px!important;line-height:1!important;}
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header button[hidden]{display:none!important;}
+:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){font-size:30px!important;line-height:1!important;}
 #photoPreviewModal .photo-preview-action.bg-remove{font-size:19px!important;}
 @media(max-width:600px){
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{min-height:36px!important;height:36px!important;}
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions,
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{gap:4px!important;}
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions>button:not(#batchPopoutUndo541),
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions>button,
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>button,
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{min-height:36px!important;height:36px!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions,
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{gap:4px!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions>button:not(#batchPopoutUndo541),
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions>button,
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>button,
   :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,
-  :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
+  :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
     flex-basis:36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;
     height:36px!important;min-height:36px!important;max-height:36px!important;
   }
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{max-width:calc(100% - 204px)!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{max-width:calc(100% - 204px)!important;}
 }
 /* 불러오기 목록에서 별 모양 자체를 더 크게 표시한다. 버튼의 기존 배치 폭은 유지한다. */
 #configlist .config-favorite-toggle328 svg{
@@ -6914,7 +6914,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 #configExportModal271 .modal-actions button{min-width:0!important;box-sizing:border-box!important;}
 
 /* 사진 미리보기: 전체 모달의 backdrop blur 합성을 제거해 세로 스크롤 중 블러 노출과 재합성 부담을 줄인다. */
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442){
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442){
   background:rgba(2,4,11,.86)!important;
   backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
   scroll-behavior:auto!important;
@@ -7123,23 +7123,23 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 }
 
 /* 사진 미리보기: 바깥 창과 헤더는 밝게 바꾸되, 실제 게임 카드/사진의 사용자 지정 디자인은 건드리지 않는다. */
-.light-mode :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box{
+.light-mode :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box{
   background:#ffffff!important;
   color:#18213a!important;
   border:1px solid #d8e0ed!important;
   box-shadow:0 18px 55px #26344a22!important;
 }
-.light-mode :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{
+.light-mode :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{
   color:#18213a!important;
   border-bottom-color:#d8e0ed!important;
 }
-.light-mode :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header strong{
+.light-mode :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header strong{
   color:#18213a!important;
 }
 .light-mode #photoPreviewModal .photo-preview-action.replace,
 .light-mode #photoPreviewModal .photo-preview-action.download,
 .light-mode :is(#photoPreviewModal .photo-preview-action.bg-remove),
-.light-mode :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594)){
+.light-mode :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594)){
   background:#e5ebf4!important;
   color:#18213a!important;
   border:1px solid #cbd5e1!important;
@@ -7255,51 +7255,51 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   min-width:0!important;
 }
 #editmodal .probability-batch-fields352[hidden]{display:none!important;}
-:is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-field352{
+:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-field352{
   display:flex!important;flex:1 1 0!important;flex-direction:column!important;gap:4px!important;
   min-width:0!important;margin:0!important;padding:0!important;
   color:var(--muted)!important;font-size:11px!important;font-weight:750!important;line-height:1.2!important;
 }
-:is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-field352 span{display:block!important;white-space:nowrap!important;}
-:is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-input352{
+:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-field352 span{display:block!important;white-space:nowrap!important;}
+:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-input352{
   display:block!important;width:100%!important;min-width:0!important;height:35px!important;box-sizing:border-box!important;
   padding:7px 6px!important;border:1px solid #ffffff18!important;border-radius:9px!important;
   background:#10182b!important;color:#eef2ff!important;text-align:center!important;
   font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif!important;font-variant-numeric:tabular-nums!important;
   appearance:textfield!important;-moz-appearance:textfield!important;
 }
-:is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-input352::-webkit-outer-spin-button,
-:is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-input352::-webkit-inner-spin-button{-webkit-appearance:none!important;margin:0!important;}
-:is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-apply352{
+:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-input352::-webkit-outer-spin-button,
+:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-input352::-webkit-inner-spin-button{-webkit-appearance:none!important;margin:0!important;}
+:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-apply352{
   display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
   min-width:54px!important;height:35px!important;box-sizing:border-box!important;padding:0 12px!important;margin-left:auto!important;
   border:1px solid #ffffff24!important;border-radius:10px!important;background:#283450!important;
   color:#eef2ff!important;font-size:13px!important;font-weight:800!important;line-height:1!important;white-space:nowrap!important;
 }
-:is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-apply352:active{transform:scale(.98)!important;}
+:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-apply352:active{transform:scale(.98)!important;}
 .light-mode #editmodal .probability-batch-control352{
   background:#f2f5fa!important;border-color:#d8e0ed!important;color:#18213a!important;box-shadow:none!important;
 }
-.light-mode :is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-field352{color:#64748b!important;}
-.light-mode :is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-input352{
+.light-mode :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-field352{color:#64748b!important;}
+.light-mode :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-input352{
   background:#ffffff!important;color:#18213a!important;border-color:#cbd5e1!important;color-scheme:light!important;
 }
-.light-mode :is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-apply352{
+.light-mode :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-apply352{
   background:#e5ebf4!important;color:#18213a!important;border-color:#cbd5e1!important;box-shadow:none!important;
 }
 @media(max-width:600px){
   #editmodal .probability-batch-control352{gap:5px!important;margin:6px 0 8px!important;padding:7px!important;}
   #editmodal .probability-batch-fields352{gap:5px!important;}
-  :is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-field352{font-size:10.5px!important;}
-  :is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-input352{height:33px!important;font-size:13px!important;}
-  :is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-apply352{min-width:48px!important;height:33px!important;padding:0 9px!important;font-size:12px!important;}
+  :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-field352{font-size:10.5px!important;}
+  :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-input352{height:33px!important;font-size:13px!important;}
+  :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-apply352{min-width:48px!important;height:33px!important;padding:0 9px!important;font-size:12px!important;}
 }
 @media(max-width:360px){
   #editmodal .probability-batch-control352{gap:4px!important;padding:6px!important;}
   #editmodal .probability-batch-fields352{gap:4px!important;}
-  :is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-field352{font-size:9.5px!important;}
-  :is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-input352{height:32px!important;padding:6px 3px!important;font-size:12px!important;}
-  :is(#editmodal,#setRatioModal410,#revealAutoModal577) .probability-batch-apply352{min-width:44px!important;height:32px!important;padding:0 7px!important;font-size:11px!important;}
+  :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-field352{font-size:9.5px!important;}
+  :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-input352{height:32px!important;padding:6px 3px!important;font-size:12px!important;}
+  :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-apply352{min-width:44px!important;height:32px!important;padding:0 7px!important;font-size:11px!important;}
 }
 </style>
 <style id="353-preview-editor-layout">
@@ -7590,13 +7590,13 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 }
 
 /* 미리보기 상단 버튼: 창 윗면부터 제목 아래 구분선까지의 영역에서 정확히 세로 중앙에 놓는다. */
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{
   height:56px!important;
   min-height:56px!important;
   padding:0 0 0!important;
   align-items:center!important;
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
   top:0!important;
   bottom:0!important;
   display:flex!important;
@@ -7606,14 +7606,14 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   
   
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions,
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions,
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{
   display:flex!important;
   align-items:center!important;
   align-self:center!important;
 }
 :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,
-:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594)){
+:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594)){
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
@@ -7651,8 +7651,8 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   box-sizing:border-box!important;
 }
 @media(max-width:600px){
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{height:52px!important;min-height:52px!important;}
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{height:52px!important;min-height:52px!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{}
 }
 @media(max-width:390px){
   :is(#photoPreviewModal,#specialSuccessModal442,#presetBgmModal442) .success-audio-row295{
@@ -7723,8 +7723,8 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 }
 
 /* 미리보기: 버튼 영역만 가운데 정렬하고 제목은 독립적으로 헤더 중앙에 고정한다. */
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{position:relative!important;}
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{position:relative!important;}
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
   position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
   width:max-content!important;max-width:calc(100% - 132px)!important;
   transform:translate(-50%,-50%)!important;margin:0!important;
@@ -7732,10 +7732,10 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   text-align:center!important;white-space:nowrap!important;
   pointer-events:none!important;
 }
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions,
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{position:relative!important;z-index:2!important;}
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions,
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{position:relative!important;z-index:2!important;}
 :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action:not(.touch-pressed430),
-:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x):not(.touch-pressed430){
+:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x):not(.touch-pressed430){
   filter:none!important;
 }
 :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action.delete{
@@ -7751,7 +7751,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 :is(#photoPreviewModal .photo-preview-action.bg-remove){
   background:#5b4b8b!important;color:#fff!important;border:1px solid #8b7bb8!important;box-shadow:0 2px 7px #0003!important;
 }
-:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
+:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
   background:#3c4d69!important;color:#fff!important;border:1px solid #71819b!important;box-shadow:0 2px 7px #0003!important;
 }
 .light-mode :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action.delete{
@@ -7767,7 +7767,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 .light-mode :is(#photoPreviewModal .photo-preview-action.bg-remove){
   background:#eeeafb!important;color:#57468e!important;border:1px solid #d0c7ed!important;box-shadow:none!important;
 }
-.light-mode :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
+.light-mode :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
   background:#e7ecf4!important;color:#34445e!important;border:1px solid #c5d0df!important;box-shadow:none!important;
 }
 
@@ -8067,7 +8067,7 @@ header .header-icons #infoIcon svg{display:block;flex:none;}
 #configlist .config-saved-row>:is(.config-history539,.config-favorite-toggle328,.config-load-button328,.config-export-button433,.config-delete-button328,.config-order-toggle){flex-basis:22px!important;width:22px!important;min-width:22px!important;}
 #configlist .config-saved-row>.config-visibility-toggle{flex-basis:24px!important;width:24px!important;min-width:24px!important;}
 }
-:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x) svg{display:block;flex:none;width:22px;height:22px;}
+:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594) :is(#challengeModeClose418,#peekClose594),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x) svg{display:block;flex:none;width:22px;height:22px;}
 #infoModal .info-icon391{display:grid;place-items:center;width:100%;height:100%;font-size:30px;line-height:1;}
 </style>
 <style id="392-modal-design-unification">
@@ -8085,14 +8085,14 @@ header .header-icons #infoIcon svg{display:block;flex:none;}
 #configmodal .config-modal-heading>.common-modal-title392,
 #editmodal .edit-heading-actions346>.common-modal-title392,
 #infoModal #infoTitle.common-modal-title392,
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>:is(#photoPreviewTitle,#photoEditorTitle404,#setRatioTitle410,#revealTitle577,#batchBackgroundTitle412,#challengeModeTitle418,#peekTitle594,#specialTitle513).common-modal-title392{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>:is(#photoPreviewTitle,#photoEditorTitle404,#setRatioTitle410,#gamePoolTitle627,#revealTitle577,#batchBackgroundTitle412,#challengeModeTitle418,#peekTitle594,#specialTitle513).common-modal-title392{
   display:flex!important;align-items:center!important;justify-content:center!important;
   font-size:var(--dialog-title-size392)!important;font-weight:700!important;line-height:1.2!important;
   gap:.35em;text-align:center!important;white-space:nowrap;
 }
 .common-modal-title392>span{display:block;line-height:inherit;position:relative;top:-1px;}
 .common-modal-title392>.modal-title-icon392{flex:0 0 auto;font-size:1em;line-height:1;}
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>:is(#photoPreviewTitle,#photoEditorTitle404,#setRatioTitle410,#revealTitle577,#batchBackgroundTitle412,#challengeModeTitle418,#peekTitle594,#specialTitle513).common-modal-title392{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>:is(#photoPreviewTitle,#photoEditorTitle404,#setRatioTitle410,#gamePoolTitle627,#revealTitle577,#batchBackgroundTitle412,#challengeModeTitle418,#peekTitle594,#specialTitle513).common-modal-title392{
   top:calc(50% - 1px)!important;
 }
 /* Equal side tracks keep the saved-settings title centered in the entire dialog. */
@@ -8105,7 +8105,7 @@ header .header-icons #infoIcon svg{display:block;flex:none;}
 /* One standard footer size for ordinary dialogs; preserve semantic action colors. */
 .challenge-dialog394 .modal-actions button,
 :is(#configmodal #closeconfigs,#configmodal #configExportSelected433,#editmodal #closeEdit,#infoModal #closeInfoBottom,#gradeCatalog384 #gradeCatalogClose384,#optionmodal #closeOptions,#siteAlert #siteAlertOk),
-:is(#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#photoEditor404,#shareCatalog403,#sharePreview403,#captionModal,#inputDialogModal,#configExportModal271,#demotionTicketDetail271,#tierApplyModal294,#batchPhotoModal294) .modal-actions button,
+:is(#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#photoEditor404,#shareCatalog403,#sharePreview403,#captionModal,#inputDialogModal,#configExportModal271,#demotionTicketDetail271,#tierApplyModal294,#batchPhotoModal294) .modal-actions button,
 #backgroundRemovalModal335 .background-removal-actions335 button,
 #stageColorModal #closeStageColorEditor,
 #stageColorPickerModal .stage-color-picker-actions button,
@@ -8119,21 +8119,21 @@ header .header-icons #infoIcon svg{display:block;flex:none;}
 .challenge-dialog394 .modal-actions button,#configmodal #closeconfigs,#configmodal #configExportSelected433,#editmodal #closeEdit,#infoModal #closeInfoBottom,#gradeCatalog384 #gradeCatalogClose384{border-width:0!important;}
 #optionmodal #closeOptions{border-width:1px!important;}
 /* Equal columns for peer actions, including a full-width single action. */
-:is(#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#photoEditor404,#shareCatalog403,#sharePreview403,#captionModal,#inputDialogModal,#configExportModal271,#demotionTicketDetail271,#tierApplyModal294,#batchPhotoModal294,#challengeResumeModal394,#challengeResultModal394) .modal-actions{
+:is(#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#photoEditor404,#shareCatalog403,#sharePreview403,#captionModal,#inputDialogModal,#configExportModal271,#demotionTicketDetail271,#tierApplyModal294,#batchPhotoModal294,#challengeResumeModal394,#challengeResultModal394) .modal-actions{
   display:flex;gap:8px!important;flex:none;
 }
-:is(#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#photoEditor404,#shareCatalog403,#sharePreview403,#captionModal,#inputDialogModal,#configExportModal271,#demotionTicketDetail271,#tierApplyModal294,#batchPhotoModal294,#challengeResumeModal394,#challengeResultModal394) .modal-actions button{
+:is(#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#photoEditor404,#shareCatalog403,#sharePreview403,#captionModal,#inputDialogModal,#configExportModal271,#demotionTicketDetail271,#tierApplyModal294,#batchPhotoModal294,#challengeResumeModal394,#challengeResultModal394) .modal-actions button{
   flex:1 1 0!important;min-width:0!important;max-width:none!important;padding-inline:8px!important;
 }
 /* Match neutral footer actions to the existing editor close button. Keep destructive and primary actions unchanged. */
 .challenge-dialog394 .modal-actions button:not(.spin),
 #editmodal #closeEdit,#gradeCatalog384 #gradeCatalogClose384,
-:is(#setRatioCancel410,#revealCancel577,#batchBackgroundCancel412,#editCancel404,#editReset404,#shareCatalogCancel403,#shareSave403,#cancelCaption,#inputDialogCancel,#configExportCancel271,#ticketDetailClose271,#closeconfigs,#closeInfoBottom,#closeOptions){
+:is(#setRatioCancel410,#gamePoolCancel627,#revealCancel577,#batchBackgroundCancel412,#editCancel404,#editReset404,#shareCatalogCancel403,#shareSave403,#cancelCaption,#inputDialogCancel,#configExportCancel271,#ticketDetailClose271,#closeconfigs,#closeInfoBottom,#closeOptions){
   background:#344362!important;color:#eef2ff!important;cursor:pointer;
 }
 .light-mode .challenge-dialog394 .modal-actions button:not(.spin),
 .light-mode #editmodal #closeEdit,.light-mode #gradeCatalog384 #gradeCatalogClose384,
-.light-mode :is(#setRatioCancel410,#revealCancel577,#batchBackgroundCancel412,#editCancel404,#editReset404,#shareCatalogCancel403,#shareSave403,#cancelCaption,#inputDialogCancel,#configExportCancel271,#ticketDetailClose271,#closeconfigs,#closeInfoBottom,#closeOptions){
+.light-mode :is(#setRatioCancel410,#gamePoolCancel627,#revealCancel577,#batchBackgroundCancel412,#editCancel404,#editReset404,#shareCatalogCancel403,#shareSave403,#cancelCaption,#inputDialogCancel,#configExportCancel271,#ticketDetailClose271,#closeconfigs,#closeInfoBottom,#closeOptions){
   background:#e5ebf4!important;color:#18213a!important;border-color:#cbd5e1!important;
 }
 /* Long labels remain legible on narrow displays; no clipping or wrapping into a fixed-height footer. */
@@ -8258,7 +8258,7 @@ html[data-initial-layout395="pending"] body *{visibility:hidden!important;}
 .share-dialog403:is(#sharePreview403)>.modalbox{max-height:100%!important;}
 #sharePreview403>.modalbox{height:100%;}
 #shareCatalog403>.modalbox{max-height:100%!important;}
-:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
+:is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
   max-width:var(--preview-title-room404,calc(100% - 214px))!important;
   display:block!important;overflow:hidden;text-overflow:ellipsis;line-height:1.2!important;
 }
@@ -8297,7 +8297,7 @@ html[data-initial-layout395="pending"] body *{visibility:hidden!important;}
 .edit-slider404 input{width:100%;min-width:0;}
 .edit-slider404 output{text-align:right;font-variant-numeric:tabular-nums;}
 @media(max-width:390px){
-  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{font-size:clamp(11px,3.6vw,15px)!important;}
+  :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{font-size:clamp(11px,3.6vw,15px)!important;}
   #photoEditor404 .modal-actions button{padding-inline:4px;font-size:14px;}
 }
 </style>
@@ -8395,13 +8395,13 @@ html[data-initial-layout395="pending"] body *{visibility:hidden!important;}
 }
 </style>
 <style id="410-set-photo-ratio">
-#editmodal #setRatioControl410{justify-content:space-between;--batch-align352:center;}
-#editmodal #setRatioControl410>strong{font-size:13px;font-weight:750;}
+#editmodal :is(#setRatioControl410,#gamePoolRow627){justify-content:space-between;--batch-align352:center;}
+#editmodal :is(#setRatioControl410,#gamePoolRow627)>strong{font-size:13px;font-weight:750;}
 #setRatioModal410 .ratio-fields410{display:grid;gap:12px;padding:2px 0;flex:0 0 auto;}
 #setRatioModal410 .ratio-fields410 select{appearance:auto;text-align:left;padding-inline:10px;}
 #setRatioModal410 .ratio-custom410{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px;}
 #setRatioModal410 .ratio-fields410 [hidden]{display:none!important;}
-:is(#setRatioModal410,#challengeModeModal418,#peekModal594) .modal-actions{margin:0;flex:0 0 auto;}
+:is(#setRatioModal410,#gamePoolModal627,#challengeModeModal418,#peekModal594) .modal-actions{margin:0;flex:0 0 auto;}
 #setRatioModal410 .ratio-sample410{display:flex;align-items:center;justify-content:center;gap:10px;min-height:90px;padding:8px;background:var(--panel2);border-radius:10px;}
 #setRatioModal410 .ratio-sample410>div{width:var(--ratio-sample-width410,60px);height:var(--ratio-sample-height410,76px);border-radius:7px;border:1px solid var(--muted);background:var(--panel);overflow:hidden;}
 #setRatioModal410 .ratio-sample410 svg{width:100%;height:100%;object-fit:contain;display:block;}
@@ -8459,7 +8459,7 @@ header .header-icons{flex:0 0 auto;}
 #editmodal .auto-toggle436[aria-pressed="true"]{background:#6350a9!important;border-color:#9b80e3!important;color:#fff!important;}
 .light-mode #editmodal .auto-toggle436[aria-pressed="false"]{background:#e5ebf4!important;color:#18213a!important;border-color:#cbd5e1!important;}
 #editmodal .edit-settings-panel436{flex-direction:column!important;align-items:stretch!important;text-align:left;}
-#editmodal .probability-toolbar435>strong,#editmodal .probability-toolbar435>label,#editmodal #setRatioControl410>strong{font:750 13px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif!important;color:var(--text)!important;white-space:normal;min-width:0;}
+#editmodal .probability-toolbar435>strong,#editmodal .probability-toolbar435>label,#editmodal :is(#setRatioControl410,#gamePoolRow627)>strong{font:750 13px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif!important;color:var(--text)!important;white-space:normal;min-width:0;}
 #editmodal .probability-toolbar435>label{margin:0!important;}
 #editmodal .set-title-actions436,#editmodal .tier-theme-actions436{display:flex;flex:0 0 auto;align-items:center;gap:5px;}
 #editmodal .set-title-actions436 button{min-width:35px!important;height:35px!important;padding:5px!important;}
@@ -8504,7 +8504,7 @@ header .header-icons{flex:0 0 auto;}
 #editmodal.edit-parent-visible436{display:flex!important;pointer-events:none!important;z-index:9!important;}
 #inputDialogModal[data-dialog-kind="save-name"]{z-index:120!important;}
 :is(#editmodal,#configmodal,#configExportModal271) :is(.edit-scroll-content345,.config-scroll-content345,.config-export-scroll345){overflow-anchor:none;overscroll-behavior:contain!important;}
-#editmodal.edit-parent-visible436~#setRatioModal410.show{z-index:120!important;}
+#editmodal.edit-parent-visible436~:is(#setRatioModal410,#gamePoolModal627).show{z-index:120!important;}
 #path .empty-start-menu440{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;}
 #path .empty-start-menu440>.add-photo-prompt{margin:0!important;}
 #path .empty-start-or440{font-size:12px;font-weight:650;color:var(--muted);}
@@ -9066,6 +9066,10 @@ html[data-game-mode576="reveal"].game-busy .reveal-frame579.peek-cursor590,html[
 <div class="modal" id="editmodal"><div class="modalbox"><div class="admin show" id="editpanel"><div class="edit-scroll-content345"><div class="edit-heading edit-heading-actions346"><div class="edit-top-actions405"><button id="addstage" type="button" title="게임 모드 전환" aria-label="게임 모드 전환: 강화 모드"><span class="mode-label576">게임 모드</span><span class="mode-value576">⇄ 강화 모드</span></button></div><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">✏️</span><span>편집</span></h2><div class="edit-right-actions437"><button id="resetPhotoSettings" type="button">↻ 초기화</button><button id="saveIcon" type="button" title="설정 저장"><span aria-hidden="true">💾</span> 저장</button></div></div>
 <section class="probability-batch-control352 edit-settings-panel436" id="setTitleControl436"><div class="probability-toolbar435"><label for="setTitleInput403">세트 제목</label><div class="set-title-actions436"><button type="button" id="setTitleRemove436" aria-label="세트 제목 전체 제거" title="제거"></button><button type="button" id="setTitleConfirm436" aria-label="세트 제목 입력 확인" title="확인"></button></div></div><input type="text" class="probability-batch-input352" id="setTitleInput403" maxlength="120" placeholder="세트 제목을 입력하세요 (선택 사항)"></section>
 <div class="probability-batch-control352" id="setRatioControl410"><strong>사진 비율</strong><button type="button" id="setRatioOpen410" class="probability-batch-apply352" aria-haspopup="dialog">원본 비율 유지 ▾</button></div>
+<div class="probability-batch-control352" id="gamePoolRow627">
+  <strong>등장 게임</strong>
+  <div class="reveal-right580"><small id="gamePoolSummary627"></small><button type="button" id="gamePoolOpen627" class="probability-batch-apply352" aria-haspopup="dialog">설정</button></div>
+</div>
 <div id="revealSettings577">
 <section class="probability-batch-control352 edit-settings-panel436 reveal-panel580"><div class="reveal-line577"><strong>사진 가림 방식 일괄 설정</strong><div class="reveal-right580"><label id="revealColorWrap577" hidden>가림 색상 <button type="button" class="editor-color-swatch523" id="revealColorSwatch581" aria-label="가림 색상"></button></label><select id="revealCover577" class="probability-batch-input352" aria-label="사진 가림 방식"><option value="mixed" disabled>혼합</option><option value="previous">이전 사진</option><option value="solid">단색</option></select></div></div></section>
 <section class="probability-batch-control352 edit-settings-panel436 reveal-panel580"><div class="reveal-line577"><strong>자동 공개 설정</strong><div class="reveal-right580"><small id="revealTotal577">전체 0구간</small><button type="button" class="reveal-tool584 custom-icon584" id="revealBatchUndo583" onclick="restoreRevealBatch583(false)" title="일괄 설정 실행 취소" aria-label="일괄 설정 실행 취소"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg></button><button type="button" class="reveal-tool584 custom-icon584" id="revealBatchRedo583" onclick="restoreRevealBatch583(true)" title="일괄 설정 다시 실행" aria-label="일괄 설정 다시 실행"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="translate(24 0) scale(-1 1)" d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg></button><button id="revealBatch577" type="button" class="probability-batch-apply352">일괄 설정</button></div></div></section><section class="probability-batch-control352 edit-settings-panel436 reveal-panel580"><div class="reveal-line577"><strong>공개 연출 일괄 설정</strong><div class="reveal-right580"><button class="reveal-tool584 custom-icon584" type="button" id="effectUndo587" title="실행 취소" aria-label="실행 취소">↶</button><button class="reveal-tool584 custom-icon584" type="button" id="effectRedo587" title="다시 실행" aria-label="다시 실행">↷</button><select class="probability-batch-input352" id="effectAll587" aria-label="공개 연출"><option value="mixed" disabled>혼합</option><option value="fade">페이드</option><option value="tear">찢김</option><option value="collapse">붕괴</option><option value="burn">소각</option><option value="erosion">침식</option><option value="peel">벗겨짐</option><option value="random">랜덤</option></select></div></div></section></div><div id="revealRules579">
@@ -9104,6 +9108,20 @@ html[data-game-mode576="reveal"].game-busy .reveal-frame579.peek-cursor590,html[
       <p class="ratio-description410" id="setRatioDescription410"></p>
     </div>
     <div class="modal-actions"><button type="button" id="setRatioCancel410">취소</button><button type="button" id="setRatioApply410">적용</button></div>
+  </div>
+</div>
+<div class="modal photo-preview-modal" id="gamePoolModal627" role="dialog" aria-modal="true" aria-labelledby="gamePoolTitle627">
+  <div class="modalbox photo-preview-box">
+    <div class="photo-preview-header"><div class="photo-preview-header-left-actions"></div><strong id="gamePoolTitle627" class="common-modal-title392">등장 게임 설정</strong><div class="photo-preview-header-actions"><button type="button" id="gamePoolClose627" aria-label="닫기" title="닫기"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    <div class="game-pool-body627">
+      <div class="reveal-line577">
+        <strong id="gamePoolCount627" aria-live="polite"></strong>
+        <button type="button" id="gamePoolAll627" class="secondary">전체 선택</button>
+      </div>
+      <div id="gamePoolTiles627" role="group" aria-label="등장 게임"></div>
+      <p>최소 1종을 선택해야 합니다. 동전 던지기, 슬롯머신, 플링코, 행운의 휠은 기존 조건대로 등장합니다.</p>
+    </div>
+    <div class="modal-actions"><button type="button" id="gamePoolCancel627">취소</button><button type="button" id="gamePoolApply627">적용</button></div>
   </div>
 </div>
 <div class="modal photo-preview-modal" id="batchBackgroundModal412" role="dialog" aria-modal="true" aria-labelledby="batchBackgroundTitle412">
@@ -9476,17 +9494,21 @@ function formatChallengeTime394(ms){
   const seconds=Math.floor(ms/1000);
   return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
 }
+function syncChallengeEditButton628(){
+  const edit=$('editIcon');
+  if(!edit)return;
+  edit.disabled=spinning||challengeActive394();
+  edit.setAttribute('aria-disabled',String(edit.disabled));
+}
 function syncChallengeControls394(){
-  if(gameMode576==='reveal'){const e=$('editIcon');if(e)e.disabled=spinning||challengeActive394();paintRevealStats579();return;}
-  for(const [id,blocked] of [['editIcon',spinning||challengeActive394()],['skipStage',challengeActive394()||gameMode576==='reveal']]){
-    const button=$(id);
-    if(button){
-      button.disabled=blocked||(id==='skipStage'&&button.dataset.preparing324==='1');
-      if(blocked&&id!=='editIcon')button.dataset.challengeLock394='';
-      else delete button.dataset.challengeLock394;
-      button.setAttribute('aria-disabled',String(button.disabled));
-    }
-  }
+  if(gameMode576==='reveal'){paintRevealStats579();return;}
+  syncChallengeEditButton628();
+  const skip=$('skipStage');
+  if(!skip)return;
+  const locked=challengeActive394();
+  skip.disabled=locked||skip.dataset.preparing324==='1';
+  skip.toggleAttribute('data-challenge-lock394',locked);
+  skip.setAttribute('aria-disabled',String(skip.disabled));
 }
 const SET_TITLE_KEY403='photoBreakthrough.setTitle403';
 const ratioPresets410=['1:1','2:3','3:4','4:5','9:16','3:2','4:3','16:9'];
@@ -9602,6 +9624,22 @@ function normalizeSetTitle403(value){
   return typeof value==='string'?value.replace(/\s+/g,' ').trim().slice(0,120):'';
 }
 // 576: Mode metadata is independent of the shared photo collection. Reveal gameplay follows in later builds.
+const RANDOM_GAME_INFO627={
+ roulette:['룰렛','🎡'],dice:['주사위','🎲'],horse:['경마','🏇'],
+ card:['하이&로우','🃏'],claw:['인형뽑기','🧸'],rps:['가위바위보','✊']
+};
+const RANDOM_GAME_IDS627=Object.keys(RANDOM_GAME_INFO627);
+function normalizeGamePool627(value){
+ const selected=Array.isArray(value)?RANDOM_GAME_IDS627.filter(id=>value.includes(id)):[];
+ return selected.length?selected:[...RANDOM_GAME_IDS627];
+}
+function normalizeGameSelections627(value){
+ return {
+  strength:normalizeGamePool627(value?.strength),
+  reveal:normalizeGamePool627(value?.reveal)
+ };
+}
+let gameSelections627=normalizeGameSelections627();
 let revealSet577={version582:1,cover:"previous",color:"auto",probMode:'continuous',restore:false,chance:50};
 let revealRun579=null,revealPending579=null,revealBrowse579=null,revealView579=null;
 let revealBrowsePart588=null,revealReplayDisplay588=null;
@@ -9676,7 +9714,7 @@ function checkpointChallenge394(stage=current){
   if(challengeRun394.pending?.advanceCount452>1)stage=challengeRun394.pending.stage;
   const {startedAt,...run}=challengeRun394;
   const saved={...run,elapsedMs:challengeTime394(),current:stage,highestReached,attempts,firstCardUnlocked476,
-    ticket:window.challengeTicketState394?.(),theme:window.exportGlobalTierTheme294?.(),outline407:stageOutlineState407(),bgmMode445:presetBgm442.mode};
+    ticket:window.challengeTicketState394?.(),theme:window.exportGlobalTierTheme294?.(),outline407:stageOutlineState407(),bgmMode445:presetBgm442.mode,gameSelections627};
   try{localStorage.setItem(CHALLENGE_CHECKPOINT394,JSON.stringify(saved));}
   catch(error){warnChallengeStorage394(error);}
 }
@@ -10042,7 +10080,8 @@ async function resumeChallenge394(){
     applyStageOutlineState407(loaded,saved.outline407);
     const restoredStages=restorePersonalStageColorLibraries294(loaded);
     if(saved.theme&&!window.importGlobalTierTheme294?.(saved.theme))throw new Error('등급 테마가 손상되었습니다.');
-    const {ticket,theme,outline407,current:savedCurrent,highestReached:savedHighest,attempts:savedAttempts,...run}=saved;
+    const {ticket,theme,outline407,gameSelections627:savedGames627,current:savedCurrent,highestReached:savedHighest,attempts:savedAttempts,...run}=saved;
+    gameSelections627=normalizeGameSelections627(savedGames627);
     stages=restoredStages;const restoredBgm445=await unpackConfigImages(record.presetBgm442);setPresetBgm442({...restoredBgm445,mode:saved.bgmMode445??restoredBgm445?.mode});ensurePhotoIdentities();restoreProbability435({...saved.probabilitySettings435,rules527:saved.probabilitySettings435?.rules527||legacyRules527(saved.difficulty)});setPhotoSetRatio410(saved.setRatio410);window.noteLoadedEditSet404?.();setPhotoSetTitle403(saved.setTitle403);
     gameDifficulty=run.difficulty;chosenChallengeMode418=run.difficulty;
     firstCardUnlocked476=saved.firstCardUnlocked476!==false;current=savedCurrent;viewed=current;highestReached=savedHighest;attempts=savedAttempts;
@@ -12809,11 +12848,11 @@ function queueRevealResize583(){if(gameMode576!=='reveal')return;requestAnimatio
 window.addEventListener('resize',queueRevealResize583,{passive:true});window.visualViewport?.addEventListener('resize',queueRevealResize583,{passive:true});document.addEventListener('fullscreenchange',queueRevealResize583);window.addEventListener('orientationchange',queueRevealResize583,{passive:true});
 function sharedPhotoFit584(ratio,availableWidth,maxPhotoHeightBase){const desktopFine=!!window.matchMedia?.('(min-width:900px) and (pointer:fine)').matches&&!window.matchMedia?.('(pointer:coarse)').matches;const pcLandscapeExpand=desktopFine&&ratio>1.05;const viewportWidth=window.visualViewport?.width||innerWidth||1280;const maxPhotoHeight=pcLandscapeExpand?Math.min(maxPhotoHeightBase,Math.max(36,(viewportWidth-32)/ratio)):maxPhotoHeightBase;const frameWidth=Math.max(1,pcLandscapeExpand?maxPhotoHeight*ratio:Math.min(availableWidth,maxPhotoHeight*ratio));return {pcLandscapeExpand,maxPhotoHeight,frameWidth};}
 function fitRevealFrame579(){const path=$('path'),f=path?.querySelector('.reveal-frame579');if(!f)return;if(document.documentElement.classList.contains('photo-full592')){path.style.setProperty('height','100dvh','important');path.style.setProperty('width','100vw','important');const ratio=Number(f.dataset.ratio)||1,w=Math.min(path.clientWidth,path.clientHeight*ratio);f.style.setProperty('max-width','none','important');f.style.width=w+'px';f.style.height=w/ratio+'px';f.style.setProperty('left','0px','important');f.dataset.centerOffset585='0';f.querySelectorAll('.reveal-media579').forEach(x=>x.__fit579?.());return;}window.refreshSharedFixedPhotoActionSlot285?.();const wrap=path.closest('.wrap'),land=wrap?.dataset.mobileLandscape287==='1',ratio=Number(f.dataset.ratio)||1,viewport=window.visualViewport,hv=viewport?.height||innerHeight;const rect=path.getBoundingClientRect(),actions=$('gameActions'),margin=parseFloat(getComputedStyle(actions).marginTop)||0,bottom=parseFloat(getComputedStyle(wrap).paddingBottom)||0;const w=Math.max(1,path.clientWidth||innerWidth-24),h=Math.max(36,land?path.clientHeight:hv-(rect.top-(viewport?.offsetTop||0))-(actions?.getBoundingClientRect().height||82)-margin-bottom);if(!land){path.dataset.revealFit584='1';path.style.setProperty('height',h+'px','important');path.style.setProperty('min-height','0','important');}const {frameWidth,pcLandscapeExpand}=sharedPhotoFit584(ratio,w,Math.min(h,hv*.94,1200));f.style.setProperty('max-width',pcLandscapeExpand?'none':'100%','important');f.style.width=frameWidth+'px';f.style.height=frameWidth/ratio+'px';f.style.setProperty('margin-inline','0','important');f.style.setProperty('align-self','center','important');const shift=rect.left+rect.width/2-(f.getBoundingClientRect().left+f.getBoundingClientRect().width/2);const old=Number(f.dataset.centerOffset585)||0;const next=old+shift;f.dataset.centerOffset585=String(next);f.style.setProperty('left',next+'px','important');f.querySelectorAll('.reveal-media579').forEach(x=>x.__fit579?.());}
-function paintRevealStats579(){if(gameMode576!=='reveal')return;syncPeekCursor590();const r=revealState579(),photos=revealPhotos579(),targets=revealTargets579(),target=targets[r.target],total=countRevealTotal577(photos,revealSet577),done=revealDoneCount579(r),offset=revealOffset582(),stat=$('gameStats');if(!stat)return;
+function paintRevealStats579(){if(gameMode576!=='reveal')return;syncPeekCursor590();const r=revealState579(),photos=revealPhotos579(),targets=revealTargets579(),target=targets[r.target],total=countRevealTotal577(photos,revealSet577),done=revealDoneCount579(r),offset=revealOffset582(),stat=$('gameStats');syncChallengeEditButton628();if(!stat)return;
  const displayed=revealBrowse579===null?Math.min(photos.length,r.target+offset+1):revealBrowse579+1;
  if(!stat.querySelector('.reveal-stats579')){stat.innerHTML='<div class="prob-stat reveal-stats579"><span>성공 확률</span><strong></strong></div><div class="stage-stat" role="button" tabindex="0"><span>📖 단계 · 도감</span><strong></strong><small></small></div><div class="ticket-stat-card271 reveal-attempt579"><span class="ticket-label271">도전 횟수</span><strong class="ticket-attempts271"></strong><small></small></div>';const stage=stat.querySelector('.stage-stat');stage.onclick=()=>openGradeCatalog384();stage.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stage.click();}};}
  const prob=stat.querySelector('.prob-stat strong'),p=revealBrowse579===null&&target&&revealReady579()&&!revealStageComplete583(r)?effectiveProbability466():null;stat.querySelector('.prob-stat span').textContent=rpsMode590()?'승리 확률':'성공 확률';stat.querySelector('.prob-stat').title=rpsMode590()&&!fairRps590()?'무승부를 제외한 승리 확률 · 무승부 '+revealDraw590()+'%':'';if(p===null)prob.textContent='—';else if(fairRps590())prob.textContent='33.33%';else prob.innerHTML=luckyProbabilityMarkup466(revealProbNow579(),revealBonus590());if(p!==null)colorChallengeProbability394(prob,fairRps590()?p:revealProbNow579());else prob.style.removeProperty('color');stat.querySelector('.stage-stat strong').textContent=`${displayed} / ${photos.length}`;stat.querySelector('.stage-stat small').textContent=revealBrowse579!==null?`구간 ${revealBrowsePart588??0} / ${revealBrowse579<offset?0:revealCount579(photos[revealBrowse579])}`:target?`구간 ${r.part} / ${revealCount579(target)}`:(photos.length?'공개 완료':'구간 0 / 0');stat.querySelector('.reveal-attempt579 .ticket-attempts271').textContent=attempts+'회';stat.querySelector('.reveal-attempt579 small').textContent=`전체 구간 ${done} / ${total}`;const card595=stat.querySelector('.reveal-attempt579');if(!card595.classList.contains('challenge-stat394'))decorateChallengeStats394(card595);updateChallengeClock394();
- const b=$('challenge'),complete=revealStageComplete583(r);if(b){b.textContent=!photos.length?'🔗 이미지 주소로 추가':!revealReady579()?`사진을 ${offset?2:1}장 이상 추가하세요`:revealBrowse579!==null?'현재 단계로':!target?'최종 목표 달성':complete?(r.target===targets.length-1?'결과 보기':'다음 단계로'):'다음 구간 도전';const lucky=!complete&&revealBrowse579===null&&!!target&&luckyEligibleReveal588();const showLucky=lucky&&r.luckySeen589===attempts;b.classList.toggle('lucky-main466',showLucky);if(showLucky)b.textContent='✦ 행운의 휠 돌리기 ✦';if(lucky&&!showLucky&&!luckyAnimating466)queueLuckyButton466();paintRevealLucky589(r);b.disabled=spinning||transitioning||(photos.length>0&&(!revealReady579()||(!target&&revealBrowse579===null)));b.setAttribute('aria-disabled',String(b.disabled));}const challengeLocked=challengeActive394(),skipDisabled=revealSkipDisabled619(r,targets);
+ const b=$('challenge'),complete=revealStageComplete583(r);if(b){b.textContent=!photos.length?'🔗 이미지 주소로 추가':!revealReady579()?`사진을 ${offset?2:1}장 이상 추가하세요`:revealBrowse579!==null?'현재 단계로':!target?'최종 목표 달성':complete?(r.target===targets.length-1?'결과 보기':'다음 단계로'):r.started?'다음 구간 도전':'도전 시작';const lucky=!complete&&revealBrowse579===null&&!!target&&luckyEligibleReveal588();const showLucky=lucky&&r.luckySeen589===attempts;b.classList.toggle('lucky-main466',showLucky);if(showLucky)b.textContent='✦ 행운의 휠 돌리기 ✦';if(lucky&&!showLucky&&!luckyAnimating466)queueLuckyButton466();paintRevealLucky589(r);b.disabled=spinning||transitioning||(photos.length>0&&(!revealReady579()||(!target&&revealBrowse579===null)));b.setAttribute('aria-disabled',String(b.disabled));}const challengeLocked=challengeActive394(),skipDisabled=revealSkipDisabled619(r,targets);
  for(const skip of [$('skipStage'),$('skipWhole583')])if(skip){
   skip.disabled=skipDisabled;
   skip.toggleAttribute('data-challenge-lock394',challengeLocked);
@@ -13019,10 +13058,73 @@ function syncRevealDialog577(regenerate){const q=revealSession577;if(!q)return;i
   const mask=revealMaskCanvas583(q.groups,g=>autoCover?g<=q.progress:g>q.progress);if(autoCover){ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0,w,h);ctx.globalCompositeOperation='source-over';return;}l.globalCompositeOperation='destination-in';l.imageSmoothingEnabled=true;l.drawImage(mask,0,0,w,h);ctx.drawImage(layer,0,0);
 }
 
+function syncGamePoolRow627(){
+ const row=$('gamePoolRow627'),pool=gameSelections627[gameMode576];
+ row.hidden=rpsMode590();
+ $('gamePoolSummary627').textContent=pool.length===RANDOM_GAME_IDS627.length
+  ?`전체 ${RANDOM_GAME_IDS627.length}종`
+  :pool.length===1?RANDOM_GAME_INFO627[pool[0]][0]:`${pool.length}/${RANDOM_GAME_IDS627.length}종 선택`;
+ $('gamePoolOpen627').disabled=challengeActive394()||spinning||transitioning;
+}
+function initGamePoolDialog627(){
+ const modal=$('gamePoolModal627'),host=$('gamePoolTiles627');
+ let mode=null,draft=new Set();
+ function paint(){
+  $('gamePoolCount627').textContent=`${draft.size}/${RANDOM_GAME_IDS627.length}종 선택`;
+  $('gamePoolAll627').disabled=draft.size===RANDOM_GAME_IDS627.length;
+  for(const tile of host.children){
+   const selected=draft.has(tile.dataset.game627);
+   tile.setAttribute('aria-pressed',String(selected));
+   tile.setAttribute('aria-disabled',String(selected&&draft.size===1));
+   tile.querySelector('.game-pool-state627').textContent=selected?'✓ 선택':'미선택';
+  }
+ }
+ for(const [id,[name,icon]] of Object.entries(RANDOM_GAME_INFO627)){
+  const tile=document.createElement('button');
+  tile.type='button';
+  tile.className='secondary game-pool-tile627';
+  tile.dataset.game627=id;
+  const glyph=resultNode524('span',icon,'game-pool-icon627');
+  glyph.setAttribute('aria-hidden','true');
+  const state=resultNode524('small','','game-pool-state627');
+  state.setAttribute('aria-hidden','true');
+  tile.append(glyph,resultNode524('strong',name),state);
+  tile.onclick=()=>{
+   if(draft.has(id)){if(draft.size===1)return;draft.delete(id);}
+   else draft.add(id);
+   paint();
+  };
+  host.append(tile);
+ }
+ $('gamePoolOpen627').onclick=()=>{
+  if(rpsMode590()||challengeActive394()||spinning||transitioning)return;
+  mode=gameMode576;
+  draft=new Set(gameSelections627[mode]);
+  paint();
+  openWindow('gamePoolModal627');
+  modal.querySelector('.photo-preview-box').scrollTop=0;
+  measurePreviewTitle404('gamePoolModal627');
+ };
+ const close=()=>closeWindow('gamePoolModal627');
+ $('gamePoolClose627').onclick=$('gamePoolCancel627').onclick=close;
+ modal.onclick=e=>{if(isBackdropClick528(e,modal))close();};
+ $('gamePoolAll627').onclick=()=>{draft=new Set(RANDOM_GAME_IDS627);paint();};
+ $('gamePoolApply627').onclick=()=>{
+  if(mode!==gameMode576||rpsMode590()||challengeActive394()||spinning||transitioning)return;
+  const previous=gameSelections627[mode],selected=normalizeGamePool627([...draft]);
+  if(previous.length!==selected.length||previous.some((id,i)=>id!==selected[i])){
+   gameSelections627={...gameSelections627,[mode]:selected};
+   editDraft404.enabled=true;
+   syncGamePoolRow627();
+   saveData();
+  }
+  close();
+ };
+}
 function renderEdit(){
   syncSilhouetteSave469();
   if(!$('editmodal')?.classList.contains('show')&&!modalParentStack294.some(entry=>entry.parent==='editmodal'))return;
-  syncProbabilityBatchControl352();syncTierThemePanel436();
+  syncProbabilityBatchControl352();syncTierThemePanel436();syncGamePoolRow627();
   if(document.activeElement?.closest?.('#editlist .prob'))return;
   const list=$('editlist');
   syncRevealSettings577();
@@ -14363,7 +14465,7 @@ $('applyProbabilityBatch352').onclick=()=>{
   const values=readProbabilityRange435();if(!values){showSiteAlert('시작 확률과 끝 확률을 0~100 사이의 정수로 입력해주세요.');return;}
   Object.assign(probabilitySettings435,values);distributeProbability435();commitProbability435();toast('확률을 일괄 적용했습니다.');
 };
-$('resetPhotoSettings').onclick=()=>{if(!confirm('사진과 확률을 포함한 모든 단계 설정을 처음 상태(기본 1단계)로 초기화할까요?'))return;resetChallenge394();clearEditSelection405();window.clearEditDraft404?.();revealSet577=normalizeRevealSet577(null);setPhotoSetTitle403('');setPhotoSetRatio410(null);setPresetBgm442(null);resetProbability435();setEditThumbsHidden438(false);clearMediaCaches439();loadedPresetName440='';loadedPresetId539=null;stages=[createEmptyStage(0)];current=0;viewed=0;highestReached=0;attempts=0;draw();saveData();prepareMissingSilhouettes();if($('editmodal')?.classList.contains('show'))renderEdit();toast('사진 설정을 처음 상태로 초기화했습니다.');};
+$('resetPhotoSettings').onclick=()=>{if(!confirm('사진과 확률을 포함한 모든 단계 설정을 처음 상태(기본 1단계)로 초기화할까요?'))return;resetChallenge394();clearEditSelection405();window.clearEditDraft404?.();gameSelections627=normalizeGameSelections627();revealSet577=normalizeRevealSet577(null);setPhotoSetTitle403('');setPhotoSetRatio410(null);setPresetBgm442(null);resetProbability435();setEditThumbsHidden438(false);clearMediaCaches439();loadedPresetName440='';loadedPresetId539=null;stages=[createEmptyStage(0)];current=0;viewed=0;highestReached=0;attempts=0;draw();saveData();prepareMissingSilhouettes();if($('editmodal')?.classList.contains('show'))renderEdit();toast('사진 설정을 처음 상태로 초기화했습니다.');};
 function replacePhoto(i){pickHomePhoto(i)}
 function removeStage(i){removeStages405([i]);}
 function removeStages405(indexes){
@@ -15344,26 +15446,26 @@ function bindRps489(prob,box,snapshot){
   choices.querySelectorAll('button').forEach(b=>b.onclick=()=>play(Number(b.dataset.rpsChoice489)));
 }
 
-let lastChallengeGame = null;
-let randomChallengeBag = [];
-function nextRandomChallengeGame(){
-  const gamePool=['roulette','horse','dice','card','claw','rps'];
-  if(randomChallengeBag.length===0){
-    // Shuffle a complete six-game cycle. Each game appears exactly once.
-    randomChallengeBag=gamePool.slice();
-    for(let i=randomChallengeBag.length-1;i>0;i--){
+const randomGameCycles627=new Map();
+function nextRandomChallengeGame(mode=gameMode576){
+  const pool=gameSelections627[mode]||RANDOM_GAME_IDS627;
+  let cycle=randomGameCycles627.get(mode);
+  if(cycle?.pool!==pool){
+    cycle={pool,bag:[],last:cycle?.last};
+    randomGameCycles627.set(mode,cycle);
+  }
+  if(!cycle.bag.length){
+    cycle.bag=pool.slice();
+    for(let i=cycle.bag.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
-      [randomChallengeBag[i],randomChallengeBag[j]]=[randomChallengeBag[j],randomChallengeBag[i]];
+      [cycle.bag[i],cycle.bag[j]]=[cycle.bag[j],cycle.bag[i]];
     }
-    // The first game of a new cycle must differ from the previous cycle's last game.
-    if(lastChallengeGame&&randomChallengeBag[0]===lastChallengeGame){
-      const swapIndex=1+Math.floor(Math.random()*(randomChallengeBag.length-1));
-      [randomChallengeBag[0],randomChallengeBag[swapIndex]]=[randomChallengeBag[swapIndex],randomChallengeBag[0]];
+    if(cycle.bag.length>1&&cycle.bag[0]===cycle.last){
+      const j=1+Math.floor(Math.random()*(cycle.bag.length-1));
+      [cycle.bag[0],cycle.bag[j]]=[cycle.bag[j],cycle.bag[0]];
     }
   }
-  const selected=randomChallengeBag.shift();
-  lastChallengeGame=selected;
-  return selected;
+  return cycle.last=cycle.bag.shift();
 }
 let diceSession = null;
 let horseCrowdIntensity = 0.28;
@@ -15409,7 +15511,7 @@ function applyWheel(prob){let wheel=$('wheel');if(!wheel)return;wheel.style.setP
   const prob=effectiveProbability466();
   const isCoin=prob===50&&!isSlot;
   // Fixed modes do not consume a slot in the six-game random cycle.
-  // Every random cycle contains roulette, horse, dice, HIGH & LOW, claw and RPS exactly once.
+  // Each random cycle contains every enabled regular game once.
   const bonus452=!isSlot&&getPlinkoDraw452();
   const gameType=isSlot?'slot':bonus452?'plinko':isCoin?'coin':nextRandomChallengeGame();
   const horseMode=gameType==='horse';
@@ -16857,7 +16959,7 @@ async function unpackConfigImages(value){
   }
   return value;
 }
-function configMeta(item){return {gameMode576:normalizeGameMode576(item.gameMode576),revealSet577:normalizeRevealSet577(item.revealSet577),id:item.id,name:item.name||'이름 없는 설정',savedAt:item.savedAt||'',savedAtMs:Number(item.savedAtMs)||Date.parse(String(item.savedAt||''))||0,stageCount:Number.isFinite(item.stageCount)?item.stageCount:Array.isArray(item.stages)?item.stages.length:0,storageVersion:2,hidden:item.hidden===true,favorite:item.favorite===true,lastUsedAt:Number.isFinite(Number(item.lastUsedAt))?Number(item.lastUsedAt):0};}
+function configMeta(item){return {gameMode576:normalizeGameMode576(item.gameMode576),revealSet577:normalizeRevealSet577(item.revealSet577),gameSelections627:normalizeGameSelections627(item.gameSelections627),id:item.id,name:item.name||'이름 없는 설정',savedAt:item.savedAt||'',savedAtMs:Number(item.savedAtMs)||Date.parse(String(item.savedAt||''))||0,stageCount:Number.isFinite(item.stageCount)?item.stageCount:Array.isArray(item.stages)?item.stages.length:0,storageVersion:2,hidden:item.hidden===true,favorite:item.favorite===true,lastUsedAt:Number.isFinite(Number(item.lastUsedAt))?Number(item.lastUsedAt):0};}
 async function migrateLegacyConfigs(){
   const list=readConfigs(),legacy=list.filter(item=>item&&Array.isArray(item.stages));
   if(!legacy.length)return true;
@@ -16867,7 +16969,7 @@ async function migrateLegacyConfigs(){
       const id=String(item.id??`${Date.now()}-${records.length}`);
       const packed=await packConfigImages({stages:item.stages});
       migratedIds.set(item,id);
-      records.push({gameMode576:normalizeGameMode576(item.gameMode576),revealSet577:normalizeRevealSet577(item.revealSet577),id,name:item.name||'이름 없는 설정',savedAt:item.savedAt||'',setTitle403:normalizeSetTitle403(item.setTitle403),setRatio410:normalizeSetRatio410(item.setRatio410),probabilitySettings435:normalizeProbabilitySettings435(item.probabilitySettings435),stages:packed.stages,globalTierTheme294:sanitizeGlobalTierTheme294(item.globalTierTheme294)});
+      records.push({gameMode576:normalizeGameMode576(item.gameMode576),revealSet577:normalizeRevealSet577(item.revealSet577),gameSelections627:normalizeGameSelections627(item.gameSelections627),id,name:item.name||'이름 없는 설정',savedAt:item.savedAt||'',setTitle403:normalizeSetTitle403(item.setTitle403),setRatio410:normalizeSetRatio410(item.setRatio410),probabilitySettings435:normalizeProbabilitySettings435(item.probabilitySettings435),stages:packed.stages,globalTierTheme294:sanitizeGlobalTierTheme294(item.globalTierTheme294)});
     }
     const db=await openConfigDB();
     await new Promise((resolve,reject)=>{
@@ -17174,7 +17276,7 @@ async function saveConfig({replaceWindow=false}={}){
     persistPersonalStageColorLibraries294();
     const packedStages=await packConfigImages(await presetStages407(stages),{previous:new Map(),next:new Map(),bytes:0});
     const thumbnailBlob=await configThumbnailFromStages329(stages);
-    const record={gameMode576:gameMode576,revealSet577:normalizeRevealSet577(revealSet577),id,name,setTitle403,setRatio410,presetBgm442:await packConfigImages(presetBgm442),probabilitySettings435:{...probabilitySettings435},stages:packedStages,thumbnailBlob:thumbnailBlob||undefined,thumbnailVersion329:thumbnailBlob?1:0,globalTierTheme294:sanitizeGlobalTierTheme294(window.exportGlobalTierTheme294?.()),savedAt:new Date().toLocaleString()};
+    const record={gameMode576:gameMode576,revealSet577:normalizeRevealSet577(revealSet577),gameSelections627,id,name,setTitle403,setRatio410,presetBgm442:await packConfigImages(presetBgm442),probabilitySettings435:{...probabilitySettings435},stages:packedStages,thumbnailBlob:thumbnailBlob||undefined,thumbnailVersion329:thumbnailBlob?1:0,globalTierTheme294:sanitizeGlobalTierTheme294(window.exportGlobalTierTheme294?.()),savedAt:new Date().toLocaleString()};
     if(!syncSilhouetteSave469())return;
     await configDBRequest('readwrite','put',record);
     const metadata=list.map(item=>Array.isArray(item.stages)?configMeta(item):item);
@@ -17483,13 +17585,13 @@ function renderConfigRows328(){
       configLoadBusy391=true;syncConfigSelection391();
       load.disabled=true;load.setAttribute('aria-label','설정 불러오는 중');load.title='설정 불러오는 중';
       try{
-        let loadedStages,loadedGlobalTierTheme294=null,loadedSetTitle=c.setTitle403,loadedSetRatio=c.setRatio410,loadedProbability=c.probabilitySettings435,loadedBgm442=c.presetBgm442,loadedMode576=normalizeGameMode576(c.gameMode576),loadedReveal577=c.revealSet577;
+        let loadedStages,loadedGlobalTierTheme294=null,loadedSetTitle=c.setTitle403,loadedSetRatio=c.setRatio410,loadedProbability=c.probabilitySettings435,loadedBgm442=c.presetBgm442,loadedMode576=normalizeGameMode576(c.gameMode576),loadedReveal577=c.revealSet577,loadedGameSelections627=c.gameSelections627;
         if(c.storageVersion===2||!Array.isArray(c.stages)){
           const record=await configDBRequest('readonly','get',String(c.id));
           if(!record||!Array.isArray(record.stages))throw new Error('저장 데이터가 없거나 손상되었습니다.');
-          loadedStages=await unpackConfigImages(record.stages);loadedGlobalTierTheme294=record.globalTierTheme294||null;loadedSetTitle=record.setTitle403;loadedSetRatio=record.setRatio410;loadedProbability=record.probabilitySettings435;loadedBgm442=await unpackConfigImages(record.presetBgm442);loadedMode576=normalizeGameMode576(record.gameMode576);loadedReveal577=record.revealSet577;
+          loadedStages=await unpackConfigImages(record.stages);loadedGlobalTierTheme294=record.globalTierTheme294||null;loadedSetTitle=record.setTitle403;loadedSetRatio=record.setRatio410;loadedProbability=record.probabilitySettings435;loadedBgm442=await unpackConfigImages(record.presetBgm442);loadedMode576=normalizeGameMode576(record.gameMode576);loadedReveal577=record.revealSet577;loadedGameSelections627=record.gameSelections627;
         }else loadedStages=await unpackConfigImages(c.stages);
-        if(await applyPreset394(loadedStages,loadedGlobalTierTheme294,{loadedSetTitle,loadedSetRatio,loadedProbability,loadedPresetName:c.name,loadedPresetId539:String(c.id),loadedBgm442,loadedMode576,loadedReveal577})){
+        if(await applyPreset394(loadedStages,loadedGlobalTierTheme294,{loadedSetTitle,loadedSetRatio,loadedProbability,loadedPresetName:c.name,loadedPresetId539:String(c.id),loadedBgm442,loadedMode576,loadedReveal577,loadedGameSelections627})){
           const metadata=readConfigs(),used=metadata.find(item=>String(item.id)===String(c.id));if(used){used.lastUsedAt=Date.now();localStorage.setItem(CONFIG_KEY,JSON.stringify(metadata));}
         }
       }catch(error){console.error('설정 불러오기 실패',error);toast(error?.message||'설정을 불러오지 못했습니다.');load.disabled=false;load.innerHTML=configLoadSvg346;load.title='설정 불러오기';load.setAttribute('aria-label','설정 불러오기');}
@@ -17522,7 +17624,7 @@ function renderConfigRows328(){
   for(const [id,url] of configThumbUrls328){if(configThumbUrls328.size<=128)break;if(!mounted.has(id)){URL.revokeObjectURL(url);configThumbUrls328.delete(id);configThumbMediaKinds329.delete(id);}}
   syncConfigSelection391();
 }
-async function applyPreset394(loadedStages,loadedGlobalTierTheme294,{approved=false,loadedSetTitle='',loadedSetRatio=null,loadedProbability=null,loadedPresetName='',loadedPresetId539:sourcePresetId539=null,loadedBgm442=null,loadedMode576='strength',loadedReveal577=null}={}){
+async function applyPreset394(loadedStages,loadedGlobalTierTheme294,{approved=false,loadedSetTitle='',loadedSetRatio=null,loadedProbability=null,loadedPresetName='',loadedPresetId539:sourcePresetId539=null,loadedBgm442=null,loadedMode576='strength',loadedReveal577=null,loadedGameSelections627=null}={}){
   const previewWasOpen=$('photoPreviewModal')?.classList.contains('show')===true||modalParentStack294.some(entry=>entry?.parent==='photoPreviewModal'&&entry?.child==='configmodal');
   if(!Array.isArray(loadedStages)||loadedStages.length<1||loadedStages.some(item=>!item||typeof item!=='object'||Array.isArray(item)))throw new Error('저장 데이터가 손상되었습니다.');
   const restoredStages=restorePersonalStageColorLibraries294(loadedStages);
@@ -17534,7 +17636,7 @@ async function applyPreset394(loadedStages,loadedGlobalTierTheme294,{approved=fa
   previewVideoPrepareToken228++;photoPreviewOpenRequestToken325++;photoPreviewCurrentIndex=-1;
   const stalePreviewImage=$('photoPreviewImage');if(stalePreviewImage){stalePreviewImage.hidden=true;stalePreviewImage.removeAttribute('src');stalePreviewImage.removeAttribute('srcset');stalePreviewImage.removeAttribute('sizes');}
   const stalePreviewVideo=$('photoPreviewVideo');if(stalePreviewVideo){try{stalePreviewVideo.pause();stalePreviewVideo.muted=true;stalePreviewVideo.defaultMuted=true;stalePreviewVideo.volume=0;stalePreviewVideo.autoplay=false;stalePreviewVideo.removeAttribute('src');stalePreviewVideo.removeAttribute('poster');stalePreviewVideo.removeAttribute('width');stalePreviewVideo.removeAttribute('height');stalePreviewVideo.style.removeProperty('aspect-ratio');stalePreviewVideo.load();}catch{}stalePreviewVideo.hidden=true;}
-  resetChallenge394();setFreeModePreference394(false);revealSet577=normalizeRevealSet577(loadedReveal577);applyGameMode576(loadedMode576);clearMediaCaches439();loadedPresetName440=String(loadedPresetName||'').slice(0,120);loadedPresetId539=sourcePresetId539==null?null:String(sourcePresetId539);stages=restoredStages;setPresetBgm442(loadedBgm442);restoreProbability435(loadedProbability);clearEditSelection405();setEditThumbsHidden438(true);setPhotoSetRatio410(loadedSetRatio);window.noteLoadedEditSet404?.();setPhotoSetTitle403(loadedSetTitle);ensurePhotoIdentities();persistPersonalStageColorLibraries294();current=0;highestReached=0;attempts=0;viewed=0;draw();saveData();window.scheduleEditDraft404?.(true);await editDraft404.queue;closeWindow('configmodal');
+  resetChallenge394();setFreeModePreference394(false);gameSelections627=normalizeGameSelections627(loadedGameSelections627);revealSet577=normalizeRevealSet577(loadedReveal577);applyGameMode576(loadedMode576);clearMediaCaches439();loadedPresetName440=String(loadedPresetName||'').slice(0,120);loadedPresetId539=sourcePresetId539==null?null:String(sourcePresetId539);stages=restoredStages;setPresetBgm442(loadedBgm442);restoreProbability435(loadedProbability);clearEditSelection405();setEditThumbsHidden438(true);setPhotoSetRatio410(loadedSetRatio);window.noteLoadedEditSet404?.();setPhotoSetTitle403(loadedSetTitle);ensurePhotoIdentities();persistPersonalStageColorLibraries294();current=0;highestReached=0;attempts=0;viewed=0;draw();saveData();window.scheduleEditDraft404?.(true);await editDraft404.queue;closeWindow('configmodal');
   if(previewWasOpen){const firstPhotoIndex=stages.findIndex(stage=>hasRealPhoto(stage));if(firstPhotoIndex>=0){if(!setPhotoPreviewStage(firstPhotoIndex))throw new Error('새 설정의 첫 번째 사진 미리보기를 갱신하지 못했습니다.');}else{photoPreviewCurrentIndex=-1;closeWindow('photoPreviewModal');}}
   toast('카드 구성과 등급 테마를 불러왔습니다. 개인 색상 팔레트와 환경 설정은 이 기기의 설정을 유지했습니다.');prepareMissingSilhouettes();
   return true;
@@ -17612,7 +17714,7 @@ function bindConfigDrag(row,handle){
 }
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // 76차: 모든 창을 단일 관리합니다. 창 전환 시 겹치지 않고, 뒤로가기는 열린 창만 닫습니다.
-const WINDOW_IDS=['peekModal594','modeModal592','revealColorModal582','revealAutoModal577','rulesModal527','analysis525','captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','archiveLinkModal540','historyModal539','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
+const WINDOW_IDS=['peekModal594','modeModal592','revealColorModal582','revealAutoModal577','rulesModal527','analysis525','captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','gamePoolModal627','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','archiveLinkModal540','historyModal539','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
 let windowHistoryActive=false,suppressWindowPop=false;
 function visibleWindow(){return WINDOW_IDS.find(id=>$(id)?.classList.contains('show'))||null}
 let activeInputDialogFinish=null;
@@ -17890,7 +17992,7 @@ function openWindow(id,{replace=false}={}){
   }
   if(parent==='photoPreviewModal'&&id!=='photoPreviewModal')pausePreviewMediaForChildWindow228();
   if(parent)modalParentStack294.push({parent,child:id});
-  if(parent==='editmodal'&&['setRatioModal410','globalTierThemeModal283'].includes(id)){const edit=$('editmodal');edit.classList.add('edit-parent-visible436');edit.inert=true;}
+  if(parent==='editmodal'&&['setRatioModal410','globalTierThemeModal283','gamePoolModal627'].includes(id)){const edit=$('editmodal');edit.classList.add('edit-parent-visible436');edit.inert=true;}
   WINDOW_IDS.forEach(key=>$(key)?.classList.remove('show'));
   $(id)?.classList.add('show');
   resetWindowScrollPositions346(id);
@@ -23355,10 +23457,11 @@ function fitDesktopPreview384(){
       const item=selected[index];
       let record;
       if(item.storageVersion===2||!Array.isArray(item.stages))record=await configDBRequest('readonly','get',String(item.id));
-      else record={gameMode576:normalizeGameMode576(item.gameMode576),revealSet577:normalizeRevealSet577(item.revealSet577),id:item.id,name:item.name,savedAt:item.savedAt,setTitle403:item.setTitle403,setRatio410:item.setRatio410,probabilitySettings435:item.probabilitySettings435,stages:await packConfigImages(item.stages)};
+      else record={gameMode576:normalizeGameMode576(item.gameMode576),revealSet577:normalizeRevealSet577(item.revealSet577),gameSelections627:normalizeGameSelections627(item.gameSelections627),id:item.id,name:item.name,savedAt:item.savedAt,setTitle403:item.setTitle403,setRatio410:item.setRatio410,probabilitySettings435:item.probabilitySettings435,stages:await packConfigImages(item.stages)};
       if(!record||!Array.isArray(record.stages))throw new Error(`'${item.name||'이름 없는 설정'}'의 사진 데이터를 찾지 못했습니다.`);
       configs.push({
         gameMode576:normalizeGameMode576(record.gameMode576),
+        gameSelections627:normalizeGameSelections627(record.gameSelections627),
         ...(normalizeGameMode576(record.gameMode576)==='reveal'?{revealSet577:normalizeRevealSet577(record.revealSet577)}:{}),
         name:String(item.name||record.name||'이름 없는 설정'),
         savedAt:String(item.savedAt||record.savedAt||''),
@@ -23637,9 +23740,11 @@ function fitDesktopPreview384(){
       return `{${parts.join(',')}}`;
     }finally{state.stack.delete(value);}
   };
-  const createPresetFingerprint334=async(stagesData,globalTierTheme294,setTitle='',setRatio=null,probability=null,presetBgm=null,mode576='strength',reveal577=null)=>{
+  const createPresetFingerprint334=async(stagesData,globalTierTheme294,setTitle='',setRatio=null,probability=null,presetBgm=null,mode576='strength',reveal577=null,gameSelections=null)=>{
     const payload={stages:stagesData,globalTierTheme294:globalTierTheme294??null};
     if(normalizeGameMode576(mode576)==='reveal'){payload.gameMode576='reveal';payload.revealSet577=normalizeRevealSet577(reveal577);}else payload.stages=stagesData.map(stage=>{const copy={...stage};delete copy.revealMode584;delete copy.revealCustom584;delete copy.revealAuto577;delete copy.revealProb579;return copy;});
+    const games=normalizeGameSelections627(gameSelections);
+    if(Object.values(games).some(pool=>pool.length<RANDOM_GAME_IDS627.length))payload.gameSelections627=games;
     if(setTitle)payload.setTitle403=setTitle;
     const ratio=normalizeSetRatio410(setRatio);if(ratio)payload.setRatio410=ratio;
     const prob=normalizeProbabilitySettings435(probability);payload.probabilitySettings435=prob;
@@ -23656,7 +23761,7 @@ function fitDesktopPreview384(){
         if(item?.storageVersion===2||!Array.isArray(item?.stages))record=await configDBRequest('readonly','get',String(item?.id??''));
         else record=item;
         if(record&&Array.isArray(record.stages)){
-          hash=await createPresetFingerprint334(record.stages,record.globalTierTheme294,normalizeSetTitle403(record.setTitle403),record.setRatio410,record.probabilitySettings435,record.presetBgm442,record.gameMode576,record.revealSet577);
+          hash=await createPresetFingerprint334(record.stages,record.globalTierTheme294,normalizeSetTitle403(record.setTitle403),record.setRatio410,record.probabilitySettings435,record.presetBgm442,record.gameMode576,record.revealSet577,record.gameSelections627);
           item.contentHash334=hash;changed=true;
         }
       }
@@ -23712,11 +23817,11 @@ function fitDesktopPreview384(){
         const setRatio410=normalizeSetRatio410(entry.setRatio410);
         const probabilitySettings435=normalizeProbabilitySettings435(entry.probabilitySettings435);
         const packedBgm442=await importPresetBgm442(entry.presetBgm442,binaryMedia333,fromPortable271,portableMediaMime291);
-        const contentHash334=await createPresetFingerprint334(stagesData,globalTierTheme294,setTitle403,setRatio410,probabilitySettings435,packedBgm442,entry.gameMode576,entry.revealSet577);
+        const contentHash334=await createPresetFingerprint334(stagesData,globalTierTheme294,setTitle403,setRatio410,probabilitySettings435,packedBgm442,entry.gameMode576,entry.revealSet577,entry.gameSelections627);
         if(applyNow||challengeActive394())candidates394.push({name,id:idsByHash394.get(contentHash334)||id});
         if(knownPresetHashes334.has(contentHash334)){duplicatePresetCount334++;continue;}
         knownPresetHashes334.add(contentHash334);idsByHash394.set(contentHash334,id);
-        const record={gameMode576:normalizeGameMode576(entry.gameMode576),revealSet577:normalizeRevealSet577(entry.revealSet577),id,name,savedAt,setTitle403,setRatio410,probabilitySettings435,presetBgm442:packedBgm442,stages:stagesData,globalTierTheme294};
+        const record={gameMode576:normalizeGameMode576(entry.gameMode576),revealSet577:normalizeRevealSet577(entry.revealSet577),gameSelections627:normalizeGameSelections627(entry.gameSelections627),id,name,savedAt,setTitle403,setRatio410,probabilitySettings435,presetBgm442:packedBgm442,stages:stagesData,globalTierTheme294};
         const recordBytes332=Number(window.estimateStoredValueSize332?.(record))||0;
         incomingStoredBytes332+=recordBytes332;
         if(freeStorageBytes332!==null&&Math.ceil(incomingStoredBytes332*1.12+2*1024*1024)>freeStorageBytes332)
@@ -23737,7 +23842,7 @@ function fitDesktopPreview384(){
       if(selected394&&!Array.isArray(selectedRecord394?.stages))throw new Error('선택한 프리셋을 읽지 못했습니다.');
       const restored394=selectedRecord394?await unpackConfigImages(selectedRecord394.stages):null;
       commitImportedPresetMetadata334(oldMetadata,newMetadata);
-      if(selected394)await applyPreset394(restored394,selectedRecord394.globalTierTheme294,{approved:true,loadedSetTitle:selectedRecord394.setTitle403,loadedSetRatio:selectedRecord394.setRatio410,loadedProbability:selectedRecord394.probabilitySettings435,loadedPresetName:selected394.name,loadedPresetId539:String(selected394.id),loadedBgm442:await unpackConfigImages(selectedRecord394.presetBgm442),loadedMode576:selectedRecord394.gameMode576,loadedReveal577:selectedRecord394.revealSet577});
+      if(selected394)await applyPreset394(restored394,selectedRecord394.globalTierTheme294,{approved:true,loadedSetTitle:selectedRecord394.setTitle403,loadedSetRatio:selectedRecord394.setRatio410,loadedProbability:selectedRecord394.probabilitySettings435,loadedPresetName:selected394.name,loadedPresetId539:String(selected394.id),loadedBgm442:await unpackConfigImages(selectedRecord394.presetBgm442),loadedMode576:selectedRecord394.gameMode576,loadedReveal577:selectedRecord394.revealSet577,loadedGameSelections627:selectedRecord394.gameSelections627});
     }catch(error){
       for(const id of insertedIds)await configDBRequest('readwrite','delete',id).catch(()=>{});
       try{if(oldMetadataRaw===null)localStorage.removeItem(CONFIG_KEY);else localStorage.setItem(CONFIG_KEY,oldMetadataRaw);}catch{}
@@ -23790,11 +23895,11 @@ function fitDesktopPreview384(){
         const setRatio410=normalizeSetRatio410(entry.setRatio410);
         const probabilitySettings435=normalizeProbabilitySettings435(entry.probabilitySettings435);
         const packedBgm442=await importPresetBgm442(entry.presetBgm442,null,fromPortable271,portableMediaMime291);
-        const contentHash334=await createPresetFingerprint334(stagesData,globalTierTheme294,setTitle403,setRatio410,probabilitySettings435,packedBgm442,entry.gameMode576,entry.revealSet577);
+        const contentHash334=await createPresetFingerprint334(stagesData,globalTierTheme294,setTitle403,setRatio410,probabilitySettings435,packedBgm442,entry.gameMode576,entry.revealSet577,entry.gameSelections627);
         if(applyNow||challengeActive394())candidates394.push({name,id:idsByHash394.get(contentHash334)||id});
         if(knownPresetHashes334.has(contentHash334)){duplicatePresetCount334++;continue;}
         knownPresetHashes334.add(contentHash334);idsByHash394.set(contentHash334,id);
-        const record={gameMode576:normalizeGameMode576(entry.gameMode576),revealSet577:normalizeRevealSet577(entry.revealSet577),id,name,savedAt,setTitle403,setRatio410,probabilitySettings435,presetBgm442:packedBgm442,stages:stagesData,globalTierTheme294};
+        const record={gameMode576:normalizeGameMode576(entry.gameMode576),revealSet577:normalizeRevealSet577(entry.revealSet577),gameSelections627:normalizeGameSelections627(entry.gameSelections627),id,name,savedAt,setTitle403,setRatio410,probabilitySettings435,presetBgm442:packedBgm442,stages:stagesData,globalTierTheme294};
         const recordBytes332=Number(window.estimateStoredValueSize332?.(record))||0;
         incomingStoredBytes332+=recordBytes332;
         if(freeStorageBytes332!==null&&Math.ceil(incomingStoredBytes332*1.12+2*1024*1024)>freeStorageBytes332)
@@ -23816,7 +23921,7 @@ function fitDesktopPreview384(){
       if(selected394&&!Array.isArray(selectedRecord394?.stages))throw new Error('선택한 프리셋을 읽지 못했습니다.');
       const restored394=selectedRecord394?await unpackConfigImages(selectedRecord394.stages):null;
       commitImportedPresetMetadata334(oldMetadata,newMetadata);
-      if(selected394)await applyPreset394(restored394,selectedRecord394.globalTierTheme294,{approved:true,loadedSetTitle:selectedRecord394.setTitle403,loadedSetRatio:selectedRecord394.setRatio410,loadedProbability:selectedRecord394.probabilitySettings435,loadedPresetName:selected394.name,loadedPresetId539:String(selected394.id),loadedBgm442:await unpackConfigImages(selectedRecord394.presetBgm442),loadedMode576:selectedRecord394.gameMode576,loadedReveal577:selectedRecord394.revealSet577});
+      if(selected394)await applyPreset394(restored394,selectedRecord394.globalTierTheme294,{approved:true,loadedSetTitle:selectedRecord394.setTitle403,loadedSetRatio:selectedRecord394.setRatio410,loadedProbability:selectedRecord394.probabilitySettings435,loadedPresetName:selected394.name,loadedPresetId539:String(selected394.id),loadedBgm442:await unpackConfigImages(selectedRecord394.presetBgm442),loadedMode576:selectedRecord394.gameMode576,loadedReveal577:selectedRecord394.revealSet577,loadedGameSelections627:selectedRecord394.gameSelections627});
       // 294: imported presets/backups never replace this device's personal palette or environment preferences.
       // Legacy settings fields are intentionally ignored.
     }catch(error){
@@ -28001,7 +28106,7 @@ function draftSignature404(source=draftStages485()){
   // The complete photo is saved even if its silhouette is unfinished. Progress alone is transient.
   const ignored=new Set(['silhouetteProgress','silhouetteStatus','silhouetteFailed']);
   return [setTitle403,presetBgm442,JSON.stringify(setRatio410),JSON.stringify(probabilitySettings435),JSON.stringify(window.exportGlobalTierTheme294?.()||null),
-    ...source.flatMap(stage=>Object.entries(stage).filter(([key])=>!ignored.has(key)).flat()),source.length,loadedPresetName440,loadedPresetId539,gameMode576,JSON.stringify(revealSet577),JSON.stringify(pendingEditor485)];
+    ...source.flatMap(stage=>Object.entries(stage).filter(([key])=>!ignored.has(key)).flat()),source.length,loadedPresetName440,loadedPresetId539,gameMode576,JSON.stringify(revealSet577),JSON.stringify(gameSelections627),JSON.stringify(pendingEditor485)];
 }
 let draftMediaCache412=new Map(),draftPackedSnapshot449=null;
 function scheduleEditDraft404(now=false){
@@ -28018,7 +28123,7 @@ function scheduleEditDraft404(now=false){
     const signature=draftSignature404(source);
     if(signature.length===editDraft404.last?.length&&signature.every((value,i)=>value===editDraft404.last[i]))return;
     const generation=editDraft404.generation;
-    const mode576=gameMode576,reveal577=normalizeRevealSet577(revealSet577),bgm442=presetBgm442,title=setTitle403,presetName=loadedPresetName440,presetId539=loadedPresetId539,ratio=setRatio410,probability={...probabilitySettings435},theme=window.exportGlobalTierTheme294?.(),editorPending485=pendingEditor485;
+    const mode576=gameMode576,reveal577=normalizeRevealSet577(revealSet577),games627=gameSelections627,bgm442=presetBgm442,title=setTitle403,presetName=loadedPresetName440,presetId539=loadedPresetId539,ratio=setRatio410,probability={...probabilitySettings435},theme=window.exportGlobalTierTheme294?.(),editorPending485=pendingEditor485;
     editDraft404.queue=editDraft404.queue.catch(()=>{}).then(async()=>{
       if(generation!==editDraft404.generation)return;
       if(signature.length===editDraft404.last?.length&&signature.every((value,i)=>value===editDraft404.last[i]))return;
@@ -28030,7 +28135,7 @@ function scheduleEditDraft404(now=false){
       if(generation!==editDraft404.generation)return;
       const revision=crypto.randomUUID?.()||String(Date.now())+'-'+Math.random();
       const packedBgm=sameAudio?{...cached.presetBgm442,mode:bgm442.mode,colors:bgm442.colors,audio:bgm442.audio?{...cached.presetBgm442.audio,name:bgm442.audio.name}:null}:await packConfigImages(bgm442,mediaReuse);
-      const record={gameMode576:mode576,revealSet577:reveal577,id:EDIT_DRAFT_KEY404,stages:packed,title,presetName,presetId539,theme,revision,setRatio410:ratio,probabilitySettings435:probability,presetBgm442:packedBgm,editorPending485};
+      const record={gameMode576:mode576,revealSet577:reveal577,gameSelections627:games627,id:EDIT_DRAFT_KEY404,stages:packed,title,presetName,presetId539,theme,revision,setRatio410:ratio,probabilitySettings435:probability,presetBgm442:packedBgm,editorPending485};
       if(generation!==editDraft404.generation)return;
       await configDBRequest('readwrite','put',record);
       if(generation===editDraft404.generation){editDraft404.revision=revision;editDraft404.last=signature;editDraft404.warned=false;draftPackedSnapshot449=record;if(!sameCards)draftMediaCache412=mediaReuse.next;}
@@ -28057,6 +28162,7 @@ async function restoreEditDraft404(){
     if(outline&&outline.revision===(record.revision||'legacy'))applyStageOutlineState407(loaded,outline.flags);
     if(initial!==stages||stages.some(hasRealPhoto)||visibleWindow()||!loaded.length)return;
     if(record.theme)window.importGlobalTierTheme294?.(record.theme);
+    gameSelections627=normalizeGameSelections627(record.gameSelections627);
     revealSet577=normalizeRevealSet577(record.revealSet577);applyGameMode576(readGameModePreference576(record.gameMode576));stages=restorePersonalStageColorLibraries294(loaded);loadedPresetName440=String(record.presetName||'').slice(0,120);loadedPresetId539=legacyPresetId540(record.presetId539,loadedPresetName440);ensurePhotoIdentities();setPhotoSetTitle403(record.title);setPhotoSetRatio410(record.setRatio410);setPresetBgm442(await unpackConfigImages(record.presetBgm442));restoreProbability435(record.probabilitySettings435);
     current=0;viewed=0;highestReached=0;attempts=0;if(gameMode576==='strength')restoreFreeRun466();
     for(const stage of stages){
@@ -28923,8 +29029,7 @@ async function readAudio442(file){
  finally{probe.pause();probe.removeAttribute('src');probe.load();URL.revokeObjectURL(url);}
  return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(Error('오디오 파일을 읽지 못했습니다.'));reader.onload=()=>resolve({name:String(file.name||'오디오').slice(0,256),dataUrl:String(reader.result)});reader.readAsDataURL(blob);});
 }
-const ratio442=$('setRatioControl410');
-ratio442.insertAdjacentHTML('afterend',`<div class="probability-batch-control352" id="presetBgmControl442"><strong>프리셋 배경음</strong><span id="presetBgmStatus442">기본 배경음</span><button type="button" id="presetBgmOpen442" class="probability-batch-apply352">설정</button></div>`);
+$('gamePoolRow627').insertAdjacentHTML('afterend',`<div class="probability-batch-control352" id="presetBgmControl442"><strong>프리셋 배경음</strong><span id="presetBgmStatus442">기본 배경음</span><button type="button" id="presetBgmOpen442" class="probability-batch-apply352">설정</button></div>`);
 
 let preparingCustomBgm445=false;
 function renderBgm442(){
@@ -29723,11 +29828,34 @@ html[data-game-mode576="reveal"] #editmodal #editlist .reveal-row-cover582{width
 html[data-game-mode576="reveal"] #editmodal #editlist .reveal-row-cover582 .reveal-row-mode582{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:100%!important;padding-inline:2px!important;text-align:center;}
 @media(max-width:600px){html[data-game-mode576="reveal"] #editmodal #editlist .reveal-row-cover582{width:82px;min-width:82px;max-width:82px;flex-basis:82px;gap:3px!important;}html[data-game-mode576="reveal"] #editmodal #editlist .reveal-row-cover582 .reveal-row-mode582{padding-inline:1px!important;}}
 </style>
-<div class="modal photo-preview-modal" id="modeModal592" role="dialog" aria-modal="true" aria-labelledby="modeTitle592"><div class="modalbox mode-box592"><div class="mode-header592"><button type="button" class="secondary mode-close592" id="modeClose592" aria-label="닫기">✕</button><h2 id="modeTitle592">📸 사진 해금 게임</h2><p>플레이할 게임 모드를 선택하세요.</p></div><div class="mode-grid592"><button type="button" class="secondary mode-card592 strength592" data-mode592="strength"><svg viewBox="0 0 140 130" aria-hidden="true"><rect x="31" y="10" width="79" height="108" rx="9" fill="#b59af8" opacity=".14" stroke="#b99cff" stroke-width="9"/><rect x="31" y="10" width="79" height="108" rx="9" fill="#625292" stroke="#cfb9ff" stroke-width="2.5"/><rect x="40" y="18" width="61" height="79" rx="5" fill="#a496bf"/><path d="M40 82L59 40L78 70L92 48L101 78V97H40Z" fill="#5b597f"/><circle cx="87" cy="35" r="10" fill="#efc6df"/><rect x="49" y="103" width="43" height="8" rx="4" fill="#c9a6ff"/><path d="M118 5L122 15L132 19L122 23L118 33L114 23L104 19L114 15ZM18 74L21 82L29 85L21 88L18 96L15 88L7 85L15 82Z" fill="#e5d3ff"/></svg><strong>강화 모드</strong><small>강화에 성공하여<br>다음 사진을 해금하세요.</small><span class="mode-start592">시작하기</span></button><button type="button" class="secondary mode-card592 reveal592" data-mode592="reveal"><svg viewBox="0 0 140 130" aria-hidden="true"><defs><clipPath id="modeClip592"><rect x="31" y="10" width="79" height="108" rx="8"/></clipPath><clipPath id="modeCircle592"><circle cx="55" cy="38" r="22"/><circle cx="87" cy="79" r="24"/><circle cx="49" cy="105" r="18"/></clipPath></defs><rect x="31" y="10" width="79" height="108" rx="8" fill="#28434a" stroke="#75c8bf" stroke-width="2"/><g clip-path="url(#modeClip592)"><g clip-path="url(#modeCircle592)"><rect x="31" y="10" width="79" height="108" fill="#a8d1d0"/><circle cx="87" cy="32" r="15" fill="#ffe4ab"/><path d="M31 98L52 37L78 78L98 47L110 90V118H31Z" fill="#709c9b"/><path d="M31 105L58 78L87 100L110 80V118H31Z" fill="#3b7779"/></g></g><circle cx="104" cy="98" r="22" fill="#183b42" stroke="#a3e4d6" stroke-width="1.5"/><path d="M88 98Q104 80 120 98Q104 116 88 98Z" fill="none" stroke="#a3e4d6" stroke-width="2"/><circle cx="104" cy="98" r="6" fill="#a3e4d6"/></svg><strong>공개 모드</strong><small>가려진 사진을<br>다양한 방식으로 공개하세요.</small><span class="mode-start592">시작하기</span></button></div><button type="button" class="secondary mode-load592" id="modeLoad592">📂 저장된 설정 불러오기</button></div></div>
+<div class="modal photo-preview-modal" id="modeModal592" role="dialog" aria-modal="true" aria-labelledby="modeTitle592"><div class="modalbox mode-box592"><div class="mode-header592"><button type="button" class="secondary mode-close592" id="modeClose592" aria-label="닫기">✕</button><h2 id="modeTitle592">📸 사진 해금 게임</h2><p>플레이할 게임 모드를 선택하세요.</p></div><div class="mode-grid592"><button type="button" class="secondary mode-card592 strength592" data-mode592="strength"><svg viewBox="0 0 140 130" aria-hidden="true"><rect class="mode-art-glow628" x="31" y="10" width="79" height="108" rx="9"/><rect class="mode-art-frame628" x="31" y="10" width="79" height="108" rx="9" fill="#625292"/><rect x="40" y="18" width="61" height="79" rx="5" fill="#a496bf"/><path d="M40 82L59 40L78 70L92 48L101 78V97H40Z" fill="#5b597f"/><circle cx="87" cy="35" r="10" fill="#efc6df"/><rect x="49" y="103" width="43" height="8" rx="4" fill="#c9a6ff"/><path d="M118 5L122 15L132 19L122 23L118 33L114 23L104 19L114 15ZM18 74L21 82L29 85L21 88L18 96L15 88L7 85L15 82Z" fill="#e5d3ff"/></svg><strong>강화 모드</strong><small>강화에 성공하여<br>다음 사진을 해금하세요.</small><span class="mode-start592">시작하기</span></button><button type="button" class="secondary mode-card592 reveal592" data-mode592="reveal"><svg viewBox="0 0 140 130" aria-hidden="true"><defs><clipPath id="modeClip592"><rect x="31" y="10" width="79" height="108" rx="9"/></clipPath><clipPath id="modeCircle592"><circle cx="55" cy="38" r="22"/><circle cx="87" cy="79" r="24"/><circle cx="49" cy="105" r="18"/></clipPath></defs><rect class="mode-art-glow628" x="31" y="10" width="79" height="108" rx="9"/><rect x="31" y="10" width="79" height="108" rx="9" fill="#28434a"/><g clip-path="url(#modeClip592)"><g clip-path="url(#modeCircle592)"><rect x="31" y="10" width="79" height="108" fill="#a8d1d0"/><circle cx="87" cy="32" r="15" fill="#ffe4ab"/><path d="M31 98L52 37L78 78L98 47L110 90V118H31Z" fill="#709c9b"/><path d="M31 105L58 78L87 100L110 80V118H31Z" fill="#3b7779"/></g></g><rect class="mode-art-frame628" x="31" y="10" width="79" height="108" rx="9" fill="none"/><circle cx="104" cy="98" r="22" fill="#183b42" stroke="#a3e4d6" stroke-width="1.5"/><path d="M88 98Q104 80 120 98Q104 116 88 98Z" fill="none" stroke="#a3e4d6" stroke-width="2"/><circle cx="104" cy="98" r="6" fill="#a3e4d6"/></svg><strong>공개 모드</strong><small>가려진 사진을<br>다양한 방식으로 공개하세요.</small><span class="mode-start592">시작하기</span></button></div><button type="button" class="secondary mode-load592" id="modeLoad592">📂 저장된 설정 불러오기</button></div></div>
 <button type="button" class="secondary full-photo592" id="fullPhoto592" aria-label="전체화면 감상" title="전체화면 감상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></svg></button>
 <style id="fix592">
 header #homeTitle334{justify-content:flex-start;gap:6px;cursor:pointer;white-space:nowrap!important;overflow:hidden;}#homeTitleText435{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important;flex:0 1 auto;}#homeMode592{flex:0 0 auto;white-space:nowrap;font-size:clamp(9px,1.9vw,12px);font-weight:700;padding:3px 5px;border-radius:6px;background:#46365f;color:#d9b8ff;line-height:1.2;}#homeMode592[data-mode="reveal"]{background:#214b50;color:#95dfd3;}.light-mode #homeMode592{background:#eee5ff;color:#643e95;}.light-mode #homeMode592[data-mode="reveal"]{background:#d7f2ed;color:#17675d;}
-#modeModal592 .mode-box592{width:min(540px,94vw);padding:16px;box-sizing:border-box;max-height:94dvh;overflow:auto;}.mode-header592{position:relative;text-align:center;padding:6px 24px 12px;}.mode-header592 h2{margin:8px 0;font-size:clamp(19px,4.6vw,26px);}.mode-header592 p{font-size:13px;color:var(--muted);margin:0;}.mode-close592{position:absolute;right:0;top:0;width:30px!important;height:30px!important;padding:0!important;border-radius:8px!important;}.mode-grid592{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.mode-card592{display:flex!important;flex-direction:column;justify-content:space-between;align-items:center;gap:9px;width:100%!important;max-width:none!important;height:auto!important;padding:12px 7px!important;min-width:0;white-space:normal!important;border-radius:14px!important;box-sizing:border-box;}.mode-card592 svg{display:block;width:min(100%,140px);max-height:25dvh;}.mode-card592 strong{font-size:clamp(15px,4vw,21px);white-space:nowrap;}.mode-card592 small{font-size:clamp(10px,2.6vw,13px);font-weight:500;line-height:1.45;}.mode-card592.strength592{color:#d6baff!important;background:#222a42!important;border:1px solid #5c527c!important;}.mode-card592.reveal592{color:#91e0ce!important;background:#1d323e!important;border:1px solid #3b7477!important;}.mode-card592[aria-pressed="true"]{box-shadow:inset 0 0 0 1px currentColor;}.mode-start592{display:block;width:100%;border-radius:9px;background:#6852ad;color:white;padding:9px 0;font-size:13px;}.reveal592 .mode-start592{background:#267b78;}.mode-load592{width:100%!important;margin-top:12px!important;min-height:40px!important;border-radius:9px!important;}.light-mode .mode-card592.strength592{background:#f0eaff!important;color:#633b93!important;border-color:#bba5e5!important;}.light-mode .mode-card592.reveal592{background:#e3f4f1!important;color:#216e65!important;border-color:#96c6bf!important;}
+#modeModal592 .mode-box592{width:min(540px,94vw);padding:16px;box-sizing:border-box;max-height:94dvh;overflow:auto;}.mode-header592{position:relative;text-align:center;padding:6px 24px 12px;}.mode-header592 h2{margin:8px 0;font-size:clamp(19px,4.6vw,26px);}.mode-header592 p{font-size:13px;color:var(--muted);margin:0;}.mode-close592{position:absolute;right:0;top:0;width:30px!important;height:30px!important;padding:0!important;border-radius:8px!important;}.mode-grid592{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.mode-card592{display:flex!important;flex-direction:column;justify-content:space-between;align-items:center;gap:9px;width:100%!important;max-width:none!important;height:auto!important;padding:12px 7px!important;min-width:0;white-space:normal!important;border-radius:14px!important;box-sizing:border-box;}.mode-card592 svg{display:block;width:min(100%,140px);max-height:25dvh;}.mode-card592 strong{font-size:clamp(15px,4vw,21px);white-space:nowrap;}.mode-card592 small{font-size:clamp(10px,2.6vw,13px);font-weight:500;line-height:1.45;}.mode-card592.strength592{color:#d6baff!important;background:#222a42!important;--mode-hue628:302;}
+.mode-card592.reveal592{color:#91e0ce!important;background:#1d323e!important;--mode-hue628:176;}.mode-start592{display:block;width:100%;border-radius:9px;background:#6852ad;color:white;padding:9px 0;font-size:13px;}.reveal592 .mode-start592{background:#267b78;}.mode-load592{width:100%!important;margin-top:12px!important;min-height:40px!important;border-radius:9px!important;}.light-mode .mode-card592.strength592{background:#f0eaff!important;color:#633b93!important;}
+.light-mode .mode-card592.reveal592{background:#e3f4f1!important;color:#216e65!important;}
+#modeModal592 .mode-card592{
+ --mode-edge-light628:.66;
+ --mode-edge628:oklch(var(--mode-edge-light628) .115 var(--mode-hue628));
+ --mode-art-edge628:oklch(.84 .09 var(--mode-hue628));
+ --mode-glow-size628:12px;
+ --mode-glow-alpha628:.35;
+ border:1px solid var(--mode-edge628)!important;
+ box-shadow:0 0 var(--mode-glow-size628) oklch(var(--mode-edge-light628) .115 var(--mode-hue628) / var(--mode-glow-alpha628)),
+            inset 0 0 0 1px var(--mode-edge628)!important;
+}
+.light-mode #modeModal592 .mode-card592{--mode-edge-light628:.58;}
+#modeModal592 .mode-art-frame628{stroke:var(--mode-art-edge628);stroke-width:2.5px;}
+#modeModal592 .mode-art-glow628{fill:var(--mode-art-edge628);stroke:var(--mode-art-edge628);stroke-width:9px;opacity:.14;}
+#modeModal592 .mode-card592:is(:active,.touch-pressed430){
+ --mode-glow-size628:17px;--mode-glow-alpha628:.52;filter:brightness(1.1)!important;
+}
+@media (hover:hover){
+ #modeModal592 .mode-card592:hover{
+  --mode-glow-size628:17px;--mode-glow-alpha628:.52;filter:brightness(1.1)!important;
+ }
+}
 #continuousPanel592[hidden]{display:none!important;}#continuousPanel592 small{color:var(--muted);font-size:11px;}#continuousToggle592[aria-pressed="true"]{color:#fff;background:#6d59bf;border-color:#a492f0;}
 .full-photo592{position:fixed!important;width:30px!important;height:30px!important;min-width:0!important;min-height:0!important;padding:5px!important;margin:0!important;border-radius:8px!important;background:#111827ab!important;color:#fff!important;z-index:35;display:none!important;box-sizing:border-box;}.full-photo592[data-available="true"]{display:grid!important;place-items:center;}.full-photo592 svg{width:18px;height:18px;}.photo-full592 #path{position:fixed!important;inset:0!important;width:100vw!important;max-width:none!important;height:100dvh!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;background:#000!important;z-index:9998!important;}.photo-full592 .full-photo592{z-index:10000!important;transition:opacity .2s;}.photo-full592 .full-photo592[data-idle="true"]{opacity:0;pointer-events:none;}.photo-full592 #path .reveal-frame579{flex:none!important;margin:0!important;max-height:100dvh!important;}.photo-full592 #path .stage-nav{width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;}.photo-full592 #path .stage-view{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;}.photo-full592 #path .stage.current{width:100%!important;max-height:100dvh!important;max-width:100vw!important;padding:0!important;}.photo-full592 #path .stage-caption{display:none!important;}.photo-full592 #path .stage-nav{padding:0!important;}.photo-full592 #path .stage-view{transform:none!important;}.photo-full592{overflow:hidden!important;}.photo-full592 .wrap{overflow:visible!important;}.photo-full592 header,.photo-full592 #gameStats,.photo-full592 #gameActions{visibility:hidden!important;}
 </style><div class="modal photo-preview-modal" id="peekModal594" role="dialog" aria-modal="true" aria-labelledby="peekTitle594"><div class="modalbox photo-preview-box peek-box594"><div class="photo-preview-header"><div class="photo-preview-header-left-actions"></div><strong id="peekTitle594" class="common-modal-title392">투시 모드</strong><div class="photo-preview-header-actions"><button id="peekClose594" type="button" aria-label="닫기" title="닫기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="difficulty-content528 peek-body594"><div class="free-mode465"><div><span>자유 모드</span><button type="button" id="peekFree595" class="free-toggle465" role="switch" aria-label="자유 모드" aria-checked="false"><span aria-hidden="true"></span></button></div><small id="peekFreeHint594">자유 모드에서 사용할 수 있습니다.</small></div><div id="peekControls588" class="free-mode465"><div class="peek-switch-row595"><span>투시 모드</span><button type="button" class="free-toggle465" id="peekToggle588" role="switch" aria-label="투시 모드" aria-checked="false"><span aria-hidden="true"></span></button></div><div id="peekToolRow593"><div class="peek-label594">투시 도구</div><div id="peekTools594" class="peek-grid594"></div></div><label class="reveal-line577" id="peekSizeRow594"><span id="peekRadiusLabel593">투시 범위</span><input type="range" min="5" max="50" id="peekRadius588"><small id="peekRadiusText588"></small></label><label class="reveal-line577" id="peekSoftRow593"><span>경계 부드러움</span><input type="range" min="0" max="100" id="peekSoft588"><small id="peekSoftText588"></small></label><div id="peekFlashRow600" hidden><div class="peek-switch-row595"><span>카메라 플래시</span><button type="button" class="free-toggle465" id="peekFlash600" role="switch" aria-label="카메라 플래시" aria-checked="true"><span aria-hidden="true"></span></button></div><small class="peek-hint594">사진 촬영 시 카메라 화면이 순간적으로 빛납니다.</small></div><div id="peekVideoAudioRow607"><div class="peek-switch-row595"><span>다음 영상 소리 재생</span><button type="button" class="free-toggle465" id="peekVideoAudio607" role="switch" aria-label="다음 영상 소리 재생" aria-checked="true"><span aria-hidden="true"></span></button></div><label class="reveal-line577"><span>다음 영상 소리 크기</span><input type="range" min="0" max="100" step="1" id="peekVideoAudioVolume607"><small id="peekVideoAudioVolumeText607">60%</small></label><small class="peek-hint594">다음 영상은 계속 재생·동기화되며, 투시 영역에 보일 때만 소리가 출력됩니다.</small></div><div id="peekMobile594" hidden><div class="peek-label594">모바일 조작 설정</div><div class="peek-mobile-options595" id="peekBrush594" role="group" aria-label="모바일 조작 방식"><button type="button" data-mobile595="normal">일반 투시</button><button type="button" data-mobile595="erase">투시 브러시</button><button type="button" data-mobile595="restore">복구 브러시</button></div><label class="reveal-line577"><span>터치 위치 보정</span><input type="range" min="0" max="120" step="1" id="peekOffset594"><small id="peekOffsetText594"></small></label><p class="peek-hint594">눈 아이콘을 길게 누르면 일반 투시 · 투시 브러시 · 복구 브러시가 순환합니다.</p></div><button type="button" id="peekRestoreAll595" class="secondary">↶ 전체 복구</button></div></div><div class="modal-actions"><button id="peekDone594" type="button">닫기</button></div></div></div>
@@ -30205,5 +30333,31 @@ html[data-game-mode576] #gameStats .ticket-compact-row271{align-self:center!impo
 })();
 </script>
 
+<script>initGamePoolDialog627();syncGamePoolRow627();</script>
+<style id="game-pool-style627">
+#gamePoolRow627[hidden]{display:none!important;}
+#gamePoolRow627 small,#gamePoolCount627{font-size:13px;color:var(--muted);}
+#gamePoolOpen627{min-width:56px;}
+#gamePoolModal627 .game-pool-body627{display:grid;gap:10px;padding:0;min-height:0;overflow:auto;}
+#gamePoolModal627 .game-pool-body627>p{margin:0;color:var(--muted);font-size:12px;line-height:1.4;}
+#gamePoolAll627{height:34px;padding:0 12px;font-size:13px;min-width:auto;}
+#gamePoolTiles627{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+#gamePoolTiles627 .game-pool-tile627{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;
+ min-width:0;min-height:46px;padding:7px 8px;text-align:left;font-size:13px;line-height:1.2;
+}
+#gamePoolTiles627 .game-pool-tile627[aria-pressed="true"]{
+ border-color:#32936d!important;background:color-mix(in srgb,var(--panel2) 88%,#32936d)!important;
+}
+#gamePoolTiles627 .game-pool-icon627{font-size:17px;}
+#gamePoolTiles627 .game-pool-state627{font-size:11px;color:var(--muted);white-space:nowrap;}
+#gamePoolTiles627 .game-pool-tile627[aria-disabled="true"]{cursor:default;}
+#gamePoolTiles627 .game-pool-tile627:is(:active,.touch-pressed430){filter:brightness(1.13)!important;}
+@media(hover:hover){#gamePoolTiles627 .game-pool-tile627:hover{filter:brightness(1.13)!important;}}
+@media(max-width:400px){
+ #gamePoolTiles627 .game-pool-tile627{font-size:12px;gap:4px;padding-inline:5px;}
+ #gamePoolTiles627 .game-pool-state627{font-size:10px;}
+}
+</style>
 </body>
 </html>
