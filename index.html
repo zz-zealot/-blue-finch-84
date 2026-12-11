@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 633차</title>
-<!-- 633차: 강화 모드 전체화면에서 해금된 원본 미디어만 표시. -->
+<title>사진 해금 게임 634차</title>
+<!-- 634차: 가위바위보 카드 복사 시 일시적인 강등 방어권 연출 제외. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1859,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 633차">
+<meta name="generator" content="사진 해금 게임 634차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -15313,6 +15313,8 @@ function rpsCaptureCard489(){
   // Clone the full live component, including inline geometry, palette and all
   // descendants. The common card CSS scope and theme renderer are shared.
   const card=live.cloneNode(true),copy=card.querySelector(':scope > .photo-stack');
+  // The timer removes the flash from the live card only.
+  copy.querySelector(':scope > .ticket-effect497')?.remove();
   card.removeAttribute('id');card.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
   copy.classList.remove('tier-frame-hidden','final-upgrade-destination-hidden');
   card.classList.remove('final-upgrade-destination-card-hidden');
