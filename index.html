@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 634차</title>
-<!-- 634차: 가위바위보 카드 복사 시 일시적인 강등 방어권 연출 제외. -->
+<title>사진 해금 게임 635차</title>
+<!-- 635차: 슬롯머신 실패 결과 표시 후 대기 0.3초 단축. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1859,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 634차">
+<meta name="generator" content="사진 해금 게임 635차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -19150,7 +19150,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       scene.classList.add('slot-failed');
       const modalText=document.getElementById('modaltext');if(modalText)modalText.textContent=(typeof shouldRetreatOnFailure==='function'&&shouldRetreatOnFailure())?'기계가 고장 났습니다. 아쉽지만 한 단계 후퇴합니다.':'기계가 고장 났습니다. 현재 단계에서 다시 도전해보세요.';
       if(typeof showGameOutcomePopup==='function')showGameOutcomePopup(false,(typeof shouldRetreatOnFailure==='function'&&shouldRetreatOnFailure())?'💥 실패! 후퇴':'💥 실패!',1750);
-      await sleep(slotSkipRequested?850:1900);
+      await sleep(slotSkipRequested?850:1600);
       const didRetreat=typeof current!=='undefined'&&typeof shouldRetreatOnFailure==='function'&&shouldRetreatOnFailure();
       const oldPhoto=didRetreat?document.querySelector('#path .photo-stack .photo'):null;
       const oldSrc=oldPhoto?.getAttribute('src')||(typeof stages!=='undefined'?stages[current].src:'');
