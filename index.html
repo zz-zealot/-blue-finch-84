@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 630차</title>
-<!-- 630차: 새로고침 시 초기 화면과 난이도를 한 번에 표시. -->
+<title>사진 해금 게임 632차</title>
+<!-- 632차: 사진 전체화면에서 난이도 표시 숨김. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1859,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 630차">
+<meta name="generator" content="사진 해금 게임 632차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -30259,7 +30259,7 @@ header .header-icons{align-items:center!important;}
 header .header-icons button{display:grid!important;place-items:center!important;box-sizing:border-box!important;flex:0 0 auto!important;line-height:1!important;}
 header .header-icons button svg{display:block!important;width:1em!important;height:1em!important;flex:none!important;}
 header #difficulty527{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--difficulty-color527,var(--muted))!important;}
-header #difficulty527{visibility:visible!important;}
+html:not(.photo-full592) header #difficulty527{visibility:visible!important;}
 /* One shared stat-card geometry for Strength and Reveal modes. */
 #gameStats{align-items:stretch!important;text-align:center!important;}
 html[data-game-mode576] #gameStats>div{
@@ -30290,7 +30290,7 @@ html[data-game-mode576] #gameStats .reveal-attempt579>small{
   text-align:center!important;white-space:nowrap!important;margin:0!important;
 }
 html[data-game-mode576] #gameStats>.challenge-stat394{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;}
-html[data-game-mode576] #gameStats .challenge-stats-clip394{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;flex:1 1 auto!important;margin:0 auto!important;padding:0 19px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;}
+html[data-game-mode576] #gameStats .challenge-stats-clip394{box-sizing:border-box!important;width:calc(100% - 38px)!important;min-width:0!important;max-width:100%!important;flex:1 1 auto!important;margin:0 auto!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;}
 html[data-game-mode576] #gameStats .challenge-stats-track394{display:flex!important;align-items:center!important;width:100%!important;height:100%!important;}
 html[data-game-mode576] #gameStats .challenge-stats-track394>div,
 html[data-game-mode576] #gameStats .challenge-count394,
@@ -30304,7 +30304,7 @@ html[data-game-mode576] #gameStats .ticket-compact-row271{align-self:center!impo
   html[data-game-mode576] #gameStats>div>span,html[data-game-mode576] #gameStats>div>.ticket-label271,html[data-game-mode576] #gameStats .challenge-count394>span,html[data-game-mode576] #gameStats .challenge-clock394>span{font-size:11px!important;line-height:1.1!important;}
   html[data-game-mode576] #gameStats>div>strong,html[data-game-mode576] #gameStats .challenge-count394>strong,html[data-game-mode576] #gameStats .challenge-clock394>strong{font-size:13px!important;line-height:1.1!important;}
   html[data-game-mode576] #gameStats>div>small,html[data-game-mode576] #gameStats .reveal-attempt579>small{font-size:9px!important;line-height:1.05!important;}
-  html[data-game-mode576] #gameStats .challenge-stats-clip394{padding-inline:17px!important;}
+  html[data-game-mode576] #gameStats .challenge-stats-clip394{width:calc(100% - 34px)!important;}
 }
 @media(max-width:360px){
   html[data-game-mode576] #gameStats>div>span,html[data-game-mode576] #gameStats>div>.ticket-label271,html[data-game-mode576] #gameStats .challenge-count394>span,html[data-game-mode576] #gameStats .challenge-clock394>span{font-size:10px!important;}
