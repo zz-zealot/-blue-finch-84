@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 642차</title>
-<!-- 642차: 음성·영상 통합 등록과 공통 음성 편집기 추가. -->
+<title>사진 해금 게임 643차</title>
+<!-- 643차: 음성 편집 UI, 페이드 시간, 음성 재사용 및 일괄 적용. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1081,7 +1081,7 @@ html > .tier-transition-overlay.stage > .photo-stack {
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header { justify-content:space-between!important; border-bottom:1px solid #ffffff20!important;
   }
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header strong {  color:#f4f6ff!important; }
-  :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642)) {
+  :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643)) {
     flex:0 0 40px!important; width:40px!important; height:40px!important; min-width:40px!important;
     padding:0!important; display:flex!important; align-items:center!important; justify-content:center!important;
     border-radius:11px!important; background:#283450!important; color:#fff!important;
@@ -1859,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 642차">
+<meta name="generator" content="사진 해금 게임 643차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -2765,7 +2765,7 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>strong{
   }
   :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,
-  :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642)){
+  :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643)){
     display:flex!important;align-items:center!important;justify-content:center!important;
     width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
     padding:0!important;border-radius:11px!important;box-sizing:border-box!important;
@@ -2800,7 +2800,7 @@ html.scrollbar-active::-webkit-scrollbar-thumb,body.scrollbar-active::-webkit-sc
   @media(max-width:450px){
     :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box{padding:10px!important;gap:8px!important;}
     :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{grid-template-columns:36px minmax(0,1fr) auto!important;gap:6px!important;}
-    :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642)){width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}
+    :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643)){width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}
     :is(#photoPreviewModal #photoPreviewCaption,#specialSuccessModal442 #specialText442){font-size:13px!important;}
   }
 
@@ -6402,7 +6402,7 @@ body.upgrade-shake{animation:none!important;transform:none!important;}
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442){padding-left:8px!important;padding-right:8px!important;}
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-box{width:calc(100vw - 16px)!important;padding:0 10px 10px!important;gap:10px!important;border-radius:16px!important;}
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{grid-template-columns:36px minmax(0,1fr) auto!important;gap:6px!important;min-height:36px!important;height:36px!important;}
-  :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642)){width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}
+  :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643)){width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}
   :is(#photoPreviewModal,#specialSuccessModal442) .preview-tool-panel295{padding:8px 9px!important;gap:6px!important;}
   #photoPreviewModal .photo-preview-caption-wrap{gap:4px!important;}
   :is(#photoPreviewModal #photoPreviewCaption,#specialSuccessModal442 #specialText442){height:54px!important;min-height:46px!important;max-height:90px!important;padding:7px 9px!important;font-size:13px!important;}
@@ -6733,7 +6733,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions>button,
 :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>button,
 :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,
-:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
+:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
   display:flex!important;flex:0 0 40px!important;
   width:40px!important;min-width:40px!important;max-width:40px!important;
   height:40px!important;min-height:40px!important;max-height:40px!important;
@@ -6741,7 +6741,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   box-sizing:border-box!important;padding:0!important;margin:0!important;
 }
 :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header button[hidden]{display:none!important;}
-:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){font-size:30px!important;line-height:1!important;}
+:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){font-size:30px!important;line-height:1!important;}
 #photoPreviewModal .photo-preview-action.bg-remove{font-size:19px!important;}
 @media(max-width:600px){
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header{min-height:36px!important;height:36px!important;}
@@ -6751,7 +6751,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions>button,
   :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header>button,
   :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,
-  :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
+  :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
     flex-basis:36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;
     height:36px!important;min-height:36px!important;max-height:36px!important;
   }
@@ -7140,7 +7140,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 .light-mode #photoPreviewModal .photo-preview-action.replace,
 .light-mode #photoPreviewModal .photo-preview-action.download,
 .light-mode :is(#photoPreviewModal .photo-preview-action.bg-remove),
-.light-mode :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642)){
+.light-mode :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643)){
   background:#e5ebf4!important;
   color:#18213a!important;
   border:1px solid #cbd5e1!important;
@@ -7262,15 +7262,15 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   color:var(--muted)!important;font-size:11px!important;font-weight:750!important;line-height:1.2!important;
 }
 :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-field352 span{display:block!important;white-space:nowrap!important;}
-:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-input352{
+:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#audioEditor642) .probability-batch-input352{
   display:block!important;width:100%!important;min-width:0!important;height:35px!important;box-sizing:border-box!important;
   padding:7px 6px!important;border:1px solid #ffffff18!important;border-radius:9px!important;
   background:#10182b!important;color:#eef2ff!important;text-align:center!important;
   font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif!important;font-variant-numeric:tabular-nums!important;
   appearance:textfield!important;-moz-appearance:textfield!important;
 }
-:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-input352::-webkit-outer-spin-button,
-:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-input352::-webkit-inner-spin-button{-webkit-appearance:none!important;margin:0!important;}
+:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#audioEditor642) .probability-batch-input352::-webkit-outer-spin-button,
+:is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#audioEditor642) .probability-batch-input352::-webkit-inner-spin-button{-webkit-appearance:none!important;margin:0!important;}
 :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-apply352{
   display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
   min-width:54px!important;height:35px!important;box-sizing:border-box!important;padding:0 12px!important;margin-left:auto!important;
@@ -7282,7 +7282,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   background:#f2f5fa!important;border-color:#d8e0ed!important;color:#18213a!important;box-shadow:none!important;
 }
 .light-mode :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-field352{color:#64748b!important;}
-.light-mode :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-input352{
+.light-mode :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#audioEditor642) .probability-batch-input352{
   background:#ffffff!important;color:#18213a!important;border-color:#cbd5e1!important;color-scheme:light!important;
 }
 .light-mode :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-apply352{
@@ -7292,14 +7292,14 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   #editmodal .probability-batch-control352{gap:5px!important;margin:6px 0 8px!important;padding:7px!important;}
   #editmodal .probability-batch-fields352{gap:5px!important;}
   :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-field352{font-size:10.5px!important;}
-  :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-input352{height:33px!important;font-size:13px!important;}
+  :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#audioEditor642) .probability-batch-input352{height:33px!important;font-size:13px!important;}
   :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-apply352{min-width:48px!important;height:33px!important;padding:0 9px!important;font-size:12px!important;}
 }
 @media(max-width:360px){
   #editmodal .probability-batch-control352{gap:4px!important;padding:6px!important;}
   #editmodal .probability-batch-fields352{gap:4px!important;}
   :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-field352{font-size:9.5px!important;}
-  :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-input352{height:32px!important;padding:6px 3px!important;font-size:12px!important;}
+  :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#audioEditor642) .probability-batch-input352{height:32px!important;padding:6px 3px!important;font-size:12px!important;}
   :is(#editmodal,#setRatioModal410,#gamePoolModal627,#revealAutoModal577) .probability-batch-apply352{min-width:44px!important;height:32px!important;padding:0 7px!important;font-size:11px!important;}
 }
 </style>
@@ -7614,7 +7614,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
   align-self:center!important;
 }
 :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action,
-:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642)){
+:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643)){
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
@@ -7736,7 +7736,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-left-actions,
 :is(#photoPreviewModal,#photoEditor404,#setRatioModal410,#gamePoolModal627,#revealAutoModal577,#revealColorModal582,#batchBackgroundModal412,#challengeModeModal418,#peekModal594,#specialSuccessModal442) .photo-preview-header-actions{position:relative!important;z-index:2!important;}
 :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action:not(.touch-pressed430),
-:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x):not(.touch-pressed430){
+:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x):not(.touch-pressed430){
   filter:none!important;
 }
 :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action.delete{
@@ -7752,7 +7752,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 :is(#photoPreviewModal .photo-preview-action.bg-remove){
   background:#5b4b8b!important;color:#fff!important;border:1px solid #8b7bb8!important;box-shadow:0 2px 7px #0003!important;
 }
-:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
+:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
   background:#3c4d69!important;color:#fff!important;border:1px solid #71819b!important;box-shadow:0 2px 7px #0003!important;
 }
 .light-mode :is(#photoPreviewModal,#specialSuccessModal442) .photo-preview-action.delete{
@@ -7768,7 +7768,7 @@ button:not(:disabled):not([aria-disabled="true"]),.game-stats .stage-stat:not([a
 .light-mode :is(#photoPreviewModal .photo-preview-action.bg-remove){
   background:#eeeafb!important;color:#57468e!important;border:1px solid #d0c7ed!important;box-shadow:none!important;
 }
-.light-mode :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
+.light-mode :is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x){
   background:#e7ecf4!important;color:#34445e!important;border:1px solid #c5d0df!important;box-shadow:none!important;
 }
 
@@ -8068,7 +8068,7 @@ header .header-icons #infoIcon svg{display:block;flex:none;}
 #configlist .config-saved-row>:is(.config-history539,.config-favorite-toggle328,.config-load-button328,.config-export-button433,.config-delete-button328,.config-order-toggle){flex-basis:22px!important;width:22px!important;min-width:22px!important;}
 #configlist .config-saved-row>.config-visibility-toggle{flex-basis:24px!important;width:24px!important;min-width:24px!important;}
 }
-:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x) svg{display:block;flex:none;width:22px;height:22px;}
+:is(#photoPreviewModal #closePhotoPreview,#specialSuccessModal442 #specialClose442,#backgroundRemovalModal335 #backgroundRemovalClose335,#photoEditor404 #editBack404,#setRatioModal410 #setRatioClose410,#gamePoolModal627 #gamePoolClose627,#revealAutoModal577 #revealClose577,#revealColorModal582 #revealColorClose582,#batchBackgroundModal412 #batchBackgroundClose412,:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643),#tierApplyModal294 .modal-x,#batchPhotoModal294 .modal-x) svg{display:block;flex:none;width:22px;height:22px;}
 #infoModal .info-icon391{display:grid;place-items:center;width:100%;height:100%;font-size:30px;line-height:1;}
 </style>
 <style id="392-modal-design-unification">
@@ -8443,9 +8443,9 @@ html[data-initial-layout395="pending"] body *{visibility:hidden!important;}
 :is(#challengeModeModal418,#peekModal594) .free-mode465{display:grid;gap:6px;text-align:left;padding:0 2px 9px;border-bottom:1px solid var(--border,#ffffff25);flex:none;}
 :is(#challengeModeModal418,#peekModal594) .free-mode465>div{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:800;}
 :is(#challengeModeModal418,#peekModal594) .free-mode465 small{color:var(--muted);font-size:12px;line-height:1.4;}
-:is(#challengeModeModal418,#peekModal594) .free-toggle465{width:48px;height:28px;min-width:48px;padding:3px;border-radius:99px;background:#858b99;border:0;display:flex;align-items:center;justify-content:flex-start;box-shadow:none;}
-:is(#challengeModeModal418,#peekModal594) .free-toggle465[aria-checked="true"]{background:#35af74;justify-content:flex-end;}
-:is(#challengeModeModal418,#peekModal594) .free-toggle465 span{display:block;width:22px;height:22px;flex:none;background:#fff;border-radius:50%;}
+:is(#challengeModeModal418,#peekModal594,#audioEditor642) .free-toggle465{width:48px;height:28px;min-width:48px;padding:3px;border-radius:99px;background:#858b99;border:0;display:flex;align-items:center;justify-content:flex-start;box-shadow:none;}
+:is(#challengeModeModal418,#peekModal594,#audioEditor642) .free-toggle465[aria-checked="true"]{background:#35af74;justify-content:flex-end;}
+:is(#challengeModeModal418,#peekModal594,#audioEditor642) .free-toggle465 span{display:block;width:22px;height:22px;flex:none;background:#fff;border-radius:50%;}
 :is(#challengeModeModal418,#peekModal594) .modal-actions>button{width:100%;}
 </style><style id="435-editor-and-title-layout">
 /* 435: shared editor columns, one probability toolbar and fixed header title area. */
@@ -8632,10 +8632,10 @@ header .header-icons{flex:0 0 auto;}
 </style><style>#difficulty527{width:104px!important;min-width:104px!important;padding-inline:5px!important;white-space:nowrap!important;font-size:clamp(14px,3.6vw,18px)!important;font-weight:800!important;flex:none!important} .difficulty-hero527{display:grid;justify-items:center;gap:5px;padding:12px 4px;text-align:center}.difficulty-hero527 strong{font-size:27px;font-weight:850;line-height:1.25}.difficulty-hero527 small{color:var(--muted);font-size:12px}.rule-card527{display:grid;gap:9px;padding:12px;border:1px solid #8895b54a;border-radius:12px;background:var(--panel2);min-width:0}.rule-row527{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}.rule-row527 span{color:var(--muted)}#rulesModal527{z-index:150!important}#rulesModal527 .modalbox{width:min(480px,calc(100vw - 24px));max-height:90dvh;overflow:auto;display:grid;gap:12px;padding:14px;background:var(--panel);color:var(--text)}#rulesModal527:not(.show){display:none}.rule-head527{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;text-align:center;border-bottom:1px solid #8895b54a;padding-bottom:8px}.rule-head527 strong{font-size:18px}.rule-head527 button{font-size:23px;padding:0}.rule-card527 input[type=range]{width:100%;accent-color:#77a8ed;margin:8px 0}.rule-card527 small{display:block;text-align:center;color:var(--muted);font-size:12px;margin:5px 0}.rule-numbers527,.rule-footer527{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rule-numbers527 label{text-align:center;font-size:12px;min-width:0}.rule-number527{display:flex;align-items:stretch;border:1px solid #8895b54a;border-radius:8px;overflow:hidden;margin-top:6px}.rule-number527 input{width:100%;min-width:0;text-align:center;background:var(--panel2);color:var(--text);border:0;appearance:textfield;padding:5px;font:inherit}.rule-number527 input::-webkit-inner-spin-button{appearance:none}.rule-number527>div{display:grid;flex:none}.rule-number527 button{font-size:12px;min-height:17px;padding:0 6px;border:0;background:transparent;color:var(--text)}#rulesModal527 button{border:1px solid var(--border,#8895b54a);border-radius:8px;background:var(--panel2);color:var(--text);box-shadow:none;font-weight:700;min-height:34px;padding:6px 10px;cursor:pointer}#rulesModal527 button[aria-pressed="true"],#rulesModal527 #rulesApply527{background:#6350a9;color:#fff;border-color:#9b80e3}#rulesModal527 button:disabled{opacity:.45;cursor:default}#rulesModal527 .rule-number527 button{font-size:12px;min-height:17px;padding:0 6px;border:0;background:transparent;color:var(--text);border-radius:0}#rulesModal527 .rule-head527 button{width:34px;height:34px;min-height:34px;padding:0;display:grid;place-items:center}#rulesClose527 svg{width:18px;height:18px}#rulesModal527 .auto-toggle436{min-width:62px;min-height:32px;padding:4px 10px}#rulesModal527 .rule-footer527 button{min-height:44px;font-size:14px}#rulesModal527 [hidden]{display:none!important}#rulesSummary527{font-size:11px;color:var(--muted);white-space:nowrap}#rulesEdit527 .tier-theme-actions436{align-items:center}#challengeResultStats394>div:last-child:nth-child(odd){grid-column:1/-1}body.light-mode .difficulty-hero527 strong{filter:brightness(.70)}body.light-mode #difficulty527{color:color-mix(in srgb,var(--difficulty-color527,var(--muted)) 60%,#000 40%)!important}@media(max-width:420px){#difficulty527{width:auto!important;min-width:0!important;padding-inline:7px!important;font-size:14px!important}header .header-icons{gap:3px!important}header h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 
 :is(#challengeModeModal418,#peekModal594)>.modalbox{width:min(480px,calc(100vw - 24px))!important;max-width:480px!important;max-height:90dvh!important;display:flex!important;flex-direction:column!important;gap:10px!important;overflow:hidden!important;padding:14px!important;background:var(--panel)!important;color:var(--text)!important;box-sizing:border-box}
-:is(#challengeModeModal418,#peekModal594) .photo-preview-header{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:40px;flex:none;border-bottom:1px solid var(--border,#8895b54a);padding:0 0 6px!important}
+:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) .photo-preview-header{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:40px;flex:none;border-bottom:1px solid var(--border,#8895b54a);padding:0 0 6px!important}
 :is(#challengeModeModal418,#peekModal594,#audioEditor642) .photo-preview-header>strong{position:absolute!important;left:50%!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;white-space:nowrap;font-size:18px!important;line-height:1.25!important}
-:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642){width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;display:grid!important;place-items:center;background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--border,#8895b54a)!important;border-radius:8px!important;box-shadow:none!important}
-:is(#challengeModeModal418,#peekModal594,#audioEditor642) :is(#challengeModeClose418,#peekClose594,#audioClose642) svg{width:18px;height:18px}
+:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643){width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;display:grid!important;place-items:center;background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--border,#8895b54a)!important;border-radius:8px!important;box-shadow:none!important}
+:is(#challengeModeModal418,#peekModal594,#audioEditor642,#audioLibrary643) :is(#challengeModeClose418,#peekClose594,#audioClose642,#audioLibClose643) svg{width:18px;height:18px}
 .difficulty-content528{min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
 .difficulty-content528>*{flex-shrink:0}
 :is(#challengeModeModal418,#peekModal594) .info-summary536{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:7px;row-gap:3px;min-width:0}
@@ -8757,8 +8757,8 @@ body.light-mode #optionmodal{--opt-card:#f1f3f8;--opt-border:#d7deea;--opt-contr
 #optionmodal .option-switch534::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .15s ease;pointer-events:none;}
 #optionmodal .option-switch534[aria-checked="true"]{background:#299b70!important;}
 #optionmodal .option-switch534[aria-checked="true"]::after{transform:translateX(18px);}
-#optionmodal .option-slider534{display:block;width:100%;min-width:0;height:22px;margin:0!important;accent-color:#528bea;touch-action:pan-x;cursor:pointer;}
-#optionmodal .option-slider534:disabled{opacity:.42;cursor:default;}
+:is(#optionmodal,#audioEditor642) .option-slider534{display:block;width:100%;min-width:0;height:22px;margin:0!important;accent-color:#528bea;touch-action:pan-x;cursor:pointer;}
+:is(#optionmodal,#audioEditor642) .option-slider534:disabled{opacity:.42;cursor:default;}
 /* Light theme: explicit white unfilled tracks, independent of native browser theme. */
 body.light-mode :is(#optionmodal,#audioEditor642) .option-slider534{appearance:none;-webkit-appearance:none;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color-scheme:light;--option-slider-fill:#528bea;}
 body.light-mode :is(#optionmodal,#audioEditor642) .option-slider534::-webkit-slider-runnable-track{height:8px;border-radius:99px;border:0;box-shadow:inset 0 0 0 1px #cbd5e1;background:linear-gradient(to right,var(--option-slider-fill) 0%,var(--option-slider-fill) var(--option-slider-progress,100%),#fff var(--option-slider-progress,100%),#fff 100%);}
@@ -9819,10 +9819,10 @@ function queueChallengeStorage394(action){
 function persistChallengeMedia394(run,sourceStages){
   if(run.freeMode465)return;
   queueChallengeStorage394(async()=>{
-    const packed=await packConfigImages(sourceStages,null,true);
+    const challengeAudioPool643=new Map();const packed=await packConfigImages(sourceStages,null,true,challengeAudioPool643);
     const saved=JSON.parse(localStorage.getItem(CHALLENGE_CHECKPOINT394)||'null');
     if(saved?.id!==run.id)return;
-    await configDBRequest('readwrite','put',{id:CHALLENGE_MEDIA394,runId:run.id,stages:packed,presetBgm442:await packConfigImages(presetBgm442,null,true)});
+    await configDBRequest('readwrite','put',{id:CHALLENGE_MEDIA394,runId:run.id,stages:packed,presetBgm442:await packConfigImages(presetBgm442,null,true,challengeAudioPool643)});
   }).catch(warnChallengeStorage394);
 }
 function clearChallengeSave394(){
@@ -17247,28 +17247,33 @@ async function challengeDataBlob467(dataUrl){
   }
   return new Blob(parts,{type:mime});
 }
-async function packConfigImages(value,mediaReuse=null,cooperative=false){
+async function packConfigImages(value,mediaReuse=null,cooperative=false,audioPool643=new Map()){
+  if(typeof value==='string'&&/^data:audio\//i.test(value)){
+    if(!audioPool643.has(value))audioPool643.set(value,Promise.resolve().then(()=>{const packed=mediaReuse?.next.get(value)||mediaReuse?.previous.get(value)||{__pbStoredImageBlob:1,blob:dataImageToBlob(value)};if(mediaReuse&&!mediaReuse.next.has(value)&&mediaReuse.bytes+packed.blob.size<=64*1024*1024){mediaReuse.next.set(value,packed);mediaReuse.bytes+=packed.blob.size;}return packed;}));
+    return audioPool643.get(value);
+  }
   if(typeof value==='string'&&(largeVideo592.has(value)||/^data:(?:image|video|audio)\//i.test(value))){
     if(mediaReuse){let packed=mediaReuse.next.get(value)||mediaReuse.previous.get(value);if(!packed)packed={__pbStoredImageBlob:1,blob:dataImageToBlob(value)};if(!mediaReuse.next.has(value)&&mediaReuse.bytes+packed.blob.size<=64*1024*1024){mediaReuse.next.set(value,packed);mediaReuse.bytes+=packed.blob.size;}return packed;}
     return {__pbStoredImageBlob:1,blob:cooperative?await challengeDataBlob467(value):dataImageToBlob(value)};
   }
   if(Array.isArray(value)){if(cooperative){const out=[];for(const item of value){
     if(mediaReuse)await yieldToUI();
-    out.push(await packConfigImages(item,mediaReuse,true));
-  }return out;}return Promise.all(value.map(item=>packConfigImages(item,mediaReuse)));}
+    out.push(await packConfigImages(item,mediaReuse,true,audioPool643));
+  }return out;}return Promise.all(value.map(item=>packConfigImages(item,mediaReuse,false,audioPool643)));}
   if(value&&typeof value==='object'&&!(value instanceof Blob)){
     value=compactPhotoRecipe483(value);
-    if(cooperative){const out={};for(const [key,item] of Object.entries(value))out[key]=key==='autoThemeSource293'?await compactStoredAutoThemeKey407(item):await packConfigImages(item,mediaReuse,true);return out;}
-    const entries=await Promise.all(Object.entries(value).map(async([key,item])=>[key,key==='autoThemeSource293'?await compactStoredAutoThemeKey407(item):await packConfigImages(item,mediaReuse)]));
+    if(cooperative){const out={};for(const [key,item] of Object.entries(value))out[key]=key==='autoThemeSource293'?await compactStoredAutoThemeKey407(item):await packConfigImages(item,mediaReuse,true,audioPool643);return out;}
+    const entries=await Promise.all(Object.entries(value).map(async([key,item])=>[key,key==='autoThemeSource293'?await compactStoredAutoThemeKey407(item):await packConfigImages(item,mediaReuse,false,audioPool643)]));
     return Object.fromEntries(entries);
   }
   return value;
 }
-async function unpackConfigImages(value){
+async function unpackConfigImages(value,audioRead643=new WeakMap()){
+  if(value&&typeof value==='object'&&value.__pbStoredImageBlob===1&&value.blob instanceof Blob&&/^audio\//i.test(value.blob.type)){if(!audioRead643.has(value.blob))audioRead643.set(value.blob,blobToDataImage(value.blob));return audioRead643.get(value.blob);}
   if(value&&typeof value==='object'&&value.__pbStoredImageBlob===1&&value.blob instanceof Blob)return /^video\//i.test(value.blob.type)&&value.blob.size>=32*1024*1024?registerVideo592(value.blob):blobToDataImage(value.blob);
-  if(Array.isArray(value))return Promise.all(value.map(unpackConfigImages));
+  if(Array.isArray(value))return Promise.all(value.map(item=>unpackConfigImages(item,audioRead643)));
   if(value&&typeof value==='object'&&!(value instanceof Blob)){
-    const entries=await Promise.all(Object.entries(value).map(async([key,item])=>[key,key==='autoThemeSource293'?await compactStoredAutoThemeKey407(item):await unpackConfigImages(item)]));
+    const entries=await Promise.all(Object.entries(value).map(async([key,item])=>[key,key==='autoThemeSource293'?await compactStoredAutoThemeKey407(item):await unpackConfigImages(item,audioRead643)]));
     return restorePhotoRecipe483(Object.fromEntries(entries));
   }
   return value;
@@ -17589,10 +17594,10 @@ async function saveConfig({replaceWindow=false}={}){
     const id=`${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
     persistPersonalStageColorLibraries294();
     const snapshot=stages.map(stage=>({...stage}));
-    const packedStages=await packConfigImages(await presetStages407(snapshot),{previous:new Map(),next:new Map(),bytes:0},true);
+    const presetAudioPool643=new Map();const packedStages=await packConfigImages(await presetStages407(snapshot),{previous:new Map(),next:new Map(),bytes:0},true,presetAudioPool643);
     const thumbnailBlob=snapshot.some(stage=>hasRealPhoto(stage)&&!hasCurrentSilhouette641(stage))
       ?null:await configThumbnailFromStages329(snapshot);
-    const record={gameMode576:gameMode576,revealSet577:normalizeRevealSet577(revealSet577),gameSelections627,id,name,setTitle403,setRatio410,presetBgm442:await packConfigImages(presetBgm442),probabilitySettings435:{...probabilitySettings435},stages:packedStages,thumbnailBlob:thumbnailBlob||undefined,thumbnailVersion329:thumbnailBlob?1:0,globalTierTheme294:sanitizeGlobalTierTheme294(window.exportGlobalTierTheme294?.()),savedAt:new Date().toLocaleString()};
+    const record={gameMode576:gameMode576,revealSet577:normalizeRevealSet577(revealSet577),gameSelections627,id,name,setTitle403,setRatio410,presetBgm442:await packConfigImages(presetBgm442,null,false,presetAudioPool643),probabilitySettings435:{...probabilitySettings435},stages:packedStages,thumbnailBlob:thumbnailBlob||undefined,thumbnailVersion329:thumbnailBlob?1:0,globalTierTheme294:sanitizeGlobalTierTheme294(window.exportGlobalTierTheme294?.()),savedAt:new Date().toLocaleString()};
     await configDBRequest('readwrite','put',record);
     const metadata=list.map(item=>Array.isArray(item.stages)?configMeta(item):item);
     metadata.push({gameMode576:record.gameMode576,id,name,savedAt:record.savedAt,savedAtMs:Date.now(),stageCount:record.stages.length,revealTotal577:countRevealTotal577(record.stages,record.revealSet577),storageVersion:2,hidden:false,favorite:false,lastUsedAt:0,difficulty533:gameMode576==='reveal'?revealAnalysis586():storedRating533(record.stages,record.probabilitySettings435)});
@@ -18029,7 +18034,7 @@ function bindConfigDrag(row,handle){
 }
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // 76차: 모든 창을 단일 관리합니다. 창 전환 시 겹치지 않고, 뒤로가기는 열린 창만 닫습니다.
-const WINDOW_IDS=['audioEditor642','peekModal594','modeModal592','revealColorModal582','revealAutoModal577','rulesModal527','analysis525','captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','gamePoolModal627','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','archiveLinkModal540','historyModal539','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
+const WINDOW_IDS=['audioLibrary643','audioEditor642','peekModal594','modeModal592','revealColorModal582','revealAutoModal577','rulesModal527','analysis525','captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','gamePoolModal627','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','archiveLinkModal540','historyModal539','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
 let windowHistoryActive=false,suppressWindowPop=false;
 function visibleWindow(){return WINDOW_IDS.find(id=>$(id)?.classList.contains('show'))||null}
 let activeInputDialogFinish=null;
@@ -23641,6 +23646,12 @@ function fitDesktopPreview384(){
       if(!Number.isSafeInteger(blob.size)||blob.size<1)throw new Error('백업에 비어 있는 미디어 파일이 포함되어 있습니다.');
       if(blob.size>MAX_BACKUP_MEDIA_BYTES332)throw new Error('백업 안의 개별 미디어 파일은 최대 512MB까지 내보낼 수 있습니다.');
       let index=state.seen.get(blob);
+      if(index===undefined&&mime.startsWith('audio/')){
+        const bytes=new Uint8Array(await blob.arrayBuffer());let hash=2166136261;for(const b of bytes)hash=Math.imul(hash^b,16777619);
+        const key=mime+':'+bytes.length+':'+(hash>>>0);state.audioSeen643??=new Map();const candidates=state.audioSeen643.get(key)||[];
+        for(const candidate of candidates){const prev=new Uint8Array(await state.media[candidate].blob.arrayBuffer());if(prev.every((b,i)=>b===bytes[i])){index=candidate;break;}}
+        if(index===undefined){candidates.push(state.media.length);state.audioSeen643.set(key,candidates);}
+      }
       if(index===undefined){index=state.media.length;state.seen.set(blob,index);state.media.push({blob,size:blob.size,mimeType:mime});}
       return {__pbBackupBinaryMedia333:1,index};
     }
@@ -28487,10 +28498,10 @@ function scheduleEditDraft404(now=false){
       const sameCards=!!cached&&!!previous&&signature.length===previous.length&&signature.every((value,i)=>i===1||i===signature.length-1||value===previous[i]);
       const sameAudio=sameCards&&!!cached.presetBgm442&&(!bgm442.audio||!!cached.presetBgm442.audio)&&bgm442.audio?.dataUrl===previous[1]?.audio?.dataUrl;
       const mediaReuse={previous:draftMediaCache412,next:new Map(),bytes:0};
-      const packed=sameCards?cached.stages:await packConfigImages(stripPersonalStageColorLibraries294(source),mediaReuse,true);
+      const draftAudioPool643=new Map();const packed=sameCards?cached.stages:await packConfigImages(stripPersonalStageColorLibraries294(source),mediaReuse,true,draftAudioPool643);
       if(generation!==editDraft404.generation)return;
       const revision=crypto.randomUUID?.()||String(Date.now())+'-'+Math.random();
-      const packedBgm=sameAudio?{...cached.presetBgm442,mode:bgm442.mode,colors:bgm442.colors,audio:bgm442.audio?{...cached.presetBgm442.audio,name:bgm442.audio.name,...audioDurationMeta642(bgm442.audio)}:null}:await packConfigImages(bgm442,mediaReuse);
+      const packedBgm=sameAudio?{...cached.presetBgm442,mode:bgm442.mode,colors:bgm442.colors,audio:bgm442.audio?{...cached.presetBgm442.audio,name:bgm442.audio.name,...audioDurationMeta642(bgm442.audio)}:null}:await packConfigImages(bgm442,mediaReuse,false,draftAudioPool643);
       const record={gameMode576:mode576,revealSet577:reveal577,gameSelections627:games627,id:EDIT_DRAFT_KEY404,stages:packed,title,presetName,presetId539,theme,revision,setRatio410:ratio,probabilitySettings435:probability,presetBgm442:packedBgm,editorPending485};
       if(generation!==editDraft404.generation)return;
       await configDBRequest('readwrite','put',record);
@@ -30836,8 +30847,8 @@ html[data-game-mode576] #gameStats .prob-stat > strong{
     <p id="audioLength642" class="audio-length642"></p>
     <label class="audio-volume642" for="audioVolume642"><span>볼륨</span><strong id="audioVolumeText642">100%</strong><input id="audioVolume642" class="option-slider534" type="range" min="0" max="200" step="1" value="100"></label>
     <div class="audio-fades642">
-     <span>페이드 인 <button id="audioFadeIn642" class="free-toggle465" type="button" role="switch" aria-label="페이드 인" aria-checked="false"><span aria-hidden="true"></span></button></span>
-     <span>페이드 아웃 <button id="audioFadeOut642" class="free-toggle465" type="button" role="switch" aria-label="페이드 아웃" aria-checked="false"><span aria-hidden="true"></span></button></span>
+     <div class="audio-fade-card643"><div class="audio-fade-head643">페이드 인<button id="audioFadeIn642" class="free-toggle465" type="button" role="switch" aria-label="페이드 인" aria-checked="false"><span aria-hidden="true"></span></button></div><div id="audioFadeInPanel643" hidden><output id="audioFadeInText643">0.5초</output><input id="audioFadeInTime643" type="range" class="option-slider534" min="0.1" max="5" step="0.1" value="0.5" aria-label="페이드 인 지속 시간"></div></div>
+     <div class="audio-fade-card643"><div class="audio-fade-head643">페이드 아웃<button id="audioFadeOut642" class="free-toggle465" type="button" role="switch" aria-label="페이드 아웃" aria-checked="false"><span aria-hidden="true"></span></button></div><div id="audioFadeOutPanel643" hidden><output id="audioFadeOutText643">0.5초</output><input id="audioFadeOutTime643" type="range" class="option-slider534" min="0.1" max="5" step="0.1" value="0.5" aria-label="페이드 아웃 지속 시간"></div></div>
     </div>
     <div class="audio-buttons642 audio-tools642">
      <button id="audioTrim642" type="button">무음 제거</button><button id="audioZoomOut642" type="button" aria-label="파형 축소">−</button><button id="audioZoomIn642" type="button" aria-label="파형 확대">＋</button><button id="audioReset642" type="button">초기화</button>
@@ -30888,8 +30899,26 @@ html[data-game-mode576] #gameStats .prob-stat > strong{
 .audio-row642 .audio-upload642{display:flex;align-items:center;justify-content:center;position:relative}
 .audio-upload642 input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .audio-row642[data-registered] .audio-upload642{justify-self:start;min-height:28px;font-size:12px}
-</style>
 
+#audioEditor642 .photo-preview-header,#audioLibrary643 .photo-preview-header{position:relative!important;display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px!important;align-items:center!important;min-height:40px!important;padding:0 0 6px!important;flex:none!important}
+#audioEditor642 .photo-preview-header>strong,#audioLibrary643 .photo-preview-header>strong{position:static!important;transform:none!important;grid-column:2;grid-row:1;text-align:center;font-size:var(--dialog-title-size392,18px)!important;white-space:nowrap}
+#audioEditor642 .photo-preview-header-actions,#audioLibrary643 .photo-preview-header-actions{grid-column:3;grid-row:1;position:static!important;justify-self:end;display:flex!important}
+#audioEditor642 .photo-preview-header-left-actions,#audioLibrary643 .photo-preview-header-left-actions{grid-column:1;grid-row:1;position:static!important}
+#audioEditor642 .audio-endpoints642 input{width:min(86px,52%)!important;flex:none}
+.audio-fade-card643{background:var(--panel2);border:1px solid var(--border,#8895b54a);border-radius:10px;padding:8px;min-width:0;align-self:start}
+.audio-fade-head643{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;white-space:nowrap}
+.audio-fade-card643 output{display:block;text-align:center;font-size:13px;margin-top:6px}
+#audioEditor642 .audio-fade-head643 .free-toggle465{width:36px;min-width:36px;height:22px;padding:3px}#audioEditor642 .audio-fade-head643 .free-toggle465 span{width:16px;height:16px}
+#audioEditor642 .option-slider534{appearance:none;-webkit-appearance:none;background:transparent;box-shadow:none;border:0;height:22px;touch-action:pan-x}
+#audioEditor642 .option-slider534::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(to right,#528bea var(--option-slider-progress,0%),var(--panel2) var(--option-slider-progress,0%));border:1px solid var(--border,#8895b54a)}
+#audioEditor642 .option-slider534::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border:0;border-radius:50%;background:#528bea}
+.audio-choose643{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}.audio-choose643>button,.audio-choose643>label{min-width:0!important;width:100%!important;justify-self:stretch!important}
+#audioLibrary643{z-index:11210}#audioLibrary643 .modalbox{width:min(480px,96vw);max-height:90dvh;display:flex;flex-direction:column;overflow:hidden;gap:10px}
+#audioLibrary643 .difficulty-content528{min-height:0;overflow:auto}#audioLibrary643 .modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#audioLibrary643 .audio-search643{width:100%;box-sizing:border-box;background:var(--panel2);color:var(--text);border:1px solid var(--border,#8895b54a);border-radius:9px;padding:9px;font:inherit}
+.audio-lib-item643{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;gap:6px;border:1px solid var(--border,#8895b54a);border-radius:10px;padding:7px;background:var(--panel2)}.audio-lib-item643.selected643{border:2px solid #35af74;padding:6px}.audio-lib-item643 button{min-width:0;color:var(--text);background:transparent;border:0;text-align:left;box-shadow:none}.audio-lib-item643 strong,.audio-lib-item643 small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.audio-lib-item643 small{color:var(--muted);font-size:11px}.audio-lib-item643 svg{width:18px;height:18px}
+</style>
+<div class="modal photo-preview-modal" id="audioLibrary643" role="dialog" aria-modal="true" aria-labelledby="audioLibTitle643"><div class="modalbox photo-preview-box"><div class="photo-preview-header"><div class="photo-preview-header-left-actions"></div><strong id="audioLibTitle643" class="common-modal-title392">등록된 음성</strong><div class="photo-preview-header-actions"><button id="audioLibClose643" type="button" aria-label="닫기">✕</button></div></div><input class="audio-search643" id="audioLibSearch643" placeholder="음성 검색" aria-label="음성 검색"><div class="difficulty-content528" id="audioLibList643"></div><div class="modal-actions"><button id="audioLibCancel643" type="button">취소</button><button id="audioLibApply643" type="button" disabled>적용하기</button></div></div></div>
 <script id="audio-editor-runtime642">
 // ISO BMFF sample tables let us read only the audio chunks of a screen recording.
 function mp4Boxes642(view,start=0,end=view.byteLength){
@@ -30976,10 +31005,20 @@ function audioLimit642(x,boosted){
  const a=Math.abs(x);
  return boosted&&a>.90?Math.sign(x)*(.90+.10*(1-Math.exp(-(a-.90)*10))):Math.max(-1,Math.min(1,x));
 }
-function audioFadeLength642(length){return Math.min(.18,length*.12);}
-function audioFade642(time,length,fadeIn,fadeOut){
- const ramp=audioFadeLength642(length);
- return Math.min(1,fadeIn?time/ramp:1,fadeOut?(length-time)/ramp:1);
+function audioFadeTimes643(s,changed){
+ const length=Math.max(0,s.end-s.start), a=s.fadeIn?Math.min(5,length,s.fadeInTime??.5):0,b=s.fadeOut?Math.min(5,length,s.fadeOutTime??.5):0;
+ let fi=a,fo=b;if(fi+fo>length){if(changed==='fadeOutTime')fo=Math.max(0,length-fi);else if(changed==='fadeInTime')fi=Math.max(0,length-fo);else{fi=a*length/(a+b);fo=b*length/(a+b);}}
+ return [fi,fo];
+}
+function audioFade642(time,length,fi,fo){return Math.max(0,Math.min(1,fi?time/fi:1,fo?(length-time)/fo:1));}
+function syncFade643(s,changed){
+ const [fi,fo]=audioFadeTimes643(s,changed),length=s.end-s.start;
+ if(s.fadeIn)s.fadeInTime=fi;if(s.fadeOut)s.fadeOutTime=fo;
+ for(const [cap,key,value,other] of [['In','fadeIn',fi,fo],['Out','fadeOut',fo,fi]]){
+ const slider=$('audioFade'+cap+'Time643'),limit=Math.max(0,Math.min(5,length-other));
+ $('audioFade'+cap+'Panel643').hidden=!s[key];slider.min=String(Math.min(.1,limit));slider.max=String(limit);slider.step=limit<.1||Math.abs(value*10-Math.round(value*10))>1e-5?'any':'.1';slider.value=String(value);slider.disabled=limit<=0;
+ $('audioFade'+cap+'Text643').textContent=Number(value.toFixed(2))+'초';slider.style.setProperty('--option-slider-progress',limit?value/limit*100+'%':'0%');
+ }
 }
 async function audioPeaks642(buffer,check){
  const size=Math.max(32,Math.ceil(buffer.length/14000)),count=Math.ceil(buffer.length/size);
@@ -31029,11 +31068,11 @@ async function audioWav642(state,check){
  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,c,true);
  v.setUint32(24,rate,true);v.setUint32(28,rate*c*2,true);v.setUint16(32,c*2,true);v.setUint16(34,16,true);
  tag(36,'data');v.setUint32(40,bytes,true);
- const out=[header],pcm=Array.from({length:c},(_,i)=>b.getChannelData(i)),gain=state.volume/100,time=length/rate;
+ const out=[header],pcm=Array.from({length:c},(_,i)=>b.getChannelData(i)),gain=state.volume/100,time=length/rate,[fi,fo]=audioFadeTimes643(state);
  for(let off=0;off<length;off+=32768){
   check();const n=Math.min(32768,length-off),part=new ArrayBuffer(n*c*2),samples=new DataView(part);
   for(let i=0;i<n;i++){
-   const j=off+i,g=gain*audioFade642(j/rate,time,state.fadeIn,state.fadeOut);
+   const j=off+i,g=gain*audioFade642(j/rate,time,fi,fo);
    for(let k=0;k<c;k++){
     const x=audioLimit642(pcm[k][start+j]*g,gain>1);
     samples.setInt16((i*c+k)*2,Math.round(x*(x<0?32768:32767)),true);
@@ -31208,6 +31247,8 @@ function audioDraw642(s){
   }
   x.stroke();
  }
+ const [fi,fo]=audioFadeTimes643(s);
+ if(fi||fo){x.save();x.beginPath();x.rect(a,0,b-a,h);x.clip();x.strokeStyle=light?'#176b43':'#d4ffe5';x.lineWidth=2*d;x.setLineDash([4*d,3*d]);x.beginPath();x.moveTo((s.start-left)*scale,h/2+(fi?0:-h/2));x.lineTo((s.start+fi-left)*scale,0);x.lineTo((s.end-fo-left)*scale,0);x.lineTo((s.end-left)*scale,fo?h/2:0);x.stroke();x.restore();}
  for(const [id,value] of [['audioLeft642',s.start],['audioRight642',s.end]]){
   const handle=$(id);handle.hidden=value<left-.0001||value>left+length+.0001;handle.style.left=audioClamp642((value-left)/length*100,0,100)+'%';
  }
@@ -31231,13 +31272,13 @@ function syncAudioSelection642(s){
  $('audioLength642').textContent='선택 '+audioTime642(s.end-s.start)+' / 원본 '+audioTime642(s.duration);
  $('audioVolume642').value=s.volume;$('audioVolume642').style.setProperty('--option-slider-progress',s.volume/2+'%');
  $('audioVolumeText642').textContent=s.volume+'%';
- $('audioFadeIn642').setAttribute('aria-checked',String(!!s.fadeIn));$('audioFadeOut642').setAttribute('aria-checked',String(!!s.fadeOut));
+ $('audioFadeIn642').setAttribute('aria-checked',String(!!s.fadeIn));$('audioFadeOut642').setAttribute('aria-checked',String(!!s.fadeOut));syncFade643(s);
  $('audioPanRow642').hidden=s.zoom===1;$('audioPan642').max=Math.max(0,s.duration-s.duration/s.zoom);$('audioPan642').value=s.view;
  $('audioZoomOut642').disabled=s.zoom===1;$('audioZoomIn642').disabled=s.zoom>=64||s.duration/s.zoom<=.25;
  audioDraw642(s);
 }
 function resetAudioSelection642(s){
- stopEditorPlayback642(s);Object.assign(s,{start:0,end:s.duration,position:0,volume:100,fadeIn:false,fadeOut:false,zoom:1,view:0});
+ stopEditorPlayback642(s);Object.assign(s,{start:0,end:s.duration,position:0,volume:100,fadeIn:false,fadeOut:false,fadeInTime:.5,fadeOutTime:.5,zoom:1,view:0});
  seekEditorVideo642(s,0);syncAudioSelection642(s);
 }
 function setAudioEdge642(s,key,value){
@@ -31272,11 +31313,11 @@ function updateEditorVolume642(s){
  s.limiter.curve=s.volume>100?audioBoostCurve642:audioNormalCurve642;
 }
 function scheduleAudioEnvelope642(s,position){
- const now=s.playTime,length=s.end-s.start,ramp=audioFadeLength642(length),local=position-s.start;
- s.fade.gain.setValueAtTime(audioFade642(local,length,s.fadeIn,s.fadeOut),now);
- if(s.fadeIn&&local<ramp)s.fade.gain.linearRampToValueAtTime(1,now+ramp-local);
- if(s.fadeOut){
-  if(local<length-ramp)s.fade.gain.setValueAtTime(1,now+length-ramp-local);
+ const now=s.playTime,length=s.end-s.start,[fi,fo]=audioFadeTimes643(s),local=position-s.start;
+ s.fade.gain.setValueAtTime(audioFade642(local,length,fi,fo),now);
+ if(fi&&local<fi)s.fade.gain.linearRampToValueAtTime(1,now+fi-local);
+ if(fo){
+  if(local<length-fo)s.fade.gain.setValueAtTime(1,now+length-fo-local);
   s.fade.gain.linearRampToValueAtTime(0,now+Math.max(0,s.end-position));
  }
 }
@@ -31351,6 +31392,7 @@ for(const [id,key] of [['audioFrom642','start'],['audioTo642','end']])$(id).onch
 for(const [id,key] of [['audioFadeIn642','fadeIn'],['audioFadeOut642','fadeOut']])$(id).onclick=()=>{
  const s=audioSession642;if(!s?.buffer)return;const running=!!s.source;stopEditorPlayback642(s,true);s[key]=!s[key];syncAudioSelection642(s);if(running)void startEditorPlayback642(s);
 };
+for(const [cap,key] of [['In','fadeInTime'],['Out','fadeOutTime']])$('audioFade'+cap+'Time643').oninput=e=>{const s=audioSession642;if(!s?.buffer)return;const running=!!s.source;stopEditorPlayback642(s,true);s[key]=Number(e.target.value);syncFade643(s,key);audioDraw642(s);if(running)void startEditorPlayback642(s);};
 $('audioVolume642').oninput=e=>{const s=audioSession642;if(s?.buffer){s.volume=Number(e.target.value);$('audioVolumeText642').textContent=s.volume+'%';e.target.style.setProperty('--option-slider-progress',s.volume/2+'%');updateEditorVolume642(s);}};
 $('audioReset642').onclick=()=>{const s=audioSession642;if(s?.buffer)resetAudioSelection642(s);};
 $('audioTrim642').onclick=()=>{
@@ -31418,7 +31460,7 @@ function bindAudioRow642(fileId,targetFactory){
  const row=input.closest('.audio-row642'),edit=row.querySelector('[data-audio-edit642]'),play=row.querySelector('[data-audio-row-play642]');
  row.querySelector('[data-audio-note642]').innerHTML=audioSvg642('note');
  audioIcon642(edit,'scissors','음성 편집');audioIcon642(play,'play','재생');
- const upload=input.closest('.audio-upload642');upload.tabIndex=0;upload.setAttribute('role','button');
+ const upload=input.closest('.audio-upload642');const chooser=document.createElement('div');chooser.className='audio-choose643';upload.before(chooser);chooser.append(upload);const reuse=document.createElement('button');reuse.type='button';reuse.className='audio-upload642';reuse.textContent='등록된 음성';chooser.append(reuse);reuse.onclick=()=>{const target=targetFactory();if(target)openAudioLibrary643(record=>{if(target.valid())target.commit({...record});});};upload.tabIndex=0;upload.setAttribute('role','button');
  upload.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();input.click();}});
  const editFile=async(file,target)=>{
   if(!file||!target||audioSession642)return;
@@ -31441,6 +31483,20 @@ function audioCardTarget642(card,record,apply){
 
 new MutationObserver(()=>{if(audioSession642&&!audioModal642.classList.contains('show'))window.closeAudioEditor642();}).observe(audioModal642,{attributes:true,attributeFilter:['class']});
 
+let audioLibrarySession643=null;
+function collectAudio643(){const map=new Map();const add=(r,where)=>{if(!r?.dataUrl||!/^data:audio\//i.test(r.dataUrl))return;let item=map.get(r.dataUrl);if(!item){item={record:{name:r.name||'음성',dataUrl:r.dataUrl,...audioDurationMeta642(r)},uses:new Set(),count:0};map.set(r.dataUrl,item);}item.uses.add(where);item.count++;};for(const card of stages){add(card.successAudio294,'성공 효과음');add(card.specialVoice442,'특별 성공 효과음');add(card.specialExitAudio563,'특별 종료 효과음');}add(presetBgm442.audio,'배경음');return [...map.values()];}
+function renderAudioLibrary643(){const q=audioLibrarySession643;if(!q)return;const host=$('audioLibList643'),search=$('audioLibSearch643').value.toLowerCase();host.replaceChildren();for(const item of q.items){const uses=[...item.uses].join(' · ');if(!(item.record.name+' '+uses).toLowerCase().includes(search))continue;const row=document.createElement('div');row.className='audio-lib-item643'+(q.selected===item?' selected643':'');const select=document.createElement('button');select.type='button';select.setAttribute('aria-pressed',String(q.selected===item));const name=document.createElement('strong');name.textContent=item.record.name;const meta=document.createElement('small');meta.textContent=(item.record.duration642?audioTime642(item.record.duration642)+' · ':'')+uses+' · '+item.count+'곳';select.append(name,meta);select.onclick=()=>{q.selected=item;for(const el of host.children){const on=el===row;el.classList.toggle('selected643',on);el.firstElementChild.setAttribute('aria-pressed',String(on));}$('audioLibApply643').disabled=false;};const play=document.createElement('button');play.type='button';play.setAttribute('data-audio-row-play642','');audioIcon642(play,'play','재생');play.onclick=()=>toggleAudioPreview508(play,item.record,1,true);row.append(select,play);host.append(row);}if(!host.children.length)host.textContent='등록된 음성이 없습니다.';$('audioLibApply643').disabled=!q.selected;}
+function openAudioLibrary643(commit){if(audioLibrarySession643)return;audioLibrarySession643={items:collectAudio643(),selected:null,commit};$('audioLibSearch643').value='';renderAudioLibrary643();openWindow('audioLibrary643');}
+function closeAudioLibrary643(){audioLibrarySession643=null;stopAudioPreview508();closeWindow('audioLibrary643',{force:true});}
+$('audioLibClose643').onclick=$('audioLibCancel643').onclick=closeAudioLibrary643;$('audioLibSearch643').oninput=()=>{stopAudioPreview508();renderAudioLibrary643();};$('audioLibApply643').onclick=()=>{const q=audioLibrarySession643;if(!q?.selected)return;const record=q.selected.record;closeAudioLibrary643();q.commit(record);};$('audioLibrary643').addEventListener('click',e=>{if(isBackdropClick528(e,$('audioLibrary643')))closeAudioLibrary643();});new MutationObserver(()=>{if(!$('audioLibrary643').classList.contains('show'))audioLibrarySession643=null;}).observe($('audioLibrary643'),{attributes:true,attributeFilter:['class']});
+let batchAudioUndo643=null;
+function batchAudioValid643(){return batchAudioUndo643?.owner===stages&&batchAudioUndo643.entries.every(e=>stages.includes(e.card)&&e.card[e.key]===e.after);}
+function syncBatchUndo643(){const b=$('audioBatchUndo643');if(b)b.disabled=!batchAudioValid643();}
+function batchSameAudio643(record,owner,targets,target){if(stages!==owner||challengeActive394()||!targets.length||targets.some(c=>!owner.includes(c)))return;if(!record?.dataUrl)return;const key=target==='success'?'successAudio294':'specialVoice442';const entries=targets.map(card=>({card,key,before:card[key],idBefore:card.successAudioCardId294}));if(entries.some(e=>e.before)&&!confirm('기존 효과음을 덮어쓸까요?'))return;try{for(const e of entries){if(!assignCardAudio506(e.card,{...record},target))throw Error('음성 연결 실패');e.after=e.card[key];}}catch(error){for(const e of entries){if(e.before===undefined)delete e.card[key];else e.card[key]=e.before;if(e.idBefore===undefined)delete e.card.successAudioCardId294;else e.card.successAudioCardId294=e.idBefore;}toast(error.message);return;}batchAudioUndo643={owner,entries};editDraft404.enabled=true;saveData();scheduleEditDraft404(true);clearEditSelection405();audioFinished514=true;syncBatchAudio505();$('audioBatchCount505').textContent='선택 해제됨';renderEdit();window.refreshSpecialUI442?.();$('audioBatchHint505').textContent=targets.length+'장에 동일 음성 적용 완료';syncBatchUndo643();toast(targets.length+'장에 적용했습니다.');}
+const batchSamePanel643=document.createElement('section');batchSamePanel643.className='preview-tool-panel295';batchSamePanel643.innerHTML='<strong>동일 음성 일괄 적용</strong><div class="pb442-mode"><button id="audioBatchNew643" type="button">음성·영상 추가</button><button id="audioBatchReuse643" type="button">등록된 음성</button></div><input id="audioBatchSingle643" type="file" hidden><button type="button" id="audioBatchUndo643" class="pb442-action" disabled>실행 취소</button>';$('audioDrop505').before(batchSamePanel643);$('audioBatchSingle643').accept=audioAccept505;
+function batchSnapshot643(){const owner=stages,targets=audioTargets505.filter(c=>owner.includes(c)&&hasRealPhoto(c)),target=audioTarget505;return record=>batchSameAudio643(record,owner,targets,target);}
+$('audioBatchNew643').onclick=()=>{if(!audioBusy505&&!audioFinished514)$('audioBatchSingle643').click();};$('audioBatchSingle643').onchange=async e=>{const file=e.target.files?.[0];e.target.value='';if(!file||audioBusy505||audioFinished514)return;const apply=batchSnapshot643();try{const record=await openAudioEditor642(file);if(record)apply(record);}catch(error){toast(error.message);}};$('audioBatchReuse643').onclick=()=>{if(!audioBusy505&&!audioFinished514)openAudioLibrary643(batchSnapshot643());};$('audioBatchUndo643').onclick=()=>{if(!batchAudioValid643())return;for(const e of batchAudioUndo643.entries){if(e.before===undefined)delete e.card[e.key];else e.card[e.key]=e.before;if(e.key==='successAudio294'){if(e.idBefore===undefined)delete e.card.successAudioCardId294;else e.card.successAudioCardId294=e.idBefore;}}batchAudioUndo643=null;editDraft404.enabled=true;saveData();renderEdit();syncBatchUndo643();toast('일괄 적용을 취소했습니다.');};
+$('editAudio505').addEventListener('click',syncBatchUndo643);
 window.syncAudioRow642=syncAudioRow642;
 bindAudioRow642('successAudioFile294',()=>window.successAudioTarget642?.());
 bindAudioRow642('customBgmFile442',()=>{
