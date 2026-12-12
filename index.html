@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 640차</title>
-<!-- 640차: 성공 확률과 강화 모드 단계·도감 숫자를 15px로 조정. -->
+<title>사진 해금 게임 641차</title>
+<!-- 641차: 실루엣 작업 실패·시간 초과 복구 및 저장 분리. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -58,10 +58,10 @@ header .header-icons button svg{display:block;width:1em;height:1em;flex:none;}
   filter:drop-shadow(0 0 20px #ff66ff) blur(calc(1px + var(--fx-power)*3px));
 }.screen-success-fx.tier-rainbow:after{
   background:radial-gradient(ellipse at center,rgba(255,0,180,.18),rgba(0,180,255,.12) 38%,transparent 72%);
-}@keyframes successDiagonal{0%{transform:translateX(-125%) skewX(-12deg);opacity:0}18%{opacity:1}100%{transform:translateX(125%) skewX(-12deg);opacity:0}}@keyframes successBloom{0%,100%{opacity:0}18%{opacity:.25}42%{opacity:calc(.25 + var(--fx-power)*.75)}75%{opacity:.1}}@keyframes successSpark{0%{transform:translate(0,0) scale(.3);opacity:0}12%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}#modal{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y}#modal .modalbox{width:min(560px,100%);max-width:100%;overflow-x:hidden;overscroll-behavior-x:contain;padding:clamp(12px,3.8vw,22px)}#modal .wheel-wrap{width:min(68vw,320px);max-width:100%;}#modal .wheel{max-width:100%;}#modal .horse-track,#modal .slotmachine{max-width:100%;}#silhouetteProgress{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,5,14,.78);backdrop-filter:blur(7px)}#silhouetteProgress.show{display:flex}#silhouetteProgress .sp-card{width:min(420px,100%);padding:22px 20px;border:1px solid #ffffff2b;border-radius:22px;background:linear-gradient(155deg,#202c4b,#11182b);box-shadow:0 24px 70px #000b;color:#eef2ff}#silhouetteProgress .sp-title{font-size:18px;font-weight:900;text-align:center;margin-bottom:8px}#silhouetteProgress .sp-percent{font-size:36px;font-weight:1000;text-align:center;color:#8ee7b2;font-variant-numeric:tabular-nums}#silhouetteProgress .sp-count{font-size:14px;text-align:center;color:#c4cee5;margin:2px 0 15px}#silhouetteProgress .sp-track{height:12px;border-radius:99px;background:#080e1d;overflow:hidden;border:1px solid #ffffff20}#silhouetteProgress .sp-fill{height:100%;width:0;background:linear-gradient(90deg,#35c77a,#8ee7b2);border-radius:99px;transition:width .2s ease}#silhouetteProgress .sp-current{font-size:13px;color:#aebbd6;text-align:center;margin-top:12px;min-height:20px}#editmodal{padding:10px;overflow:hidden;align-items:center;justify-content:center}#editmodal .modalbox{width:min(560px,100%);overflow:hidden;text-align:left;display:flex;flex-direction:column}#editpanel{display:flex;flex-direction:column;flex:1;overflow:hidden;margin:0}#editpanel h2,#editpanel>p{text-align:center;flex-shrink:0}#editpanel .admin-tools,#editpanel>.note,#closeEdit{flex-shrink:0}#editlist{display:flex;flex-direction:column;gap:9px;flex:1;max-height:none;overflow-x:hidden;padding:4px 2px 12px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.editrow{flex-wrap:nowrap;gap:7px;touch-action:pan-y}.editrow .btns{margin-left:0;flex-wrap:nowrap;flex-shrink:0}.editrow .order-tools{display:none;flex-direction:column;gap:4px;flex-shrink:0;margin-left:auto}.editrow.order-open .order-tools{display:flex}.editrow .order-toggle{line-height:1;padding:9px 10px;flex-shrink:0}.editrow .order-tools button{padding:6px 9px;white-space:nowrap;font-size:12px}.editrow .order-tools button:disabled{opacity:.3;cursor:not-allowed}.editrow .prob{width:54px;flex:0 0 54px}#closeEdit{margin:12px auto 0;display:block;background:#344362;padding:12px 24px;border-radius:12px}.silhouette-pending{width:100%;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#080c17;color:#a5b0cc;font-size:14px;text-align:center}.silhouette-pending .pending-mark{font-size:34px;opacity:.8}.silhouette-photo{object-fit:contain;background:#fff!important}#audioAura{inset:var(--header-height,58px) 0 0;z-index:2}.game-stats{position:relative;z-index:3;margin:2px 0 10px}.game-actions{position:relative;z-index:3;margin:10px 0 12px}.game-actions button{min-height:46px}.header-icons button{min-width:36px}.info-box{position:relative;max-width:560px;max-height:min(88vh,820px);overflow-y:auto;padding:22px 18px 18px}.info-box h2{margin:0 0 8px;text-align:center;width:100%;}.info-close{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;font-size:25px;line-height:1;background:#293550;color:#fff}.info-intro{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.55;text-align:center}.info-steps{display:flex;flex-direction:column;gap:10px}.info-step{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border:1px solid #8b9ac51c;border-radius:14px;background:#ffffff08}.info-visual{width:58px;height:58px;border-radius:13px;background:#8798e51a;display:flex;align-items:center;justify-content:center}.info-visual svg{width:52px;height:52px}.info-step strong{display:block;font-size:14px;margin-bottom:3px}.info-step p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}.info-foot{margin:13px 2px 2px;padding:10px 12px;border-radius:12px;background:#7488db18;color:var(--muted);font-size:12px;line-height:1.5}.light-mode .info-step{background:#f7f8fc;border-color:#dce2f0}.light-mode .info-visual{background:#e9edfb}@media(max-width:380px){header{padding:11px 10px}header h1{font-size:16px}.header-icons{gap:3px}.header-icons button{min-width:32px;padding:7px 6px;font-size:16px}.info-step{grid-template-columns:52px minmax(0,1fr);gap:9px;padding:8px}.info-visual{width:52px;height:52px}.info-visual svg{width:47px;height:47px}}:root{--header-height:0px}header{position:fixed;top:0;left:0;right:0;z-index:1000}body{padding-top:var(--header-height)}.modal{top:var(--header-height);bottom:0;left:0;right:0;inset-block:var(--header-height) 0;padding:clamp(8px,2.5vw,18px);align-items:center;justify-content:center;overflow:hidden}.modalbox{width:min(560px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#editmodal .modalbox{height:100%;max-height:100%;padding:16px 14px}#editpanel{min-height:0}#editlist{min-height:0;overflow-y:auto}#infoModal .modalbox,#optionmodal .modalbox,#configmodal .modalbox{max-height:100%;overflow-y:auto}#configlist{max-height:none!important;overflow:visible!important}.toast{top:calc(var(--header-height) + 12px)}@media(max-height:520px){.modal{padding:6px}.modalbox{border-radius:20px;padding:14px}.modal-actions{margin-top:10px}}.photo-stack{padding:0!important;background:transparent!important;border-radius:18px!important;}.photo-stack:before{inset:0!important;padding:5px!important;border-radius:inherit!important;}.photo-stack .photo{max-width:100%;margin:0!important;border-radius:13px!important;}.photo-sheen{inset:0!important;}.photo-stack{min-height:220px}.photo-stack .photo{width:100%;height:auto;min-height:220px;aspect-ratio:4/5;object-fit:contain}.silhouette-pending{min-height:220px}#editpanel>.edit-heading{display:flex;align-items:center;gap:10px;flex-shrink:0}#editpanel>.edit-heading h2{flex:1;margin:0;font-size:21px}#editpanel>.edit-heading button{background:linear-gradient(135deg,#9a85ff,#6a55dc);padding:9px 12px;border-radius:11px;font-size:13px;font-weight:800;white-space:nowrap}#editpanel>.edit-heading .heading-spacer{min-width:84px}.editrow{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;align-items:center;min-width:0;padding:8px!important}.editrow .thumb-toggle{width:56px;height:56px;border:1px solid #ffffff22;background:#10182b;border-radius:10px}.editrow .thumb-toggle.empty{display:flex;align-items:center;justify-content:center;color:#aebbd6;font-size:11px;text-align:center;padding:4px;line-height:1.25}.editrow .thumb-toggle.empty:after{display:none}.editrow .thumb-toggle.empty .thumb{display:none}.editrow .thumb-toggle.has-photo:after{content:"👁️";}.editrow .prob-wrap{position:relative;width:66px}.editrow .prob{width:100%!important;flex:none!important;padding:8px 18px 8px 5px!important;text-align:center;font-variant-numeric:tabular-nums}.editrow .prob-wrap:after{content:"%";position:absolute;right:7px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}.editrow .btns{margin-left:0!important;display:flex;gap:3px;flex:0 0 auto}.editrow .photo-add{display:none!important}.editrow .order-toggle{min-width:34px;padding:7px 5px!important;background:transparent!important;font-size:22px;color:#c3b5ff}.editrow .order-tools{display:none!important}.photo-stack.empty-photo:before,.photo-stack.empty-photo:after{display:none!important}.photo-stack.empty-photo .frame-animated-border{display:none!important}.photo-stack.empty-photo{cursor:pointer;min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px!important;background:#10182b!important;border:1px dashed #a5b0cc66}.photo-stack.empty-photo .add-photo-prompt{font-size:16px;font-weight:800;color:#cbd5f2;line-height:1.5;pointer-events:none}.photo-stack.empty-photo .add-photo-prompt:before{content:"＋";display:block;font-size:42px;line-height:1.2;color:#a99aff}.photo-stack:not(.empty-photo){padding:0!important;background:transparent!important}.photo-stack:not(.empty-photo):before{inset:0!important;padding:5px!important}.photo-stack:not(.empty-photo) .photo{display:block;width:100%;height:auto;min-height:0;max-height:min(72vh,680px);aspect-ratio:auto;object-fit:contain;background:transparent!important;border-radius:13px!important}.photo-stack.locked-silhouette .photo{width:100%;height:auto;min-height:0;object-fit:contain;background:transparent!important}#homePhotoPicker{display:none}@media(max-width:390px){.editrow{gap:4px!important;padding:7px!important}.editrow .thumb-toggle{width:48px;height:48px;flex-basis:48px}.editrow .prob-wrap{width:60px;flex-basis:60px}.editrow .order-toggle{min-width:28px}}#editpanel>.edit-heading{justify-content:center;margin-bottom:8px}#editpanel>.edit-heading h2{width:100%;text-align:center}#editpanel .edit-tools{display:flex;justify-content:space-between;align-items:center;flex-shrink:0}#editpanel .edit-tools #resetPhotoSettings{background:#394765;border:1px solid #ffffff20}.editrow.dragging{outline:2px dashed #9a85ff;transform:scale(.99)}.editrow.drag-over{border-top:3px solid #9a85ff}.stage-caption{width:100%;margin:10px auto 2px;padding:10px 12px;border:1px solid #ffffff20;border-radius:12px;text-align:center;font-size:16px;font-weight:800;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;}.silhouette-status{display:flex;flex-direction:column;gap:6px;margin:9px 2px 2px;padding:10px 12px;border:1px solid #8b7bff55;border-radius:12px;background:#111a31;color:#eef2ff;font-size:13px;text-align:left}.silhouette-status .status-line{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:750}.silhouette-status .status-track{height:7px;border-radius:99px;background:#ffffff20;overflow:hidden}.silhouette-status .status-fill{height:100%;width:0;background:linear-gradient(90deg,#8b7bff,#35c77a);transition:width .18s ease}.silhouette-status.failed{border-color:#ff5d6c66;color:#ffd5da}.photo-stack.locked-silhouette .locked-dim{position:absolute;inset:5px;border-radius:13px;background:rgba(0,0,0,.94);pointer-events:none;}.photo-stack.locked-silhouette .photo,.photo-stack.locked-silhouette .silhouette-pending{position:relative;z-index:6;}.photo-stack.locked-silhouette .silhouette-photo{position:relative!important;z-index:6!important;}.locked-overlay{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:transparent;color:#fff;text-align:center;pointer-events:none;border-radius:inherit;}.locked-overlay .locked-icon{font-size:clamp(42px,10vw,68px);line-height:1;filter:drop-shadow(0 3px 8px #000b);}.locked-overlay .locked-label{font-size:clamp(17px,4.5vw,23px);font-weight:900;letter-spacing:.02em;text-shadow:0 2px 7px #000;}.photo-stack.locked-silhouette .photo-sheen{display:none!important;}#challenge.needs-photo{opacity:.55;filter:saturate(.6);}#siteAlert{z-index:20000;background:rgba(2,4,11,.78);backdrop-filter:blur(8px)}#siteAlert .modalbox{width:min(390px,100%);padding:25px 20px;text-align:center}#siteAlertMessage{margin:12px 0 20px;color:var(--text);font-size:16px;line-height:1.6;white-space:pre-line}#siteAlert button{min-width:110px;padding:11px 24px;border-radius:12px;background:linear-gradient(135deg,#9a85ff,#6a55dc);font-weight:800}.photo-stack.locked-silhouette .silhouette-clip{position:relative;z-index:6;width:100%;overflow:hidden;border-radius:13px;isolation:isolate;}.photo-stack.locked-silhouette .silhouette-clip>.photo{position:relative!important;z-index:2!important;width:100%;max-height:min(72vh,680px);height:auto;display:block;object-fit:contain;}.photo-stack.locked-silhouette .silhouette-clip>.silhouette-pending{position:relative;z-index:2;width:100%;}.photo-stack.locked-silhouette .locked-dim{z-index:5;}.stage.rank-3 .photo-stack.locked-silhouette .silhouette-photo{background:linear-gradient(110deg,#9b6800 0%,#d4a017 35%,#fff8c8 48%,#d4a017 58%,#9b6800 100%)!important;}.stage.rank-4 .photo-stack.locked-silhouette .silhouette-photo{background:linear-gradient(110deg,#58b7ff 0%,#b9f2ff 30%,#fff 50%,#b9f2ff 70%,#699bff 100%)!important;}.photo-stack.locked-silhouette .silhouette-clip{
+}@keyframes successDiagonal{0%{transform:translateX(-125%) skewX(-12deg);opacity:0}18%{opacity:1}100%{transform:translateX(125%) skewX(-12deg);opacity:0}}@keyframes successBloom{0%,100%{opacity:0}18%{opacity:.25}42%{opacity:calc(.25 + var(--fx-power)*.75)}75%{opacity:.1}}@keyframes successSpark{0%{transform:translate(0,0) scale(.3);opacity:0}12%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}#modal{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y}#modal .modalbox{width:min(560px,100%);max-width:100%;overflow-x:hidden;overscroll-behavior-x:contain;padding:clamp(12px,3.8vw,22px)}#modal .wheel-wrap{width:min(68vw,320px);max-width:100%;}#modal .wheel{max-width:100%;}#modal .horse-track,#modal .slotmachine{max-width:100%;}#silhouetteProgress{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,5,14,.78);backdrop-filter:blur(7px)}#silhouetteProgress.show{display:flex}#silhouetteProgress .sp-card{width:min(420px,100%);padding:22px 20px;border:1px solid #ffffff2b;border-radius:22px;background:linear-gradient(155deg,#202c4b,#11182b);box-shadow:0 24px 70px #000b;color:#eef2ff}#silhouetteProgress .sp-title{font-size:18px;font-weight:900;text-align:center;margin-bottom:8px}#silhouetteProgress .sp-percent{font-size:36px;font-weight:1000;text-align:center;color:#8ee7b2;font-variant-numeric:tabular-nums}#silhouetteProgress .sp-count{font-size:14px;text-align:center;color:#c4cee5;margin:2px 0 15px}#silhouetteProgress .sp-track{height:12px;border-radius:99px;background:#080e1d;overflow:hidden;border:1px solid #ffffff20}#silhouetteProgress .sp-fill{height:100%;width:0;background:linear-gradient(90deg,#35c77a,#8ee7b2);border-radius:99px;transition:width .2s ease}#silhouetteProgress .sp-current{font-size:13px;color:#aebbd6;text-align:center;margin-top:12px;min-height:20px}#editmodal{padding:10px;overflow:hidden;align-items:center;justify-content:center}#editmodal .modalbox{width:min(560px,100%);overflow:hidden;text-align:left;display:flex;flex-direction:column}#editpanel{display:flex;flex-direction:column;flex:1;overflow:hidden;margin:0}#editpanel h2,#editpanel>p{text-align:center;flex-shrink:0}#editpanel .admin-tools,#editpanel>.note,#closeEdit{flex-shrink:0}#editlist{display:flex;flex-direction:column;gap:9px;flex:1;max-height:none;overflow-x:hidden;padding:4px 2px 12px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.editrow{flex-wrap:nowrap;gap:7px;touch-action:pan-y}.editrow .btns{margin-left:0;flex-wrap:nowrap;flex-shrink:0}.editrow .order-tools{display:none;flex-direction:column;gap:4px;flex-shrink:0;margin-left:auto}.editrow.order-open .order-tools{display:flex}.editrow .order-toggle{line-height:1;padding:9px 10px;flex-shrink:0}.editrow .order-tools button{padding:6px 9px;white-space:nowrap;font-size:12px}.editrow .order-tools button:disabled{opacity:.3;cursor:not-allowed}.editrow .prob{width:54px;flex:0 0 54px}#closeEdit{margin:12px auto 0;display:block;background:#344362;padding:12px 24px;border-radius:12px}.silhouette-pending{width:100%;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#080c17;color:#a5b0cc;font-size:14px;text-align:center}.silhouette-pending .pending-mark{font-size:34px;opacity:.8}.silhouette-photo{object-fit:contain;background:#fff!important}#audioAura{inset:var(--header-height,58px) 0 0;z-index:2}.game-stats{position:relative;z-index:3;margin:2px 0 10px}.game-actions{position:relative;z-index:3;margin:10px 0 12px}.game-actions button{min-height:46px}.header-icons button{min-width:36px}.info-box{position:relative;max-width:560px;max-height:min(88vh,820px);overflow-y:auto;padding:22px 18px 18px}.info-box h2{margin:0 0 8px;text-align:center;width:100%;}.info-close{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;font-size:25px;line-height:1;background:#293550;color:#fff}.info-intro{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.55;text-align:center}.info-steps{display:flex;flex-direction:column;gap:10px}.info-step{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border:1px solid #8b9ac51c;border-radius:14px;background:#ffffff08}.info-visual{width:58px;height:58px;border-radius:13px;background:#8798e51a;display:flex;align-items:center;justify-content:center}.info-visual svg{width:52px;height:52px}.info-step strong{display:block;font-size:14px;margin-bottom:3px}.info-step p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}.info-foot{margin:13px 2px 2px;padding:10px 12px;border-radius:12px;background:#7488db18;color:var(--muted);font-size:12px;line-height:1.5}.light-mode .info-step{background:#f7f8fc;border-color:#dce2f0}.light-mode .info-visual{background:#e9edfb}@media(max-width:380px){header{padding:11px 10px}header h1{font-size:16px}.header-icons{gap:3px}.header-icons button{min-width:32px;padding:7px 6px;font-size:16px}.info-step{grid-template-columns:52px minmax(0,1fr);gap:9px;padding:8px}.info-visual{width:52px;height:52px}.info-visual svg{width:47px;height:47px}}:root{--header-height:0px}header{position:fixed;top:0;left:0;right:0;z-index:1000}body{padding-top:var(--header-height)}.modal{top:var(--header-height);bottom:0;left:0;right:0;inset-block:var(--header-height) 0;padding:clamp(8px,2.5vw,18px);align-items:center;justify-content:center;overflow:hidden}.modalbox{width:min(560px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#editmodal .modalbox{height:100%;max-height:100%;padding:16px 14px}#editpanel{min-height:0}#editlist{min-height:0;overflow-y:auto}#infoModal .modalbox,#optionmodal .modalbox,#configmodal .modalbox{max-height:100%;overflow-y:auto}#configlist{max-height:none!important;overflow:visible!important}.toast{top:calc(var(--header-height) + 12px)}@media(max-height:520px){.modal{padding:6px}.modalbox{border-radius:20px;padding:14px}.modal-actions{margin-top:10px}}.photo-stack{padding:0!important;background:transparent!important;border-radius:18px!important;}.photo-stack:before{inset:0!important;padding:5px!important;border-radius:inherit!important;}.photo-stack .photo{max-width:100%;margin:0!important;border-radius:13px!important;}.photo-sheen{inset:0!important;}.photo-stack{min-height:220px}.photo-stack .photo{width:100%;height:auto;min-height:220px;aspect-ratio:4/5;object-fit:contain}.silhouette-pending{min-height:220px}#editpanel>.edit-heading{display:flex;align-items:center;gap:10px;flex-shrink:0}#editpanel>.edit-heading h2{flex:1;margin:0;font-size:21px}#editpanel>.edit-heading button{background:linear-gradient(135deg,#9a85ff,#6a55dc);padding:9px 12px;border-radius:11px;font-size:13px;font-weight:800;white-space:nowrap}#editpanel>.edit-heading .heading-spacer{min-width:84px}.editrow{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;align-items:center;min-width:0;padding:8px!important}.editrow .thumb-toggle{width:56px;height:56px;border:1px solid #ffffff22;background:#10182b;border-radius:10px}.editrow .thumb-toggle.empty{display:flex;align-items:center;justify-content:center;color:#aebbd6;font-size:11px;text-align:center;padding:4px;line-height:1.25}.editrow .thumb-toggle.empty:after{display:none}.editrow .thumb-toggle.empty .thumb{display:none}.editrow .thumb-toggle.has-photo:after{content:"👁️";}.editrow .prob-wrap{position:relative;width:66px}.editrow .prob{width:100%!important;flex:none!important;padding:8px 18px 8px 5px!important;text-align:center;font-variant-numeric:tabular-nums}.editrow .prob-wrap:after{content:"%";position:absolute;right:7px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}.editrow .btns{margin-left:0!important;display:flex;gap:3px;flex:0 0 auto}.editrow .photo-add{display:none!important}.editrow .order-toggle{min-width:34px;padding:7px 5px!important;background:transparent!important;font-size:22px;color:#c3b5ff}.editrow .order-tools{display:none!important}.photo-stack.empty-photo:before,.photo-stack.empty-photo:after{display:none!important}.photo-stack.empty-photo .frame-animated-border{display:none!important}.photo-stack.empty-photo{cursor:pointer;min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px!important;background:#10182b!important;border:1px dashed #a5b0cc66}.photo-stack.empty-photo .add-photo-prompt{font-size:16px;font-weight:800;color:#cbd5f2;line-height:1.5;pointer-events:none}.photo-stack.empty-photo .add-photo-prompt:before{content:"＋";display:block;font-size:42px;line-height:1.2;color:#a99aff}.photo-stack:not(.empty-photo){padding:0!important;background:transparent!important}.photo-stack:not(.empty-photo):before{inset:0!important;padding:5px!important}.photo-stack:not(.empty-photo) .photo{display:block;width:100%;height:auto;min-height:0;max-height:min(72vh,680px);aspect-ratio:auto;object-fit:contain;background:transparent!important;border-radius:13px!important}.photo-stack.locked-silhouette .photo{width:100%;height:auto;min-height:0;object-fit:contain;background:transparent!important}#homePhotoPicker{display:none}@media(max-width:390px){.editrow{gap:4px!important;padding:7px!important}.editrow .thumb-toggle{width:48px;height:48px;flex-basis:48px}.editrow .prob-wrap{width:60px;flex-basis:60px}.editrow .order-toggle{min-width:28px}}#editpanel>.edit-heading{justify-content:center;margin-bottom:8px}#editpanel>.edit-heading h2{width:100%;text-align:center}#editpanel .edit-tools{display:flex;justify-content:space-between;align-items:center;flex-shrink:0}#editpanel .edit-tools #resetPhotoSettings{background:#394765;border:1px solid #ffffff20}.editrow.dragging{outline:2px dashed #9a85ff;transform:scale(.99)}.editrow.drag-over{border-top:3px solid #9a85ff}.stage-caption{width:100%;margin:10px auto 2px;padding:10px 12px;border:1px solid #ffffff20;border-radius:12px;text-align:center;font-size:16px;font-weight:800;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;}.silhouette-status{display:flex;flex-direction:column;gap:6px;margin:9px 2px 2px;padding:10px 12px;border:1px solid #8b7bff55;border-radius:12px;background:#111a31;color:#eef2ff;font-size:13px;text-align:left}.silhouette-status .status-line{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:750}.silhouette-status .status-track{height:7px;border-radius:99px;background:#ffffff20;overflow:hidden}.silhouette-status .status-fill{height:100%;width:0;background:linear-gradient(90deg,#8b7bff,#35c77a);transition:width .18s ease}.silhouette-status.failed{border-color:#ff5d6c66;color:#ffd5da}.photo-stack.locked-silhouette .locked-dim{position:absolute;inset:5px;border-radius:13px;background:rgba(0,0,0,.94);pointer-events:none;}.photo-stack.locked-silhouette .photo,.photo-stack.locked-silhouette .silhouette-pending{position:relative;z-index:6;}.photo-stack.locked-silhouette .silhouette-photo{position:relative!important;z-index:6!important;}.locked-overlay{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:transparent;color:#fff;text-align:center;pointer-events:none;border-radius:inherit;}.locked-overlay .locked-icon{font-size:clamp(42px,10vw,68px);line-height:1;filter:drop-shadow(0 3px 8px #000b);}.locked-overlay .locked-label{font-size:clamp(17px,4.5vw,23px);font-weight:900;letter-spacing:.02em;text-shadow:0 2px 7px #000;}.photo-stack.locked-silhouette .photo-sheen{display:none!important;}#challenge.needs-photo{opacity:.55;filter:saturate(.6);}#siteAlert{z-index:20000;background:rgba(2,4,11,.78);backdrop-filter:blur(8px)}#siteAlert .modalbox{width:min(390px,100%);padding:25px 20px;text-align:center}#siteAlertMessage{margin:12px 0 20px;color:var(--text);font-size:16px;line-height:1.6;white-space:pre-line}#siteAlert button{min-width:110px;padding:11px 24px;border-radius:12px;background:linear-gradient(135deg,#9a85ff,#6a55dc);font-weight:800}.photo-stack.locked-silhouette .silhouette-clip{position:relative;z-index:6;width:100%;overflow:hidden;border-radius:13px;isolation:isolate;}.photo-stack.locked-silhouette .silhouette-clip>.photo{position:relative!important;z-index:2!important;width:100%;max-height:min(72vh,680px);height:auto;display:block;object-fit:contain;}.photo-stack.locked-silhouette .silhouette-clip>.silhouette-placeholder641{position:relative;z-index:2;width:100%;}.photo-stack.locked-silhouette .locked-dim{z-index:5;}.stage.rank-3 .photo-stack.locked-silhouette .silhouette-photo{background:linear-gradient(110deg,#9b6800 0%,#d4a017 35%,#fff8c8 48%,#d4a017 58%,#9b6800 100%)!important;}.stage.rank-4 .photo-stack.locked-silhouette .silhouette-photo{background:linear-gradient(110deg,#58b7ff 0%,#b9f2ff 30%,#fff 50%,#b9f2ff 70%,#699bff 100%)!important;}.photo-stack.locked-silhouette .silhouette-clip{
   z-index:6!important;
   isolation:isolate!important;
-}.photo-stack.locked-silhouette .silhouette-clip>.photo,.photo-stack.locked-silhouette .silhouette-clip>.silhouette-pending{
+}.photo-stack.locked-silhouette .silhouette-clip>.photo,.photo-stack.locked-silhouette .silhouette-clip>.silhouette-placeholder641{
   max-width:100%!important;
   margin:0!important;
   border-radius:0!important;
@@ -136,7 +136,7 @@ header .header-icons button svg{display:block;width:1em;height:1em;flex:none;}
 /* Preserved source stylesheet: 148-consolidated-fixes */
 #gameActions>.retry-skip-slot{flex-direction:row!important;box-sizing:border-box!important;}#gameActions>.retry-skip-slot>#restart{box-sizing:border-box!important;}#gameActions>.retry-skip-slot>#skipStage{max-width:none!important;box-sizing:border-box!important;}#gameActions button{align-self:stretch!important;}.stage.rank-3 .unlock-badge{}.stage.rank-4 .unlock-badge{}.stage.rank-6 .unlock-badge{}.stage.rank-7 .unlock-badge{}
 /* Preserved source stylesheet: 149-fixes */
-#gameActions button{box-sizing:border-box!important;}#gameActions>.retry-skip-slot>#restart{flex:0 0 72%!important;width:72%!important;max-width:72%!important;min-width:0!important;}#gameActions>.retry-skip-slot>#skipStage{flex:1 1 0!important;width:auto!important;min-width:0!important;padding-left:2px!important;padding-right:2px!important;}.photo-stack.locked-silhouette{position:relative!important;overflow:visible!important;border:0!important;padding:5px!important;border-radius:18px!important;background:transparent!important;isolation:isolate!important;}.photo-stack.locked-silhouette .silhouette-clip{position:relative!important;width:100%!important;margin:0!important;overflow:hidden!important;border-radius:13px!important;}.photo-stack.locked-silhouette .silhouette-clip>.photo,.photo-stack.locked-silhouette .silhouette-clip>.silhouette-pending{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:min(72vh,680px)!important;object-fit:contain!important;aspect-ratio:auto!important;}.photo-stack.locked-silhouette .locked-dim{position:absolute!important;inset:5px!important;z-index:5!important;border-radius:13px!important;pointer-events:none!important;}.photo-stack.locked-silhouette .locked-overlay{position:absolute!important;inset:0!important;z-index:6!important;pointer-events:none!important;}.stage.rank-5 .photo-stack{--sweep-color:#20d7c0;--sweep-glow:#20d7c0;}.stage.rank-5 .unlock-badge{}.stage.rank-3 .unlock-badge,.stage.rank-4 .unlock-badge,.stage.rank-5 .unlock-badge{}.stage.rank-6 .unlock-badge,.stage.rank-7 .unlock-badge{}.stage.rank-6 .unlock-badge{--badgeGlow151:#50c878;}.stage.rank-7 .unlock-badge{--badgeGlow151:#b9f2ff;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .stage{overflow:visible!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack:not(.locked-silhouette)>.photo{width:100%!important;height:auto!important;max-height:min(72vh,680px)!important;object-fit:contain!important;display:block!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette{width:100%!important;max-width:100%!important;box-sizing:border-box!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette .silhouette-clip{max-width:100%!important;overflow:hidden!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette .silhouette-clip>.photo,:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette .silhouette-clip>.silhouette-pending{width:100%!important;max-width:100%!important;height:auto!important;max-height:min(72vh,680px)!important;min-height:0!important;object-fit:contain!important;display:block!important;}#gameActions{min-height:34px!important;}#gameActions button{min-height:32px!important;padding-top:3px!important;padding-bottom:3px!important;line-height:1.12!important;}
+#gameActions button{box-sizing:border-box!important;}#gameActions>.retry-skip-slot>#restart{flex:0 0 72%!important;width:72%!important;max-width:72%!important;min-width:0!important;}#gameActions>.retry-skip-slot>#skipStage{flex:1 1 0!important;width:auto!important;min-width:0!important;padding-left:2px!important;padding-right:2px!important;}.photo-stack.locked-silhouette{position:relative!important;overflow:visible!important;border:0!important;padding:5px!important;border-radius:18px!important;background:transparent!important;isolation:isolate!important;}.photo-stack.locked-silhouette .silhouette-clip{position:relative!important;width:100%!important;margin:0!important;overflow:hidden!important;border-radius:13px!important;}.photo-stack.locked-silhouette .silhouette-clip>.photo,.photo-stack.locked-silhouette .silhouette-clip>.silhouette-placeholder641{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:min(72vh,680px)!important;object-fit:contain!important;aspect-ratio:auto!important;}.photo-stack.locked-silhouette .locked-dim{position:absolute!important;inset:5px!important;z-index:5!important;border-radius:13px!important;pointer-events:none!important;}.photo-stack.locked-silhouette .locked-overlay{position:absolute!important;inset:0!important;z-index:6!important;pointer-events:none!important;}.stage.rank-5 .photo-stack{--sweep-color:#20d7c0;--sweep-glow:#20d7c0;}.stage.rank-5 .unlock-badge{}.stage.rank-3 .unlock-badge,.stage.rank-4 .unlock-badge,.stage.rank-5 .unlock-badge{}.stage.rank-6 .unlock-badge,.stage.rank-7 .unlock-badge{}.stage.rank-6 .unlock-badge{--badgeGlow151:#50c878;}.stage.rank-7 .unlock-badge{--badgeGlow151:#b9f2ff;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .stage{overflow:visible!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack:not(.locked-silhouette)>.photo{width:100%!important;height:auto!important;max-height:min(72vh,680px)!important;object-fit:contain!important;display:block!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette{width:100%!important;max-width:100%!important;box-sizing:border-box!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette .silhouette-clip{max-width:100%!important;overflow:hidden!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette .silhouette-clip>.photo,:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette .silhouette-clip>.silhouette-placeholder641{width:100%!important;max-width:100%!important;height:auto!important;max-height:min(72vh,680px)!important;min-height:0!important;object-fit:contain!important;display:block!important;}#gameActions{min-height:34px!important;}#gameActions button{min-height:32px!important;padding-top:3px!important;padding-bottom:3px!important;line-height:1.12!important;}
 /* Preserved source stylesheet: 153-fixes */
 :is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack{position:relative!important;width:100%!important;padding:0!important;margin:0!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette{padding:0!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette .silhouette-clip{width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack:not(.locked-silhouette)>.photo,:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette .silhouette-clip>.silhouette-photo{display:block!important;width:100%!important;height:auto!important;max-height:min(72vh,680px)!important;min-height:0!important;object-fit:contain!important;box-sizing:border-box!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette .locked-dim,:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette .locked-overlay{inset:0!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette .silhouette-clip{border-radius:13px!important;}:is(#path, #photoPreviewModal, #gradeCatalogList384, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack.locked-silhouette .silhouette-photo{clip-path:inset(0 round 13px)!important;-webkit-clip-path:inset(0 round 13px)!important;}@keyframes borderFlow152{0%{background-position:100% 100%}100%{background-position:0% 0%}}@keyframes badgeFlow152{0%{background-position:100% 100%}100%{background-position:0% 0%}}
 /* Preserved source stylesheet: unnamed-style-5 */
@@ -1859,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 640차">
+<meta name="generator" content="사진 해금 게임 641차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -10198,7 +10198,7 @@ async function resumeChallenge394(){
       settleChallengeFailure394(wouldDemote&&!used,used);
     }
     closeWindow('challengeResumeModal394',{force:true});
-    draw();checkpointChallenge394();prepareMissingSilhouettes();
+    normalizeLoadedSilhouettes641(stages);draw();checkpointChallenge394();prepareMissingSilhouettes();
     if(challengeResult394)finishChallengeCelebration394(challengeResult394);
   }catch(error){
     console.error('도전 이어하기 실패',error);
@@ -10323,23 +10323,12 @@ function resolveSupportedMediaMime318(file){
   return SUPPORTED_MEDIA_MIME_BY_EXT318[ext]||'';
 }
 function isSupportedImageFile(file){return !!resolveSupportedMediaMime318(file);}
-function isSilhouetteBusy(stage){return !!(stage&&stage.silhouetteStatus==='pending');}
-// Saving requires a complete silhouette pair for every registered photo/video.
-// An upload placeholder still owns a photoId and must not bypass this check.
-function silhouettesReadyForSave469(source=stages){
-  return source.every(stage=>{
-    if(!stage)return true;
-    if(stage.silhouetteStatus==='pending'||stage.silhouetteStatus==='failed'||stage.silhouetteFailed===true)return false;
-    if(!hasRealPhoto(stage))return true;
-    return stage.silhouetteVersion===14&&!!safeStageMediaUrl290(stage.silhouette,'image')&&!!safeStageMediaUrl290(stage.silhouetteFill,'image');
-  });
-}
-function syncSilhouetteSave469(){
-  const button=$('saveIcon');if(!button)return false;
-  const ready=silhouettesReadyForSave469();
-  if(button.disabled===ready)button.disabled=!ready;
-  if(button.getAttribute('aria-disabled')!==String(!ready))button.setAttribute('aria-disabled',String(!ready));
-  return ready;
+const pendingUploadFallback485=new Map();
+function syncOriginalSave641(){
+ const ready=!stages.some(stage=>pendingUploadFallback485.has(stage?.photoId)&&!hasRealPhoto(stage));
+ const button=$('saveIcon');
+ if(button){button.disabled=!ready;button.setAttribute('aria-disabled',String(!ready));}
+ return ready;
 }
 function dismissMobileKeyboard(){
   const blurEditable=()=>{
@@ -10414,7 +10403,12 @@ function renderLockedStageMedia384(stack,stage,preparedPhoto,lazy=false){
       const fill=preparedPhoto||document.createElement('img');fill.className='photo silhouette-fill';if(!preparedPhoto)fill.src=fillUrl;if(lazy)fill.loading='lazy';fill.alt='';fill.setAttribute('aria-hidden','true');fill.draggable=false;
       const outline=document.createElement('div');outline.className='silhouette-outline';setSafeSilhouetteMask290(outline,silhouetteUrl);outline.setAttribute('aria-hidden','true');clip.append(fill,outline);
     }else{
-      const pending=document.createElement('div');pending.className='silhouette-pending';const label=document.createElement('span');label.textContent='실루엣 준비 중...';pending.append(label);clip.append(pending);
+      const placeholder=document.createElement('div');placeholder.className='silhouette-placeholder641';
+      if(stage.silhouetteStatus==='pending'){
+        placeholder.classList.add('silhouette-pending');
+        const label=document.createElement('span');label.textContent='실루엣 준비 중...';placeholder.append(label);
+      }else placeholder.setAttribute('aria-hidden','true');
+      clip.append(placeholder);
     }
     const dim=document.createElement('div');dim.className='locked-dim';dim.setAttribute('aria-hidden','true');
     const overlay=document.createElement('div');overlay.className='locked-overlay';overlay.setAttribute('aria-label','잠긴 단계');
@@ -10668,7 +10662,7 @@ function draw(preparedOverride443=null){
       }
     }
   }
-  if(s.silhouetteStatus==='pending'&&hasPhoto){const st=document.createElement('div');st.className='silhouette-status silhouette-progress-overlay335';st.innerHTML=`<div class="status-line"><span>실루엣 생성 중...</span><strong>${Math.round(s.silhouetteProgress||0)}%</strong></div><div class="status-track"><div class="status-fill" style="width:${Math.max(0,Math.min(100,s.silhouetteProgress||0))}%"></div></div>`;stack.append(st)}else if(hasPhoto&&s.silhouetteFailed){const st=document.createElement('div');st.className='silhouette-status failed silhouette-progress-overlay335';st.textContent='실루엣 생성 실패';stack.append(st)}
+  if(s.silhouetteStatus==='pending'&&hasPhoto){const st=document.createElement('div');st.className='silhouette-status silhouette-progress-overlay335';st.innerHTML=`<div class="status-line"><span>실루엣 생성 중...</span><strong>${Math.round(s.silhouetteProgress||0)}%</strong></div><div class="status-track"><div class="status-fill" style="width:${Math.max(0,Math.min(100,s.silhouetteProgress||0))}%"></div></div>`;stack.append(st)}
   if(!stageLocked476(i)&&hasRealPhoto(stages[i])&&(i===0||hasRealPhoto(stages[i-1]))){
     let replayTimer=null,replayTriggered=false,pressX=0,pressY=0;
     const cancelReplayPress=()=>{if(replayTimer){clearTimeout(replayTimer);replayTimer=null}};
@@ -10851,7 +10845,7 @@ function draw(preparedOverride443=null){
     }
   };
   syncChallengeControls394();
-  try{if($('editmodal')?.classList.contains('show')||modalParentStack294.some(entry=>entry.parent==='editmodal'))renderEdit();else syncSilhouetteSave469();}catch(err){console.error('편집 목록 갱신 오류',err)}
+  try{if($('editmodal')?.classList.contains('show')||modalParentStack294.some(entry=>entry.parent==='editmodal'))renderEdit();else syncOriginalSave641();}catch(err){console.error('편집 목록 갱신 오류',err)}
   queueHomeContentRefit();
   if(!transitioning&&!spinning)warmAdjacentPhotos439(i);
   queueLuckyButton466();
@@ -10995,7 +10989,7 @@ function fitStagePhotoLayout(){
       stack.style.setProperty('margin-left','auto','important');stack.style.setProperty('margin-right','auto','important');return;
     }
     if(!media){
-      const pending=stack.querySelector('.silhouette-pending');
+      const pending=stack.querySelector('.silhouette-placeholder641');
       if(pending){
         const pendingHeight=Math.max(36,Math.min(viewportHeight*.58,availablePhotoHeight));
         const innerWidth=Math.max(1,availableWidth-frameInset*2);
@@ -11555,7 +11549,6 @@ function stopPreviewVideo228({resumeMain=true}={}){
 function updateSilhouetteProgressDOM228(photoId,mode,progress=0){
   const stage=findStageByPhotoIdentity(photoId);if(!stage)return;
   const index=stages.indexOf(stage);if(index<0)return;
-  if(mode!=='pending'||progress===0)syncSilhouetteSave469();
   // 메인 카드와 사진 미리보기 카드가 동시에 존재하면 양쪽에 같은 중앙 팝업을 표시한다.
   const stacks=Array.from(document.querySelectorAll(`:is(#path, #photoPreviewModal, #rpsOpponent489, #specialCardHost508) .stage-view .photo-stack[data-stage-index="${index}"]`));
   if(mode==='pending'){
@@ -11568,7 +11561,12 @@ function updateSilhouetteProgressDOM228(photoId,mode,progress=0){
     return;
   }
   if(mode==='failed'){
-    stacks.forEach(stack=>{let status=stack.querySelector(':scope > .silhouette-status');if(!status){status=document.createElement('div');stack.append(status);}status.className='silhouette-status failed silhouette-progress-overlay335';status.textContent='실루엣 생성 실패';});
+    const cardCopies=document.querySelectorAll(`#gradeCatalogList384 .photo-stack[data-stage-index="${index}"],#photoPreviewModal .photo-stack[data-stage-index="${index}"]`);
+    for(const stack of new Set([...stacks,...cardCopies])){
+      stack.querySelector(':scope > .silhouette-status')?.remove();
+      const placeholder=stack.querySelector('.silhouette-placeholder641');
+      if(placeholder){placeholder.classList.remove('silhouette-pending');placeholder.replaceChildren();placeholder.setAttribute('aria-hidden','true');}
+    }
     return;
   }
   if(mode==='done'){
@@ -13366,7 +13364,7 @@ function initGamePoolDialog627(){
  };
 }
 function renderEdit(){
-  syncSilhouetteSave469();
+  syncOriginalSave641();
   if(!$('editmodal')?.classList.contains('show')&&!modalParentStack294.some(entry=>entry.parent==='editmodal'))return;
   syncProbabilityBatchControl352();syncTierThemePanel436();syncGamePoolRow627();
   if(document.activeElement?.closest?.('#editlist .prob'))return;
@@ -13781,8 +13779,7 @@ function queueEditThumb405(image,source){
 function cloneEditCard506(stage){
   if(gameMode576==='reveal'&&!stage.revealAuto577)stage.revealAuto577=normalizeRevealAuto577(null,stage);
   const copy=structuredClone(stage);copy.photoId=createPhotoIdentity();
-  if(copy.silhouetteStatus==='pending'){copy.silhouetteStatus='failed';copy.silhouetteProgress=0;}
-  if(!copy.silhouette||!copy.silhouetteFill)copy.silhouetteFailed=false;
+  if(copy.silhouetteStatus==='pending'){copy.silhouetteStatus=undefined;copy.silhouetteProgress=0;}
   if(copy.successAudio294){copy.successAudio294.cardId=copy.photoId;copy.successAudioCardId294=copy.photoId;}
   return copy;
 }
@@ -13971,68 +13968,105 @@ function move(i,d){const j=i+d;if(j<0||j>=stages.length)return;const order=Array
 
 // 79차: 가장자리 표본 기반 배경 분리. 처리 단계를 비동기로 나눠 실제 진행률을 갱신합니다.
 const yieldToUI=()=>new Promise(resolve=>setTimeout(resolve,0));
-async function loadSilhouetteImage(src){
-  if(isVideoSource(src)){
-    const video=document.createElement('video');
-    video.muted=true;video.defaultMuted=true;video.volume=0;video.autoplay=false;video.loop=false;
-    video.playsInline=true;video.preload='auto';video.controls=false;
-    const release=()=>{try{video.pause();video.muted=true;video.defaultMuted=true;video.volume=0;video.autoplay=false;video.removeAttribute('src');video.load();}catch{}};
-    try{
-      video.src=src;
-      await new Promise((resolve,reject)=>{
-        if(video.readyState>=2){resolve();return;}
-        let settled=false;
-        const cleanup=()=>{video.removeEventListener('loadeddata',done);video.removeEventListener('error',fail);clearTimeout(timer)};
-        const finish=(error)=>{if(settled)return;settled=true;cleanup();error?reject(error):resolve();};
-        const done=()=>finish();
-        const fail=()=>finish(new Error('동영상 첫 프레임을 읽지 못했습니다.'));
-        const timer=setTimeout(()=>finish(new Error('동영상 첫 프레임을 불러오는 시간이 초과되었습니다.')),18000);
-        video.addEventListener('loadeddata',done,{once:true});video.addEventListener('error',fail,{once:true});video.load();
-      });
-      video.pause();
-      if(video.currentTime!==0&&Number.isFinite(video.duration)&&video.duration>0){
-        await new Promise(resolve=>{let settled=false;const done=()=>{if(settled)return;settled=true;video.removeEventListener('seeked',done);resolve();};video.addEventListener('seeked',done,{once:true});try{video.currentTime=0}catch{done()}setTimeout(done,900)});
-      }
-      return {image:video,close:release};
-    }catch(error){release();throw error;}
-  }
-  if(isGifSource(src)){
-    // WebCodecs가 지원되면 애니메이션 GIF의 frameIndex 0을 지정해 첫 프레임만 분석한다.
-    if(typeof ImageDecoder!=='undefined'){
-      let decoder=null;
-      try{
-        const bytes=await dataImageToBlob(src).arrayBuffer();
-        decoder=new ImageDecoder({data:bytes,type:'image/gif'});
-        await decoder.tracks.ready;
-        const track=decoder.tracks.selectedTrack;
-        if(track&&track.frameCount>0){
-          const decoded=await decoder.decode({frameIndex:0,completeFramesOnly:true});
-          const frame=decoded.image;
-          return {image:frame,close:()=>{try{frame.close?.()}catch{}try{decoder.close()}catch{}}};
-        }
-      }catch(error){console.warn('GIF 첫 프레임 정밀 디코딩을 지원하지 않아 기본 디코더로 전환합니다.',error);}
-      try{decoder?.close()}catch{}
-    }
-    // WebCodecs 미지원 기기에서는 ImageBitmap이 제공하는 정적 첫 프레임을 우선 사용한다.
-    if(typeof createImageBitmap==='function'){
-      try{const bitmap=await createImageBitmap(dataImageToBlob(src));return {image:bitmap,close:()=>{try{bitmap.close?.()}catch{}}};}
-      catch(error){console.warn('GIF 첫 프레임 비트맵 디코딩 실패, 기본 이미지 디코더로 전환합니다.',error);}
-    }
-  }
-  const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('사진을 읽지 못했습니다'));image.src=src});
-  // 기본 이미지 디코더도 onload 직후 첫 프레임을 동기적으로 캡처한다.
-  return {image:img,close:()=>{}};
+const SILHOUETTE_TIMEOUT641=45000;
+function checkSilhouetteAbort641(signal){
+ if(signal?.aborted)throw signal.reason||new Error('실루엣 작업이 취소되었습니다.');
 }
-async function makeFastSilhouette(src,onProgress=()=>{}){
-  const decodedSource=await loadSilhouetteImage(src),im=decodedSource.image;
+function waitSilhouette641(promise,signal,release){
+ if(!signal)return promise;
+ return new Promise((resolve,reject)=>{
+  const abort=()=>{signal.removeEventListener('abort',abort);reject(signal.reason||new Error('실루엣 작업이 취소되었습니다.'));};
+  signal.addEventListener('abort',abort,{once:true});
+  if(signal.aborted)abort();
+  Promise.resolve(promise).then(value=>{
+   signal.removeEventListener('abort',abort);
+   if(signal.aborted){try{release?.(value);}catch{}return;}
+   resolve(value);
+  },error=>{signal.removeEventListener('abort',abort);reject(error);});
+ });
+}
+async function loadSilhouetteImage(src,signal){
+ checkSilhouetteAbort641(signal);
+ if(isVideoSource(src)){
+  const video=document.createElement('video');
+  video.muted=true;video.defaultMuted=true;video.volume=0;video.autoplay=false;video.loop=false;
+  video.playsInline=true;video.preload='auto';video.controls=false;
+  let timer,seekTimer,resolveFrame;
+  const release=()=>{
+   clearTimeout(timer);clearTimeout(seekTimer);
+   video.onloadeddata=video.onerror=video.onseeked=null;
+   try{video.pause();video.removeAttribute('src');video.load();}catch{}
+  };
+  try{
+   const ready=new Promise((resolve,reject)=>{
+    resolveFrame=resolve;
+    timer=setTimeout(()=>reject(new Error('동영상 첫 프레임을 불러오는 시간이 초과되었습니다.')),18000);
+    video.onloadeddata=resolve;
+    video.onerror=()=>reject(new Error('동영상 첫 프레임을 읽지 못했습니다.'));
+   });
+   video.src=src;video.load();if(video.readyState>=2)resolveFrame();
+   await waitSilhouette641(ready,signal);clearTimeout(timer);video.pause();
+   if(video.currentTime!==0&&Number.isFinite(video.duration)&&video.duration>0){
+    await waitSilhouette641(new Promise(resolve=>{
+     video.onseeked=resolve;seekTimer=setTimeout(resolve,900);
+     try{video.currentTime=0;}catch{resolve();}
+    }),signal);
+    clearTimeout(seekTimer);video.onseeked=null;
+   }
+   return {image:video,close:release};
+  }catch(error){release();throw error;}
+ }
+ if(isGifSource(src)){
+  if(typeof ImageDecoder!=='undefined'){
+   let decoder=null,frame=null;
+   try{
+    const bytes=await waitSilhouette641(dataImageToBlob(src).arrayBuffer(),signal);
+    decoder=new ImageDecoder({data:bytes,type:'image/gif'});
+    await waitSilhouette641(decoder.tracks.ready,signal);
+    if(decoder.tracks.selectedTrack?.frameCount>0){
+     const decoded=await waitSilhouette641(decoder.decode({frameIndex:0,completeFramesOnly:true}),signal,result=>result.image.close());
+     frame=decoded.image;
+     return {image:frame,close:()=>{frame.close();decoder.close();}};
+    }
+   }catch(error){checkSilhouetteAbort641(signal);console.warn('GIF 첫 프레임 정밀 디코딩을 지원하지 않아 기본 디코더로 전환합니다.',error);}
+   finally{if(!frame)try{decoder?.close();}catch{}}
+  }
+  if(typeof createImageBitmap==='function'){
+   try{
+    const bitmap=await waitSilhouette641(createImageBitmap(dataImageToBlob(src)),signal,value=>value.close());
+    return {image:bitmap,close:()=>bitmap.close()};
+   }catch(error){checkSilhouetteAbort641(signal);console.warn('GIF 첫 프레임 비트맵 디코딩 실패, 기본 이미지 디코더로 전환합니다.',error);}
+  }
+ }
+ const image=new Image();
+ const release=()=>{image.onload=image.onerror=null;image.removeAttribute('src');};
+ try{
+  await waitSilhouette641(new Promise((resolve,reject)=>{
+   image.onload=resolve;image.onerror=()=>reject(new Error('사진을 읽지 못했습니다'));image.src=src;
+  }),signal);
+  return {image,close:release};
+ }catch(error){release();throw error;}
+}
+async function makeFastSilhouette(src,onProgress=()=>{},signal){
+  const yieldToUI=async()=>{await new Promise(resolve=>setTimeout(resolve,0));checkSilhouetteAbort641(signal);};
+  const decodedSource=await loadSilhouetteImage(src,signal),im=decodedSource.image;
   const sourceWidth=im.displayWidth||im.naturalWidth||im.videoWidth||im.width,sourceHeight=im.displayHeight||im.naturalHeight||im.videoHeight||im.height;
   // 최대 960px로 분석해 브라우저 내부에서 처리한다. 더 촘촘한 색상·윤곽 분석으로 피사체 분리를 개선한다.
   const maxSide=960,scale=Math.min(1,maxSide/Math.max(sourceWidth,sourceHeight));
   const w=Math.max(1,Math.round(sourceWidth*scale)),h=Math.max(1,Math.round(sourceHeight*scale)),n=w*h;
-  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
-  const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx){decodedSource.close();throw new Error('이미지 처리 캔버스를 만들지 못했습니다');}
-  ctx.drawImage(im,0,0,w,h);decodedSource.close();await yieldToUI();onProgress(8);
-  const rgba=ctx.getImageData(0,0,w,h).data;
+  const canvas=document.createElement('canvas');
+  let rgba;
+  try{
+    checkSilhouetteAbort641(signal);
+    canvas.width=w;canvas.height=h;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    if(!ctx)throw new Error('이미지 처리 캔버스를 만들지 못했습니다');
+    ctx.drawImage(im,0,0,w,h);
+    rgba=ctx.getImageData(0,0,w,h).data;
+  }finally{decodedSource.close();canvas.width=canvas.height=0;}
+  await yieldToUI();onProgress(8);
+  let outlineCanvas,fillCanvas;
+  try{
 
   // RGB의 단순 거리 대신 CIELAB 색상 공간에서 군집을 계산한다.
   // 밝기와 색상 차이를 더 자연스럽게 비교해 피사체·배경 색이 비슷한 사진의 분리를 개선한다.
@@ -14198,7 +14232,7 @@ async function makeFastSilhouette(src,onProgress=()=>{}){
   }
   // 이진 마스크를 marching-squares로 벡터 윤곽화한다.
   // 픽셀 경계를 그대로 확대하지 않고, 0.5 경계점을 연결해 자연스러운 곡선 경로로 바꾼다.
-  function traceBinaryContours(binary,minPoints=6){
+  async function traceBinaryContours(binary,minPoints=6){
     const segments=[],adjacency=new Map();
     const inside=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&binary[y*w+x]!==0;
     const key=(pt)=>pt[0]+','+pt[1];
@@ -14212,6 +14246,7 @@ async function makeFastSilhouette(src,onProgress=()=>{}){
     for(let y=-1;y<h;y++){
       for(let x=-1;x<w;x++){
         const a=inside(x,y),b=inside(x+1,y),c=inside(x+1,y+1),d=inside(x,y+1);
+        if(a===b&&a===c&&a===d)continue;
         const crossings=[];
         if(a!==b)crossings.push([x*2+1,y*2,'t']);
         if(b!==c)crossings.push([x*2+2,y*2+1,'r']);
@@ -14225,15 +14260,17 @@ async function makeFastSilhouette(src,onProgress=()=>{}){
           else{add(by.t,by.l);add(by.r,by.b);}
         }
       }
-      if(y%160===0){onProgress(84+Math.round(3*(y+1)/h));}
+      if(y%160===0){onProgress(84+Math.round(3*(y+1)/h));await yieldToUI();}
     }
     const visited=new Uint8Array(segments.length),contours=[];
     const pointFromKey=(k)=>{const a=k.split(',');return[Number(a[0])*.5+.5,Number(a[1])*.5+.5];};
     for(let first=0;first<segments.length;first++){
+      if(first&&first%32768===0)await yieldToUI();
       if(visited[first])continue;
       const seg=segments[first],startKey=key(seg.a);let currentKey=startKey,segId=first,closed=false;
       const points=[];let guard=0;
       while(guard++<=segments.length){
+        if(guard%32768===0)await yieldToUI();
         if(visited[segId])break;
         visited[segId]=1;
         if(!points.length)points.push(pointFromKey(currentKey));
@@ -14272,13 +14309,13 @@ async function makeFastSilhouette(src,onProgress=()=>{}){
     }
     return out;
   }
-  const outputScale=2,outlineCanvas=document.createElement('canvas');
+  const outputScale=2;outlineCanvas=document.createElement('canvas');
   outlineCanvas.width=w*outputScale;outlineCanvas.height=h*outputScale;
   const outlineCtx=outlineCanvas.getContext('2d');outlineCtx.scale(outputScale,outputScale);
   outlineCtx.strokeStyle='#fff';outlineCtx.fillStyle='#fff';outlineCtx.lineJoin='round';outlineCtx.lineCap='round';
   outlineCtx.lineWidth=5.1;outlineCtx.imageSmoothingEnabled=true;
   try{outlineCtx.filter='blur(0.16px)';}catch{}
-  const outerContours=traceBinaryContours(keep,8);
+  const outerContours=await traceBinaryContours(keep,8);
   for(let i=0;i<outerContours.length;i++){
     const pts=chaikinClosed(outerContours[i],4);if(pts.length<6)continue;
     const path=new Path2D(),mid=(a,b)=>[(a[0]+b[0])*.5,(a[1]+b[1])*.5],first=mid(pts[pts.length-1],pts[0]);path.moveTo(first[0],first[1]);
@@ -14296,7 +14333,7 @@ async function makeFastSilhouette(src,onProgress=()=>{}){
     }
     if(y%160===0){onProgress(88+Math.round(3*y/h));await yieldToUI();}
   }
-  const innerContours=traceBinaryContours(innerStroke,8);
+  const innerContours=await traceBinaryContours(innerStroke,8);
   for(const contour of innerContours){
     const pts=chaikinClosed(contour,2);if(pts.length<6)continue;
     const path=new Path2D(),mid=(a,b)=>[(a[0]+b[0])*.5,(a[1]+b[1])*.5],first=mid(pts[pts.length-1],pts[0]);path.moveTo(first[0],first[1]);
@@ -14304,14 +14341,17 @@ async function makeFastSilhouette(src,onProgress=()=>{}){
     path.closePath();outlineCtx.fill(path);
   }
   try{outlineCtx.filter='none';}catch{}
-  const fillCanvas=document.createElement('canvas');fillCanvas.width=w*outputScale;fillCanvas.height=h*outputScale;
+  const width=outlineCanvas.width,height=outlineCanvas.height,outline=outlineCanvas.toDataURL('image/png');
+  outlineCanvas.width=outlineCanvas.height=0;
+  fillCanvas=document.createElement('canvas');fillCanvas.width=w*outputScale;fillCanvas.height=h*outputScale;
   const fillCtx=fillCanvas.getContext('2d');fillCtx.fillStyle='#202020';fillCtx.fillRect(0,0,fillCanvas.width,fillCanvas.height);
   onProgress(96);await yieldToUI();
-  const outline=outlineCanvas.toDataURL('image/png'),fill=fillCanvas.toDataURL('image/png');
+  const fill=fillCanvas.toDataURL('image/png');
   if(!outline||outline.length<100||!fill)throw new Error('실루엣 결과가 비어 있습니다');
-  onProgress(100);return{outline,fill,width:outlineCanvas.width,height:outlineCanvas.height};
+  onProgress(100);return{outline,fill,width,height};
+  }finally{for(const output of [outlineCanvas,fillCanvas])if(output)output.width=output.height=0;}
 }
-async function generateSilhouette(src,onProgress){return makeFastSilhouette(src,onProgress)}
+async function generateSilhouette(src,onProgress,signal){return makeFastSilhouette(src,onProgress,signal)}
 let photoIdentityCounter=0;
 function createPhotoIdentity(){photoIdentityCounter++;return `photo-${Date.now().toString(36)}-${photoIdentityCounter.toString(36)}-${Math.random().toString(36).slice(2,8)}`;}
 function ensurePhotoIdentities(){
@@ -14328,75 +14368,87 @@ function resetPhotoSilhouette(stage,photoId,{preserveBackgroundChoice=false}={})
   stage.silhouette=null;stage.silhouetteFill=null;stage.silhouetteFailed=false;
   stage.silhouetteStatus='pending';stage.silhouetteProgress=0;stage.silhouetteVersion=0;
   stage.showSilhouetteOutline=false;
-  syncSilhouetteSave469();
+  syncOriginalSave641();
   if(!preserveBackgroundChoice){delete stage.backgroundAlternateSrc335;delete stage.backgroundRemovedActive335;delete stage.popoutStrength541;delete stage.editBase404;delete stage.editSettings404;delete stage.composition411;}
 }
+function hasCurrentSilhouette641(stage){
+ return stage.silhouetteVersion===14&&!!safeStageMediaUrl290(stage.silhouette,'image')&&!!safeStageMediaUrl290(stage.silhouetteFill,'image');
+}
+function normalizeLoadedSilhouettes641(source){
+ for(const stage of source){
+  if(!hasRealPhoto(stage))continue;
+  const ready=hasCurrentSilhouette641(stage),failed=!ready&&(stage.silhouetteFailed===true||stage.silhouetteStatus==='failed');
+  stage.silhouetteStatus=ready?'done':failed?'failed':undefined;
+  stage.silhouetteFailed=failed;stage.silhouetteProgress=ready?100:0;
+ }
+}
 async function processSilhouetteJob(job){
-  let target=findStageByPhotoIdentity(job.photoId);
-  if(!target)return {skipped:true};
-  try{
-    if(job.file){
-      const data=await compressUpload(job.file);
-      target=findStageByPhotoIdentity(job.photoId);
-      if(!target)return {skipped:true};
-      target.src=data;job.src=data;
-      target.silhouetteStatus='pending';target.silhouetteProgress=0;
-      const liveIndex=stages.indexOf(target);
-      if(liveIndex>=0&&photoPreviewCurrentIndex===liveIndex&&$('photoPreviewModal')?.classList.contains('show'))setPhotoPreviewStage(liveIndex);
-      draw();saveData();
+ const target=job.stage||findStageByPhotoIdentity(job.photoId);
+ const isCurrent=()=>!!target&&target.src===job.src&&target.photoId===job.photoId&&stages.includes(target);
+ if(!isCurrent()||!hasRealPhoto(target))return {skipped:true};
+ if(hasCurrentSilhouette641(target))return {success:true};
+ if(target.silhouetteFailed||target.silhouetteStatus==='failed')return {skipped:true};
+ const controller=new AbortController(),signal=controller.signal;
+ const timer=setTimeout(()=>controller.abort(new Error('실루엣 생성 시간이 초과되었습니다.')),SILHOUETTE_TIMEOUT641);
+ try{
+  target.silhouetteStatus='pending';target.silhouetteProgress=0;
+  updateSilhouetteProgressDOM228(job.photoId,'pending',0);
+  const generated=await waitSilhouette641(generateSilhouette(job.src,progress=>{
+   if(signal.aborted||!isCurrent())return;
+   target.silhouetteProgress=progress;updateSilhouetteProgressDOM228(job.photoId,'pending',progress);
+  },signal),signal);
+  if(!isCurrent())return {skipped:true};
+  if(!safeStageMediaUrl290(generated?.outline,'image')||!safeStageMediaUrl290(generated?.fill,'image'))throw new Error('실루엣 결과가 올바르지 않습니다.');
+  target.silhouette=generated.outline;target.silhouetteFill=generated.fill;
+  target.silhouetteVersion=14;target.silhouetteFailed=false;target.silhouetteStatus='done';target.silhouetteProgress=100;
+ }catch(error){
+  if(!isCurrent())return {skipped:true};
+  target.silhouetteFailed=true;target.silhouetteStatus='failed';target.silhouetteProgress=0;
+  console.warn('실루엣 생성 실패',error);
+  return {success:false,error};
+ }finally{
+  clearTimeout(timer);
+  if(isCurrent()){
+   try{updateSilhouetteProgressDOM228(job.photoId,target.silhouetteStatus,target.silhouetteProgress);}
+   catch(error){console.warn('실루엣 표시 갱신 실패',error);}
+   if(!job.deferSave412)try{saveData();if($('editmodal')?.classList.contains('show'))renderEdit();}
+   catch(error){console.warn('실루엣 상태 저장 갱신 실패',error);}
+   if(target.silhouetteStatus==='done'){
+    const index=stages.indexOf(target);
+    if(index===Number(window.photoPreviewCurrentIndex)&&$('photoPreviewModal')?.classList.contains('show')){
+     requestAnimationFrame(()=>{if(isCurrent()&&stages[index]===target)window.refreshPhotoPreviewCard294?.();});
     }
-    target=findStageByPhotoIdentity(job.photoId);
-    if(!target||!job.src||target.src!==job.src)return {skipped:true};
-    target.silhouetteStatus='pending';target.silhouetteProgress=0;updateSilhouetteProgressDOM228(job.photoId,'pending',0);
-    const generated=await generateSilhouette(job.src,progress=>{
-      const live=findStageByPhotoIdentity(job.photoId);
-      if(live&&live.src===job.src){live.silhouetteProgress=progress;updateSilhouetteProgressDOM228(job.photoId,'pending',progress);}
-    });
-    target=findStageByPhotoIdentity(job.photoId);
-    if(!target||target.src!==job.src)return {skipped:true};
-    target.silhouette=generated.outline;target.silhouetteFill=generated.fill;
-    target.silhouetteVersion=14;target.silhouetteFailed=false;target.silhouetteStatus='done';target.silhouetteProgress=100;
-    updateSilhouetteProgressDOM228(job.photoId,'done',100);if(!job.deferSave412){saveData();if($('editmodal')?.classList.contains('show'))renderEdit();}
-    const completedIndex=stages.indexOf(target);
-    const previewModal=$('photoPreviewModal');
-    if(completedIndex>=0&&completedIndex===Number(window.photoPreviewCurrentIndex)&&previewModal?.classList.contains('show')){
-      requestAnimationFrame(()=>{
-        const active=stages[completedIndex];
-        if(active?.photoId===job.photoId&&active.src===job.src)window.refreshPhotoPreviewCard294?.();
-      });
-    }
-    return {success:true};
-  }catch(error){
-    target=findStageByPhotoIdentity(job.photoId);
-    if(target&&(!job.src||target.src===job.src)){
-      target.silhouetteFailed=true;target.silhouetteStatus='failed';
-      updateSilhouetteProgressDOM228(job.photoId,'failed',0);if(!job.deferSave412){saveData();if($('editmodal')?.classList.contains('show'))renderEdit();}
-    }
-    console.warn('실루엣 생성 실패',error);
-    return {success:false,error};
+   }
   }
+ }
+ return {success:true};
 }
 let silhouetteQueue=Promise.resolve();
 function enqueueSilhouette(task){const run=silhouetteQueue.then(task,task);silhouetteQueue=run.catch(()=>{});return run;}
-async function prepareMissingSilhouettes(){
-  ensurePhotoIdentities();
-  const todo=stages.map(stage=>({photoId:stage.photoId,src:stage.src})).filter(item=>{
-    const stage=findStageByPhotoIdentity(item.photoId);
-    return item.src&&(largeVideo592.has(item.src)||/^data:(?:image|video)\//i.test(item.src))&&!item.src.startsWith('data:image/svg+xml')&&stage&&stage.silhouetteStatus!=='pending'&&(!stage.silhouette||!stage.silhouetteFill||stage.silhouetteVersion!==14);
-  });
-  if(!todo.length)return;
-  todo.forEach(item=>{const stage=findStageByPhotoIdentity(item.photoId);if(stage&&stage.src===item.src){stage.silhouetteStatus='pending';stage.silhouetteProgress=0;}});
-  todo.forEach(item=>updateSilhouetteProgressDOM228(item.photoId,'pending',0));
-  await enqueueSilhouette(async()=>{
-    let done=0,failed=0;
-    for(const item of todo){
-      const result=await processSilhouetteJob(item);
-      if(result.success)done++;else if(result.success===false)failed++;
-    }
-    toast(failed?`실루엣 ${done}장 완료 · ${failed}장 실패`:`실루엣 ${done}장 생성 완료`);
-  });
+function queueSilhouette641(job){
+ const stage=job.stage||findStageByPhotoIdentity(job.photoId);
+ return enqueueSilhouette(()=>processSilhouetteJob({...job,stage}));
 }
-async function compressUpload(file){return new Promise((resolve,reject)=>{
+async function prepareMissingSilhouettes(){
+ ensurePhotoIdentities();
+ const todo=stages.filter(stage=>hasRealPhoto(stage)&&stage.silhouetteStatus!=='pending'&&stage.silhouetteStatus!=='failed'&&!stage.silhouetteFailed&&!hasCurrentSilhouette641(stage))
+   .map(stage=>({photoId:stage.photoId,src:stage.src,stage}));
+ if(!todo.length)return;
+ for(const {stage,photoId} of todo){
+  stage.silhouetteStatus='pending';stage.silhouetteProgress=0;
+  updateSilhouetteProgressDOM228(photoId,'pending',0);
+ }
+ const results=await Promise.all(todo.map(job=>enqueueSilhouette(()=>processSilhouetteJob(job))));
+ const done=results.filter(result=>result.success).length,failed=results.filter(result=>result.success===false).length;
+ if(failed||done)toast(failed?`실루엣 ${done}장 완료 · ${failed}장 실패 (일반 잠금 화면 사용)`:`실루엣 ${done}장 생성 완료`);
+}
+let uploadDecodeQueue641=Promise.resolve();
+function compressUpload(file){
+ const task=uploadDecodeQueue641.then(()=>readUpload641(file));
+ uploadDecodeQueue641=task.catch(()=>{});
+ return task;
+}
+function readUpload641(file){return new Promise((resolve,reject)=>{
   const mime=resolveSupportedMediaMime318(file);
   if(!mime){reject(new Error('지원하지 않거나 형식을 확인할 수 없는 미디어 파일입니다.'));return;}
   // Android 파일 선택기는 image/* MIME 대신 application/octet-stream 또는 빈 MIME을
@@ -14404,17 +14456,27 @@ async function compressUpload(file){return new Promise((resolve,reject)=>{
   // 실제 사진 형식으로 처리하도록 한다.
   const sourceBlob=String(file.type||'').toLowerCase()===mime?file:new Blob([file],{type:mime});
   if(mime.startsWith('video/')&&sourceBlob.size>=32*1024*1024){if(sourceBlob.size>512*1024*1024){reject(new Error('동영상은 최대 512MB까지 지원합니다.'));return;}const url=registerVideo592(sourceBlob),v=document.createElement('video');v.preload='metadata';v.muted=true;let done=false;const finish=error=>{if(done)return;done=true;clearTimeout(timer);v.removeAttribute('src');v.load();if(error){largeVideo592.delete(url);largeVideoUrl592.delete(sourceBlob);URL.revokeObjectURL(url);reject(error);}else resolve(url);};const timer=setTimeout(()=>finish(Error('동영상 정보를 읽는 데 시간이 너무 오래 걸립니다.')),30000);v.onloadedmetadata=()=>finish(v.videoWidth&&v.videoHeight?null:Error('영상 크기를 확인할 수 없습니다.'));v.onerror=()=>finish(Error('지원되지 않는 영상 형식이거나 손상된 파일입니다.'));v.src=url;return;}
-  const fr=new FileReader();fr.onerror=()=>reject(fr.error||new Error('미디어 파일을 읽지 못했습니다.'));
+  const fr=new FileReader();let probe=null,settled=false;
+  const finish=(error,data)=>{
+   if(settled)return;settled=true;clearTimeout(timer);
+   fr.onload=fr.onerror=fr.onabort=null;
+   if(fr.readyState===FileReader.LOADING)try{fr.abort();}catch{}
+   if(probe){probe.onload=probe.onerror=null;probe.removeAttribute('src');}
+   error?reject(error):resolve(data);
+  };
+  const timer=setTimeout(()=>finish(new Error('원본 미디어를 읽는 시간이 초과되었습니다.')),45000);
+  fr.onerror=()=>finish(fr.error||new Error('미디어 파일을 읽지 못했습니다.'));
+  fr.onabort=()=>finish(new Error('미디어 읽기가 중단되었습니다.'));
   fr.onload=()=>{
     const data=fr.result;
     if(typeof data!=='string'||!new RegExp('^data:'+mime.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+';','i').test(data)){
       // Browser FileReader may append codec parameters; validate the media family instead.
-      if(typeof data!=='string'||!/^data:(?:image|video)\//i.test(data)){reject(new Error('미디어 데이터 형식이 올바르지 않습니다.'));return;}
+      if(typeof data!=='string'||!/^data:(?:image|video)\//i.test(data)){finish(new Error('미디어 데이터 형식이 올바르지 않습니다.'));return;}
     }
-    if(mime.startsWith('video/')){resolve(data);return;}
-    const probe=new Image();probe.onload=()=>resolve(data);probe.onerror=()=>reject(new Error('이 브라우저에서 표시할 수 없는 이미지 형식입니다.'));probe.src=data;
+    if(mime.startsWith('video/')){finish(null,data);return;}
+    probe=new Image();probe.onload=()=>finish(null,data);probe.onerror=()=>finish(new Error('이 브라우저에서 표시할 수 없는 이미지 형식입니다.'));probe.src=data;
   };
-  fr.readAsDataURL(sourceBlob);
+  try{fr.readAsDataURL(sourceBlob);}catch(error){finish(error);}
 });}
 
 /* 331차: imported media deduplication by exact file bytes (not filename). */
@@ -14536,7 +14598,7 @@ async function replaceSelectedPhotos435(targets,files){
       if(!stages.includes(target)||challengeActive394()){skipped++;continue;}
       if(target.revealAuto577||gameMode576==='reveal')target.revealAuto577=normalizeRevealAuto577(target.revealAuto577,target);const photoId=createPhotoIdentity();resetPhotoSilhouette(target,photoId);target.src=src;setImportedPhotoName505(target,file,false);
       if(target.successAudio294){target.successAudio294={...target.successAudio294,cardId:photoId};target.successAudioCardId294=photoId;}
-      jobs.push({photoId,src});
+      jobs.push({photoId,src,stage:target});
     }catch(error){skipped++;console.warn('사진 교체 실패',error);}
   }
   if(!jobs.length){if(skipped)toast('교체할 수 있는 사진이 없습니다.');return;}
@@ -14562,11 +14624,11 @@ async function prepareStagePhotoData(photoId,file,{selectInOpenPreview=true,sele
     setPhotoPreviewStage(liveIndex);
   }
   scheduleEditDraft404();
-  return {photoId,src:data};
+  return {photoId,src:data,stage:live};
 }
 function markStagePhotoLoadFailed(photoId,error){
   const live=findStageByPhotoIdentity(photoId);
-  if(live){const old=pendingUploadFallback485.get(photoId);if(old){Object.assign(live,old);pendingUploadFallback485.delete(photoId);}else{live.silhouetteFailed=true;live.silhouetteStatus='failed';live.silhouetteProgress=0;}saveData();}
+  if(live){const old=pendingUploadFallback485.get(photoId);if(old){for(const key of Object.keys(live))if(!Object.hasOwn(old,key))delete live[key];Object.assign(live,old);pendingUploadFallback485.delete(photoId);}else{live.silhouetteFailed=true;live.silhouetteStatus='failed';live.silhouetteProgress=0;}saveData();}
   if(error){console.warn('사진 파일을 준비하지 못했습니다.',error);toast(error.message||'미디어 파일을 불러오지 못했습니다.');}
 }
 async function setStagePhoto(index,file){
@@ -14584,7 +14646,7 @@ async function setStagePhoto(index,file){
     const prepared=await prepareStagePhotoData(photoId,file,{selectionToken});
     if(prepared){
       draw();saveData();scheduleEditDraft404(true);
-      result=await enqueueSilhouette(()=>processSilhouetteJob(prepared));
+      result=await queueSilhouette641(prepared);
     }
   }catch(error){markStagePhotoLoadFailed(photoId,error);result={success:false,error};}
   const live=findStageByPhotoIdentity(photoId);
@@ -14651,9 +14713,10 @@ async function addFiles(files,startIndex=0,{pickerOrder=true}={}){
     }
     current=Math.min(current,stages.length-1);viewed=current;draw();saveData();
     if($('editmodal')?.classList.contains('show'))renderEdit();
-    const totalFailed=failed+silhouetteFailed;
     const duplicateNotice=duplicateFileCount?` · 중복 파일 ${duplicateFileCount}개 건너뜀`:'';
-    toast(totalFailed?`${done}장 완료 · ${totalFailed}장 실패${skipped?` · ${skipped}장 건너뜀`:''}${duplicateNotice}${uploadFailureReason592?' · '+uploadFailureReason592:''}`:`${done}장 사진 및 실루엣 등록 완료${skipped?` · ${skipped}장 건너뜀`:''}${duplicateNotice}`);
+    const silhouetteNotice=silhouetteFailed?` · 실루엣 ${silhouetteFailed}장 실패 (일반 잠금 화면 사용)`:'';
+    const uploadNotice=failed?` · 원본 읽기 ${failed}장 실패${uploadFailureReason592?' · '+uploadFailureReason592:''}`:'';
+    toast(`사진 ${done+silhouetteFailed}장 등록${silhouetteNotice}${uploadNotice}${skipped?` · ${skipped}장 건너뜀`:''}${duplicateNotice}`);
   });
   }finally{endTaskProgress520(progressId520);}
 }
@@ -17059,7 +17122,7 @@ async function spinChallenge(){if(spinning)return;audioStart();let isSlot=gameMo
   }
   saveData();setGameBusy(false);closeWindow('modal',{force:true});
 }
-function saveData(){saveRevealProgress636();clearTimeout(probabilityRangeTimer531);probabilityRangeTimer531=0;if(typeof scheduleDifficulty527==='function')scheduleDifficulty527();window.invalidateShareCache520?.();syncSilhouetteSave469();checkpointChallenge394();window.scheduleEditDraft404?.();}function restartAction(){if(!spinning&&!transitioning&&confirm('진행 위치와 도전 횟수를 초기화할까요?')){clearPlinkoDraw452();resetChallenge394();current=0;highestReached=0;attempts=0;viewed=0;draw();saveData()}};
+function saveData(){saveRevealProgress636();clearTimeout(probabilityRangeTimer531);probabilityRangeTimer531=0;if(typeof scheduleDifficulty527==='function')scheduleDifficulty527();window.invalidateShareCache520?.();syncOriginalSave641();checkpointChallenge394();window.scheduleEditDraft404?.();}function restartAction(){if(!spinning&&!transitioning&&confirm('진행 위치와 도전 횟수를 초기화할까요?')){clearPlinkoDraw452();resetChallenge394();current=0;highestReached=0;attempts=0;viewed=0;draw();saveData()}};
 // 335차: 타이틀 클릭 시 현재 메인 세션의 사진·단계 데이터를 비우고 최초 빈 화면으로 복귀한다. 저장 프리셋/개인 설정은 보존한다.
 
 function openMode592(){if(!draftReady485||spinning||transitioning||visibleWindow())return;if(!$('modeModal592'))return;const modal=$('modeModal592');modal.querySelectorAll('[data-mode592]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode592===gameMode576)));openWindow('modeModal592');}
@@ -17162,6 +17225,9 @@ async function restorePhotoRecipe483(stage){
 async function presetStages407(sourceStages){
   const copies=stripPersonalStageColorLibraries294(sourceStages).map(compactPhotoRecipe483);
   for(const stage of copies){
+    if(stage.silhouetteStatus==='pending'){delete stage.silhouetteStatus;delete stage.silhouetteProgress;}
+  }
+  for(const stage of copies){
     if('autoThemeSource293' in stage)stage.autoThemeSource293=await compactStoredAutoThemeKey407(stage.autoThemeSource293);
   }
   return copies;
@@ -17186,7 +17252,10 @@ async function packConfigImages(value,mediaReuse=null,cooperative=false){
     if(mediaReuse){let packed=mediaReuse.next.get(value)||mediaReuse.previous.get(value);if(!packed)packed={__pbStoredImageBlob:1,blob:dataImageToBlob(value)};if(!mediaReuse.next.has(value)&&mediaReuse.bytes+packed.blob.size<=64*1024*1024){mediaReuse.next.set(value,packed);mediaReuse.bytes+=packed.blob.size;}return packed;}
     return {__pbStoredImageBlob:1,blob:cooperative?await challengeDataBlob467(value):dataImageToBlob(value)};
   }
-  if(Array.isArray(value)){if(cooperative){const out=[];for(const item of value)out.push(await packConfigImages(item,mediaReuse,true));return out;}return Promise.all(value.map(item=>packConfigImages(item,mediaReuse)));}
+  if(Array.isArray(value)){if(cooperative){const out=[];for(const item of value){
+    if(mediaReuse)await yieldToUI();
+    out.push(await packConfigImages(item,mediaReuse,true));
+  }return out;}return Promise.all(value.map(item=>packConfigImages(item,mediaReuse)));}
   if(value&&typeof value==='object'&&!(value instanceof Blob)){
     value=compactPhotoRecipe483(value);
     if(cooperative){const out={};for(const [key,item] of Object.entries(value))out[key]=key==='autoThemeSource293'?await compactStoredAutoThemeKey407(item):await packConfigImages(item,mediaReuse,true);return out;}
@@ -17503,26 +17572,27 @@ async function getConfigThumbnailBlob329(config){
 }
 let loadedPresetName440='',loadedPresetId539=null;
 async function saveConfig({replaceWindow=false}={}){
-  if(!syncSilhouetteSave469())return;
+  if(!syncOriginalSave641())return;
   let list=readConfigs();
   const nameInput=await showInputDialog({kind:'save-name',title:'설정 저장',description:'이 설정의 저장 이름을 입력하세요.',value:loadedPresetName440||`설정 ${list.length+1}`,type:'text',inputMode:'text',replacePrevious:replaceWindow});
-  if(nameInput===null||!syncSilhouetteSave469())return;
+  if(nameInput===null||!syncOriginalSave641())return;
   const name=nameInput.trim()||`설정 ${list.length+1}`;
   const persistentPromise=requestPersistentStorage();
   const migrationOk=await migrateLegacyConfigs();
   list=readConfigs();
-  if(!syncSilhouetteSave469())return;
+  if(!syncOriginalSave641())return;
   if(!migrationOk&&list.some(item=>item&&Array.isArray(item.stages))){toast('기존 세이브를 안전하게 이전하지 못해 새 저장을 중단했습니다. 기존 세이브는 그대로 보존했습니다.');return;}
   try{
     await persistentPromise;
-    if(!syncSilhouetteSave469())return;
+    if(!syncOriginalSave641())return;
     toast('현재 적용된 사진을 저장 공간에 보관하는 중…');
     const id=`${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
     persistPersonalStageColorLibraries294();
-    const packedStages=await packConfigImages(await presetStages407(stages),{previous:new Map(),next:new Map(),bytes:0});
-    const thumbnailBlob=await configThumbnailFromStages329(stages);
+    const snapshot=stages.map(stage=>({...stage}));
+    const packedStages=await packConfigImages(await presetStages407(snapshot),{previous:new Map(),next:new Map(),bytes:0},true);
+    const thumbnailBlob=snapshot.some(stage=>hasRealPhoto(stage)&&!hasCurrentSilhouette641(stage))
+      ?null:await configThumbnailFromStages329(snapshot);
     const record={gameMode576:gameMode576,revealSet577:normalizeRevealSet577(revealSet577),gameSelections627,id,name,setTitle403,setRatio410,presetBgm442:await packConfigImages(presetBgm442),probabilitySettings435:{...probabilitySettings435},stages:packedStages,thumbnailBlob:thumbnailBlob||undefined,thumbnailVersion329:thumbnailBlob?1:0,globalTierTheme294:sanitizeGlobalTierTheme294(window.exportGlobalTierTheme294?.()),savedAt:new Date().toLocaleString()};
-    if(!syncSilhouetteSave469())return;
     await configDBRequest('readwrite','put',record);
     const metadata=list.map(item=>Array.isArray(item.stages)?configMeta(item):item);
     metadata.push({gameMode576:record.gameMode576,id,name,savedAt:record.savedAt,savedAtMs:Date.now(),stageCount:record.stages.length,revealTotal577:countRevealTotal577(record.stages,record.revealSet577),storageVersion:2,hidden:false,favorite:false,lastUsedAt:0,difficulty533:gameMode576==='reveal'?revealAnalysis586():storedRating533(record.stages,record.probabilitySettings435)});
@@ -17881,7 +17951,7 @@ async function applyPreset394(loadedStages,loadedGlobalTierTheme294,{approved=fa
   previewVideoPrepareToken228++;photoPreviewOpenRequestToken325++;photoPreviewCurrentIndex=-1;
   const stalePreviewImage=$('photoPreviewImage');if(stalePreviewImage){stalePreviewImage.hidden=true;stalePreviewImage.removeAttribute('src');stalePreviewImage.removeAttribute('srcset');stalePreviewImage.removeAttribute('sizes');}
   const stalePreviewVideo=$('photoPreviewVideo');if(stalePreviewVideo){try{stalePreviewVideo.pause();stalePreviewVideo.muted=true;stalePreviewVideo.defaultMuted=true;stalePreviewVideo.volume=0;stalePreviewVideo.autoplay=false;stalePreviewVideo.removeAttribute('src');stalePreviewVideo.removeAttribute('poster');stalePreviewVideo.removeAttribute('width');stalePreviewVideo.removeAttribute('height');stalePreviewVideo.style.removeProperty('aspect-ratio');stalePreviewVideo.load();}catch{}stalePreviewVideo.hidden=true;}
-  resetChallenge394();setFreeModePreference394(false);gameSelections627=normalizeGameSelections627(loadedGameSelections627);revealSet577=normalizeRevealSet577(loadedReveal577);applyGameMode576(loadedMode576);clearMediaCaches439();loadedPresetName440=String(loadedPresetName||'').slice(0,120);loadedPresetId539=sourcePresetId539==null?null:String(sourcePresetId539);stages=restoredStages;setPresetBgm442(loadedBgm442);restoreProbability435(loadedProbability);clearEditSelection405();setEditThumbsHidden438(true);setPhotoSetRatio410(loadedSetRatio);window.noteLoadedEditSet404?.();setPhotoSetTitle403(loadedSetTitle);ensurePhotoIdentities();persistPersonalStageColorLibraries294();current=0;highestReached=0;attempts=0;viewed=0;draw();saveData();window.scheduleEditDraft404?.(true);await editDraft404.queue;closeWindow('configmodal');
+  resetChallenge394();setFreeModePreference394(false);gameSelections627=normalizeGameSelections627(loadedGameSelections627);revealSet577=normalizeRevealSet577(loadedReveal577);applyGameMode576(loadedMode576);clearMediaCaches439();loadedPresetName440=String(loadedPresetName||'').slice(0,120);loadedPresetId539=sourcePresetId539==null?null:String(sourcePresetId539);stages=restoredStages;normalizeLoadedSilhouettes641(stages);setPresetBgm442(loadedBgm442);restoreProbability435(loadedProbability);clearEditSelection405();setEditThumbsHidden438(true);setPhotoSetRatio410(loadedSetRatio);window.noteLoadedEditSet404?.();setPhotoSetTitle403(loadedSetTitle);ensurePhotoIdentities();persistPersonalStageColorLibraries294();current=0;highestReached=0;attempts=0;viewed=0;draw();saveData();window.scheduleEditDraft404?.(true);await editDraft404.queue;closeWindow('configmodal');
   if(previewWasOpen){const firstPhotoIndex=stages.findIndex(stage=>hasRealPhoto(stage));if(firstPhotoIndex>=0){if(!setPhotoPreviewStage(firstPhotoIndex))throw new Error('새 설정의 첫 번째 사진 미리보기를 갱신하지 못했습니다.');}else{photoPreviewCurrentIndex=-1;closeWindow('photoPreviewModal');}}
   toast('카드 구성과 등급 테마를 불러왔습니다. 개인 색상 팔레트와 환경 설정은 이 기기의 설정을 유지했습니다.');prepareMissingSilhouettes();
   return true;
@@ -18452,7 +18522,7 @@ $('photoPreviewCaption').addEventListener('blur',flushPhotoPreviewCaptionSave422
 $('photoPreviewModal').addEventListener('click',e=>{if(isBackdropClick528(e,$('photoPreviewModal')))closeWindow('photoPreviewModal');});
 $('loadIcon').onclick=()=>{openWindow('configmodal',{replace:true});renderConfigs();};
 $('saveIcon').onclick=()=>saveConfig();
-syncSilhouetteSave469();
+syncOriginalSave641();
 $('optionIcon').onclick=()=>openWindow('optionmodal',{replace:true});
 $('closeOptions').onclick=$('optionCloseTop534').onclick=()=>closeWindow('optionmodal');
 {
@@ -24893,7 +24963,7 @@ function fitDesktopPreview384(){
       clip.style.setProperty('clip-path','none','important');
       clip.style.setProperty('-webkit-clip-path','none','important');
     }
-    if(media.classList.contains('silhouette-pending')){
+    if(media.classList.contains('silhouette-placeholder641')){
       media.style.setProperty('width',px(mediaW),'important');
       media.style.setProperty('height',px(mediaH),'important');
       media.style.setProperty('min-height','0','important');
@@ -24933,7 +25003,7 @@ function fitDesktopPreview384(){
   window.fitCatalogStageCard386=(card,width,ratio)=>{
     const stack=card.querySelector(':scope > .photo-stack');
     const clip=stack?.querySelector(':scope > .silhouette-clip');
-    const media=clip?.querySelector('.silhouette-fill,.silhouette-pending')||
+    const media=clip?.querySelector('.silhouette-fill,.silhouette-placeholder641')||
       stack?.querySelector(':scope > .photo, :scope > .catalog-media-pending386, :scope > .add-photo-prompt');
     if(!stack||!media)return;
     const caption=stack.querySelector(':scope > .stage-caption');
@@ -25079,14 +25149,14 @@ function fitDesktopPreview384(){
       return;
     }
 
-    const media=stack.querySelector('.photo:not(.silhouette-photo)')||stack.querySelector('video.photo')||stack.querySelector('.silhouette-clip>.silhouette-photo')||stack.querySelector('.silhouette-clip>.silhouette-fill')||stack.querySelector('.photo')||stack.querySelector('.silhouette-pending');
+    const media=stack.querySelector('.photo:not(.silhouette-photo)')||stack.querySelector('video.photo')||stack.querySelector('.silhouette-clip>.silhouette-photo')||stack.querySelector('.silhouette-clip>.silhouette-fill')||stack.querySelector('.photo')||stack.querySelector('.silhouette-placeholder641');
     const clip=stack.querySelector(':scope > .silhouette-clip');
     const caption=stack.querySelector(':scope > .stage-caption');
     const isVideo=media?.tagName==='VIDEO';
     const intrinsicW=isVideo?(media.videoWidth||0):(media?.naturalWidth||0);
     const intrinsicH=isVideo?(media.videoHeight||0):(media?.naturalHeight||0);
     if(!media){return;}
-    if(!(intrinsicW>0&&intrinsicH>0)&&!media.classList.contains('silhouette-pending')){
+    if(!(intrinsicW>0&&intrinsicH>0)&&!media.classList.contains('silhouette-placeholder641')){
       const key=isVideo?'stableFitMeta286':'stableFitImage286';
       if(media.dataset[key]!=='1'){
         media.dataset[key]='1';
@@ -26948,10 +27018,10 @@ function fitDesktopPreview384(){
       draw();saveData();
       if($335('photoPreviewModal')?.classList.contains('show'))setPhotoPreviewStage(index);
       else{photoPreviewCurrentIndex=index;setPhotoPreviewStage(index);}
-      const result=changed?await enqueueSilhouette(()=>processSilhouetteJob({photoId,src:effective})):{success:true};
-      if(result?.success===false)toast('사진은 변경했지만 새 실루엣 생성에 실패했습니다. 다시 생성할 수 있습니다.');
-      if(stages[index]===stage&&stage.photoId===photoId){draw();saveData();if($335('editmodal')?.classList.contains('show'))renderEdit();if($335('photoPreviewModal')?.classList.contains('show'))setPhotoPreviewStage(index);}
-      return result;
+      if(changed)void queueSilhouette641({photoId,src:effective,stage}).then(result=>{
+        if(result.success===false)toast('사진을 적용했습니다. 실루엣 생성에 실패해 일반 잠금 화면을 사용합니다.');
+      }).catch(error=>console.warn('실루엣 작업 오류',error));
+      return {success:true};
     }finally{
       window.__silhouetteRegenerationBusy335=false;
       if($335('photoPreviewModal')?.classList.contains('show')&&Number(photoPreviewCurrentIndex)>=0)setPhotoPreviewStage(Number(photoPreviewCurrentIndex));
@@ -27106,7 +27176,7 @@ function fitDesktopPreview384(){
     if(!selected.length)return;
     session.phase='applying';session.applyCount=selected.length;session.appliedCount=0;const undo=[];
     clearBatchCompare412(session);updateBatchControls412(session);batchProgress412(session,0,'선택한 결과를 적용하고 변경된 실루엣만 재생성합니다.');
-    window.__silhouetteRegenerationBusy335=true;let success=0,warnings=0,failed=0;
+    window.__silhouetteRegenerationBusy335=true;let success=0,failed=0;const silhouetteJobs=[];
     try{
       for(const item of selected){
         setBatchStatus412(item,'applying');
@@ -27120,9 +27190,8 @@ function fitDesktopPreview384(){
           const applied=await applyBackgroundSource335(stage,cutout?removed:item.source,cutout?item.source:removed,cutout,session.mode==='3d'?session.power:0);
           if(!applied)throw new Error('사진이 변경되었습니다.');
           editDraft404.enabled=true;success++;undo.push({stage,id:stage.photoId,keys,before,afterSrc:stage.src,afterAlt:stage.backgroundAlternateSrc335,afterRemoved:stage.backgroundRemovedActive335,afterPower:popoutStrength541(stage),settings:stage.editSettings404});
-          const result=applied.changed?await enqueueSilhouette(()=>processSilhouetteJob({photoId:applied.photoId,src:applied.effective,deferSave412:true})):{success:true};
-          if(result?.success===false){warnings++;setBatchStatus412(item,'warning','사진은 적용되었지만 실루엣을 다시 생성해야 합니다.');}
-          else setBatchStatus412(item,'applied');
+          if(applied.changed)silhouetteJobs.push({photoId:applied.photoId,src:applied.effective,stage});
+          setBatchStatus412(item,'applied');
           item.result=null;
         }catch(error){failed++;setBatchStatus412(item,'failed',error?.message||'적용 실패');}
         session.appliedCount++;batchProgress412(session,0,`${session.appliedCount} / ${session.applyCount} · 사진 및 실루엣 갱신`);await yieldToUI();
@@ -27130,7 +27199,11 @@ function fitDesktopPreview384(){
     }finally{
       window.__silhouetteRegenerationBusy335=false;
       if(success){batchUndo541=undo;clearEditSelection405();draw();saveData();}
-      session.phase='applied';batchProgress412(session,0,`적용 ${success} · 실패 ${failed} · 실루엣 실패 ${warnings}`);updateBatchControls412(session);
+      session.phase='applied';batchProgress412(session,0,`적용 ${success} · 실패 ${failed}`);updateBatchControls412(session);
+      if(silhouetteJobs.length)void Promise.all(silhouetteJobs.map(queueSilhouette641)).then(results=>{
+        const warnings=results.filter(result=>result.success===false).length;
+        if(warnings)toast(`실루엣 ${warnings}장 생성 실패 · 일반 잠금 화면 사용`);
+      }).catch(error=>console.warn('일괄 실루엣 작업 오류',error));
       if(success)toast(`${success}개 사진에 ${session.mode==='original'?'원본 복원':session.mode==='3d'?'3D 연출':'배경 제거'} 적용`);
     }
   }
@@ -27970,7 +28043,6 @@ const EDIT_RATIOS404={
 const EDIT_DRAFT_KEY404='edit:404:current-set';
 const editDraft404={enabled:false,timer:0,generation:0,last:null,queue:Promise.resolve(),warned:false,revision:null};
 let draftReady485=false,pendingEditor485=null;
-const pendingUploadFallback485=new Map();
 const EDIT_OUTLINE_KEY407=EDIT_DRAFT_KEY404+':outline';
 let editor404=null;
 function clampEdit404(value,min,max){return Math.min(max,Math.max(min,value));}
@@ -28351,7 +28423,7 @@ async function applyPhotoEditor404(){
     const index=stages.indexOf(stage);
     closeWindow('photoEditor404',{force:true});
     draw();renderEdit();setPhotoPreviewStage(index);
-    if(changed)void enqueueSilhouette(()=>processSilhouetteJob({photoId,src:edited}));
+    if(changed)void queueSilhouette641({photoId,src:edited});
   }catch(error){console.error('사진 편집 적용 실패',error);toast(error.message||'사진 편집을 적용하지 못했습니다.');}
   finally{
     if(editor404===session){session.busy=false;refreshPhotoEditor404();}
@@ -28385,7 +28457,7 @@ function draftStages485(){
 }
 function draftSignature404(source=draftStages485()){
   // The complete photo is saved even if its silhouette is unfinished. Progress alone is transient.
-  const ignored=new Set(['silhouetteProgress','silhouetteStatus','silhouetteFailed']);
+  const ignored=new Set(['silhouetteProgress','silhouetteStatus']);
   return [setTitle403,presetBgm442,JSON.stringify(setRatio410),JSON.stringify(probabilitySettings435),JSON.stringify(window.exportGlobalTierTheme294?.()||null),
     ...source.flatMap(stage=>Object.entries(stage).filter(([key])=>!ignored.has(key)).flat()),source.length,loadedPresetName440,loadedPresetId539,gameMode576,JSON.stringify(revealSet577),JSON.stringify(gameSelections627),JSON.stringify(pendingEditor485)];
 }
@@ -28412,7 +28484,7 @@ function scheduleEditDraft404(now=false){
       const sameCards=!!cached&&!!previous&&signature.length===previous.length&&signature.every((value,i)=>i===1||i===signature.length-1||value===previous[i]);
       const sameAudio=sameCards&&!!cached.presetBgm442&&(!bgm442.audio||!!cached.presetBgm442.audio)&&bgm442.audio?.dataUrl===previous[1]?.audio?.dataUrl;
       const mediaReuse={previous:draftMediaCache412,next:new Map(),bytes:0};
-      const packed=sameCards?cached.stages:await packConfigImages(stripPersonalStageColorLibraries294(source),mediaReuse);
+      const packed=sameCards?cached.stages:await packConfigImages(stripPersonalStageColorLibraries294(source),mediaReuse,true);
       if(generation!==editDraft404.generation)return;
       const revision=crypto.randomUUID?.()||String(Date.now())+'-'+Math.random();
       const packedBgm=sameAudio?{...cached.presetBgm442,mode:bgm442.mode,colors:bgm442.colors,audio:bgm442.audio?{...cached.presetBgm442.audio,name:bgm442.audio.name}:null}:await packConfigImages(bgm442,mediaReuse);
@@ -28446,10 +28518,7 @@ async function restoreEditDraft404(){
     gameSelections627=normalizeGameSelections627(record.gameSelections627);
     revealSet577=normalizeRevealSet577(record.revealSet577);applyGameMode576(readGameModePreference576(record.gameMode576));stages=restorePersonalStageColorLibraries294(loaded);loadedPresetName440=String(record.presetName||'').slice(0,120);loadedPresetId539=legacyPresetId540(record.presetId539,loadedPresetName440);ensurePhotoIdentities();setPhotoSetTitle403(record.title);setPhotoSetRatio410(record.setRatio410);setPresetBgm442(await unpackConfigImages(record.presetBgm442));restoreProbability435(record.probabilitySettings435);
     current=0;viewed=0;highestReached=0;attempts=0;if(gameMode576==='strength')restoreFreeRun466();else restoreRevealProgress636();
-    for(const stage of stages){
-      if(hasRealPhoto(stage)&&(!stage.silhouette||!stage.silhouetteFill||stage.silhouetteVersion!==14)){stage.silhouetteStatus='failed';stage.silhouetteFailed=true;}
-      else if(hasRealPhoto(stage)){stage.silhouetteStatus='done';stage.silhouetteFailed=false;}
-    }
+    normalizeLoadedSilhouettes641(stages);
     const pending=record.editorPending485,owner=pending&&findStageByPhotoIdentity(pending.photoId);
     if(owner&&pending.sourceKey===autoThemeKey407(owner))pendingEditor485=pending;
     editDraft404.enabled=true;editDraft404.revision=record.revision||'legacy';editDraft404.last=draftSignature404();draftPackedSnapshot449=record;
@@ -30736,6 +30805,9 @@ html[data-game-mode576] #gameStats .prob-stat > strong{
  border-top:1px solid var(--border,#8895b54a);padding-top:9px;
 }
 #challengeModeModal418 .recovery-rule637 > p{margin:0;color:var(--muted);line-height:1.45;}
+</style>
+<style>
+.photo-stack .silhouette-placeholder641:not(.silhouette-pending){display:block;background:#202020;}
 </style>
 </body>
 </html>
