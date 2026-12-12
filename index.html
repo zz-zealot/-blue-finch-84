@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 643차</title>
-<!-- 643차: 음성 편집 UI, 페이드 시간, 음성 재사용 및 일괄 적용. -->
+<title>사진 해금 게임 644차</title>
+<!-- 644차: 행운의 휠 추가 확률을 성공·실패와 관계없이 다음 도전 한 번에만 적용. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1859,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 643차">
+<meta name="generator" content="사진 해금 게임 644차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -9395,7 +9395,7 @@ function paidReward636(reward,probability){
  return {...reward,bonus,b:'+'+formatProbability636(bonus)+'%'};
 }
 const FREE_RUN_KEY466='photoBreakthrough.freeRun466';
-let luckyAnimating466=false,luckyButtonTimer466=0,luckyActiveBonus466=null,luckyCountReveal467=false;
+let luckyAnimating466=false,luckyButtonTimer466=0,luckyCountReveal467=false;
 function luckyCountGold467(){
  if(attempts<=0||attempts%10!==7)return false;
  if(luckyAnimating466)return luckyCountReveal467;
@@ -9416,11 +9416,9 @@ function gainRecovery636(run,key,base){
  return {base,before,after};
 }
 function gainStrengthRecovery636(index){
- luckyActiveBonus466=null;
  return gainRecovery636(challengeRun394,stageRecoveryKey636(index),baseProbability466(index));
 }
 function luckyBonus466(index=current){
- if(luckyActiveBonus466?.count===attempts&&luckyActiveBonus466.index===index)return luckyActiveBonus466.bonus;
  const s=luckyState466();return index===current&&s?.delivered&&!challengeRun394?.pending?Number(s.reward?.bonus)||0:0;
 }
 function strengthProbability636(index=current){
@@ -9832,7 +9830,7 @@ function clearChallengeSave394(){
 function resetChallenge394({preserveSave=false}={}){
   resetReveal579();
   firstCardUnlocked476=false;
-  clearTimeout(luckyButtonTimer466);luckyActiveBonus466=null;try{localStorage.removeItem(FREE_RUN_KEY466);}catch{}
+  clearTimeout(luckyButtonTimer466);try{localStorage.removeItem(FREE_RUN_KEY466);}catch{}
   const hadSave=(challengeRun394&&!challengeRun394.freeMode465)||challengeResume394||(challengeResult394&&!challengeResult394.freeMode465);
   challengeRun394=null;challengeResume394=null;challengeResult394=null;
   setFreeModePreference394(false);chosenChallengeMode418=null;gameDifficulty='normal';challengeCelebrating394=false;challengeStorageWarned394=false;
@@ -9878,8 +9876,11 @@ function beginChallengeAttempt394(won,advanceCount452=1,gameOverride524=null){
   const wouldDemote496=!won&&rollDemotion496();
   unrecordedDemotion496=run?null:{attempt:attempts,stage:current,failed:!won,wouldDemote496};
   if(!run)return;
-  run.trials++;const reward466=run.lucky466;if(reward466?.delivered&&reward466.count===attempts-1&&reward466.reward?.bonus)luckyActiveBonus466={count:attempts,index:current,bonus:cappedBonus636(baseProbability466(),reward466.reward.bonus,strengthProbability636().green)};delete run.lucky466;updateProbabilityStats435();
+  // The minigame already sampled the boosted odds. Never carry them into a settled result.
+  run.trials++;
+  delete run.lucky466;
   run.pending={won,stage:current,game524:gameOverride524||$('modal')?.querySelector('.modalbox')?.dataset.gameType||'other',...(!won?{wouldDemote496}:{}),...(won&&advanceCount452>1?{advanceCount452}: {})};
+  updateProbabilityStats435();
   const label=$('gameStats')?.querySelector('.challenge-count394 strong');
   if(label){label.textContent=attempts+'회';label.classList.toggle('lucky-count466',luckyCountGold467());}
   const button=$('challenge');
@@ -9916,7 +9917,6 @@ function settleChallengeSuccess394(){
 function settleChallengeFailure394(demoted,used){
   const run=challengeRun394;
   if(!run?.pending)return;
-  luckyActiveBonus466=null;
   recordOutcome524(run,false);run.losses++;run.demotions+=Number(demoted);run.ticketsUsed+=Number(used);run.pending=null;
   checkpointChallenge394();
 }
@@ -10281,7 +10281,7 @@ function decorateChallengeStats394(card){
 }
 
 function syncChallengeCloseDisabled324(){const disabled=!!spinning||!!transitioning;document.querySelectorAll('#modal .challenge-close').forEach(button=>{button.disabled=disabled;button.setAttribute('aria-disabled',String(disabled));});}
-function setGameBusy(busy,{preserveSuccess=false}={}){if(busy&&document.documentElement.classList.contains('peek-tool-active593')){const f=activePeekFrame594();if(f)endSharedPeek594(f);else hidePeekArt593();}if(busy&&!preserveSuccess)discardResidualSuccess557();spinning=!!busy;document.querySelectorAll('header .header-icons button,header #difficulty527').forEach(button=>{button.disabled=!!busy;button.setAttribute('aria-disabled',String(!!busy));});document.documentElement.classList.toggle('game-busy',!!busy);syncChallengeCloseDisabled324();syncChallengeControls394();if(!busy){if(luckyActiveBonus466){luckyActiveBonus466=null;updateProbabilityStats435();}queueLuckyButton466();}}
+function setGameBusy(busy,{preserveSuccess=false}={}){if(busy&&document.documentElement.classList.contains('peek-tool-active593')){const f=activePeekFrame594();if(f)endSharedPeek594(f);else hidePeekArt593();}if(busy&&!preserveSuccess)discardResidualSuccess557();spinning=!!busy;document.querySelectorAll('header .header-icons button,header #difficulty527').forEach(button=>{button.disabled=!!busy;button.setAttribute('aria-disabled',String(!!busy));});document.documentElement.classList.toggle('game-busy',!!busy);syncChallengeCloseDisabled324();syncChallengeControls394();if(!busy)queueLuckyButton466();}
 // 291차 보안: 사진/동영상은 앱이 만든 data URL만 화면에 연결한다.
 // 사용자 제공 주소를 innerHTML 또는 외부 네트워크 URL로 직접 해석하지 않는다.
 const largeVideo592=new Map(),largeVideoUrl592=new WeakMap();function registerVideo592(blob){let url=largeVideoUrl592.get(blob);if(!url){url=URL.createObjectURL(blob);largeVideoUrl592.set(blob,url);largeVideo592.set(url,blob);}return url;}
@@ -12243,7 +12243,6 @@ async function retreatWithFade(oldSrc,failureProb=50){
   const oldIndex=current,targetIndex=Math.max(0,current-1);
   window.__lastDowngradeEffectRank253=oldIndex+1;
   let layer=null,prepared=null,sequence=null;
-  luckyActiveBonus466=null;
   path?.querySelectorAll('video.photo').forEach(video=>{try{video.pause();video.muted=true;video.defaultMuted=true;video.volume=0;}catch{}});
   try{
     await closeGameBeforeCardTransition441();
@@ -13046,7 +13045,7 @@ async function replayUnlocked588(stage,part){if(transitioning||spinning||visible
 
 function revealStart586(r){if(!r.started){window.scheduleEditDraft404?.(true);r.started=Date.now();r.analysis586=revealAnalysis586();r.play590=revealSet577.play590||'normal';r.prob590=revealSet577.prob590||'custom';r.free586=!!challengeGeneral394;}}
 function revealRecord586(r,won){const p=revealPending579;if(!p)return;r.pending=p;recordOutcome524(r,won);r.pending=null;const key=String(p.stage+1)+':'+p.segment;const row=(r.segments586||={})[key]||((r.segments586||={})[key]={n:0,w:0});row.n++;row.w+=Number(won);}
-function revealBegin579(won,gameOverride=null,advanceCount452=1){const r=revealState579();if(revealPending579)return;revealStart586(r);const stage=revealTargets579()[r.target];revealPending579={won:!!won,stage:stages.indexOf(stage),segment:r.part+1,advanceCount452,game524:gameOverride||$('modal')?.querySelector('.modalbox')?.dataset.gameType||'other',restore:!won&&r.part>0&&revealSet577.restore&&Math.random()*100<revealSet577.chance};saveRevealProgress636();paintRevealStats579();}
+function revealBegin579(won,gameOverride=null,advanceCount452=1){const r=revealState579();if(revealPending579)return;revealStart586(r);const stage=revealTargets579()[r.target];revealPending579={won:!!won,stage:stages.indexOf(stage),segment:r.part+1,advanceCount452,game524:gameOverride||$('modal')?.querySelector('.modalbox')?.dataset.gameType||'other',restore:!won&&r.part>0&&revealSet577.restore&&Math.random()*100<revealSet577.chance};delete r.bonus588;saveRevealProgress636();paintRevealStats579();}
 function revealHighlightMask580(groups,a,b){const c=document.createElement('canvas');const n=Math.round(Math.sqrt(groups.length));c.width=c.height=n;const ctx=c.getContext('2d'),d=ctx.createImageData(n,n);const inside=i=>i>=0&&i<groups.length&&groups[i]>a&&groups[i]<=b;for(let i=0;i<groups.length;i++){if(!inside(i))continue;const x=i%n,y=Math.floor(i/n),edge=(x>0&&!inside(i-1))||(x<n-1&&!inside(i+1))||(y>0&&!inside(i-n))||(y<n-1&&!inside(i+n));d.data[4*i]=edge?255:219;d.data[4*i+1]=edge?246:205;d.data[4*i+2]=255;d.data[4*i+3]=edge?205:80;}ctx.putImageData(d,0,0);return c.toDataURL();}
 async function revealFade579(from,to,sequence=null,onFadeStart=null){
  const v=revealView579;if(v?.frame){clearPeekBrush589(v.frame);endPeek588(v.frame);}if(!v?.front||!v.groups)return null;
@@ -18438,7 +18437,7 @@ function recoveryRuleMarkup637(unit){
  return `<div class="info-rule-group536 recovery-rule637"><b>재도달 보정</b>
  <p>${recoveryRuleText637(unit)}</p>
  <div class="rule-row527"><span class="recovery-add636">초록색 추가 확률</span><b>재도달 누적 보정</b></div>
- <div class="rule-row527"><span class="lucky-add466">금색 추가 확률</span><b>행운의 휠 보상</b></div></div>`;
+ <div class="rule-row527"><span class="lucky-add466">금색 추가 확률</span><b>행운의 휠 보상 · 다음 도전 1회</b></div></div>`;
 }
 function renderGameGuide637(){
  const intro=$('gameGuideIntro637'),steps=$('gameGuideSteps637');
