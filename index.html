@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 648차</title>
-<!-- 648차: 강화 모드 카드 입체 감상 효과. 647차 저장 이름 개선 유지. -->
+<title>사진 해금 게임 649차</title>
+<!-- 649차: 카드 입체 효과 강도 확대 및 색상 연동 홀로그램 반사광 추가. 648차 카드 입체 감상 효과 유지. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1859,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 648차">
+<meta name="generator" content="사진 해금 게임 649차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -31523,7 +31523,7 @@ renderBgm442();
 <style id="cardTilt648Style">
 /* 648: isolated viewing transform, never used by success clones. */
 html[data-game-mode576="strength"] :is(#path .stage-view > .stage,#photoPreviewStageCard294).tilt-active648{transform:perspective(900px) rotateX(var(--tilt-x648,0deg)) rotateY(var(--tilt-y648,0deg))!important;transform-origin:center center;}
-.tilt-shine648{position:absolute;inset:0;border-radius:inherit;pointer-events:none!important;z-index:19;opacity:0;background:radial-gradient(ellipse at var(--shine-x648,50%) var(--shine-y648,50%),var(--shine-color648,rgba(255,255,255,.75)),transparent 66%);mix-blend-mode:screen;}
+.tilt-shine648{position:absolute;inset:0;border-radius:inherit;pointer-events:none!important;z-index:19;opacity:0;background:linear-gradient(var(--holo-angle648,132deg),var(--holo-stops648,transparent 10%,rgba(255,255,255,.25) 45%,transparent 82%)),radial-gradient(ellipse at var(--shine-x648,50%) var(--shine-y648,50%),var(--shine-color648,rgba(255,255,255,.75)),transparent 66%);background-repeat:no-repeat;background-size:160% 160%,100% 100%;background-position:var(--shine-x648,50%) var(--shine-y648,50%),center;mix-blend-mode:screen;}
 .tilt-depth648{position:absolute;pointer-events:none!important;overflow:hidden;opacity:0;z-index:2;isolation:isolate;}
 .tilt-depth648.tilt-depth-on648{opacity:1;}
 .tilt-depth648 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none!important;}
@@ -31566,6 +31566,28 @@ function markConsumed(p){clickBlock={card:p.card,until:performance.now()+700};sw
 window.cardTiltSwipeAllowed648=(card,event)=>{if(press?.card===card&&press.drag&&event?.changedTouches?.length){const t=event.changedTouches[0];return fastSwipe(press,{clientX:t.clientX,clientY:t.clientY});}return !swipeBlock||swipeBlock.card!==card||performance.now()>swipeBlock.until||swipeBlock.allow;};
 window.cardTiltConsumedPointer648=e=>!!(clickBlock&&performance.now()<clickBlock.until&&clickBlock.card.contains(e.target));
 function newCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+function hexToRgb(v){const s=String(v||'').trim();if(!s.startsWith('#'))return null;const h=s.slice(1);const n=h.length===3?h.split('').map(x=>x+x).join(''):h.length===4?h.slice(0,3).split('').map(x=>x+x).join(''):h.length>=6?h.slice(0,6):'';if(n.length!==6)return null;const num=parseInt(n,16);return Number.isFinite(num)?{r:(num>>16)&255,g:(num>>8)&255,b:num&255}:null;}
+function parseRgb(v){const s=String(v||'').trim();if(!s)return null;const hx=hexToRgb(s);if(hx)return hx;const m=s.match(/rgba?\(([^)]+)\)/i);if(!m)return null;const parts=m[1].split(',').map(x=>Number.parseFloat(x));if(parts.length<3||parts.slice(0,3).some(v=>!Number.isFinite(v)))return null;return {r:clamp(Math.round(parts[0]),0,255),g:clamp(Math.round(parts[1]),0,255),b:clamp(Math.round(parts[2]),0,255)};}
+function rgba648(c,a){return c?`rgba(${clamp(Math.round(c.r),0,255)},${clamp(Math.round(c.g),0,255)},${clamp(Math.round(c.b),0,255)},${clamp(a,0,1)})`:'rgba(255,255,255,.35)';}
+function mix648(a,b,t){if(!a)return b;if(!b)return a;const p=clamp(t,0,1);return {r:Math.round(a.r+(b.r-a.r)*p),g:Math.round(a.g+(b.g-a.g)*p),b:Math.round(a.b+(b.b-a.b)*p)};}
+function rgbToHsl648(c){const r=c.r/255,g=c.g/255,b=c.b/255,max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;let h=0,s=0,l=(max+min)/2;if(d){s=l>.5?d/(2-max-min):d/(max+min);switch(max){case r:h=((g-b)/d+(g<b?6:0));break;case g:h=((b-r)/d+2);break;default:h=((r-g)/d+4);}h*=60;}return {h,s,l};}
+function hslToRgb648(h,s,l){const hue=((h%360)+360)%360,c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((hue/60)%2-1)),m=l-c/2;let r=0,g=0,b=0;if(hue<60){r=c;g=x;}else if(hue<120){r=x;g=c;}else if(hue<180){g=c;b=x;}else if(hue<240){g=x;b=c;}else if(hue<300){r=x;b=c;}else{r=c;b=x;}return {r:Math.round((r+m)*255),g:Math.round((g+m)*255),b:Math.round((b+m)*255)};}
+function rotateHue648(c,deg,light=0){const hsl=rgbToHsl648(c);return hslToRgb648(hsl.h+deg,clamp(hsl.s*.96+.08,0,1),clamp(hsl.l+light,0,1));}
+function tierColor648(tier){const map=['#b87333','#c7ccd5','#ffd447','#78c8ff','#57d38c','#6fd7ff','#ae89ff','#ff77d2','#7cf1ff','#ff9f2f'];return parseRgb(map[clamp(tier,1,10)-1])||{r:255,g:255,b:255};}
+function resolveHologram648(stage,index,tier,card,stack){
+ let palette=[];
+ try{
+  const theme=window.getThemeAt294?.(stage,index)||window.getStageColorTheme253?.(stage,index+1);
+  if(theme){const colors=Array.isArray(theme.gradientColors)&&theme.gradientColors.length>1?theme.gradientColors:theme.mode==='gradient'&&Array.isArray(theme.colors)?theme.colors:[theme.primary];palette=colors.slice(0,8).map(parseRgb).filter(Boolean);}
+ }catch{}
+ if(!palette.length){const cs=getComputedStyle(stack);const c=parseRgb(cs.getPropertyValue('--theme-primary'))||parseRgb(getComputedStyle(card).getPropertyValue('--theme-primary'));if(c)palette=[c];}
+ if(!palette.length)palette=[tierColor648(tier)];
+ const first=palette[0],mid=palette[Math.floor((palette.length-1)/2)]||first;
+ const hotspot=mix648(mix648(first,{r:255,g:255,b:255},.46),mid,.24);
+ const accents=palette.length>1?palette.map(c=>mix648(c,{r:255,g:255,b:255},.18)):[rotateHue648(first,-24,.05),rotateHue648(first,24,.11),rotateHue648(first,58,.09)];
+ const stops=accents.map((c,i)=>rgba648(c,.28)+' '+(23+i*45/Math.max(1,accents.length-1)).toFixed(2)+'%');
+ return {hotspot:rgba648(hotspot,.78),foil:['transparent 10%',...stops,'transparent 82%'].join(',')};
+}
 // Only prepare a separate background when the visible boundary is demonstrably close to a uniform colour.
 // Complex backgrounds, transparency, edited crops or mismatched masks fall back to a flat card.
 async function depthData(stage,media){
@@ -31601,7 +31623,7 @@ function start(card){
  reset();const stack=card.querySelector(':scope > .photo-stack'),i=Number(card.dataset.stageIndex),media=stack.querySelector(':scope > img.photo:not([hidden]):not(.silhouette-photo):not(.video-poster-placeholder228)');
  const rect=card.getBoundingClientRect(),tier=clamp(Number(card.dataset.colorTier279||stack.dataset.tier)||1,1,10);
  const shine=document.createElement('div');shine.className='tilt-shine648';shine.setAttribute('aria-hidden','true');stack.append(shine);
- const a=active={card,stack,index:i,stage:stages[i],media,shine,rect,tier,x:0,y:0,tx:0,ty:0,source:stages[i]?.src};
+ const a=active={card,stack,index:i,stage:stages[i],media,shine,rect,tier,x:0,y:0,tx:0,ty:0,source:stages[i]?.src};a.holo=resolveHologram648(a.stage,a.index,a.tier,a.card,a.stack);shine.style.setProperty('--shine-color648',a.holo.hotspot);shine.style.setProperty('--holo-stops648',a.holo.foil);
  // Delay independent canvas preparation until idle and only for a card with existing 3D data.
  if(media&&popoutStrength541(a.stage)&&!isMotionMediaSource(a.stage.src)){
   const prepare=()=>{if(active!==a||!permitted(card))return;depthData(a.stage,media).then(d=>{
@@ -31621,11 +31643,11 @@ function paint(){raf=0;const a=active;if(!a)return;if(!permitted(a.card)||a.inde
  a.x+=(a.tx-a.x)*.24;a.y+=(a.ty-a.y)*.24;const settled=Math.abs(a.tx-a.x)+Math.abs(a.ty-a.y)<.07;if(settled){a.x=a.tx;a.y=a.ty;}
  const mag=Math.min(1,Math.hypot(a.x,a.y)/10),moving=mag>.008;
  a.card.classList.toggle('tilt-active648',moving);a.card.style.setProperty('--tilt-x648',a.x.toFixed(3)+'deg');a.card.style.setProperty('--tilt-y648',a.y.toFixed(3)+'deg');
- a.shine.style.setProperty('--shine-x648',clamp(50-a.y*4,0,100)+'%');a.shine.style.setProperty('--shine-y648',clamp(50+a.x*4,0,100)+'%');a.shine.style.opacity=String(mag*(.10+.018*a.tier));a.shine.style.setProperty('--shine-color648',a.tier>=8?'rgba(170,195,255,.72)':'rgba(255,255,255,.75)');
+ a.shine.style.setProperty('--shine-x648',clamp(50-a.y*4.8,0,100)+'%');a.shine.style.setProperty('--shine-y648',clamp(50+a.x*4.8,0,100)+'%');a.shine.style.setProperty('--holo-angle648',((132+a.y*7-a.x*3)).toFixed(2)+'deg');a.shine.style.opacity=String(clamp(mag*(.12+.019*a.tier)*(0.55+prefs.strength/100),0,.92));
  if(a.depth){const use=moving&&a.media.isConnected&&!a.media.hidden;a.depth.classList.toggle('tilt-depth-on648',use);a.media.classList.toggle('tilt-media648',use);const strength=(.23+.035*a.tier)*(popoutStrength541(a.stage)/30);a.front.style.transform=`translate(${(a.y*strength).toFixed(2)}px,${(-a.x*strength).toFixed(2)}px)`;}
  if(!moving&&settled&&a.tx===0&&a.ty===0){reset();return;}if(!settled)queue();
 }
-function aim(card,nx,ny){const a=start(card);if(!a)return;const max=15*prefs.strength/100;a.tx=clamp(-ny,-1,1)*max;a.ty=clamp(nx,-1,1)*max;queue();}
+function aim(card,nx,ny){const a=start(card);if(!a)return;const max=30*prefs.strength/100;a.tx=clamp(-ny,-1,1)*max;a.ty=clamp(nx,-1,1)*max;queue();}
 function point(card,x,y){const a=start(card);if(!a)return;const r=a.rect;aim(card,(x-r.left-r.width/2)/Math.max(1,r.width/2),(y-r.top-r.height/2)/Math.max(1,r.height/2));}
 function release(){if(active){active.tx=active.ty=0;queue();}}
 function fastSwipe(p,e){const dx=e.clientX-p.x,dy=e.clientY-p.y;if(performance.now()-p.time>320||p.type!=='touch')return false;return (Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)||(p.card.matches(main)&&peekSweepAvailable623(p.card.querySelector('.photo-stack'))&&Math.abs(dy)>56&&Math.abs(dy)>Math.abs(dx)*1.6);}
