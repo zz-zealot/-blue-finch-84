@@ -10,7 +10,16 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 657차</title>
+<title>사진 해금 게임 667차</title>
+<!-- 667차: 결과 음성의 수명을 미니게임 및 성공 연출과 분리, 다음 사용자 지정 음성 재생 시 교체. -->
+<!-- 666차: 등록 음성 파일명은 일반 텍스트, 이름 변경은 독립 연필 아이콘. -->
+<!-- 665차: 등록 음성 이름 변경, 음성 편집 파일명 입력, 일반 성공·실패·강등 음성 재생 중 배경음 덕킹. -->
+<!-- 663차: 등록 음성 다운로드 및 음성 편집 볼륨 최대 400%. -->
+<!-- 664차: 음성 파형 핀치/휠 확대·축소, 확대 시 터치 이동. -->
+<!-- 662차: 실패 효과음 재생 기본값 100%. 661차 음성 편집 시작·끝 자동 미리듣기 유지. -->
+<!-- 660차: 공통 성공 효과음 및 장시간 원본 음성 편집. -->
+<!-- 659차: 성공 효과음도 미등록 안내 표시. -->
+<!-- 658차: 카드별/공통 실패·강등 효과음, 기존 특별 연출 독립 유지. -->
 <!-- 657차: 감상용 누끼 배경 복원 경계 보간 및 이동 시 빈 가장자리 방지. -->
 <!-- 656차: 투시 모드에서 감상용 입체 반응 중지 및 스킵 중 누끼 사전 준비 지연·취소, 배경 보완 분할 처리. 655차: 강화 모드 투시 전체 카드 cover 크롭 및 프레임·뱃지·문구 투시. 654차: 누끼 피사체 시차 확대 및 강화 모드 투시 카드 표시. 653차: 누끼 3D 배경 제거 옵션(개별·일괄), 국소 홀로그램 색상 강화. 652차: 국소 스크린 반사광으로 원본 색감 보존. 651차: 홀로그램 반사광 강도 35% 감소. 650차: 누끼 입체 효과 사전 준비 및 홀로그램 반사광 강화. 649차: 카드 입체 효과 강도 확대 및 색상 연동 홀로그램 반사광 추가. 648차 카드 입체 감상 효과 유지. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
@@ -1860,7 +1869,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 657차">
+<meta name="generator" content="사진 해금 게임 667차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -9233,7 +9242,7 @@ const placeholderSVG=(label='사진')=>`data:image/svg+xml;charset=UTF-8,${encod
 const DEFAULT_STAGE_PROBABILITIES=[90,80,70,60,50,40,30,20,10];
 function defaultStageProbability(index){return Number.isInteger(index)&&index>=0?(DEFAULT_STAGE_PROBABILITIES[index]??10):10;}
 function createEmptyStage(index){return {name:`${index+1}단계`,src:placeholderSVG(index===0?'START':'사진 추가'),prob:defaultStageProbability(index)};}
-const PHOTO_STAGE_FIELDS=['revealMode584','revealCustom584','revealCover582','revealColor582','revealProb579','revealAuto577','originalFileName505','specialDialogue442','specialVoice442','specialStyle558','specialFont558','specialExit563','specialExitSound563','specialExitAudio563','slashCount566','slashPaths566','slashCardCut567','exitOptions570','fixedPalette436','caption','photoId','src','editBase404','editSettings404','composition411','backgroundAlternateSrc335','backgroundRemovedActive335','popoutStrength541','silhouette','silhouetteFill','silhouetteFailed','silhouetteStatus','silhouetteProgress','silhouetteVersion','showSilhouetteOutline','themeColor','themeGradient','customSolidColors','customGradients','photoColorMode293','autoThemeColors293','autoThemeCandidates293','autoThemeSelectedColors293','manualResetColors293','autoThemeSource293','successAudio294','successAudioCardId294'];
+const PHOTO_STAGE_FIELDS=['revealMode584','revealCustom584','revealCover582','revealColor582','revealProb579','revealAuto577','originalFileName505','specialDialogue442','specialVoice442','specialStyle558','specialFont558','specialExit563','specialExitSound563','specialExitAudio563','slashCount566','slashPaths566','slashCardCut567','exitOptions570','fixedPalette436','caption','photoId','src','editBase404','editSettings404','composition411','backgroundAlternateSrc335','backgroundRemovedActive335','popoutStrength541','silhouette','silhouetteFill','silhouetteFailed','silhouetteStatus','silhouetteProgress','silhouetteVersion','showSilhouetteOutline','themeColor','themeGradient','customSolidColors','customGradients','photoColorMode293','autoThemeColors293','autoThemeCandidates293','autoThemeSelectedColors293','manualResetColors293','autoThemeSource293','successAudio294','successAudioCardId294','failureAudio658','demotionAudio658'];
 function reorderStagePhotos(order){
   if(!Array.isArray(order)||order.length!==stages.length)return false;
   if(order.some(index=>!Number.isInteger(index)||index<0||index>=stages.length)||new Set(order).size!==stages.length)return false;
@@ -9614,12 +9623,25 @@ let presetBgm442={mode:'default',audio:null,colors:['#9274df']};
 const BGM_FX_PREFS_KEY444='photoBreakthrough.bgmEffects444';
 let bgmEffects444={glow:true,shake:true};
 try{const o=JSON.parse(localStorage.getItem(BGM_FX_PREFS_KEY444)||'null');if(o&&typeof o==='object')bgmEffects444={glow:o.glow!==false,shake:o.shake!==false};}catch{}
+function sfxRecord658(value,card=null){
+ if(!value||typeof value.dataUrl!=='string'||!/^data:audio\//i.test(value.dataUrl))return null;
+ if(card&&value.cardId&&value.cardId!==card.photoId)return null;
+ return value;
+}
+function commonSfx658(value){
+ const o=value&&typeof value==='object'?value:{};
+ const chance=(v,d)=>v==null||!Number.isFinite(Number(v))?d:Math.max(0,Math.min(100,Math.round(Number(v))));
+ const audio=v=>{const a=sfxRecord658(v);return a?{name:String(a.name||'음성').slice(0,256),dataUrl:a.dataUrl,...audioDurationMeta642(a)}:null;};
+ return {success:audio(o.success),failure:audio(o.failure),down:audio(o.down),successChance:chance(o.successChance,100),failureChance:chance(o.failureChance,100),downChance:chance(o.downChance,100)};
+}
+function effectKey658(target){return ({success:'successAudio294',special:'specialVoice442',failure:'failureAudio658',down:'demotionAudio658'})[target];}
+function effectLabel658(target){return ({success:'성공 효과음',special:'특별 성공 연출 음성',failure:'실패 효과음',down:'강등 효과음'})[target];}
 function normalizePresetBgm442(value){
  const o=value&&typeof value==='object'?value:{};
  const colors=Array.isArray(o.colors)?o.colors.filter(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)).slice(0,8):[];
  const audio=o.audio&&typeof o.audio.dataUrl==='string'&&/^data:audio\//i.test(o.audio.dataUrl)?{name:String(o.audio.name||'배경음').slice(0,256),dataUrl:o.audio.dataUrl,...audioDurationMeta642(o.audio)}:null;
  const customVolume=Number.isFinite(Number(o.customVolume442))?Math.max(0,Math.min(100,Number(o.customVolume442))):100;
- return {mode:o.mode==='custom'&&audio?'custom':'default',audio,colors:colors.length?colors:['#9274df'],customVolume442:customVolume};
+ return {mode:o.mode==='custom'&&audio?'custom':'default',audio,colors:colors.length?colors:['#9274df'],customVolume442:customVolume,commonSfx658:commonSfx658(o.commonSfx658)};
 }
 function setPresetBgm442(value){presetBgm442=normalizePresetBgm442(value);window.syncPresetBgm442?.();if(bgmAudio)bgmAudio.volume=mainBgmGain459();}
 
@@ -9828,7 +9850,7 @@ function clearChallengeSave394(){
   try{localStorage.removeItem(CHALLENGE_CHECKPOINT394);}catch(error){warnChallengeStorage394(error);}
   queueChallengeStorage394(()=>configDBRequest('readwrite','delete',CHALLENGE_MEDIA394)).catch(error=>console.warn(error));
 }
-function resetChallenge394({preserveSave=false}={}){
+function resetChallenge394({preserveSave=false}={}){window.stopOutcomeAudio667?.();
   resetReveal579();
   firstCardUnlocked476=false;
   clearTimeout(luckyButtonTimer466);try{localStorage.removeItem(FREE_RUN_KEY466);}catch{}
@@ -12297,7 +12319,7 @@ async function retreatWithFade(oldSrc,failureProb=50){
     draw(prepared);layer?.remove();releaseMainVideoAfterTransition228();
     const challengeButton=$('challenge');if(challengeButton)challengeButton.disabled=current===stages.length-1&&(!challengeResult394||successCelebrationBlocks557());
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-    if(!window.__downgradeFailureFxPlayed259){window.__downgradeFailureFxPlayed259=true;try{window.failureFX?.(failureProb,window.__lastDowngradeEffectRank253||current+1);}catch(error){console.error('강등 실패 효과 복구 오류',error);}}
+    if(!window.__downgradeFailureFxPlayed259){window.__downgradeFailureFxPlayed259=true;window.playFailureAudio658?.(oldIndex+1,targetIndex<oldIndex);try{window.failureFX?.(failureProb,window.__lastDowngradeEffectRank253||current+1);}catch(error){console.error('강등 실패 효과 복구 오류',error);}}
   }
 }
 
@@ -13125,7 +13147,7 @@ async function revealFailure579(restore,prob=revealProbNow579()){
    finally{revealRecord586(r,false);revealPending579=null;r.losses++;r.part=part;r.restores++;gainRecovery636(r,key,base);showRecoveryProbability637(recovery,sequence);sequence.close();saveRevealProgress636();}
    syncRevealAudio584();
   }else{revealRecord586(r,false);revealPending579=null;r.losses++;saveRevealProgress636();}
-  revealRegionFlash581(change);audioStart();sharedFailureVisual581(prob);
+  revealRegionFlash581(change);audioStart();sharedFailureVisual581(prob);window.playFailureAudio658?.(stages.indexOf(revealTargets579()[r.target]),false);
   await new Promise(resolve=>setTimeout(resolve,620));
  }finally{revealOutcome620=null;transitioning=false;setTransitionLock(false);draw();saveData();}
 }
@@ -13397,7 +13419,7 @@ function initGamePoolDialog627(){
   close();
  };
 }
-function renderEdit(){
+function renderEdit(){window.refreshCommonSfx658?.();
   syncOriginalSave641();
   if(!$('editmodal')?.classList.contains('show')&&!modalParentStack294.some(entry=>entry.parent==='editmodal'))return;
   syncProbabilityBatchControl352();syncTierThemePanel436();syncGamePoolRow627();
@@ -13815,6 +13837,7 @@ function cloneEditCard506(stage){
   const copy=structuredClone(stage);copy.photoId=createPhotoIdentity();
   if(copy.silhouetteStatus==='pending'){copy.silhouetteStatus=undefined;copy.silhouetteProgress=0;}
   if(copy.successAudio294){copy.successAudio294.cardId=copy.photoId;copy.successAudioCardId294=copy.photoId;}
+ for(const key of ['failureAudio658','demotionAudio658'])if(copy[key])copy[key]={...copy[key],cardId:copy.photoId};
   return copy;
 }
 function finishEditCopies506(next){
@@ -14398,7 +14421,7 @@ function ensurePhotoIdentities(){
 }
 function findStageByPhotoIdentity(photoId){return stages.find(stage=>stage&&stage.photoId===photoId)||null;}
 function resetPhotoSilhouette(stage,photoId,{preserveBackgroundChoice=false}={}){
-  if(stage.photoId!==photoId&&!preserveBackgroundChoice){delete stage.revealCustom584;delete stage.revealMode584;}stage.photoId=photoId;
+  if(stage.photoId!==photoId&&!preserveBackgroundChoice){delete stage.revealCustom584;delete stage.revealMode584;delete stage.failureAudio658;delete stage.demotionAudio658;}stage.photoId=photoId;
   stage.silhouette=null;stage.silhouetteFill=null;stage.silhouetteFailed=false;
   stage.silhouetteStatus='pending';stage.silhouetteProgress=0;stage.silhouetteVersion=0;
   stage.showSilhouetteOutline=false;
@@ -14630,8 +14653,9 @@ async function replaceSelectedPhotos435(targets,files){
       if(await isAlreadyRegisteredMedia331(file)){skipped++;continue;}
       const src=await compressUpload(file);
       if(!stages.includes(target)||challengeActive394()){skipped++;continue;}
-      if(target.revealAuto577||gameMode576==='reveal')target.revealAuto577=normalizeRevealAuto577(target.revealAuto577,target);const photoId=createPhotoIdentity();resetPhotoSilhouette(target,photoId);target.src=src;setImportedPhotoName505(target,file,false);
+      if(target.revealAuto577||gameMode576==='reveal')target.revealAuto577=normalizeRevealAuto577(target.revealAuto577,target);const savedEffects658=[target.failureAudio658,target.demotionAudio658];const photoId=createPhotoIdentity();resetPhotoSilhouette(target,photoId);for(const [i,key] of ['failureAudio658','demotionAudio658'].entries())if(savedEffects658[i])target[key]={...savedEffects658[i],cardId:photoId};target.src=src;setImportedPhotoName505(target,file,false);
       if(target.successAudio294){target.successAudio294={...target.successAudio294,cardId:photoId};target.successAudioCardId294=photoId;}
+ for(const key of ['failureAudio658','demotionAudio658'])if(target[key])target[key]={...target[key],cardId:photoId};
       jobs.push({photoId,src,stage:target});
     }catch(error){skipped++;console.warn('사진 교체 실패',error);}
   }
@@ -15497,7 +15521,31 @@ function miniMusicBuffer459(ctx,type){
   const pending=synthMiniAsync467(spec,ctx.sampleRate).then(samples=>{const buf=ctx.createBuffer(1,samples.length,ctx.sampleRate);buf.getChannelData(0).set(samples);miniBuffers459.set(key,buf);return buf;}).finally(()=>miniPending467.delete(key));
   miniPending467.set(key,pending);return pending;
 }
-function mainBgmGain459(){const isDefault=bgmAudio===defaultBgmAudio449;const custom=Math.max(0,Math.min(100,Number(presetBgm442.customVolume442??100)))/100;const master=Math.max(0,Math.min(1,bgmVolume/.25));const base=isDefault?bgmVolume*.5*.75:custom*master;return base*(window.specialDuck442||1)*miniDuck459;}
+function mainBgmGain459(){const isDefault=bgmAudio===defaultBgmAudio449;const custom=Math.max(0,Math.min(100,Number(presetBgm442.customVolume442??100)))/100;const master=Math.max(0,Math.min(1,bgmVolume/.25));const base=isDefault?bgmVolume*.5*.75:custom*master;return base*Math.min(window.specialDuck442||1,window.voiceDuckGain665??1)*miniDuck459;}
+// One voice duck envelope shared by all ordinary custom outcome players.
+function voiceDuckState665(){return window.__voiceDuckState665||(window.__voiceDuckState665={players:new Map(),raf:0,target:1});}
+function syncVoiceDuck665(){
+ const state=voiceDuckState665(),target=[...state.players.values()].some(x=>x.audible)?.25:1;
+ if(target===state.target)return;state.target=target;
+ if(state.raf)cancelAnimationFrame(state.raf);state.raf=0;
+ const from=window.voiceDuckGain665??1,start=performance.now();
+ const apply=value=>{window.voiceDuckGain665=value;if(bgmAudio)bgmAudio.volume=mainBgmGain459();};
+ if(document.hidden||Math.abs(from-target)<.001){apply(target);return;}
+ const frame=now=>{const t=Math.max(0,Math.min(1,(now-start)/220));apply(from+(target-from)*t);state.raf=t<1?requestAnimationFrame(frame):0;};state.raf=requestAnimationFrame(frame);
+}
+function releaseOutcomeDuck665(player){const state=voiceDuckState665(),entry=state.players.get(player);if(entry)entry.finish();}
+function trackOutcomeDuck665(player){
+ releaseOutcomeDuck665(player);const state=voiceDuckState665();
+ const entry={audible:false,finish:null};
+ const playing=()=>{if(state.players.get(player)!==entry||player.paused||player.ended)return;entry.audible=player.volume>0;syncVoiceDuck665();};
+ const volume=()=>{if(state.players.get(player)!==entry)return;if(!player.paused&&!player.ended&&entry.started)playing();};
+ const start=()=>{entry.started=true;playing();};
+ const pause=()=>{if(player.paused)entry.finish();};
+ const finish=()=>{if(state.players.get(player)!==entry)return;state.players.delete(player);for(const [type,fn] of handlers)player.removeEventListener(type,fn);syncVoiceDuck665();};
+ const handlers=[['playing',start],['pause',pause],['ended',finish],['error',finish],['volumechange',volume]];
+ entry.finish=finish;state.players.set(player,entry);for(const [type,fn] of handlers)player.addEventListener(type,fn);
+ return finish;
+}
 function updateMiniDuck459(target){
   if(miniDuckRAF459)cancelAnimationFrame(miniDuckRAF459);miniDuckRAF459=0;
   const from=miniDuck459;if(Math.abs(from-target)<.001){miniDuck459=target;if(bgmAudio)bgmAudio.volume=mainBgmGain459();return;}
@@ -17156,7 +17204,7 @@ async function spinChallenge(){if(spinning)return;audioStart();let isSlot=gameMo
   }
   saveData();setGameBusy(false);closeWindow('modal',{force:true});
 }
-function saveData(){saveRevealProgress636();clearTimeout(probabilityRangeTimer531);probabilityRangeTimer531=0;if(typeof scheduleDifficulty527==='function')scheduleDifficulty527();window.invalidateShareCache520?.();syncOriginalSave641();checkpointChallenge394();window.scheduleEditDraft404?.();}function restartAction(){if(!spinning&&!transitioning&&confirm('진행 위치와 도전 횟수를 초기화할까요?')){clearPlinkoDraw452();resetChallenge394();current=0;highestReached=0;attempts=0;viewed=0;draw();saveData()}};
+function saveData(){saveRevealProgress636();clearTimeout(probabilityRangeTimer531);probabilityRangeTimer531=0;if(typeof scheduleDifficulty527==='function')scheduleDifficulty527();window.invalidateShareCache520?.();syncOriginalSave641();checkpointChallenge394();window.scheduleEditDraft404?.();}function restartAction(){if(!spinning&&!transitioning&&confirm('진행 위치와 도전 횟수를 초기화할까요?')){window.stopFailureAudio658?.();clearPlinkoDraw452();resetChallenge394();current=0;highestReached=0;attempts=0;viewed=0;draw();saveData()}};
 // 335차: 타이틀 클릭 시 현재 메인 세션의 사진·단계 데이터를 비우고 최초 빈 화면으로 복귀한다. 저장 프리셋/개인 설정은 보존한다.
 
 function openMode592(){if(!draftReady485||spinning||transitioning||visibleWindow())return;if(!$('modeModal592'))return;const modal=$('modeModal592');modal.querySelectorAll('[data-mode592]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode592===gameMode576)));openWindow('modeModal592');}
@@ -18068,7 +18116,7 @@ function bindConfigDrag(row,handle){
 }
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // 76차: 모든 창을 단일 관리합니다. 창 전환 시 겹치지 않고, 뒤로가기는 열린 창만 닫습니다.
-const WINDOW_IDS=['audioLibrary643','audioEditor642','peekModal594','modeModal592','revealColorModal582','revealAutoModal577','rulesModal527','analysis525','captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','gamePoolModal627','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','archiveLinkModal540','historyModal539','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
+const WINDOW_IDS=['audioLibrary643','audioEditor642','commonSfxModal658','peekModal594','modeModal592','revealColorModal582','revealAutoModal577','rulesModal527','analysis525','captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','gamePoolModal627','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','archiveLinkModal540','historyModal539','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
 let windowHistoryActive=false,suppressWindowPop=false;
 function visibleWindow(){return WINDOW_IDS.find(id=>$(id)?.classList.contains('show'))||null}
 let activeInputDialogFinish=null;
@@ -18818,7 +18866,7 @@ $('miniMusicVolume459').value=String(miniMusicVolume459);$('miniMusicLabel459').
 $('miniMusicVolume459').oninput=e=>{syncOptionSliderFill535(e.target);miniMusicVolume459=Math.max(0,Math.min(100,Number(e.target.value)||0));$('miniMusicLabel459').textContent=miniMusicVolume459+'%';syncMiniMusic459();saveAudioPrefs294();};
 $('miniMusicToggle459').onclick=()=>{miniMusicOn459=!miniMusicOn459;syncOptionToggle534($('miniMusicToggle459'),miniMusicOn459,'miniMusicVolume459');syncMiniMusic459();saveAudioPrefs294();};
 function saveAudioPrefs294(){try{localStorage.setItem(AUDIO_PREFS_KEY294,JSON.stringify({sfxOn:!!sfxOn,sfxVolume:Number($('sfxVolume')?.value)||0,bgmOn:!!bgmOn,bgmVolume:Number($('bgmVolume')?.value)||0,miniMusicOn459,miniMusicVolume459}));}catch(error){console.warn('음향 설정 저장 실패',error);}}
-function setSfxVolume(v){syncOptionSliderFill535($('sfxVolume'));const percent=Math.max(0,Math.min(100,Number(v)||0));sfxVolume=percent/100*2*.85*.9;$('sfxVolumeLabel').textContent=Math.round(percent)+'%';saveAudioPrefs294();}
+function setSfxVolume(v){window.setFailureVolume658?.(v);syncOptionSliderFill535($('sfxVolume'));const percent=Math.max(0,Math.min(100,Number(v)||0));sfxVolume=percent/100*2*.85*.9;$('sfxVolumeLabel').textContent=Math.round(percent)+'%';saveAudioPrefs294();}
 function setBgmVolume(v){syncOptionSliderFill535($('bgmVolume'));bgmSliderValue=Math.max(0,Math.min(100,Number(v)||0));bgmVolume=bgmSliderValue/100*.25;$('bgmVolumeLabel').textContent=Math.round(bgmSliderValue)+'%';if(bgmAudio)bgmAudio.volume=mainBgmGain459();if(audioPreview508?.button?.id==='customBgmListen442')audioPreview508.audio.volume=(Math.max(0,Math.min(100,Number(presetBgm442.customVolume442??100)))/100)*(bgmVolume/.25);
   if(isReadyBgm449(defaultBgmTrack449)&&bgmVolume>0){const now=bgmAudio.currentTime;const nearby=audioImpactTimes.find(stamp=>Math.abs(now-stamp)<=.28&&!audioImpactFired.has(stamp));if(nearby!==undefined){audioImpactFired.add(nearby);fireAudioImpact();}}
   saveAudioPrefs294();
@@ -18827,7 +18875,7 @@ $('sfxVolume').oninput=e=>setSfxVolume(e.target.value);$('bgmVolume').oninput=e=
 $('sfxVolume').value=String(Math.max(0,Math.min(100,Number(audioPrefs294.sfxVolume)||0)));
 $('bgmVolume').value=String(Math.max(0,Math.min(100,Number(audioPrefs294.bgmVolume)||0)));
 setSfxVolume($('sfxVolume').value);setBgmVolume($('bgmVolume').value);
-$('sfxToggle').onclick=()=>{sfxOn=!sfxOn;syncOptionToggle534($('sfxToggle'),sfxOn,'sfxVolume');saveAudioPrefs294()};
+$('sfxToggle').onclick=()=>{sfxOn=!sfxOn;if(!sfxOn)window.stopFailureAudio658?.();syncOptionToggle534($('sfxToggle'),sfxOn,'sfxVolume');saveAudioPrefs294()};
 $('bgmToggle').onclick=()=>{bgmOn=!bgmOn;syncOptionToggle534($('bgmToggle'),bgmOn,'bgmVolume');saveAudioPrefs294();if(bgmOn)startBGM();else stopBGM()};
 syncOptionToggle534($('sfxToggle'),sfxOn,'sfxVolume');syncOptionToggle534($('bgmToggle'),bgmOn,'bgmVolume');
 // Browser autoplay policies may block resuming background music after reload; keep the preference and retry after the first gesture.
@@ -20712,7 +20760,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       sequence545.onSkip(()=>impact.remove());
       sequence545.audio(()=>{audioStart();upgradeImpactSound(tierPitchScale(nextIndex+1));tone(58*tierPitchScale(nextIndex+1),.22,'sine',.13*1.10);});
       try{window.playCardSuccessAudio294?.(nextIndex);}catch(error){console.warn('카드별 성공 효과음 재생 실패',error);}
-      sequence545.onSkip(()=>{for(const player of [...(window.__successAudioPlayers295||[])]){try{player.pause();player.currentTime=0;}catch{}window.__successAudioPlayers295.delete(player);}});
+      // 667: ordinary custom result audio is independent of the visual sequence, including skip.
       sequence545.laterAudio(()=>tone(880*tierPitchScale(nextIndex+1),.12,'triangle',.09*1.10),45);sequence545.laterAudio(()=>tone(1320*tierPitchScale(nextIndex+1),.24,'sine',.08*1.10),100);sequence545.laterAudio(()=>tone(1760*tierPitchScale(nextIndex+1),.3,'triangle',.06*1.10),165);setTimeout(()=>impact.remove(),750);
       await sequence545.wait(100);return true;
     }catch(error){
@@ -23430,10 +23478,12 @@ function fitDesktopPreview384(){
       if(gameMode576==='reveal')return revealFailure579(false,args[0]);
       let outcome=null;
       if(!ticketFailureDispatch271){
+        const failedTarget658=current+1;
         const avoided=avoidedDemotion496();
         outcome=processFailure271(false);
         if(avoided)args[2]=true;
         unrecordedDemotion496=null;
+        window.playFailureAudio658?.(failedTarget658,false);
       }
       const result=originalFailureFX271.apply(this,args);
       if(outcome)playTicketEffect497(outcome);
@@ -23450,6 +23500,7 @@ function fitDesktopPreview384(){
       ticketFailureDispatch271=true;
       try{
         if(protectedByTicket){
+          window.playFailureAudio658?.(current+1,false);
           // Match the ordinary failure effect without changing current/highest stage or path geometry.
           if(typeof originalFailureFX271==='function')originalFailureFX271.call(this,failureProb,window.__lastDowngradeEffectRank253||current+1);
           playTicketEffect497(ticketOutcome);
@@ -23608,7 +23659,7 @@ function fitDesktopPreview384(){
       }
       for(const [key,value] of Object.entries(stage)){
         if(mediaKeys.has(key))continue;
-        if(key==='successAudio294'||key==='specialVoice442'||key==='specialExitAudio563'){
+        if(key==='successAudio294'||key==='specialVoice442'||key==='specialExitAudio563'||key==='failureAudio658'||key==='demotionAudio658'){
           if(!value||typeof value!=='object'||Array.isArray(value)||(Object.getPrototypeOf(value)!==Object.prototype&&Object.getPrototypeOf(value)!==null))throw new Error(`${index+1}단계의 성공 효과음 데이터가 올바르지 않습니다.`);
           const audioMime=portableMediaMime291(value.dataUrl,binaryMedia333);
           if(!/^audio\//i.test(audioMime))throw new Error(`${index+1}단계의 성공 효과음은 오디오 파일이어야 합니다.`);
@@ -24148,7 +24199,7 @@ function fitDesktopPreview384(){
     if(setTitle)payload.setTitle403=setTitle;
     const ratio=normalizeSetRatio410(setRatio);if(ratio)payload.setRatio410=ratio;
     const prob=normalizeProbabilitySettings435(probability);payload.probabilitySettings435=prob;
-    if(presetBgm?.audio)payload.presetBgm442={...presetBgm,mode:presetBgm.mode==='custom'?'custom':'default'};
+    if(presetBgm?.audio||presetBgm?.commonSfx658?.success||presetBgm?.commonSfx658?.failure||presetBgm?.commonSfx658?.down||(presetBgm?.commonSfx658&& (presetBgm.commonSfx658.successChance!==100||presetBgm.commonSfx658.failureChance!==100||presetBgm.commonSfx658.downChance!==100)))payload.presetBgm442={...presetBgm,mode:presetBgm.mode==='custom'?'custom':'default'};
     const canonical=await canonicalPresetValue334(payload);
     return digestText334(canonical);
   };
@@ -26291,7 +26342,7 @@ function fitDesktopPreview384(){
    const hideColor=()=>{if(!colorViewOpen())return;document.activeElement?.blur();modal.classList.remove('preview-color-view511');colorView.hidden=true;const source=stages[photoPreviewCurrentIndex]?.src;$('photoPreviewTitle').textContent=`${photoPreviewCurrentIndex+1}단계 ${isVideoSource(source)?'동영상':isGifSource(source)?'GIF':'사진'}`;area.hidden=false;fileNameRow.hidden=false;restorePreviewManualPalette353();scheduleDesktopPreviewFit384();};
    window.previewColorViewOpen511=colorViewOpen;window.hidePreviewColor511=hideColor;
    let activePanel='',soundShortcut542=false;
-   const setPanel=key=>{if(activePanel===key)return;document.activeElement?.blur();stopAudioPreview508();flushPhotoPreviewCaptionSave422();activePanel=key;toolbar.hidden=!!key;panel.hidden=!key;Object.entries(sections).forEach(([name,node])=>node.hidden=name!==key);$('previewPanelTitle510').textContent={caption:'사진 문구',sound:'성공 효과음'}[key]||'';captionRemove.hidden=key!=='caption';body.scrollTop=0;scheduleDesktopPreviewFit384();};
+   const setPanel=key=>{if(activePanel===key)return;if(key==='sound'){individualType658='success';syncIndividual658();}document.activeElement?.blur();stopAudioPreview508();flushPhotoPreviewCaptionSave422();activePanel=key;toolbar.hidden=!!key;panel.hidden=!key;Object.entries(sections).forEach(([name,node])=>node.hidden=name!==key);$('previewPanelTitle510').textContent={caption:'사진 문구',sound:'효과음 설정'}[key]||'';captionRemove.hidden=key!=='caption';body.scrollTop=0;scheduleDesktopPreviewFit384();};
    window.resetPreviewTools510=()=>{soundShortcut542=false;setPanel('');};
    window.openPreviewSound542=(shortcut=false)=>{soundShortcut542=shortcut;setPanel('sound');};
    const finishInline542=()=>{const shortcut=soundShortcut542;soundShortcut542=false;setPanel('');if(shortcut)closeWindow('photoPreviewModal');};
@@ -26479,9 +26530,7 @@ function fitDesktopPreview384(){
      // position the badge against a zero-height caption slot.
      window.refreshBadgeCaption188?.(card);
      schedulePreviewSilhouetteFit294();
-     const sound=getAudioRecord(index);
-     window.syncAudioRow642?.('successAudioName294',sound);
-     const remove=$('successAudioRemove294'),test=$('successAudioPreview294');if(remove)remove.disabled=!sound;if(test)test.disabled=!sound;
+     syncIndividual658();
      if(colorViewOpen())renderModeControls();
      if(gameMode576!=='reveal')refreshPreviewTheme315();
      window.refreshSpecialUI442?.();
@@ -26490,38 +26539,63 @@ function fitDesktopPreview384(){
    const getAudioRecord=index=>{const stage=liveStages()[index];if(!stage)return null;const item=stage.successAudio294;if(!item||typeof item.dataUrl!=='string'||!item.dataUrl.startsWith('data:audio/'))return null;if(stage.photoId&&item.cardId&&item.cardId!==stage.photoId)return null;if(stage.successAudioCardId294&&stage.photoId&&stage.successAudioCardId294!==stage.photoId)return null;return item;};
    const activePlayers=window.__successAudioPlayers295||(window.__successAudioPlayers295=new Set());
    const playerCache=window.__successAudioPlayerCache295||(window.__successAudioPlayerCache295=new Map());
-   const stopActivePlayers=()=>{for(const player of [...activePlayers]){try{player.pause();player.currentTime=0;}catch{}activePlayers.delete(player);}};
+   const stopActivePlayers=()=>{for(const player of [...activePlayers]){player.__successCleanup667?.();releaseOutcomeDuck665(player);try{player.pause();player.currentTime=0;}catch{}activePlayers.delete(player);}};
+   window.stopOutcomeAudio667=()=>{stopActivePlayers();window.stopFailureAudio658?.();};
    const sfxIsOn=()=>typeof sfxOn==='undefined'?$('sfxToggle')?.textContent.trim().toUpperCase()!=='OFF':!!sfxOn;
    const sfxLevel=()=>.3825*Math.max(0,Math.min(1,(Number($('sfxVolume')?.value)||0)/100));
    const preparePlayer=(record,index)=>{
      if(!record)return null;
-     const stage=liveStages()[index],key=String(record.cardId||stage?.photoId||`stage-${index}`);
+     const stage=liveStages()[index],key=record===presetBgm442.commonSfx658?.success?"common-success-660":String(record.cardId||stage?.photoId||`stage-${index}`);
      let entry=playerCache.get(key);
      if(!entry||entry.dataUrl!==record.dataUrl){
-       if(entry){try{entry.player.pause();entry.player.removeAttribute('src');entry.player.load();}catch{}}
+       if(entry&&!activePlayers.has(entry.player)){releaseOutcomeDuck665(entry.player);try{entry.player.pause();entry.player.removeAttribute('src');entry.player.load();}catch{}}
        const player=new Audio();player.preload='auto';player.src=record.dataUrl;player.volume=sfxLevel();
        try{player.load();}catch{}
        entry={dataUrl:record.dataUrl,player};playerCache.set(key,entry);
      }
      return entry.player;
    };
-   window.prepareCardSuccessAudio294=index=>{const i=Number(index),record=getAudioRecord(i);if(!record)return false;return !!preparePlayer(record,i);};
+   const resolveSuccess660=i=>getAudioRecord(i)||sfxRecord658(presetBgm442.commonSfx658?.success);
+   window.prepareCardSuccessAudio294=index=>{const i=Number(index),record=resolveSuccess660(i);if(!record)return false;return !!preparePlayer(record,i);};
    const playRecord=(record,index)=>{
      if(!record||!sfxIsOn())return false;
      const player=preparePlayer(record,index);if(!player)return false;
-     try{player.pause();player.currentTime=0;}catch{}
+     window.stopOutcomeAudio667();
+     try{player.currentTime=0;}catch{}
      player.volume=sfxLevel();activePlayers.add(player);
-     const cleanup=()=>activePlayers.delete(player);player.addEventListener('ended',cleanup,{once:true});player.addEventListener('error',cleanup,{once:true});
-     const promise=player.play();if(promise?.catch)promise.catch(error=>{cleanup();console.warn('커스텀 성공 효과음 재생이 차단되었습니다.',error);});return true;
+     const release=trackOutcomeDuck665(player);const token={};player.__successToken665=token;
+     const cleanup=()=>{player.removeEventListener('ended',cleanup);player.removeEventListener('error',cleanup);player.removeEventListener('pause',paused);release();if(player.__successToken665===token){delete player.__successCleanup667;activePlayers.delete(player);}};
+     player.__successCleanup667=cleanup;
+     const paused=()=>{if(player.paused)cleanup();};
+     player.addEventListener('ended',cleanup);player.addEventListener('error',cleanup);player.addEventListener('pause',paused);
+     try{const promise=player.play();if(promise?.catch)promise.catch(error=>{cleanup();console.warn('커스텀 성공 효과음 재생이 차단되었습니다.',error);});return true;}catch(error){cleanup();return false;}
    };
-   window.playCardSuccessAudio294=index=>{const i=Number(index),record=getAudioRecord(i);return playRecord(record,i);};
-   window.successAudioTarget642=()=>audioCardTarget642(stageAt(),getAudioRecord(indexAt()),(stage,record)=>{
-     if(!assignCardAudio506(stage,record,'success'))return;
-     window.prepareCardSuccessAudio294?.(liveStages().indexOf(stage));saveData();
-     if(stageAt()===stage){syncAudioRow642('successAudioName294',record);$('successAudioRemove294').disabled=false;$('successAudioPreview294').disabled=false;}
-   });
-   $('successAudioRemove294')?.addEventListener('click',()=>{const stage=stageAt();if(!stage)return;stopAudioPreview508();delete stage.successAudio294;delete stage.successAudioCardId294;syncAudioRow642('successAudioName294',null);const remove=$('successAudioRemove294'),test=$('successAudioPreview294');if(remove)remove.disabled=true;if(test)test.disabled=true;try{saveData();}catch{}window.toast?.('이 카드의 커스텀 성공 효과음을 삭제했습니다.');});
-   $('successAudioPreview294')?.addEventListener('click',()=>toggleAudioPreview508($('successAudioPreview294'),getAudioRecord(indexAt()),sfxLevel(),sfxIsOn()));
+   window.playCardSuccessAudio294=index=>{const i=Number(index),record=resolveSuccess660(i),chance=commonSfx658(presetBgm442.commonSfx658).successChance;if(!record||chance<=0||(chance<100&&Math.random()*100>=chance))return false;return playRecord(record,i);};
+   let individualType658='success';
+   const individualTabs658=document.createElement('div');individualTabs658.className='pb442-mode effect-tabs658';
+   individualTabs658.innerHTML=['success','failure','down'].map(k=>`<button type="button" data-effect658="${k}">${effectLabel658(k).replace(' 효과음','')}</button>`).join('');
+   const individualHint658=document.createElement('small');individualHint658.className='effect-hint658';
+   audioPanel.prepend(individualTabs658,individualHint658);
+   function individualRecord658(kind=individualType658,index=indexAt()){
+    const card=liveStages()[index];return kind==='success'?getAudioRecord(index):sfxRecord658(card?.[effectKey658(kind)],card);
+   }
+   function syncIndividual658(){
+    if(gameMode576==='reveal'&&individualType658==='down')individualType658='success';
+    for(const b of individualTabs658.children){const on=b.dataset.effect658===individualType658;b.hidden=gameMode576==='reveal'&&b.dataset.effect658==='down';b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));}
+    const record=individualRecord658();window.syncAudioRow642?.('successAudioName294',record);
+    $('successAudioRemove294').disabled=$('successAudioPreview294').disabled=!record;
+    individualHint658.hidden=!!record;
+    individualHint658.textContent=presetBgm442.commonSfx658?.[individualType658]?'개별 음성 미등록 · 공통 효과음 사용':'개별 음성 미등록';
+   }
+   window.refreshIndividualAudio665=syncIndividual658;
+   individualTabs658.addEventListener('click',e=>{const b=e.target.closest('[data-effect658]');if(!b||b.hidden)return;stopAudioPreview508();individualType658=b.dataset.effect658;syncIndividual658();scheduleDesktopPreviewFit384();});
+   window.successAudioTarget642=()=>{const kind=individualType658;return audioCardTarget642(stageAt(),individualRecord658(kind),(stage,record)=>{
+     if(!assignCardAudio506(stage,record,kind))return;
+     if(kind==='success')window.prepareCardSuccessAudio294?.(liveStages().indexOf(stage));editDraft404.enabled=true;saveData();
+     if(stageAt()===stage)syncIndividual658();
+   });};
+   $('successAudioRemove294')?.addEventListener('click',()=>{const stage=stageAt();if(!stage||challengeActive394())return;stopAudioPreview508();delete stage[effectKey658(individualType658)];if(individualType658==='success')delete stage.successAudioCardId294;syncIndividual658();editDraft404.enabled=true;saveData();window.toast?.('이 카드의 '+effectLabel658(individualType658)+'을 삭제했습니다.');});
+   $('successAudioPreview294')?.addEventListener('click',()=>toggleAudioPreview508($('successAudioPreview294'),individualRecord658(),sfxLevel(),sfxIsOn()));
    const modeButtons=modePanel.querySelectorAll('[data-mode]');modeButtons.forEach(button=>button.addEventListener('click',async()=>{const index=indexAt();await window.setCardPhotoColorModeForIndex293?.(index,button.dataset.mode);renderModeControls();refreshPreviewTheme315();}));
    // Preview rendering and visual layers use the same live card engine.
    captionInput.addEventListener('input',()=>{
@@ -28538,7 +28612,7 @@ function scheduleEditDraft404(now=false){
       if(signature.length===editDraft404.last?.length&&signature.every((value,i)=>value===editDraft404.last[i]))return;
       const cached=draftPackedSnapshot449,previous=editDraft404.last;
       const sameCards=!!cached&&!!previous&&signature.length===previous.length&&signature.every((value,i)=>i===1||i===signature.length-1||value===previous[i]);
-      const sameAudio=sameCards&&!!cached.presetBgm442&&(!bgm442.audio||!!cached.presetBgm442.audio)&&bgm442.audio?.dataUrl===previous[1]?.audio?.dataUrl;
+      const sameAudio=sameCards&&bgm442===previous[1]&&!!cached.presetBgm442&&(!bgm442.audio||!!cached.presetBgm442.audio)&&bgm442.audio?.dataUrl===previous[1]?.audio?.dataUrl;
       const mediaReuse={previous:draftMediaCache412,next:new Map(),bytes:0};
       const draftAudioPool643=new Map();const packed=sameCards?cached.stages:await packConfigImages(stripPersonalStageColorLibraries294(source),mediaReuse,true,draftAudioPool643);
       if(generation!==editDraft404.generation)return;
@@ -29064,7 +29138,7 @@ window.__initialRestoreReady611=offerChallengeResume394().then(async()=>{
 .light-mode :is(#specialSuccessModal442 #specialClear508,#photoPreviewModal #successAudioRemove294,#specialSuccessModal442 #specialVoiceRemove442,#presetBgmModal442 #customBgmRemove442){background:#fbe9ed!important;color:#a82e43!important;border-color:#edc2cc!important;box-shadow:none!important;}
 :is(#specialClear508,#successAudioRemove294,#specialVoiceRemove442,#customBgmRemove442) svg{width:17px;height:17px;display:block;}
 </style>
-<div id="audioBatch505" class="modal pb442-modal" role="dialog" aria-modal="true" aria-labelledby="audioBatchTitle505"><div class="modalbox"><div class="pb442-head"><h2 id="audioBatchTitle505">효과음 일괄 등록</h2><button type="button" id="audioBatchClose505" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><small id="audioBatchCount505"></small><section class="preview-tool-panel295"><strong>등록 대상</strong><div class="pb442-mode"><button type="button" data-target505="success">성공 효과음</button><button type="button" data-target505="special">특별 성공 연출 음성</button></div></section><section class="preview-tool-panel295"><strong>연결 방식</strong><div class="pb442-mode"><button type="button" data-method505="name">파일명·문구 기준</button><button type="button" data-method505="order">선택 순서 기준</button></div><small id="audioBatchHint505"></small></section><button type="button" class="audio-drop505" id="audioDrop505"><strong>＋ 음성·영상 추가</strong><small>클릭 · 드래그 앤 드롭</small></button><input type="file" id="audioBatchFiles505" multiple><button type="button" class="pb442-action" id="audioBatchDone505">닫기</button></div></div>
+<div id="audioBatch505" class="modal pb442-modal" role="dialog" aria-modal="true" aria-labelledby="audioBatchTitle505"><div class="modalbox"><div class="pb442-head"><h2 id="audioBatchTitle505">효과음 일괄 등록</h2><button type="button" id="audioBatchClose505" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><small id="audioBatchCount505"></small><section class="preview-tool-panel295"><strong>등록 대상</strong><div class="pb442-mode"><button type="button" data-target505="success">성공 효과음</button><button type="button" data-target505="special">특별 성공 연출 음성</button><button type="button" data-target505="failure">실패 효과음</button><button type="button" data-target505="down">강등 효과음</button></div></section><section class="preview-tool-panel295"><strong>연결 방식</strong><div class="pb442-mode"><button type="button" data-method505="name">파일명·문구 기준</button><button type="button" data-method505="order">선택 순서 기준</button></div><small id="audioBatchHint505"></small></section><button type="button" class="audio-drop505" id="audioDrop505"><strong>＋ 음성·영상 추가</strong><small>클릭 · 드래그 앤 드롭</small></button><input type="file" id="audioBatchFiles505" multiple><button type="button" class="pb442-action" id="audioBatchDone505">닫기</button></div></div>
 <div id="imageUrl505" class="modal pb442-modal" role="dialog" aria-modal="true" aria-labelledby="imageUrlTitle505"><div class="modalbox"><div class="pb442-head"><h2 id="imageUrlTitle505">이미지 주소로 추가</h2><button type="button" id="imageUrlClose505" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><small>한 줄에 하나씩 이미지 주소를 입력하세요.</small><textarea id="imageUrlInput505" placeholder="https://example.com/image.jpg" rows="5" spellcheck="false"></textarea><button type="button" class="pb442-action" id="imageUrlAdd505">사진 추가</button></div></div>
 <dialog id="fxPointDialog570" aria-labelledby="fxPointTitle570"><div class="slash-dialog-head566"><strong id="fxPointTitle570">지점 편집</strong><button type="button" id="fxPointClose570" aria-label="닫기">×</button></div><div id="fxPointArea570" role="slider" tabindex="0" aria-label="효과 지점"><div id="fxPointCard570"></div><div id="fxPointMarker570"></div></div><small>화면을 터치하거나 드래그하여 지점을 설정</small><div class="slash-dialog-actions566"><button type="button" id="fxPointReset570">초기화</button><button type="button" id="fxPointDone570">확인</button></div></dialog><dialog id="slashPathDialog566" aria-labelledby="slashPathTitle566"><div class="slash-dialog-head566"><strong id="slashPathTitle566">참격 궤적 편집</strong><button type="button" id="slashPathClose566" aria-label="닫기">×</button></div><div class="slash-canvas566"><svg id="slashPathSvg566" xmlns="http://www.w3.org/2000/svg" aria-label="참격 시작점 및 끝점 편집"></svg></div><div class="slash-count566"><button type="button" id="slashPathPrev566" aria-label="이전 참격">‹</button><span id="slashPathLabel566"></span><button type="button" id="slashPathNext566" aria-label="다음 참격">›</button></div><small>번호 선택 · 시작점/끝점 드래그 · A/D 또는 ←/→</small><div class="slash-dialog-actions566"><button type="button" id="slashPathReset566">전체 초기화</button><button type="button" id="slashPathDone566">확인</button></div></dialog><div id="specialSuccessModal442" class="modal"><div class="modalbox photo-preview-box"><div class="photo-preview-header"><div class="photo-preview-header-left-actions"><button type="button" class="photo-preview-action delete" id="specialClear508" title="특별 성공 연출 전체 삭제" aria-label="특별 성공 연출 전체 삭제"></button></div><strong id="specialTitle513" class="common-modal-title392">특별 성공 연출</strong><div class="photo-preview-header-actions"><button type="button" id="specialClose442" aria-label="닫기" title="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><div id="specialCardNav508" class="preview-card-nav510"><button id="specialPrev508" type="button" aria-label="이전 사진">‹</button><div id="specialCardHost508"></div><button id="specialNext508" type="button" aria-label="다음 사진">›</button></div><small id="specialCount508"></small><section class="preview-tool-panel295"><div class="preview-caption-heading422"><button type="button" id="specialTextRemove442" title="제거" aria-label="대사 삭제"></button><strong>대사</strong><button type="button" id="specialTextConfirm442" aria-label="확인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div><textarea id="specialText442" maxlength="4000" placeholder="특별 성공 연출에 표시할 대사를 입력하세요."></textarea></section><section class="preview-tool-panel295 special-design558"><strong>문구 디자인</strong><span class="special-design-label558">연출 스타일</span><div class="special-design-row558" role="group" aria-label="연출 스타일"><button type="button" data-special-style558="basic" aria-pressed="false">기존 개선형</button><button type="button" data-special-style558="cinema" aria-pressed="true">시네마틱</button><button type="button" data-special-style558="impact" aria-pressed="false">강렬한 연출</button></div><span class="special-design-label558">글꼴</span><div class="special-design-row558 font558" role="group" aria-label="글꼴"><button type="button" data-special-font558="auto" aria-pressed="true">자동</button><button type="button" data-special-font558="sans" aria-pressed="false">고딕</button><button type="button" data-special-font558="impact" aria-pressed="false">강렬한 고딕</button><button type="button" data-special-font558="serif" aria-pressed="false">명조</button></div></section><section class="preview-tool-panel295"><strong>캐릭터 음성</strong><div class="success-audio-row295 audio-row642"><div class="audio-record642" hidden><span data-audio-note642 aria-hidden="true"></span><div class="audio-info642"><span id="specialVoiceName442"></span><small></small></div><div class="audio-actions642"><button id="specialVoiceListen442" type="button" data-audio-row-play642 aria-label="재생"></button><button type="button" data-audio-edit642 aria-label="음성 편집"></button><button type="button" id="specialVoiceRemove442" aria-label="음성 삭제"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button></div></div><label class="success-audio-upload295 audio-upload642"><span>＋ 음성·영상 추가</span><input id="specialVoiceFile442" type="file" accept="audio/*,video/*"></label></div></section><section class="preview-tool-panel295 special-design558" id="specialExitPanel563"><strong>화면 전환 효과</strong><div class="special-design-row558 fx-grid570" role="group" aria-label="화면 전환 효과"><button type="button" data-exit563="none" aria-pressed="true"><span>기본</span><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" style="color:#a7b4ca" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20 M14 6L20 12 14 18"/></svg></button><button type="button" data-exit563="slash" aria-pressed="false"><span>칼베기</span><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" style="color:#d4e7ff" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3L20 19 M20 3L4 19 M2 17L7 22 M17 22L22 17"/></svg></button><button type="button" data-exit563="shatter" aria-pressed="false"><span>유리 파쇄</span><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" style="color:#9edfff" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L22 9 17 22H7L2 9Z M2 9L12 13 22 9 M12 2V13L7 22 M12 13L17 22"/></svg></button><button type="button" data-exit563="vortex" aria-pressed="false"><span>공간 왜곡</span><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" style="color:#c39aff" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12C8 6 18 3 21 10S15 23 6 18 0 4 13 3 M12 12C15 17 7 19 5 12"/></svg></button><button type="button" data-exit563="fire" aria-pressed="false"><span>화염 소각</span><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" style="color:#ff9152" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2C17 9 24 12 19 19C15 25 4 22 4 15C4 10 8 8 9 5C9 12 14 12 13 2Z"/></svg></button><button type="button" data-exit563="lightning" aria-pressed="false"><span>뇌격</span><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" style="color:#ffe27a" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14H11L9 22 20 9H13Z"/></svg></button><button type="button" data-exit563="shock" aria-pressed="false"><span>충격파</span><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" style="color:#d2c5ef" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7Q12 -2 21 7 M3 12Q12 3 21 12 M3 17Q12 8 21 17"/></svg></button><button type="button" data-exit563="ice" aria-pressed="false"><span>빙결</span><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" style="color:#9be8ff" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2V22 M3 7L21 17 M3 17L21 7 M8 4L12 8 16 4 M8 20L12 16 16 20"/></svg></button></div><div id="slashControls566" hidden><div class="slash-count566"><div class="slash-cut-group567"><span>카드 포함</span><button type="button" class="slash-cut-toggle567" id="slashCardCut567" role="switch" aria-label="카드 포함" aria-checked="false"></button></div><div><span>참격 횟수</span><button type="button" id="slashMinus566" aria-label="참격 횟수 줄이기">−</button><input id="slashCount566" type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="참격 횟수"><span>회</span><button type="button" id="slashPlus566" aria-label="참격 횟수 늘리기">+</button></div></div><button type="button" id="slashEdit566">참격 궤적 편집</button></div><div id="fxControls570" hidden><div class="slash-count566"><div class="slash-cut-group567"><span>카드 포함</span><button type="button" id="fxInclude570" class="slash-cut-toggle567" role="switch" aria-label="카드 포함" aria-checked="false"></button></div><div id="fxCountRow570" hidden><span id="fxCountLabel570">횟수</span><button type="button" id="fxMinus570" aria-label="횟수 줄이기">−</button><input id="fxCount570" type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="횟수"><span>회</span><button type="button" id="fxPlus570" aria-label="횟수 늘리기">+</button></div></div><button type="button" id="fxPointOpen570" hidden>지점 편집</button><div id="fxColorRow570" class="slash-count566" hidden><span>효과 색상</span><div id="fxColors570" role="group" aria-label="효과 색상"></div></div></div><div id="specialExitSoundPanel563" hidden><span class="special-design-label558">전환 효과음</span><div class="special-design-row558" role="group" aria-label="전환 효과음"><button type="button" data-exit-sound563="default">기본</button><button type="button" data-exit-sound563="custom">직접 설정</button><button type="button" data-exit-sound563="off">없음</button></div><div id="slashDefaultRow563" class="slash-default-row563"><span id="fxSoundLabel570">참격 효과음</span><button type="button" id="slashDefaultListen563">미리 듣기</button></div><div id="slashCustomRow563" class="success-audio-row295 audio-row642" hidden><div class="audio-record642" hidden><span data-audio-note642 aria-hidden="true"></span><div class="audio-info642"><span id="slashSoundName563"></span><small></small></div><div class="audio-actions642"><button id="slashSoundListen563" type="button" data-audio-row-play642 aria-label="재생"></button><button type="button" data-audio-edit642 aria-label="음성 편집"></button><button type="button" id="slashSoundRemove563" aria-label="전환 효과음 삭제"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg></button></div></div><label class="success-audio-upload295 audio-upload642"><span>＋ 음성·영상 추가</span><input id="slashSoundFile563" type="file" accept="audio/*,video/*"></label></div></div><button type="button" id="slashBatch563" hidden>선택한 사진에 전환 효과 적용</button></section><button type="button" class="pb442-action" id="specialPreview442">연출 미리 보기</button></div></div>
 <div id="presetBgmModal442" class="modal pb442-modal"><div class="modalbox"><div class="pb442-head"><h2>프리셋 배경음</h2><button type="button" id="presetBgmClose442" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="pb442-mode"><button data-bgm-mode442="default" type="button">기본 배경음</button><button data-bgm-mode442="custom" type="button">직접 설정</button></div><small id="bgmInfo442"></small><div id="bgmCustom442" hidden><section class="preview-tool-panel295"><strong>배경음</strong><div class="success-audio-row295 audio-row642"><div class="audio-record642" hidden><span data-audio-note642 aria-hidden="true"></span><div class="audio-info642"><span id="customBgmName442"></span><small></small></div><div class="audio-actions642"><button id="customBgmListen442" type="button" data-audio-row-play642 aria-label="재생"></button><button type="button" data-audio-edit642 aria-label="음성 편집"></button><button type="button" id="customBgmRemove442" aria-label="음원 삭제"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button></div></div><label class="success-audio-upload295 audio-upload642"><span>＋ 음성·영상 추가</span><input id="customBgmFile442" type="file" accept="audio/*,video/*"></label></div><div class="bgm-custom-volume442"><label for="customBgmVolume442">커스텀 배경음 볼륨 <strong id="customBgmVolumeText442">100%</strong></label><input id="customBgmVolume442" type="range" min="0" max="100" step="1" value="100"></div></section><section class="preview-tool-panel295" id="bgmColorPanel442"><strong>효과 색상</strong><button type="button" id="bgmColor442" aria-label="효과 색상 편집"></button></section></div></div></div>
@@ -29083,6 +29157,9 @@ async function importPresetBgm442(o,media,decode,mime){
  if(!o||typeof o!=='object'||Array.isArray(o))return null;
  if(o.audio&&(!/^audio\//i.test(mime(o.audio.dataUrl,media))))throw new Error('프리셋 배경음 파일 형식이 올바르지 않습니다.');
  const meta=normalizePresetBgm442({...o,audio:null});
+ const raw=o.commonSfx658;
+ if(raw&&typeof raw==='object')for(const kind of ['success','failure','down']){const item=raw[kind];if(!item)continue;if(!/^audio\//i.test(mime(item.dataUrl,media)))throw Error('공통 효과음 파일 형식이 올바르지 않습니다.');meta.commonSfx658[kind]={name:String(item.name||'음성').slice(0,256),dataUrl:await decode(item.dataUrl,0,{nodes:0,binaryMedia333:media}),...audioDurationMeta642(item)};}
+
  if(o.audio){meta.audio={name:String(o.audio.name||'배경음').slice(0,256),dataUrl:await decode(o.audio.dataUrl,0,{nodes:0,binaryMedia333:media}),...audioDurationMeta642(o.audio)};meta.mode=o.mode==='custom'?'custom':'default';}
  return meta;
 }
@@ -29122,7 +29199,7 @@ function releaseVoice442(){
  end?.();
 }
 function playVoice442(v,waitForEnd=true){
- if(!v||!sfxOn)return Promise.resolve();releaseVoice442();const audio=new Audio(v.dataUrl);voicePlayer442=audio;audio.volume=.3825*Math.min(1,Math.max(0,Number($('sfxVolume')?.value||0)/100));
+ if(!v||!sfxOn)return Promise.resolve();window.stopOutcomeAudio667?.();releaseVoice442();const audio=new Audio(v.dataUrl);voicePlayer442=audio;audio.volume=.3825*Math.min(1,Math.max(0,Number($('sfxVolume')?.value||0)/100));
  return new Promise(resolve=>{
   let done=false,timer;
   const end=()=>{if(done)return;done=true;clearTimeout(timer);audio.removeEventListener('ended',end);audio.removeEventListener('error',end);if(voicePlayer442===audio){voiceEnd497=null;if(waitForEnd)releaseVoice442();}resolve();};
@@ -29668,7 +29745,7 @@ document.addEventListener('dragleave',e=>{if(dropZone505&&!dropZone505.contains(
 document.addEventListener('drop',e=>{const zone=photoDropZone505(e.target);clearDrop505();if(!zone||!e.dataTransfer)return;const files=Array.from(e.dataTransfer.files||[]),links=e.dataTransfer.getData('text/uri-list').split(/\r?\n/).filter(x=>x&&!x.startsWith('#'));if(!files.length&&!links.length)return;e.preventDefault();e.stopPropagation();const start=visibleWindow()==='editmodal'?appendIndex505():viewed;if(files.length){void importPhotos505(files,start);return;}openImageUrl505(start);if(visibleWindow()==='imageUrl505'){$('imageUrlInput505').value=links.join('\n');$('imageUrlAdd505').click();}});
 document.addEventListener('paste',e=>{if(!photoImportContext505()||isTextEntry505(e.target))return;const files=Array.from(e.clipboardData?.files||[]).filter(isSupportedImageFile);if(!files.length){for(const item of Array.from(e.clipboardData?.items||[])){if(item.kind==='file'&&/^image\//i.test(item.type)){const file=item.getAsFile();if(file)files.push(file);}}}if(!files.length){if(editShortcutContext506(e)&&editClipboard506&&e.clipboardData?.getData('text/plain')===editClipboard506.marker){e.preventDefault();if(importBusy505||urlBusy505)return;const copies=editClipboard506.cards.map(cloneEditCard506);const next=stages.length===1&&!hasRealPhoto(stages[0])?copies:[...stages,...copies];finishEditCopies506(next);toast(`${copies.length}개 카드 붙여넣기 완료`);}return;}e.preventDefault();for(const file of files){if(/^image\.(png|jpg|jpeg|webp)$/i.test(file.name))file.__clipboardGeneric505=true;}void importPhotos505(files,visibleWindow()==='editmodal'?appendIndex505():viewed);});
 let audioTargets505=[],audioTarget505='success',audioMethod505='name',audioBusy505=false,audioFinished514=false;
-function syncBatchAudio505(){const root=$('audioBatch505');for(const b of root.querySelectorAll('[data-target505],[data-method505]')){const on=b.dataset.target505===audioTarget505||b.dataset.method505===audioMethod505;b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));b.disabled=audioBusy505||audioFinished514;}$('audioBatchCount505').textContent=`선택된 사진 ${audioTargets505.length}장`;$('audioBatchHint505').textContent=audioMethod505==='name'?'파일명 또는 사진 문구가 같은 음성을 연결합니다.':'사진 선택 번호에 맞춰 선택한 음성 파일을 순서대로 연결합니다.';$('audioDrop505').disabled=audioBusy505||audioFinished514;}
+function syncBatchAudio505(){const root=$('audioBatch505');for(const b of root.querySelectorAll('[data-target505]'))b.hidden=gameMode576==='reveal'&&['special','down'].includes(b.dataset.target505);for(const b of root.querySelectorAll('[data-target505],[data-method505]')){const on=b.dataset.target505===audioTarget505||b.dataset.method505===audioMethod505;b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));b.disabled=audioBusy505||audioFinished514;}$('audioBatchCount505').textContent=`선택된 사진 ${audioTargets505.length}장`;$('audioBatchHint505').textContent=audioMethod505==='name'?'파일명 또는 사진 문구가 같은 음성을 연결합니다.':'사진 선택 번호에 맞춰 선택한 음성 파일을 순서대로 연결합니다.';$('audioDrop505').disabled=audioBusy505||audioFinished514;}
 $('editAudio505').onclick=()=>{if(audioBusy505||challengeActive394())return;audioTargets505=Array.from(editSelection405).filter(stage=>stages.includes(stage)&&hasRealPhoto(stage));if(!audioTargets505.length)return;audioTarget505='success';audioMethod505='name';audioFinished514=false;syncBatchAudio505();openWindow('audioBatch505');};
 for(const b of $('audioBatch505').querySelectorAll('[data-target505],[data-method505]'))b.onclick=()=>{if(b.dataset.target505)audioTarget505=b.dataset.target505;if(b.dataset.method505)audioMethod505=b.dataset.method505;syncBatchAudio505();};
 for(const id of ['audioBatchClose505','audioBatchDone505'])$(id).onclick=()=>closeWindow('audioBatch505');$('audioBatch505').addEventListener('click',event=>{if(isBackdropClick528(event,$('audioBatch505')))$('audioBatchClose505').click();});
@@ -29704,15 +29781,15 @@ function audioNameMatch506(file,targets){
 }
 function assignCardAudio506(stage,record,target){
  ensurePhotoIdentities();if(!stage.photoId||!record?.dataUrl?.startsWith('data:audio/'))return false;
- if(target==='success'){stage.successAudio294={...record,cardId:stage.photoId,mimeType:record.dataUrl.slice(5,record.dataUrl.indexOf(';'))};stage.successAudioCardId294=stage.photoId;}else stage.specialVoice442=record;
- const saved=target==='success'?stage.successAudio294:stage.specialVoice442;
+ if(target==='success'){stage.successAudio294={...record,cardId:stage.photoId,mimeType:record.dataUrl.slice(5,record.dataUrl.indexOf(';'))};stage.successAudioCardId294=stage.photoId;}else if(target==='special')stage.specialVoice442=record;else if(['failure','down'].includes(target))stage[effectKey658(target)]={...record,cardId:stage.photoId};else return false;
+ const saved=stage[effectKey658(target)];
  return saved?.name===record.name&&saved?.dataUrl===record.dataUrl&&(target!=='success'||(saved.cardId===stage.photoId&&stage.successAudioCardId294===stage.photoId));
 }
 async function batchAudioImport505(files){
  if(!files.length||audioBusy505||audioFinished514||challengeActive394())return;
  ensurePhotoIdentities();const owner=stages,targets=audioTargets505.filter(stage=>owner.includes(stage)&&hasRealPhoto(stage)),target=audioTarget505,method=audioMethod505;
  if(!targets.length)return;
- const targetIds=new Map(targets.map(stage=>[stage,stage.photoId]));audioBusy505=true;syncBatchAudio505();let done=0,ignored=0,failed=[],linked=[];const matched=new Set();
+ const undo658=[];const targetIds=new Map(targets.map(stage=>[stage,stage.photoId]));audioBusy505=true;syncBatchAudio505();let done=0,ignored=0,failed=[],linked=[];const matched=new Set();
  try{
   // A malformed or unmatched name must not abort planning for any other file.
   const plan=[];
@@ -29735,7 +29812,7 @@ async function batchAudioImport505(files){
     if(stages!==owner||challengeActive394()||visibleWindow()!=='audioBatch505')break;
     if(!record){ignored++;continue;}
     if(!owner.includes(stage)||stage.photoId!==targetIds.get(stage)){failed.push(file.name+' (사진이 변경됨)');continue;}
-    if(!assignCardAudio506(stage,record,target))throw Error('연결 확인 실패');
+    const key=effectKey658(target),entry={card:stage,key,before:stage[key],idBefore:stage.successAudioCardId294};if(!assignCardAudio506(stage,record,target))throw Error('연결 확인 실패');entry.after=stage[key];undo658.push(entry);
     matched.add(stage);done++;linked.push(`${owner.indexOf(stage)+1}단계 ← ${record.name}`);
    }catch(error){failed.push((file?.name||'음성 파일')+' ('+(error?.message||'오디오 등록 실패')+')');}
   }
@@ -29746,9 +29823,10 @@ async function batchAudioImport505(files){
   const unlinked=sameSession?targets.filter(stage=>!matched.has(stage)).map(stage=>`${owner.indexOf(stage)+1}단계`):[];
   let result='';
   if(sameSession){
-   const kind=target==='success'?'성공 효과음':'특별 성공 연출 음성';
+   const kind=effectLabel658(target);
    const extra=(unlinked.length?` · 미연결 ${unlinked.length}장`:'')+(ignored?` · 제외 ${ignored}개`:'')+(failed.length?` · 실패 ${failed.length}개`:'');
    if(done){
+    if(undo658.length){batchAudioUndo643={owner,entries:undo658};syncBatchUndo643();}
     editDraft404.enabled=true;audioFinished514=true;
     try{saveData();scheduleEditDraft404(true);}catch(error){console.warn('음성 자동 저장 요청 실패',error);}
     try{window.refreshSpecialUI442?.();renderEdit();}catch(error){console.warn('음성 등록 화면 갱신 실패',error);}
@@ -30867,10 +30945,10 @@ html[data-game-mode576] #gameStats .prob-stat > strong{
   </div>
   <div class="difficulty-content528 audio-content642">
    <video id="audioVideo642" playsinline muted preload="metadata" aria-label="원본 영상 미리보기" hidden></video>
-   <div class="audio-meta642"><strong id="audioName642"></strong><span id="audioOriginal642"></span></div>
+   <div class="audio-meta642"><input id="audioName642" class="audio-search643" type="text" maxlength="248" aria-label="음성 파일 이름" placeholder="음성 파일 이름" autocomplete="off"><span id="audioOriginal642"></span></div>
    <small id="audioStatus642" role="status" aria-live="polite"></small>
    <div id="audioControls642" hidden>
-    <div id="audioWave642" class="audio-wave642" aria-label="음성 파형">
+    <div id="audioWave642" class="audio-wave642" aria-label="음성 파형 (두 손가락 또는 마우스 휠로 확대·축소)" title="두 손가락 또는 마우스 휠로 확대·축소">
      <canvas aria-hidden="true"></canvas><i id="audioCursor642" aria-hidden="true"></i>
      <button type="button" id="audioLeft642" class="audio-handle642" aria-label="시작 지점 손잡이"></button>
      <button type="button" id="audioRight642" class="audio-handle642" aria-label="종료 지점 손잡이"></button>
@@ -30887,7 +30965,7 @@ html[data-game-mode576] #gameStats .prob-stat > strong{
      <button id="audioLoop642" type="button" aria-label="구간 반복" title="구간 반복" aria-pressed="false"></button>
     </div>
     <p id="audioLength642" class="audio-length642"></p>
-    <label class="audio-volume642" for="audioVolume642"><span>볼륨</span><strong id="audioVolumeText642">100%</strong><input id="audioVolume642" class="option-slider534" type="range" min="0" max="200" step="1" value="100"></label>
+    <label class="audio-volume642" for="audioVolume642"><span>볼륨</span><strong id="audioVolumeText642">100%</strong><input id="audioVolume642" class="option-slider534" type="range" min="0" max="400" step="1" value="100"></label>
     <div class="audio-fades642">
      <div class="audio-fade-card643"><div class="audio-fade-head643">페이드 인<button id="audioFadeIn642" class="free-toggle465" type="button" role="switch" aria-label="페이드 인" aria-checked="false"><span aria-hidden="true"></span></button></div><div id="audioFadeInPanel643" hidden><output id="audioFadeInText643">0.5초</output><input id="audioFadeInTime643" type="range" class="option-slider534" min="0.1" max="5" step="0.1" value="0.5" aria-label="페이드 인 지속 시간"></div></div>
      <div class="audio-fade-card643"><div class="audio-fade-head643">페이드 아웃<button id="audioFadeOut642" class="free-toggle465" type="button" role="switch" aria-label="페이드 아웃" aria-checked="false"><span aria-hidden="true"></span></button></div><div id="audioFadeOutPanel643" hidden><output id="audioFadeOutText643">0.5초</output><input id="audioFadeOutTime643" type="range" class="option-slider534" min="0.1" max="5" step="0.1" value="0.5" aria-label="페이드 아웃 지속 시간"></div></div>
@@ -30910,11 +30988,15 @@ html[data-game-mode576] #gameStats .prob-stat > strong{
 #audioEditor642 [hidden],.audio-row642 [hidden]{display:none!important}
 #audioEditor642 video{display:block;width:auto;height:auto;max-width:100%;max-height:25dvh;align-self:center;object-fit:contain;background:#171c25;border-radius:10px}
 .audio-meta642{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
-.audio-meta642 strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-meta642 input{min-width:0;flex:1;width:0;background:var(--panel2);color:var(--text);border:1px solid var(--border,#8895b54a);border-radius:9px;padding:8px;font:inherit;box-sizing:border-box}
+#audioRename665{box-sizing:border-box;width:min(380px,90vw);border:1px solid var(--border,#8895b54a);border-radius:15px;background:var(--panel);color:var(--text);padding:16px;box-shadow:0 12px 40px #0005}#audioRename665::backdrop{background:#0008}#audioRename665 form{display:grid;gap:12px}#audioRename665 strong{text-align:center}#audioRename665 input{width:100%;box-sizing:border-box;background:var(--panel2);color:var(--text);border:1px solid var(--border,#8895b54a);border-radius:9px;padding:10px;font:inherit}#audioRename665 .modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}#audioRename665 button{background:var(--panel2);color:var(--text);border:1px solid var(--border,#8895b54a);border-radius:9px;min-height:40px;font:inherit;font-weight:700}#audioRename665 button:hover{filter:brightness(1.13)}#audioRename665 small{font-size:12px;color:var(--muted)}
+ .audio-info642 .audio-name-line666{display:flex;align-items:center;gap:4px;min-width:0;text-align:left}.audio-name-line666>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+:is(#photoPreviewModal,#specialSuccessModal442,#presetBgmModal442,#commonSfxModal658) .audio-info642 .audio-name-line666>button.audio-rename665{appearance:none;-webkit-appearance:none;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--text)!important;padding:0!important;margin:0!important;min-width:22px!important;width:22px!important;max-width:22px!important;min-height:24px!important;height:24px!important;display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;font:inherit;}
+.audio-name-line666>button.audio-rename665 svg{width:13px!important;height:13px!important;flex:none;margin:0!important}.audio-name-line666>button.audio-rename665:hover{opacity:.75}.audio-name-line666>button.audio-rename665:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 .audio-meta642 span,#audioStatus642,.audio-length642,.audio-ticks642,.audio-pan642{font-size:12px;color:var(--muted)}
 .audio-meta642 span{white-space:nowrap}#audioStatus642:empty{display:none}
 #audioControls642{display:grid;gap:9px}
-.audio-wave642{position:relative;height:88px;background:var(--panel2);border:1px solid var(--border,#8895b54a);border-radius:10px;margin:1px 7px 0;touch-action:pan-y;cursor:crosshair}
+.audio-wave642{position:relative;height:88px;background:var(--panel2);border:1px solid var(--border,#8895b54a);border-radius:10px;margin:1px 7px 0;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .audio-wave642 canvas{display:block;width:100%;height:100%;border-radius:inherit}
 .audio-wave642 i{position:absolute;top:0;bottom:0;width:2px;background:#e6aa40;pointer-events:none}
 #audioEditor642 .audio-handle642{position:absolute;top:0;height:100%;width:16px;min-width:0;margin:0;padding:0;transform:translateX(-50%);border:0;box-shadow:none;background:transparent;touch-action:none;cursor:ew-resize}
@@ -30958,7 +31040,7 @@ html[data-game-mode576] #gameStats .prob-stat > strong{
 #audioLibrary643{z-index:11210}#audioLibrary643 .modalbox{width:min(480px,96vw);max-height:90dvh;display:flex;flex-direction:column;overflow:hidden;gap:10px}
 #audioLibrary643 .difficulty-content528{min-height:0;overflow:auto}#audioLibrary643 .modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #audioLibrary643 .audio-search643{width:100%;box-sizing:border-box;background:var(--panel2);color:var(--text);border:1px solid var(--border,#8895b54a);border-radius:9px;padding:9px;font:inherit}
-.audio-lib-item643{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;gap:6px;border:1px solid var(--border,#8895b54a);border-radius:10px;padding:7px;background:var(--panel2)}.audio-lib-item643.selected643{border:2px solid #35af74;padding:6px}.audio-lib-item643 button{min-width:0;color:var(--text);background:transparent;border:0;text-align:left;box-shadow:none}.audio-lib-item643 strong,.audio-lib-item643 small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.audio-lib-item643 small{color:var(--muted);font-size:11px}.audio-lib-item643 svg{width:18px;height:18px}
+.audio-lib-item643{display:grid;grid-template-columns:minmax(0,1fr) 30px 30px 30px;align-items:center;gap:6px;border:1px solid var(--border,#8895b54a);border-radius:10px;padding:7px;background:var(--panel2)}.audio-lib-item643.selected643{border:2px solid #35af74;padding:6px}.audio-lib-item643 button{min-width:0;color:var(--text);background:transparent;border:0;text-align:left;box-shadow:none}.audio-lib-item643 strong,.audio-lib-item643 small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.audio-lib-item643 small{color:var(--muted);font-size:11px}.audio-lib-item643 svg{width:18px;height:18px}
 </style>
 <div class="modal photo-preview-modal" id="audioLibrary643" role="dialog" aria-modal="true" aria-labelledby="audioLibTitle643"><div class="modalbox photo-preview-box"><div class="photo-preview-header"><div class="photo-preview-header-left-actions"></div><strong id="audioLibTitle643" class="common-modal-title392">등록된 음성</strong><div class="photo-preview-header-actions"><button id="audioLibClose643" type="button" aria-label="닫기">✕</button></div></div><input class="audio-search643" id="audioLibSearch643" placeholder="음성 검색" aria-label="음성 검색"><div class="difficulty-content528" id="audioLibList643"></div><div class="modal-actions"><button id="audioLibCancel643" type="button">취소</button><button id="audioLibApply643" type="button" disabled>적용하기</button></div></div></div>
 <script id="audio-editor-runtime642">
@@ -31042,7 +31124,9 @@ async function audioMp4642(file,check){
 }
 
 const AUDIO_RATE642=32000;
-const AUDIO_LENGTH_LIMIT642=900;
+const AUDIO_LENGTH_LIMIT642=7200;
+const AUDIO_PCM_LIMIT660=900;
+const AUDIO_STREAM_LIMIT660=128*1024*1024;
 function audioLimit642(x,boosted){
  const a=Math.abs(x);
  return boosted&&a>.90?Math.sign(x)*(.90+.10*(1-Math.exp(-(a-.90)*10))):Math.max(-1,Math.min(1,x));
@@ -31126,12 +31210,14 @@ async function audioWav642(state,check){
  return {blob:new Blob(out,{type:'audio/wav'}),duration:time};
 }
 const audioModal642=$('audioEditor642'),audioWave642=$('audioWave642');
-const audioVideo642=$('audioVideo642');
+let audioVideo642=$('audioVideo642');
 const audioCanvas642=audioWave642.querySelector('canvas');
 let audioSession642=null;
 const audioButtons642={
  play:'<path d="m8 5 12 7-12 7z"/>',pause:'<path d="M9 5v14m6-14v14"/>',stop:'<rect x="7" y="7" width="10" height="10" rx="1"/>',
  rewind:'<path d="M6 5v14m13-14-10 7 10 7z"/>',loop:'<path d="m17 2 3 3-3 3m3-3H8a4 4 0 0 0-4 4m3 13-3-3 3-3m-3 3h12a4 4 0 0 0 4-4"/>',
+ rename:'<path d="m15 5 4 4M4 20l4-1 13-13-4-4L4 15z"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>',
  scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 13M8 16 21 3"/>',
  note:'<path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/>'
 };
@@ -31164,7 +31250,7 @@ function readAudioBlob642(blob,state){
   reader.onloadend=()=>state.abort.signal.removeEventListener('abort',abort);
   reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(Error('편집 음성을 저장할 수 없습니다.'));
   reader.onabort=()=>reject(Error('음성 읽기가 중단되었습니다.'));reader.readAsDataURL(blob);
- }),state,30000,'편집된 음성 파일을 만드는 시간이 초과되었습니다.');
+ }),state,state.stream660?120000:30000,'편집된 음성 파일을 만드는 시간이 초과되었습니다.');
 }
 function isVideoAudio642(file){
  if(/^video\//i.test(file.type))return true;
@@ -31180,25 +31266,125 @@ function audioMetadata642(media,url,state){
  });
  return audioWait642(probe,state,12000,'파일 정보를 읽는 시간이 초과되었습니다.');
 }
+// 660: long inputs are streamed via the media element. No whole-file PCM allocation.
+function audioReady660(s){return !!(s&&(s.buffer||s.stream660)&&s.peaks);}
+function audioZoomLimit660(s){return Math.max(1,s.duration/.25);}
+function streamGraph660(s){
+ const q=s.stream660;if(q.graph)return q.graph;
+ const Ctx=window.AudioContext||window.webkitAudioContext,ctx=new Ctx();s.ctx=ctx;
+ const source=ctx.createMediaElementSource(q.media),analyser=ctx.createAnalyser(),fade=ctx.createGain(),gain=ctx.createGain(),limiter=ctx.createWaveShaper(),monitor=ctx.createGain();
+ analyser.fftSize=1024;monitor.gain.value=0;source.connect(analyser).connect(fade).connect(gain).connect(limiter).connect(monitor).connect(ctx.destination);
+ q.media.muted=false;q.media.volume=1;
+ s.gain=gain;s.fade=fade;s.limiter=limiter;updateEditorVolume642(s);
+ return q.graph={source,analyser,fade,gain,limiter,monitor,samples:new Float32Array(analyser.fftSize)};
+}
+function streamPeak660(s,g){
+ const p=s.peaks,k=Math.min(p.up.length-1,Math.max(0,Math.floor(s.stream660.media.currentTime/p.seconds)));
+ g.analyser.getFloatTimeDomainData(g.samples);let lo=0,hi=0;
+ for(const x of g.samples){lo=Math.min(lo,x);hi=Math.max(hi,x);}
+ p.down[k]=Math.min(p.down[k],lo);p.up[k]=Math.max(p.up[k],hi);p.seen[k]=1;
+}
+function streamFade660(s,g){const [fi,fo]=audioFadeTimes643(s);g.fade.gain.value=audioFade642(s.stream660.media.currentTime-s.start,s.end-s.start,fi,fo);}
+function stopStreamPlayback660(s,keepPosition=false){
+ s.playToken=(s.playToken||0)+1;cancelAnimationFrame(s.raf);
+ const q=s.stream660;if(!q)return;
+ if(keepPosition&&s.source)s.position=audioClamp642(q.media.currentTime,s.start,s.end);
+ q.media.pause();if(q.graph){q.graph.monitor.gain.value=0;q.graph.fade.gain.cancelScheduledValues(s.ctx.currentTime);}
+ s.source=null;audioIcon642($('audioPlay642'),'play','재생');if(s.duration&&s.peaks)audioCursor642(s);
+}
+async function startStreamPlayback660(s,once661=false){
+ if(!activeAudio642(s)||s.source||s.applying)return;
+ s.once661=once661;
+ const token=s.playToken=(s.playToken||0)+1,q=s.stream660;
+ try{
+  const g=streamGraph660(s);if(s.position<s.start||s.position>=s.end-.0005)s.position=s.start;
+  q.media.currentTime=s.position;streamFade660(s,g);g.monitor.gain.value=1;s.source=q.media;
+  audioIcon642($('audioPlay642'),'pause','일시정지');
+  await audioWait642(Promise.all([s.ctx.resume(),q.media.play()]),s,12000,'미리보기를 시작하지 못했습니다.');
+  if(!activeAudio642(s)||s.playToken!==token)return;
+  let lastDraw=0;
+  const tick=now=>{
+   if(!activeAudio642(s)||s.playToken!==token||!s.source)return;
+   if(q.media.seeking){s.raf=requestAnimationFrame(tick);return;}
+   const t=q.media.currentTime;
+   if(q.media.ended||t>=s.end){if(s.loop&&!once661){q.media.currentTime=s.start;void q.media.play().catch(()=>stopStreamPlayback660(s));}else{stopStreamPlayback660(s);s.position=s.end;seekEditorVideo642(s,s.end);audioCursor642(s);return;}}
+   s.position=Math.min(s.end,q.media.currentTime);streamFade660(s,g);if(!q.media.seeking&&!q.media.paused)streamPeak660(s,g);
+   if(now-lastDraw>=200){lastDraw=now;audioDraw642(s);}else audioCursor642(s);
+   s.raf=requestAnimationFrame(tick);
+  };s.raf=requestAnimationFrame(tick);
+ }catch(error){if(activeAudio642(s)&&s.playToken===token){stopStreamPlayback660(s);audioStatus642(error.message||'미리보기를 재생하지 못했습니다.');}}
+}
+function audioStreamType660(file){
+ const raw=String(file.type||'').split(';')[0].toLowerCase();if(/^audio\/[a-z0-9.+-]+$/.test(raw))return raw;
+ const ext=String(file.name||'').split('.').pop().toLowerCase();return ({mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg',opus:'audio/ogg',flac:'audio/flac',webm:'audio/webm'})[ext]||'';
+}
+function canCopyStream660(s){return !s.video&&s.start===0&&Math.abs(s.end-s.duration)<.01&&s.volume===100&&!s.fadeIn&&!s.fadeOut&&s.stream660.file.size<=AUDIO_STREAM_LIMIT660&&!!audioStreamType660(s.stream660.file);}
+function recorderType660(){if(typeof MediaRecorder!=='function')return '';return ['audio/mp4','audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';}
+async function seekStream660(s,position){
+ const m=s.stream660.media;if(Math.abs(m.currentTime-position)<.005&&!m.seeking)return;
+ let cleanup=()=>{};
+ try{await audioWait642(new Promise((resolve,reject)=>{const done=()=>{cleanup();resolve();},fail=()=>{cleanup();reject(Error('선택 구간으로 이동하지 못했습니다.'));};cleanup=()=>{m.removeEventListener('seeked',done);m.removeEventListener('error',fail);};m.addEventListener('seeked',done);m.addEventListener('error',fail);m.currentTime=position;if(!m.seeking&&Math.abs(m.currentTime-position)<.01)done();}),s,20000,'선택 구간 이동 시간이 초과되었습니다.');}finally{cleanup();}
+}
+async function exportStreamAudio660(s){
+ const q=s.stream660,m=q.media,length=s.end-s.start;if(length<.01)throw Error('선택 구간이 너무 짧습니다.');
+ if(canCopyStream660(s)){const type=audioStreamType660(q.file);return {blob:q.file.slice(0,q.file.size,type),duration:s.duration,extension:String(q.file.name||'').split('.').pop().toLowerCase()||'audio'};}
+ const mime=recorderType660();if(!mime)throw Error('이 브라우저는 장시간 원본의 구간 추출을 지원하지 않습니다.');
+ const g=streamGraph660(s);await audioWait642(s.ctx.resume(),s,12000,'음성 변환을 시작하지 못했습니다.');audioCheck642(s);
+ await seekStream660(s,s.start);audioCheck642(s);
+ const dest=s.ctx.createMediaStreamDestination();g.limiter.connect(dest);g.monitor.gain.value=0;streamFade660(s,g);
+ try{return await new Promise((resolve,reject)=>{
+  let rec,chunks=[],bytes=0,timer=0,done=false,stopping=false,lastProgress=0,lastPosition=m.currentTime,lastMove=performance.now();
+  const clean=()=>{clearInterval(timer);s.abort.signal.removeEventListener('abort',abort);m.removeEventListener('ended',finish);m.removeEventListener('error',fail);m.pause();};
+  const fail=()=>end(Error('장시간 음성 추출 중 재생 오류가 발생했습니다.'));
+  const abort=()=>end(Error('음성 편집이 종료되었습니다.'));
+  const end=(error,result)=>{if(done)return;done=true;clean();if(rec){rec.ondataavailable=rec.onstop=rec.onerror=null;if(rec.state!=='inactive')try{rec.stop();}catch{}}error?reject(error):resolve(result);};
+  const finish=()=>{if(done||stopping)return;stopping=true;clearInterval(timer);m.pause();if(rec?.state==='recording'){try{rec.stop();}catch(e){end(e);}}else end(Error('추출된 음성 데이터가 없습니다.'));};
+  try{
+   rec=new MediaRecorder(dest.stream,{mimeType:mime,audioBitsPerSecond:96000});
+   rec.ondataavailable=e=>{if(done||!e.data.size)return;bytes+=e.data.size;if(bytes>AUDIO_STREAM_LIMIT660){end(Error('편집된 음성이 128MB를 초과했습니다. 더 짧게 선택해 주세요.'));return;}chunks.push(e.data);};
+   rec.onerror=()=>end(Error('음성 인코딩에 실패했습니다.'));
+   rec.onstop=()=>{if(done)return;const type=(rec.mimeType||mime).split(';')[0];const blob=new Blob(chunks,{type});chunks=[];if(!blob.size){end(Error('추출된 음성 데이터가 없습니다.'));return;}end(null,{blob,duration:length,extension:type==='audio/mp4'?'m4a':type==='audio/ogg'?'ogg':'webm'});};
+   s.abort.signal.addEventListener('abort',abort,{once:true});m.addEventListener('ended',finish,{once:true});m.addEventListener('error',fail,{once:true});
+   audioStatus642('장시간 원본 · 선택 구간을 실시간 추출하는 중… 0%');
+   // MediaRecorder uses real playback time. Record only after seeking, not while loading the original.
+   rec.start(1000);Promise.resolve(m.play()).catch(fail);
+   timer=setInterval(()=>{if(done||stopping)return;if(!activeAudio642(s)){abort();return;}
+    const t=m.currentTime,now=performance.now();if(t>lastPosition+.001){lastPosition=t;lastMove=now;}
+    if(now-lastMove>30000){end(Error('원본 재생이 멈춰 음성 추출을 중단했습니다.'));return;}
+    if(t>=s.end||m.ended){finish();return;}
+    streamFade660(s,g);if(!m.paused&&!m.seeking)streamPeak660(s,g);
+    if(now-lastProgress>=500){lastProgress=now;const pct=Math.max(0,Math.min(99,Math.floor((t-s.start)/length*100)));audioStatus642('장시간 원본 · 실시간 추출 '+pct+'% (취소 가능)');s.position=t;audioDraw642(s);}
+   },30);
+  }catch(e){end(e);}
+ });}finally{try{g.limiter.disconnect(dest);}catch{}for(const track of dest.stream.getTracks())track.stop();m.pause();}
+}
+
 async function decodeAudioEditor642(state,file){
  const video=state.video,Ctx=window.AudioContext||window.webkitAudioContext;
  if(!Ctx)throw Error('이 브라우저는 음성 편집을 지원하지 않습니다.');
  const url=URL.createObjectURL(file);state.url=url;
- const element=video?audioVideo642:new Audio();
+ const element=video?audioVideo642:new Audio();state.probeMedia660=element;
  element.preload='metadata';
  const metadata=audioMetadata642(element,url,state);
  metadata.catch(()=>{});
- const duration=await metadata.catch(()=>NaN);
+ let duration=await metadata.catch(()=>NaN);if(!Number.isFinite(duration)&&Number.isFinite(file.durationHint660))duration=file.durationHint660;
+ audioCheck642(state);
+ if(Number.isFinite(duration)&&duration>AUDIO_LENGTH_LIMIT642+.05)throw Error('편집할 파일은 120분 이내로 선택해 주세요.');
+ if(Number.isFinite(duration)&&duration>0&&(duration>AUDIO_PCM_LIMIT660||(!video&&file.size>64*1024*1024))){
+  if(video&&element.audioTracks&&element.audioTracks.length===0&&element.readyState>=1&&/\.(?:webm|ogv)$/i.test(file.name))throw Error('영상에 음성 트랙이 없습니다.');
+  state.stream660={media:element,file,duration,graph:null};state.duration=duration;
+  return null;
+ }
  if(!video){element.removeAttribute('src');element.load();URL.revokeObjectURL(url);state.url=null;}
  if(video&&!Number.isFinite(duration))throw Error('이 브라우저에서 영상 미리보기를 열 수 없습니다.');
- if(duration>AUDIO_LENGTH_LIMIT642)throw Error('편집할 파일은 15분 이내로 선택해 주세요.');
+ if(Number.isFinite(duration)&&duration>AUDIO_LENGTH_LIMIT642+.05)throw Error('편집할 파일은 120분 이내로 선택해 주세요.');
  if(video&&element.audioTracks&&element.audioTracks.length===0&&element.readyState>=1&&duration>0&&/\.(?:webm|ogv)$/i.test(file.name))throw Error('영상에 음성 트랙이 없습니다.');
  audioCheck642(state);
  let audio=file;
  if(video&&(/\.(?:mp4|m4v|mov|3gp)$/i.test(file.name)||/mp4|quicktime/.test(file.type))){
   audio=await audioMp4642(file,()=>audioCheck642(state))||file;
  }
- if(audio.size>128*1024*1024)throw Error('이 파일의 음성 데이터를 한 번에 처리할 수 없습니다. 더 짧은 파일을 선택해 주세요.');
+ if(audio.size>128*1024*1024||(!Number.isFinite(duration)&&audio.size>16*1024*1024))throw Error('파일 길이를 확인할 수 없거나 음성 데이터가 너무 큽니다. 브라우저에서 재생 가능한 형식으로 선택해 주세요.');
  audioCheck642(state);
  const ctx=new Ctx({sampleRate:AUDIO_RATE642});state.ctx=ctx;
  let buffer;
@@ -31206,18 +31392,21 @@ async function decodeAudioEditor642(state,file){
  catch{throw Error(video?'영상에서 재생 가능한 음성 트랙을 추출하지 못했습니다.':'지원하지 않거나 손상된 음성 파일입니다.');}
  audioCheck642(state);
  if(!buffer.length||!buffer.numberOfChannels)throw Error(video?'영상에 음성 트랙이 없습니다.':'파일에 음성 데이터가 없습니다.');
- if(buffer.duration>AUDIO_LENGTH_LIMIT642)throw Error('편집할 파일은 15분 이내로 선택해 주세요.');
+ if(buffer.duration>AUDIO_LENGTH_LIMIT642+.05)throw Error('편집할 파일은 120분 이내로 선택해 주세요.');
  if(buffer.numberOfChannels>2)throw Error('이 파일의 채널 형식은 편집할 수 없습니다. 모노 또는 스테레오 파일을 선택해 주세요.');
  return buffer;
 }
 function releaseAudioVideo642(state){
+ const stream=state.stream660;if(stream){stream.media.pause();if(stream.media!==audioVideo642){stream.media.removeAttribute('src');stream.media.load();}stream.graph?.source.disconnect();state.stream660=null;}
  audioVideo642.pause();audioVideo642.removeAttribute('src');audioVideo642.load();
+ if(stream?.graph&&stream.media===audioVideo642){const old=audioVideo642;audioVideo642=old.cloneNode(false);audioVideo642.muted=true;old.replaceWith(audioVideo642);}
+ if(state.probeMedia660&&state.probeMedia660!==audioVideo642){state.probeMedia660.pause();state.probeMedia660.removeAttribute('src');state.probeMedia660.load();}state.probeMedia660=null;
  if(state.url){URL.revokeObjectURL(state.url);state.url=null;}
 }
 window.audioEditorActive642=()=>!!audioSession642;
 window.closeAudioEditor642=()=>{
  const s=audioSession642;if(!s)return;
- audioSession642=null;s.abort.abort();stopEditorPlayback642(s);
+ audioSession642=null;cancelAnimationFrame(s.viewRaf664||0);s.viewRaf664=0;for(const id of s.touches664?.keys()||[]){try{if(audioWave642.hasPointerCapture(id))audioWave642.releasePointerCapture(id);}catch{}}s.touches664?.clear();s.abort.abort();stopEditorPlayback642(s);
  releaseAudioVideo642(s);
  s.ctx?.close().catch(()=>{});s.ctx=null;s.buffer=null;s.peaks=null;
  audioCanvas642.width=audioCanvas642.height=0;
@@ -31234,9 +31423,9 @@ function openAudioEditor642(file,{name=file?.name,context=''}={}){
     resumeBgm:!!bgmAudio&&!bgmAudio.paused,parent,zoom:1,view:0,volume:100,position:0,loop:false};
   audioSession642=s;if(s.resumeBgm)bgmAudio.pause();
   if(s.video)audioVideo642.muted=true;
-  $('audioControls642').hidden=true;$('audioControls642').inert=false;$('audioApply642').disabled=true;audioVideo642.hidden=!s.video;
+  $('audioControls642').hidden=true;$('audioControls642').inert=false;$('audioTrim642').disabled=false;$('audioApply642').disabled=true;audioVideo642.hidden=!s.video;
   $('audioLoop642').setAttribute('aria-pressed','false');
-  $('audioName642').textContent=s.name;$('audioName642').title=s.name;$('audioOriginal642').textContent='';
+  $('audioName642').disabled=false;$('audioName642').value=audioBaseName665(s.name);$('audioName642').title='음성 파일 이름 변경 (확장자 제외)';$('audioOriginal642').textContent='';
   audioStatus642(context?context+' · 음성 불러오는 중…':'음성 불러오는 중…');
   openWindow('audioEditor642');audioModal642.querySelector('.audio-content642').scrollTop=0;
   decodeAudioWithDeadline642(s,file,context);
@@ -31246,12 +31435,13 @@ async function decodeAudioWithDeadline642(s,file,context){
  try{
   if(!file.size)throw Error('빈 파일입니다.');
   const pcm=await audioWait642(decodeAudioEditor642(s,file),s,55000,'음성 추출 시간이 초과되었습니다.');
-  audioCheck642(s);audioStatus642('실제 음성 파형을 만드는 중…');
-  const peaks=await audioPeaks642(pcm,()=>audioCheck642(s));
-  audioCheck642(s);s.buffer=pcm;s.peaks=peaks;s.duration=pcm.duration;
+  audioCheck642(s);
+  if(s.stream660){const n=Math.min(72000,Math.max(1,Math.ceil(s.duration*10)));s.peaks={down:new Float32Array(n),up:new Float32Array(n),seconds:s.duration/n,seen:new Uint8Array(n)};}
+  else{audioStatus642('실제 음성 파형을 만드는 중…');const peaks=await audioPeaks642(pcm,()=>audioCheck642(s));audioCheck642(s);s.buffer=pcm;s.peaks=peaks;s.duration=pcm.duration;}
   $('audioOriginal642').textContent='원본 '+audioTime642(s.duration);
   $('audioControls642').hidden=false;$('audioApply642').disabled=false;
-  audioStatus642(context);resetAudioSelection642(s);
+  $('audioTrim642').disabled=!!s.stream660;
+  audioStatus642(s.stream660?'장시간 원본 · 재생한 구간의 파형이 표시됩니다. 시작·끝 시간을 지정하세요.':context);resetAudioSelection642(s);
  }catch(error){
   if(!activeAudio642(s))return;
   // Abort native reads before reporting the terminal error. The dialog remains closable.
@@ -31271,8 +31461,8 @@ function audioDraw642(s){
  x.clearRect(0,0,w,h);
  const a=audioClamp642((s.start-left)*scale,0,w),b=audioClamp642((s.end-left)*scale,0,w);
  x.fillStyle=light?'rgba(36,152,98,.22)':'rgba(53,199,122,.22)';x.fillRect(a,0,b-a,h);
- const {down,up,seconds}=s.peaks,rate=s.buffer.sampleRate;
- const detail=1/scale<seconds*1.5?Array.from({length:s.buffer.numberOfChannels},(_,i)=>s.buffer.getChannelData(i)):null;
+ const {down,up,seconds,seen}=s.peaks,rate=s.buffer?.sampleRate||AUDIO_RATE642;
+ const detail=s.buffer&&1/scale<seconds*1.5?Array.from({length:s.buffer.numberOfChannels},(_,i)=>s.buffer.getChannelData(i)):null;
  for(const inside of [false,true]){
   x.strokeStyle=inside?(light?'#187948':'#65e1a1'):(light?'#819292':'#667483');
   x.beginPath();
@@ -31284,7 +31474,7 @@ function audioDraw642(s){
    if(detail){
     const start=Math.floor((left+j/scale)*rate),end=Math.min(s.buffer.length,Math.ceil((left+(j+width)/scale)*rate));
     for(const pcm of detail)for(let k=start;k<end;k++){lo=Math.min(lo,pcm[k]);hi=Math.max(hi,pcm[k]);}
-   }else for(let k=first;k<=last;k++){lo=Math.min(lo,down[k]);hi=Math.max(hi,up[k]);}
+   }else{let sampled=!seen;for(let k=first;k<=last;k++){if(seen&&!seen[k])continue;sampled=true;lo=Math.min(lo,down[k]);hi=Math.max(hi,up[k]);}if(!sampled)continue;}
    x.moveTo(j,(1-hi)*h/2);x.lineTo(j,Math.max((1-lo)*h/2,(1-hi)*h/2+1));
   }
   x.stroke();
@@ -31303,20 +31493,22 @@ function audioCursor642(s){
  cursor.style.left=audioClamp642((s.position-view.left)/view.length*100,0,100)+'%';
 }
 function seekEditorVideo642(s,position){
- if(s.video&&audioVideo642.readyState>=1){
-  try{audioVideo642.currentTime=audioClamp642(position,0,audioVideo642.duration||s.duration);}catch{}
- }
+ const media=s.stream660?.media||(s.video?audioVideo642:null);
+ if(media&&media.readyState>=1){try{media.currentTime=audioClamp642(position,0,s.duration);}catch{}}
 }
 function syncAudioSelection642(s){
  const from=$('audioFrom642'),to=$('audioTo642'),gap=Math.min(.01,s.duration);
  from.max=Math.max(0,s.end-gap);from.value=s.start.toFixed(2);
  to.min=Math.min(s.duration,s.start+gap);to.max=s.duration;to.value=s.end.toFixed(2);
  $('audioLength642').textContent='선택 '+audioTime642(s.end-s.start)+' / 원본 '+audioTime642(s.duration);
- $('audioVolume642').value=s.volume;$('audioVolume642').style.setProperty('--option-slider-progress',s.volume/2+'%');
+ $('audioVolume642').value=s.volume;$('audioVolume642').style.setProperty('--option-slider-progress',s.volume/4+'%');
  $('audioVolumeText642').textContent=s.volume+'%';
  $('audioFadeIn642').setAttribute('aria-checked',String(!!s.fadeIn));$('audioFadeOut642').setAttribute('aria-checked',String(!!s.fadeOut));syncFade643(s);
+ syncAudioView664(s);
+}
+function syncAudioView664(s){
  $('audioPanRow642').hidden=s.zoom===1;$('audioPan642').max=Math.max(0,s.duration-s.duration/s.zoom);$('audioPan642').value=s.view;
- $('audioZoomOut642').disabled=s.zoom===1;$('audioZoomIn642').disabled=s.zoom>=64||s.duration/s.zoom<=.25;
+ $('audioZoomOut642').disabled=s.zoom===1;$('audioZoomIn642').disabled=s.zoom>=audioZoomLimit660(s);
  audioDraw642(s);
 }
 function resetAudioSelection642(s){
@@ -31324,20 +31516,30 @@ function resetAudioSelection642(s){
  seekEditorVideo642(s,0);syncAudioSelection642(s);
 }
 function setAudioEdge642(s,key,value){
- if(!Number.isFinite(value))return;
+ if(!Number.isFinite(value)||s.applying)return false;
  const gap=Math.min(.01,s.duration);
  const next=audioClamp642(Math.round(value*100)/100,key==='start'?0:s.start+gap,key==='start'?s.end-gap:s.duration);
+ if(next===s[key])return false;
  stopEditorPlayback642(s);s[key]=next;s.position=next;seekEditorVideo642(s,next);
- syncAudioSelection642(s);
+ syncAudioSelection642(s);return true;
+}
+// 661: audition the committed edge, not every intermediate drag movement.
+function previewAudioEdge661(s,key){
+ if(!activeAudio642(s)||!audioReady660(s)||s.applying)return;
+ stopEditorPlayback642(s);
+ s.position=key==='end'?Math.max(s.start,s.end-3):s.start;
+ seekEditorVideo642(s,s.position);audioCursor642(s);
+ void startEditorPlayback642(s,key==='end');
 }
 function seekAudio642(s,value){
- const running=!!s.source;stopEditorPlayback642(s);
+ const running=!!s.source,once661=s.once661;stopEditorPlayback642(s);
  s.position=audioClamp642(value,0,s.duration);seekEditorVideo642(s,s.position);audioCursor642(s);
- if(running&&s.position>=s.start&&s.position<s.end)void startEditorPlayback642(s);
+ if(running&&s.position>=s.start&&s.position<s.end)void startEditorPlayback642(s,once661);
 }
-const audioCurve642=boosted=>Float32Array.from({length:4097},(_,i)=>audioLimit642(2*(i/2048-1),boosted));
+const audioCurve642=boosted=>Float32Array.from({length:8193},(_,i)=>audioLimit642(4*(i/4096-1),boosted));
 const audioNormalCurve642=audioCurve642(false),audioBoostCurve642=audioCurve642(true);
 function stopEditorPlayback642(s,keepPosition=false){
+ if(s.stream660){stopStreamPlayback660(s,keepPosition);return;}
  s.playToken=(s.playToken||0)+1;cancelAnimationFrame(s.raf);
  if(s.source){
   if(keepPosition&&s.playTime!==undefined)s.position=audioClamp642(s.baseTime+s.ctx.currentTime-s.playTime,s.start,s.end);
@@ -31351,7 +31553,7 @@ function stopEditorPlayback642(s,keepPosition=false){
 }
 function updateEditorVolume642(s){
  if(!s.gain)return;
- s.gain.gain.setValueAtTime(s.volume/200,s.ctx.currentTime);
+ s.gain.gain.setValueAtTime(s.volume/400,s.ctx.currentTime);
  s.limiter.curve=s.volume>100?audioBoostCurve642:audioNormalCurve642;
 }
 function scheduleAudioEnvelope642(s,position){
@@ -31363,13 +31565,13 @@ function scheduleAudioEnvelope642(s,position){
   s.fade.gain.linearRampToValueAtTime(0,now+Math.max(0,s.end-position));
  }
 }
-function beginAudioSegment642(s,source,position){
+function beginAudioSegment642(s,source,position,once661=false){
  s.baseTime=position;s.playTime=s.ctx.currentTime;
  scheduleAudioEnvelope642(s,position);
  source.buffer=s.buffer;
  source.onended=()=>{
   if(s.source!==source)return;
-  if(s.loop){
+  if(s.loop&&!once661){
    source.disconnect();
    const next=s.ctx.createBufferSource();
    next.connect(s.fade);
@@ -31384,8 +31586,10 @@ function beginAudioSegment642(s,source,position){
  };
  source.start(s.playTime,position,s.end-position);
 }
-async function startEditorPlayback642(s){
+async function startEditorPlayback642(s,once661=false){
+ if(s.stream660){await startStreamPlayback660(s,once661);return;}
  if(!activeAudio642(s)||!s.buffer||s.source||s.applying)return;
+ s.once661=once661;
  const token=s.playToken=(s.playToken||0)+1;
  if(s.position<s.start||s.position>=s.end-.0005)s.position=s.start;
  const pos=s.position,ctx=s.ctx;
@@ -31398,7 +31602,7 @@ async function startEditorPlayback642(s){
   if(s.video){seekEditorVideo642(s,pos);audioVideo642.play().catch(()=>{});}
   await audioWait642(resume,s,5000,'미리보기 재생을 시작하지 못했습니다.');
   if(!activeAudio642(s)||token!==s.playToken||s.source!==source)return;
-  beginAudioSegment642(s,source,pos);
+  beginAudioSegment642(s,source,pos,once661);
   const advance=()=>{
    if(!s.source)return;
    s.position=Math.min(s.end,s.baseTime+ctx.currentTime-s.playTime);
@@ -31409,63 +31613,128 @@ async function startEditorPlayback642(s){
  }catch(error){if(activeAudio642(s)&&token===s.playToken){stopEditorPlayback642(s);audioStatus642(error.message||'미리보기를 재생할 수 없습니다.');}}
 }
 async function applyAudio642(){
- const s=audioSession642;if(!s?.buffer||s.applying||s.abort.signal.aborted)return;
- const attempt=Symbol();s.applying=attempt;stopEditorPlayback642(s);$('audioApply642').disabled=true;$('audioControls642').inert=true;
+ const s=audioSession642;if(!audioReady660(s)||s.applying||s.abort.signal.aborted)return;
+ const attempt=Symbol();s.applying=attempt;const outputName665=audioCleanBase665($('audioName642').value);$('audioName642').disabled=true;stopEditorPlayback642(s);$('audioApply642').disabled=true;$('audioControls642').inert=true;
  audioStatus642('선택한 음성 구간을 만드는 중…');
  try{
-  const {blob,duration}=await audioWait642(audioWav642(s,()=>{audioCheck642(s);if(s.applying!==attempt)throw Error('음성 변환이 종료되었습니다.');}),s,45000,'음성 변환 시간이 초과되었습니다.');
+  const {blob,duration,extension='wav'}=s.stream660?await exportStreamAudio660(s):await audioWait642(audioWav642(s,()=>{audioCheck642(s);if(s.applying!==attempt)throw Error('음성 변환이 종료되었습니다.');}),s,45000,'음성 변환 시간이 초과되었습니다.');
   const dataUrl=await readAudioBlob642(blob,s);
   audioCheck642(s);
-  s.result={name:s.name.replace(/\.[^.]+$/,'').slice(0,251)+'.wav',dataUrl,duration642:duration};
+  s.result={name:outputName665+'.'+extension,dataUrl,duration642:duration};
   closeWindow('audioEditor642',{force:true});
  }catch(error){if(activeAudio642(s))audioStatus642(error.message||'음성을 적용하지 못했습니다.');}
- finally{if(audioSession642===s){s.applying=false;$('audioApply642').disabled=false;$('audioControls642').inert=false;}}
+ finally{if(audioSession642===s){s.applying=false;$('audioName642').disabled=false;$('audioApply642').disabled=false;$('audioControls642').inert=false;}}
 }
 for(const id of ['audioClose642','audioCancel642'])$(id).onclick=()=>closeWindow('audioEditor642',{force:true});
 audioModal642.addEventListener('click',e=>{if(isBackdropClick528(e,audioModal642))closeWindow('audioEditor642',{force:true});});
 $('audioApply642').onclick=applyAudio642;
 audioIcon642($('audioRewind642'),'rewind','선택 구간 처음으로');
 audioIcon642($('audioLoop642'),'loop','구간 반복');
-$('audioRewind642').onclick=()=>{const s=audioSession642;if(s?.buffer)seekAudio642(s,s.start);};
-$('audioPlay642').onclick=()=>{const s=audioSession642;if(!s?.buffer)return;if(s.source)stopEditorPlayback642(s,true);else void startEditorPlayback642(s);};
+$('audioRewind642').onclick=()=>{const s=audioSession642;if(audioReady660(s))seekAudio642(s,s.start);};
+$('audioPlay642').onclick=()=>{const s=audioSession642;if(!audioReady660(s))return;if(s.source)stopEditorPlayback642(s,true);else void startEditorPlayback642(s);};
 $('audioLoop642').onclick=()=>{const s=audioSession642;if(!s)return;s.loop=!s.loop;$('audioLoop642').setAttribute('aria-pressed',String(s.loop));};
 $('audioLoop642').setAttribute('aria-pressed','false');
-for(const [id,key] of [['audioFrom642','start'],['audioTo642','end']])$(id).onchange=e=>{const s=audioSession642;if(s?.buffer){setAudioEdge642(s,key,e.target.valueAsNumber);syncAudioSelection642(s);}};
+for(const [id,key] of [['audioFrom642','start'],['audioTo642','end']])$(id).onchange=e=>{const s=audioSession642;if(audioReady660(s)&&!s.applying){if(setAudioEdge642(s,key,e.target.valueAsNumber))previewAudioEdge661(s,key);else syncAudioSelection642(s);}};
 for(const [id,key] of [['audioFadeIn642','fadeIn'],['audioFadeOut642','fadeOut']])$(id).onclick=()=>{
- const s=audioSession642;if(!s?.buffer)return;const running=!!s.source;stopEditorPlayback642(s,true);s[key]=!s[key];syncAudioSelection642(s);if(running)void startEditorPlayback642(s);
+ const s=audioSession642;if(!audioReady660(s))return;const running=!!s.source,once661=s.once661;stopEditorPlayback642(s,true);s[key]=!s[key];syncAudioSelection642(s);if(running)void startEditorPlayback642(s,once661);
 };
-for(const [cap,key] of [['In','fadeInTime'],['Out','fadeOutTime']])$('audioFade'+cap+'Time643').oninput=e=>{const s=audioSession642;if(!s?.buffer)return;const running=!!s.source;stopEditorPlayback642(s,true);s[key]=Number(e.target.value);syncFade643(s,key);audioDraw642(s);if(running)void startEditorPlayback642(s);};
-$('audioVolume642').oninput=e=>{const s=audioSession642;if(s?.buffer){s.volume=Number(e.target.value);$('audioVolumeText642').textContent=s.volume+'%';e.target.style.setProperty('--option-slider-progress',s.volume/2+'%');updateEditorVolume642(s);}};
-$('audioReset642').onclick=()=>{const s=audioSession642;if(s?.buffer)resetAudioSelection642(s);};
+for(const [cap,key] of [['In','fadeInTime'],['Out','fadeOutTime']])$('audioFade'+cap+'Time643').oninput=e=>{const s=audioSession642;if(!audioReady660(s))return;const running=!!s.source,once661=s.once661;stopEditorPlayback642(s,true);s[key]=Number(e.target.value);syncFade643(s,key);audioDraw642(s);if(running)void startEditorPlayback642(s,once661);};
+$('audioVolume642').oninput=e=>{const s=audioSession642;if(audioReady660(s)){s.volume=Number(e.target.value);$('audioVolumeText642').textContent=s.volume+'%';e.target.style.setProperty('--option-slider-progress',s.volume/4+'%');updateEditorVolume642(s);}};
+$('audioReset642').onclick=()=>{const s=audioSession642;if(audioReady660(s))resetAudioSelection642(s);};
 $('audioTrim642').onclick=()=>{
- const s=audioSession642;if(!s?.buffer)return;
+ const s=audioSession642;if(!audioReady660(s))return;
+ if(s.stream660)return;
  const edges=audioSilence642(s);
  if(!edges){audioStatus642('선택 구간에서 음성을 찾지 못했습니다.');return;}
  stopEditorPlayback642(s);[s.start,s.end]=edges;s.position=s.start;seekEditorVideo642(s,s.start);syncAudioSelection642(s);audioStatus642('선택 구간 양끝의 무음을 정리했습니다.');
 };
+// 664: view-only gestures. Keep trim edges, audio position and playback separate.
+function scheduleAudioView664(s){
+ if(s.viewRaf664)return;
+ s.viewRaf664=requestAnimationFrame(()=>{s.viewRaf664=0;if(activeAudio642(s)&&audioReady660(s))syncAudioView664(s);});
+}
+function audioFraction664(x){const r=audioWave642.getBoundingClientRect();return audioClamp642((x-r.left)/Math.max(1,r.width),0,1);}
+function setAudioView664(s,zoom,anchor,fraction){
+ const max=audioZoomLimit660(s);s.zoom=audioClamp642(zoom,1,max);
+ if(s.zoom<1.000001)s.zoom=1;
+ const length=s.duration/s.zoom;s.view=audioClamp642(anchor-fraction*length,0,Math.max(0,s.duration-length));
+ scheduleAudioView664(s);
+}
 for(const [id,multiplier] of [['audioZoomIn642',2],['audioZoomOut642',.5]])$(id).onclick=()=>{
- const s=audioSession642;if(!s?.buffer)return;
- const center=s.position;s.zoom=audioClamp642(s.zoom*multiplier,1,64);
- s.view=audioClamp642(center-s.duration/s.zoom/2,0,s.duration*(1-1/s.zoom));syncAudioSelection642(s);
+ const s=audioSession642;if(!audioReady660(s)||s.applying)return;
+ const {left,length}=audioSnapshot642(s);const center=s.position>=left&&s.position<=left+length?s.position:left+length/2;
+ setAudioView664(s,s.zoom*multiplier,center,.5);
 };
-$('audioPan642').oninput=e=>{const s=audioSession642;if(s?.buffer){s.view=Number(e.target.value);audioDraw642(s);}};
-function audioPointerTime642(e,s){const r=audioWave642.getBoundingClientRect(),view=audioSnapshot642(s);return view.left+view.length*audioClamp642((e.clientX-r.left)/r.width,0,1);}
+$('audioPan642').oninput=e=>{const s=audioSession642;if(audioReady660(s)&&!s.applying){s.view=audioClamp642(Number(e.target.value),0,Math.max(0,s.duration-s.duration/s.zoom));scheduleAudioView664(s);}};
+function audioPointerTime642(e,s){const view=audioSnapshot642(s);return view.left+view.length*audioFraction664(e.clientX);}
+audioWave642.addEventListener('wheel',e=>{
+ const s=audioSession642;if(!audioReady660(s)||s.applying)return;
+ e.preventDefault();e.stopPropagation();if(s.drag||s.touches664?.size)return;
+ const {length,left}=audioSnapshot642(s),f=audioFraction664(e.clientX),r=audioWave642.getBoundingClientRect();
+ const unit=e.deltaMode===1?16:e.deltaMode===2?Math.max(1,r.width):1;
+ if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){
+  const delta=(e.shiftKey&&e.deltaY?e.deltaY:e.deltaX)*unit;
+  setAudioView664(s,s.zoom,left+delta*length/Math.max(1,r.width),0);return;
+ }
+ if(e.deltaY)setAudioView664(s,s.zoom*Math.exp(audioClamp642(-e.deltaY*unit*.003,-1,1)),left+f*length,f);
+},{passive:false});
+function audioTouchPair664(s){const [a,b]=s.touches664.values();return {distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),fraction:audioFraction664((a.x+b.x)/2)};}
+function beginAudioPinch664(s){
+ const one=s.touchOne664;
+ // If a second finger joins a trim gesture, roll back that tentative edit.
+ if(one?.changed){stopEditorPlayback642(s);s[one.key]=one.original;s.position=one.position;seekEditorVideo642(s,s.position);syncAudioSelection642(s);}
+ s.touchOne664=null;const p=audioTouchPair664(s),v=audioSnapshot642(s);
+ s.pinch664={distance:p.distance,zoom:s.zoom,anchor:v.left+p.fraction*v.length};s.multiTouch664=true;
+}
 audioWave642.addEventListener('pointerdown',e=>{
- const s=audioSession642;if(!s?.buffer||s.applying)return;
+ const s=audioSession642;if(!audioReady660(s)||s.applying)return;
  const key=e.target.id==='audioLeft642'?'start':e.target.id==='audioRight642'?'end':null;
+ if(e.pointerType==='touch'){
+  if(s.drag)return;e.preventDefault();
+  const points=s.touches664||(s.touches664=new Map());points.set(e.pointerId,{x:e.clientX,y:e.clientY});audioWave642.setPointerCapture(e.pointerId);
+  if(points.size===1&&!s.multiTouch664)s.touchOne664={id:e.pointerId,key,x:e.clientX,y:e.clientY,view:s.view,position:s.position,original:key?s[key]:null,moved:false,changed:false};
+  if(points.size===2)beginAudioPinch664(s);
+  return;
+ }
+ if(e.button!==0||s.touches664?.size||s.drag)return;
  if(!key){seekAudio642(s,audioPointerTime642(e,s));return;}
- e.preventDefault();s.drag={id:e.pointerId,key};audioWave642.setPointerCapture(e.pointerId);
+ e.preventDefault();s.drag={id:e.pointerId,key,changed:false};audioWave642.setPointerCapture(e.pointerId);
 });
 audioWave642.addEventListener('pointermove',e=>{
- const s=audioSession642;if(s?.drag?.id!==e.pointerId)return;
- setAudioEdge642(s,s.drag.key,audioPointerTime642(e,s));
+ const s=audioSession642;if(!audioReady660(s)||s.applying)return;
+ if(s.touches664?.has(e.pointerId)){
+  e.preventDefault();s.touches664.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(s.touches664.size>=2&&s.pinch664){const p=audioTouchPair664(s),g=s.pinch664;setAudioView664(s,g.zoom*p.distance/g.distance,g.anchor,p.fraction);return;}
+  const one=s.touchOne664;if(!one||s.multiTouch664||one.id!==e.pointerId)return;
+  const dx=e.clientX-one.x,dy=e.clientY-one.y;
+  if(!one.moved&&Math.hypot(dx,dy)<4)return;one.moved=true;
+  if(one.key){if(setAudioEdge642(s,one.key,audioPointerTime642(e,s)))one.changed=true;}
+  else if(s.zoom>1){const length=s.duration/s.zoom,r=audioWave642.getBoundingClientRect();setAudioView664(s,s.zoom,one.view-dx*length/Math.max(1,r.width),0);}
+  return;
+ }
+ if(s.drag?.id!==e.pointerId)return;
+ if(setAudioEdge642(s,s.drag.key,audioPointerTime642(e,s)))s.drag.changed=true;
 });
-for(const type of ['pointerup','pointercancel','lostpointercapture'])audioWave642.addEventListener(type,e=>{const s=audioSession642;if(s?.drag?.id===e.pointerId)s.drag=null;});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])audioWave642.addEventListener(type,e=>{
+ const s=audioSession642;if(!s)return;
+ if(s.touches664?.has(e.pointerId)){
+  const one=s.touchOne664,wasMulti=s.multiTouch664;s.touches664.delete(e.pointerId);
+  if(!wasMulti&&one?.id===e.pointerId&&type==='pointerup'&&!s.applying){
+   if(one.key&&one.changed)previewAudioEdge661(s,one.key);
+   else if(!one.key&&!one.moved)seekAudio642(s,audioPointerTime642(e,s));
+  }
+  s.touchOne664=null;s.pinch664=null;
+  if(s.touches664.size>=2)beginAudioPinch664(s);
+  if(!s.touches664.size)s.multiTouch664=false;
+  return;
+ }
+ if(s.drag?.id!==e.pointerId)return;const drag=s.drag;s.drag=null;if(type==='pointerup'&&drag.changed)previewAudioEdge661(s,drag.key);
+});
 for(const [id,key] of [['audioLeft642','start'],['audioRight642','end']])$(id).addEventListener('keydown',e=>{
- const s=audioSession642;if(!s?.buffer||!['ArrowLeft','ArrowRight'].includes(e.key))return;
- e.preventDefault();e.stopPropagation();setAudioEdge642(s,key,s[key]+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?.1:.01));
+ const s=audioSession642;if(!audioReady660(s)||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();e.stopPropagation();if(setAudioEdge642(s,key,s[key]+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?.1:.01)))previewAudioEdge661(s,key);
 });
-if(typeof ResizeObserver==='function')new ResizeObserver(()=>{const s=audioSession642;if(s?.buffer)audioDraw642(s);}).observe(audioWave642);
+if(typeof ResizeObserver==='function')new ResizeObserver(()=>{const s=audioSession642;if(audioReady660(s))audioDraw642(s);}).observe(audioWave642);
 
 const audioLengths642=new WeakMap();
 function syncAudioRow642(id,record){
@@ -31495,13 +31764,69 @@ function syncAudioRow642(id,record){
 }
 function storedAudioFile642(record){
  const blob=dataImageToBlob(record.dataUrl);
- return new File([blob],record.name||'음성',{type:blob.type||'audio/wav'});
+ const file=new File([blob],record.name||'음성',{type:blob.type||'audio/wav'});if(Number(record.duration642)>0)file.durationHint660=Number(record.duration642);return file;
+}
+function audioBaseName665(name){return String(name||'음성').replace(/\.[^.]+$/,'');}
+function audioCleanBase665(name){return String(name||'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').trim().slice(0,248)||'음성';}
+function audioRenameValue665(record,base){
+ const mime=record.dataUrl.match(/^data:([^;,]+)/i)?.[1]||'';
+ const ext=audioDownloadName663(record.name,mime).match(/\.([a-z0-9]{1,8})$/i)?.[1]||'audio';
+ return audioCleanBase665(base)+'.'+ext;
+}
+function renameRegisteredAudio665(record,base){
+ if(challengeActive394()||!record?.dataUrl)return false;
+ const name=audioRenameValue665(record,base),url=record.dataUrl;
+ let found=false;
+ const change=r=>{if(r?.dataUrl!==url)return;found=true;r.name=name;};
+ for(const card of stages)for(const key of ['successAudio294','failureAudio658','demotionAudio658','specialVoice442','specialExitAudio563'])change(card[key]);
+ change(presetBgm442.audio);for(const key of ['success','failure','down'])change(presetBgm442.commonSfx658?.[key]);
+ if(!found)return false;
+ // In-place metadata update preserves reference identity for existing batch undo and audio caches.
+ editDraft404.enabled=true;saveData();
+ window.refreshIndividualAudio665?.();if(specialCard442)syncSpecial442();renderBgm442();renderCommon658();
+ const q=audioLibrarySession643;if(q){for(const item of q.items)if(item.record.dataUrl===url)item.record.name=name;stopAudioPreview508();renderAudioLibrary643();}
+ toast('음성 이름을 변경했습니다.');return true;
+}
+function openAudioRename665(record){
+ if(!record?.dataUrl||challengeActive394()||document.getElementById('audioRename665'))return;
+ const owner=stages,dialog=document.createElement('dialog');dialog.id='audioRename665';dialog.setAttribute('aria-labelledby','audioRenameTitle665');
+ dialog.innerHTML='<form><strong id="audioRenameTitle665">음성 이름 변경</strong><input type="text" maxlength="248" required aria-label="음성 파일 이름" autocomplete="off"><small>같은 음원을 재사용한 모든 곳에 적용됩니다. 확장자는 유지됩니다.</small><div class="modal-actions"><button type="button">취소</button><button type="submit">적용</button></div></form>';
+ document.body.append(dialog);const field=dialog.querySelector('input');field.value=audioBaseName665(audioDownloadName663(record.name,record.dataUrl.match(/^data:([^;,]+)/i)?.[1]||''));
+ const close=()=>{dialog.close();dialog.remove();};dialog.querySelector('button').onclick=close;dialog.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();close();});
+ dialog.querySelector('form').onsubmit=e=>{e.preventDefault();if(owner!==stages||!field.value.trim())return;if(renameRegisteredAudio665(record,field.value))close();};
+ dialog.showModal();field.focus();field.select();
+}
+function audioDownloadName663(name,mime){
+ const clean=String(name||'음성').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').trim()||'음성';
+ const types={'audio/wav':'wav','audio/x-wav':'wav','audio/wave':'wav','audio/mpeg':'mp3','audio/mp3':'mp3','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/aac':'aac','audio/ogg':'ogg','audio/opus':'opus','audio/webm':'webm','audio/flac':'flac','audio/x-flac':'flac','audio/aiff':'aiff','audio/x-aiff':'aiff','audio/3gpp':'3gp','audio/3gpp2':'3g2','audio/amr':'amr','audio/x-ms-wma':'wma'};
+ const ext=types[String(mime).split(';')[0].toLowerCase()];
+ if(!ext)return /\.[a-z0-9]{1,8}$/i.test(clean)?clean:clean+'.audio';
+ const old=(clean.match(/\.([a-z0-9]{1,8})$/i)||[])[1]?.toLowerCase();
+ if(old===ext||(ext==='ogg'&&['oga','opus'].includes(old))||(ext==='m4a'&&old==='mp4')||(ext==='aiff'&&old==='aif'))return clean;
+ return (old?clean.slice(0,-old.length-1):clean)+'.'+ext;
+}
+function downloadAudio663(record){
+ try{
+  const url=record?.dataUrl;if(typeof url!=='string'||!/^data:audio\//i.test(url))throw Error('등록된 음성이 없습니다.');
+  const comma=url.indexOf(',');if(comma<0)throw Error('음성 데이터 형식이 올바르지 않습니다.');
+  const head=url.slice(0,comma),mime=head.match(/^data:([^;,]+)/i)?.[1]||'application/octet-stream';
+  let blob;
+  // Decode large registered files in aligned chunks to avoid an extra full-size binary string.
+  if(/;base64/i.test(head)){
+   const parts=[],size=1024*1024;
+   for(let at=comma+1;at<url.length;at+=size){const raw=atob(url.slice(at,at+size)),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);parts.push(bytes);}
+   blob=new Blob(parts,{type:mime});
+  }else blob=dataImageToBlob(url);
+  downloadShare403(new File([blob],audioDownloadName663(record.name,mime),{type:blob.type||mime}));
+ }catch(error){toast(error.message||'음성을 다운로드하지 못했습니다.');}
 }
 function bindAudioRow642(fileId,targetFactory){
  const input=$(fileId);if(!input)return;
  const row=input.closest('.audio-row642'),edit=row.querySelector('[data-audio-edit642]'),play=row.querySelector('[data-audio-row-play642]');
  row.querySelector('[data-audio-note642]').innerHTML=audioSvg642('note');
  audioIcon642(edit,'scissors','음성 편집');audioIcon642(play,'play','재생');
+ const download=document.createElement('button');download.type='button';audioIcon642(download,'download','음성 다운로드');edit.after(download);download.onclick=()=>downloadAudio663(row.__record642);
+ const label=row.querySelector('.audio-info642>span');if(label){const rename=document.createElement('button');rename.type='button';rename.className='audio-rename665';rename.title='음성 이름 변경';rename.setAttribute('aria-label','음성 이름 변경');const line=document.createElement('div');line.className='audio-name-line666';label.before(line);line.append(label,rename);rename.innerHTML=audioSvg642('rename');rename.onclick=()=>openAudioRename665(row.__record642);}
  const upload=input.closest('.audio-upload642');const chooser=document.createElement('div');chooser.className='audio-choose643';upload.before(chooser);chooser.append(upload);const reuse=document.createElement('button');reuse.type='button';reuse.className='audio-upload642';reuse.textContent='등록된 음성';chooser.append(reuse);reuse.onclick=()=>{const target=targetFactory();if(target)openAudioLibrary643(record=>{if(target.valid())target.commit({...record});});};upload.tabIndex=0;upload.setAttribute('role','button');
  upload.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();input.click();}});
  const editFile=async(file,target)=>{
@@ -31526,20 +31851,61 @@ function audioCardTarget642(card,record,apply){
 new MutationObserver(()=>{if(audioSession642&&!audioModal642.classList.contains('show'))window.closeAudioEditor642();}).observe(audioModal642,{attributes:true,attributeFilter:['class']});
 
 let audioLibrarySession643=null;
-function collectAudio643(){const map=new Map();const add=(r,where)=>{if(!r?.dataUrl||!/^data:audio\//i.test(r.dataUrl))return;let item=map.get(r.dataUrl);if(!item){item={record:{name:r.name||'음성',dataUrl:r.dataUrl,...audioDurationMeta642(r)},uses:new Set(),count:0};map.set(r.dataUrl,item);}item.uses.add(where);item.count++;};for(const card of stages){add(card.successAudio294,'성공 효과음');add(card.specialVoice442,'특별 성공 효과음');add(card.specialExitAudio563,'특별 종료 효과음');}add(presetBgm442.audio,'배경음');return [...map.values()];}
-function renderAudioLibrary643(){const q=audioLibrarySession643;if(!q)return;const host=$('audioLibList643'),search=$('audioLibSearch643').value.toLowerCase();host.replaceChildren();for(const item of q.items){const uses=[...item.uses].join(' · ');if(!(item.record.name+' '+uses).toLowerCase().includes(search))continue;const row=document.createElement('div');row.className='audio-lib-item643'+(q.selected===item?' selected643':'');const select=document.createElement('button');select.type='button';select.setAttribute('aria-pressed',String(q.selected===item));const name=document.createElement('strong');name.textContent=item.record.name;const meta=document.createElement('small');meta.textContent=(item.record.duration642?audioTime642(item.record.duration642)+' · ':'')+uses+' · '+item.count+'곳';select.append(name,meta);select.onclick=()=>{q.selected=item;for(const el of host.children){const on=el===row;el.classList.toggle('selected643',on);el.firstElementChild.setAttribute('aria-pressed',String(on));}$('audioLibApply643').disabled=false;};const play=document.createElement('button');play.type='button';play.setAttribute('data-audio-row-play642','');audioIcon642(play,'play','재생');play.onclick=()=>toggleAudioPreview508(play,item.record,1,true);row.append(select,play);host.append(row);}if(!host.children.length)host.textContent='등록된 음성이 없습니다.';$('audioLibApply643').disabled=!q.selected;}
+function collectAudio643(){const map=new Map();const add=(r,where)=>{if(!r?.dataUrl||!/^data:audio\//i.test(r.dataUrl))return;let item=map.get(r.dataUrl);if(!item){item={record:{name:r.name||'음성',dataUrl:r.dataUrl,...audioDurationMeta642(r)},uses:new Set(),count:0};map.set(r.dataUrl,item);}item.uses.add(where);item.count++;};for(const card of stages){add(card.successAudio294,'성공 효과음');add(sfxRecord658(card.failureAudio658,card),'실패 효과음');add(sfxRecord658(card.demotionAudio658,card),'강등 효과음');add(card.specialVoice442,'특별 성공 효과음');add(card.specialExitAudio563,'특별 종료 효과음');}add(presetBgm442.audio,'배경음');add(presetBgm442.commonSfx658?.success,'공통 성공 효과음');add(presetBgm442.commonSfx658?.failure,'공통 실패 효과음');add(presetBgm442.commonSfx658?.down,'공통 강등 효과음');return [...map.values()];}
+function renderAudioLibrary643(){const q=audioLibrarySession643;if(!q)return;const host=$('audioLibList643'),search=$('audioLibSearch643').value.toLowerCase();host.replaceChildren();for(const item of q.items){const uses=[...item.uses].join(' · ');if(!(item.record.name+' '+uses).toLowerCase().includes(search))continue;const row=document.createElement('div');row.className='audio-lib-item643'+(q.selected===item?' selected643':'');const select=document.createElement('button');select.type='button';select.setAttribute('aria-pressed',String(q.selected===item));const name=document.createElement('strong');name.textContent=item.record.name;const meta=document.createElement('small');meta.textContent=(item.record.duration642?audioTime642(item.record.duration642)+' · ':'')+uses+' · '+item.count+'곳';select.append(name,meta);select.onclick=()=>{q.selected=item;for(const el of host.children){const on=el===row;el.classList.toggle('selected643',on);el.firstElementChild.setAttribute('aria-pressed',String(on));}$('audioLibApply643').disabled=false;};const play=document.createElement('button');play.type='button';play.setAttribute('data-audio-row-play642','');audioIcon642(play,'play','재생');play.onclick=()=>toggleAudioPreview508(play,item.record,1,true);const download=document.createElement('button');download.type='button';audioIcon642(download,'download','음성 다운로드');download.onclick=()=>downloadAudio663(item.record);const rename=document.createElement('button');rename.type='button';audioIcon642(rename,'rename','음성 이름 변경');rename.onclick=()=>openAudioRename665(item.record);row.append(select,play,rename,download);host.append(row);}if(!host.children.length)host.textContent='등록된 음성이 없습니다.';$('audioLibApply643').disabled=!q.selected;}
 function openAudioLibrary643(commit){if(audioLibrarySession643)return;audioLibrarySession643={items:collectAudio643(),selected:null,commit};$('audioLibSearch643').value='';renderAudioLibrary643();openWindow('audioLibrary643');}
 function closeAudioLibrary643(){audioLibrarySession643=null;stopAudioPreview508();closeWindow('audioLibrary643',{force:true});}
 $('audioLibClose643').onclick=$('audioLibCancel643').onclick=closeAudioLibrary643;$('audioLibSearch643').oninput=()=>{stopAudioPreview508();renderAudioLibrary643();};$('audioLibApply643').onclick=()=>{const q=audioLibrarySession643;if(!q?.selected)return;const record=q.selected.record;closeAudioLibrary643();q.commit(record);};$('audioLibrary643').addEventListener('click',e=>{if(isBackdropClick528(e,$('audioLibrary643')))closeAudioLibrary643();});new MutationObserver(()=>{if(!$('audioLibrary643').classList.contains('show'))audioLibrarySession643=null;}).observe($('audioLibrary643'),{attributes:true,attributeFilter:['class']});
 let batchAudioUndo643=null;
 function batchAudioValid643(){return batchAudioUndo643?.owner===stages&&batchAudioUndo643.entries.every(e=>stages.includes(e.card)&&e.card[e.key]===e.after);}
 function syncBatchUndo643(){const b=$('audioBatchUndo643');if(b)b.disabled=!batchAudioValid643();}
-function batchSameAudio643(record,owner,targets,target){if(stages!==owner||challengeActive394()||!targets.length||targets.some(c=>!owner.includes(c)))return;if(!record?.dataUrl)return;const key=target==='success'?'successAudio294':'specialVoice442';const entries=targets.map(card=>({card,key,before:card[key],idBefore:card.successAudioCardId294}));if(entries.some(e=>e.before)&&!confirm('기존 효과음을 덮어쓸까요?'))return;try{for(const e of entries){if(!assignCardAudio506(e.card,{...record},target))throw Error('음성 연결 실패');e.after=e.card[key];}}catch(error){for(const e of entries){if(e.before===undefined)delete e.card[key];else e.card[key]=e.before;if(e.idBefore===undefined)delete e.card.successAudioCardId294;else e.card.successAudioCardId294=e.idBefore;}toast(error.message);return;}batchAudioUndo643={owner,entries};editDraft404.enabled=true;saveData();scheduleEditDraft404(true);clearEditSelection405();audioFinished514=true;syncBatchAudio505();$('audioBatchCount505').textContent='선택 해제됨';renderEdit();window.refreshSpecialUI442?.();$('audioBatchHint505').textContent=targets.length+'장에 동일 음성 적용 완료';syncBatchUndo643();toast(targets.length+'장에 적용했습니다.');}
+function batchSameAudio643(record,owner,targets,target){if(stages!==owner||challengeActive394()||!targets.length||targets.some(c=>!owner.includes(c)))return;if(!record?.dataUrl)return;const key=effectKey658(target);const entries=targets.map(card=>({card,key,before:card[key],idBefore:card.successAudioCardId294}));if(entries.some(e=>e.before)&&!confirm('기존 효과음을 덮어쓸까요?'))return;try{for(const e of entries){if(!assignCardAudio506(e.card,{...record},target))throw Error('음성 연결 실패');e.after=e.card[key];}}catch(error){for(const e of entries){if(e.before===undefined)delete e.card[key];else e.card[key]=e.before;if(e.idBefore===undefined)delete e.card.successAudioCardId294;else e.card.successAudioCardId294=e.idBefore;}toast(error.message);return;}batchAudioUndo643={owner,entries};editDraft404.enabled=true;saveData();scheduleEditDraft404(true);clearEditSelection405();audioFinished514=true;syncBatchAudio505();$('audioBatchCount505').textContent='선택 해제됨';renderEdit();window.refreshSpecialUI442?.();$('audioBatchHint505').textContent=targets.length+'장에 동일 음성 적용 완료';syncBatchUndo643();toast(targets.length+'장에 적용했습니다.');}
 const batchSamePanel643=document.createElement('section');batchSamePanel643.className='preview-tool-panel295';batchSamePanel643.innerHTML='<strong>동일 음성 일괄 적용</strong><div class="pb442-mode"><button id="audioBatchNew643" type="button">음성·영상 추가</button><button id="audioBatchReuse643" type="button">등록된 음성</button></div><input id="audioBatchSingle643" type="file" hidden><button type="button" id="audioBatchUndo643" class="pb442-action" disabled>실행 취소</button>';$('audioDrop505').before(batchSamePanel643);$('audioBatchSingle643').accept=audioAccept505;
 function batchSnapshot643(){const owner=stages,targets=audioTargets505.filter(c=>owner.includes(c)&&hasRealPhoto(c)),target=audioTarget505;return record=>batchSameAudio643(record,owner,targets,target);}
 $('audioBatchNew643').onclick=()=>{if(!audioBusy505&&!audioFinished514)$('audioBatchSingle643').click();};$('audioBatchSingle643').onchange=async e=>{const file=e.target.files?.[0];e.target.value='';if(!file||audioBusy505||audioFinished514)return;const apply=batchSnapshot643();try{const record=await openAudioEditor642(file);if(record)apply(record);}catch(error){toast(error.message);}};$('audioBatchReuse643').onclick=()=>{if(!audioBusy505&&!audioFinished514)openAudioLibrary643(batchSnapshot643());};$('audioBatchUndo643').onclick=()=>{if(!batchAudioValid643())return;for(const e of batchAudioUndo643.entries){if(e.before===undefined)delete e.card[e.key];else e.card[e.key]=e.before;if(e.key==='successAudio294'){if(e.idBefore===undefined)delete e.card.successAudioCardId294;else e.card.successAudioCardId294=e.idBefore;}}batchAudioUndo643=null;editDraft404.enabled=true;saveData();renderEdit();syncBatchUndo643();toast('일괄 적용을 취소했습니다.');};
 $('editAudio505').addEventListener('click',syncBatchUndo643);
 window.syncAudioRow642=syncAudioRow642;
+// 658: common preset effects, isolated from the special-success editor.
+const commonModal658=document.createElement('div');commonModal658.id='commonSfxModal658';commonModal658.className='modal pb442-modal';commonModal658.setAttribute('role','dialog');commonModal658.setAttribute('aria-modal','true');
+commonModal658.innerHTML=`<div class="modalbox"><div class="pb442-head"><h2>공통 효과음</h2><button type="button" id="commonClose658" aria-label="닫기">${$('presetBgmClose442').innerHTML}</button></div><div class="pb442-mode" id="commonTabs658"><button type="button" data-common658="success">성공</button><button type="button" data-common658="failure">실패</button><button type="button" data-common658="down">강등</button></div><section class="preview-tool-panel295" id="commonRowHost658"><strong id="commonTitle658">성공 효과음</strong><small id="commonEmpty660" class="effect-hint658">공통 음성 미등록</small></section><section class="preview-tool-panel295"><strong>재생 확률</strong>${['success','failure','down'].map(k=>`<div class="effect-prob658" data-prob658="${k}"><label for="${k}Chance658">${effectLabel658(k)} <strong id="${k}Value658"></strong></label><input id="${k}Chance658" class="option-slider534" type="range" min="0" max="100" step="1"></div>`).join('')}<small class="effect-hint658">사용자 지정 효과음에만 적용됩니다.</small></section><small class="effect-hint658">개별 음성이 없는 카드에 공통으로 적용됩니다.</small></div>`;
+const commonRow658=$('successAudioName294').closest('.audio-row642').cloneNode(true);
+for(const el of commonRow658.querySelectorAll('[id]'))el.id=el.id.replace('successAudio','commonAudio').replace('294','658');
+$('presetBgmModal442').after(commonModal658);$('commonRowHost658').append(commonRow658);$('commonAudioFile658').accept=audioAccept505;$('commonAudioRemove658').classList.add('common-delete658');
+$('presetBgmControl442').insertAdjacentHTML('afterend','<div class="probability-batch-control352" id="commonSfxControl658"><strong>공통 효과음</strong><span id="commonStatus658">미등록</span><button type="button" id="commonOpen658" class="probability-batch-apply352">설정</button></div>');
+let commonType658='success';
+function currentCommon658(){return commonSfx658(presetBgm442.commonSfx658);}
+function renderCommon658(){const o=currentCommon658();if(gameMode576==='reveal'&&commonType658==='down')commonType658='success';
+ for(const b of $('commonTabs658').children){b.hidden=gameMode576==='reveal'&&b.dataset.common658==='down';const on=b.dataset.common658===commonType658;b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));}
+ $('commonTitle658').textContent=effectLabel658(commonType658);const record=o[commonType658];syncAudioRow642('commonAudioName658',record);$('commonEmpty660').hidden=!!record;$('commonAudioRemove658').disabled=$('commonAudioPreview658').disabled=!record;
+ for(const k of ['success','failure','down']){const slider=$(k+'Chance658');slider.closest('[data-prob658]').hidden=k==='down'&&gameMode576==='reveal';slider.value=o[k+'Chance'];$(k+'Value658').textContent=slider.value+'%';syncOptionSliderFill535(slider);}
+ $('commonStatus658').textContent=[o.success?'성공':null,o.failure?'실패':null,o.down&&gameMode576!=='reveal'?'강등':null].filter(Boolean).join(' · ')||'미등록';
+}
+function changeCommon658(change){if(challengeActive394())return;stopAudioPreview508();presetBgm442={...presetBgm442,commonSfx658:commonSfx658({...currentCommon658(),...change})};editDraft404.enabled=true;saveData();renderCommon658();}
+$('commonOpen658').onclick=()=>{if(challengeActive394())return;commonType658='success';renderCommon658();openWindow('commonSfxModal658');};
+$('commonClose658').onclick=()=>{stopAudioPreview508();closeWindow('commonSfxModal658');};commonModal658.addEventListener('click',e=>{if(isBackdropClick528(e,commonModal658))$('commonClose658').click();});
+for(const b of $('commonTabs658').children)b.onclick=()=>{stopAudioPreview508();commonType658=b.dataset.common658;renderCommon658();};
+for(const k of ['success','failure','down']){const slider=$(k+'Chance658');slider.oninput=()=>{$(k+'Value658').textContent=slider.value+'%';syncOptionSliderFill535(slider);};slider.onchange=()=>changeCommon658({[k+'Chance']:Number(slider.value)});}
+$('commonAudioPreview658').onclick=()=>toggleAudioPreview508($('commonAudioPreview658'),currentCommon658()[commonType658],.3825*Math.max(0,Math.min(1,Number($('sfxVolume').value)/100)),sfxOn);
+$('commonAudioRemove658').onclick=()=>{stopAudioPreview508();changeCommon658({[commonType658]:null});};
+bindAudioRow642('commonAudioFile658',()=>{const owner=stages,kind=commonType658;return {record:currentCommon658()[kind],valid:()=>owner===stages&&!challengeActive394(),commit:next=>changeCommon658({[kind]:next})};});
+const oldSyncBgm658=window.syncPresetBgm442;window.syncPresetBgm442=(...args)=>{oldSyncBgm658?.(...args);renderCommon658();};window.refreshCommonSfx658=()=>{const o=presetBgm442.commonSfx658;$('commonStatus658').textContent=[o?.success?'성공':null,o?.failure?'실패':null,o?.down&&gameMode576!=='reveal'?'강등':null].filter(Boolean).join(' · ')||'미등록';};renderCommon658();
+// Exactly one custom clip per failed outcome; only actual demotion selects the down clip.
+let failurePlayer658=null;
+function chooseFailureAudio658(card,common,demoted){
+ const o=commonSfx658(common);let kind=demoted?'down':'failure';
+ const get=k=>sfxRecord658(card?.[effectKey658(k)],card)||o[k];let record=get(kind);
+ if(!record&&demoted){kind='failure';record=get(kind);}
+ return {record,chance:o[kind+'Chance'],kind};
+}
+window.stopFailureAudio658=()=>{const p=failurePlayer658;failurePlayer658=null;if(p){releaseOutcomeDuck665(p);try{p.pause();p.removeAttribute('src');p.load();}catch{}}};
+window.setFailureVolume658=v=>{if(failurePlayer658)failurePlayer658.volume=.3825*Math.max(0,Math.min(1,Number(v)/100));};
+window.playFailureAudio658=(index,demoted=false)=>{
+ if(!sfxOn||index<0)return false;
+ const {record,chance}=chooseFailureAudio658(stages[index],presetBgm442.commonSfx658,demoted);if(!record||chance<=0||(chance<100&&Math.random()*100>=chance))return false;
+ window.stopOutcomeAudio667?.();
+ try{const p=new Audio();failurePlayer658=p;p.preload='auto';p.src=record.dataUrl;window.setFailureVolume658($('sfxVolume').value);const done=()=>{if(failurePlayer658===p)window.stopFailureAudio658();};p.onended=p.onerror=done;trackOutcomeDuck665(p);p.play()?.catch(done);return true;}catch{window.stopFailureAudio658();return false;}
+};
+
 bindAudioRow642('successAudioFile294',()=>window.successAudioTarget642?.());
 bindAudioRow642('customBgmFile442',()=>{
  const owner=stages,existing=presetBgm442.audio;
@@ -31554,6 +31920,27 @@ bindAudioRow642('slashSoundFile563',()=>audioCardTarget642(specialCard442,validE
 renderBgm442();
 
 </script>
+<style id="effect658Style">
+#successAudioSettings294 .effect-tabs658{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:6px;width:100%}html[data-game-mode576="reveal"] #successAudioSettings294 .effect-tabs658{grid-template-columns:repeat(2,minmax(0,1fr))}
+#successAudioSettings294 .effect-tabs658 button{min-height:34px;border-radius:10px;font-size:13px;padding:5px 4px}
+#successAudioSettings294 .effect-hint658{font-size:11px;color:var(--muted);text-align:center;margin-bottom:5px}
+#audioBatch505 [data-target505][hidden],#successAudioSettings294 [hidden],#commonSfxModal658 [hidden]{display:none!important}
+#audioBatch505 .pb442-mode:has([data-target505]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#commonSfxModal658 #commonTabs658{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+html[data-game-mode576="reveal"] #commonSfxModal658 #commonTabs658{grid-template-columns:repeat(2,minmax(0,1fr))}
+#commonSfxModal658 .audio-row642{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+#commonSfxModal658 .audio-actions642 button{width:34px;height:34px;padding:0;flex:none}
+#commonSfxModal658 .audio-choose643{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#commonSfxModal658 .audio-choose643>*{min-width:0;width:100%;justify-self:stretch;min-height:40px;font-weight:750}
+#commonSfxModal658 .common-delete658{background:#87414d;color:white;border-color:#b96c78}
+.light-mode #commonSfxModal658 .common-delete658{background:#fbe9ed;color:#a82e43;border-color:#edc2cc}
+#commonSfxModal658 .effect-prob658{display:flex;flex-direction:column;gap:5px;width:100%}
+#commonSfxModal658 .effect-prob658 label{display:flex;justify-content:space-between;align-items:center;font-weight:750}
+#commonSfxModal658 .effect-prob658 input{width:100%;appearance:none;-webkit-appearance:none;background:transparent;border:0;height:24px;touch-action:pan-x}
+#commonSfxModal658 .effect-prob658 input::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(to right,#528bea var(--option-slider-progress,0%),var(--panel2) var(--option-slider-progress,0%));border:1px solid var(--border,#8895b54a)}
+#commonSfxModal658 .effect-prob658 input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:#8b7bcc;width:20px;height:20px;border:1px solid #b8a7e9;border-radius:50%;margin-top:-7px}
+#commonSfxModal658 .effect-hint658{font-size:12px;color:var(--muted);text-align:center}
+</style>
 <style id="cardTilt648Style">
 /* 648: isolated viewing transform, never used by success clones. */
 html[data-game-mode576="strength"] :is(#path .stage-view > .stage,#photoPreviewStageCard294).tilt-active648{transform:perspective(900px) rotateX(var(--tilt-x648,0deg)) rotateY(var(--tilt-y648,0deg))!important;transform-origin:center center;}
