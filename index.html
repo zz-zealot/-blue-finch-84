@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 673차</title>
+<title>사진 해금 게임 674차</title>
+<!-- 674차: 해금된 이전 단계에서도 자유 모드 투시 지원. -->
 <!-- 673차: 복제 위치 아이콘 및 리스트 실행 취소·복원. -->
 <!-- 672차: 미리보기 균형 배치, 배경음 통합 관리, 복제 위치 선택. -->
 <!-- 671차: 공통 UI 정리·단계별 배경음 크로스페이드. -->
@@ -1874,7 +1875,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 673차">
+<meta name="generator" content="사진 해금 게임 674차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -12817,11 +12818,11 @@ const top=screen?screen.y+v.y*g.rad:r.top+g.top;
 a.style.transform=`translate3d(${left}px,${top}px,0)`;a.style.clipPath='';a.style.webkitClipPath='';a.hidden=false;document.documentElement.classList.add('peek-tool-active593');peekOpticalUpdate600(f,pt);}
 
 let peekLocal588=null;function peekPrefs588(){if(peekLocal588)return peekLocal588;let saved={};try{saved=JSON.parse(localStorage.getItem('revealPeek588')||'{}')||{};}catch{}const tool=Object.hasOwn(PEEK_TOOLS593,saved.tool)?saved.tool:'circle';const sizes={circle:20,magnifier:20,glasses:20,phone:20,...saved.sizes};if(saved.sizes?.circle==null&&Number.isFinite(saved.radius))sizes.circle=saved.radius;for(const k of Object.keys(PEEK_TOOLS593))sizes[k]=Math.min(50,Math.max(5,Number(sizes[k])||20));const migrate603=saved.sizeBaseline603!==true;if(migrate603){for(const k of ['magnifier','glasses','phone'])sizes[k]=20;saved.magnifierZoom600=2;}peekLocal588={on:true,soft:15,...saved,tool,sizes,radius:sizes[tool],flash600:saved.flash600!==false,videoAudio607:saved.videoAudio607!==false,videoAudioVolume607:Math.max(0,Math.min(100,Number.isFinite(+saved.videoAudioVolume607)?+saved.videoAudioVolume607:60)),phoneZoom600:Math.max(0,Math.min(6,Number.isInteger(saved.phoneZoom600)?saved.phoneZoom600:1)),magnifierZoom600:Math.max(1,Math.min(10,Number(saved.magnifierZoom600)||2)),mobileMode595:['normal','erase','restore'].includes(saved.mobileMode595)?saved.mobileMode595:saved.mobileBrush?'erase':'normal',mobileBrush:!!saved.mobileBrush,mobileOffset:Math.max(0,Math.min(120,Number.isFinite(+saved.mobileOffset)?+saved.mobileOffset:60)),sizeBaseline603:true};if(migrate603){try{localStorage.setItem('revealPeek588',JSON.stringify(peekLocal588));}catch{}}return peekLocal588;}
-function revealInspectPhotos603(){if(gameMode576!=='reveal'||revealBrowse579!==null||revealReplayDisplay588||!revealView579?.frame?.isConnected||revealView579.front)return [];const d=revealDisplay579(),photos=revealPhotos579(),index=photos.indexOf(d.back);return index<0?[]:photos.slice(index+1);}
+function revealInspectPhotos603(){if(gameMode576!=='reveal'||revealReplayDisplay588||!revealView579?.frame?.isConnected||revealView579.front)return [];const d=revealDisplay579(),photos=revealPhotos579(),index=photos.indexOf(d.back);return index<0?[]:photos.slice(index+1);}
 function revealInspect603(f){return gameMode576==='reveal'&&revealView579?.frame===f&&!revealView579.front&&revealInspectPhotos603().length>0;}
 function peekOverlay603(f){return !!f.__strength594||revealInspect603(f);}
 function peekOverlayPhotos603(f){return f.__strength594?stages.slice(viewed+1).filter(hasRealPhoto):revealInspectPhotos603();}
-function peekAllowed588(){if(gameMode576==='strength')return strengthPeekAllowed594();return gameMode576==='reveal'&&challengeGeneral394&&peekPrefs588().on&&revealBrowse579===null&&!revealReplayDisplay588&&!spinning&&!transitioning&&!visibleWindow()&&(!!revealView579?.front||revealInspectPhotos603().length>0);}
+function peekAllowed588(){if(gameMode576==='strength')return strengthPeekAllowed594();return gameMode576==='reveal'&&challengeGeneral394&&peekPrefs588().on&&!revealReplayDisplay588&&!spinning&&!transitioning&&!visibleWindow()&&(!!revealView579?.front||revealInspectPhotos603().length>0);}
 function holdPeekVideo588(frame){return false;}
 function peekKey589(){if(gameMode576==='strength')return 'strength:'+viewed+':'+current+':'+(stages[viewed]?.photoId||'');const r=revealState579(),d=revealDisplay579();return [d.back?.photoId,d.part,r.target,r.part,revealBrowse579,revealBrowsePart588].join(':');}
 function clearPeekBrush589(f){if(!f)return;hidePeekArt593();f.__scratch589=null;f.__scratchUrl589=null;f.__scratchKey589=null;f.__peekPoint589=null;f.__peek588=false;if(f.__peekRaf589){cancelAnimationFrame(f.__peekRaf589);f.__peekRaf589=0;}if(f.__deepRaf589){cancelAnimationFrame(f.__deepRaf589);f.__deepRaf589=0;}for(const el of f.querySelectorAll(':scope > .peek-deep589,:scope > .strength-peek594'))releaseRevealLayer584(el);f.classList.remove('peek-cursor590');if(revealView579?.frame===f&&revealView579.front){const v=revealView579,p=revealDisplay579().part;revealFrontMask580(v.front,v.groups,p);revealCoverBack580(v,p);}}
@@ -12839,14 +12840,14 @@ function paintRevealLucky589(r=revealState579()){const gold=!rpsMode590()&&attem
 function syncRevealLucky589(){if(luckyAnimating466||spinning||transitioning||visibleWindow()||revealBrowse579!==null)return;const r=revealState579(),b=$('challenge'),n=attempts;if(!b||!luckyEligibleReveal588()||r.luckySeen589===n){paintRevealLucky589(r);return;}luckyAnimating466=true;luckyCountReveal467=false;luckyControls466(true);setGameBusy(true,{preserveSuccess:true});(async()=>{try{b.classList.add('lucky-sweep466');luckySound466([440,660,880,1320],.047);await luckyPause466(320);if(gameMode576!=='reveal'||r!==revealRun579||n!==attempts)return;r.luckySeen589=n;luckySetMain466(true);luckyCountReveal467=true;paintRevealLucky589(r);await luckyPause466(380);}finally{b.classList.remove('lucky-sweep466');luckyAnimating466=false;luckyCountReveal467=false;luckyControls466(false);setGameBusy(false);if(gameMode576==='reveal')paintRevealStats579();}})();}
 function endPeek588(frame){hidePeekArt593();if(!frame)return;const was=frame.__peek588;frame.__peekMobileOut623=false;frame.__peek588=false;frame.__peekPoint589=null;if(revealView579?.frame===frame&&(revealView579.front||revealInspect603(frame)))paintPeek589(frame,null);if(was)syncRevealAudio584(frame);}
 function strengthFrame594(){return $('path')?.querySelector('.stage-view > .stage > .photo-stack:not(.empty-photo)');}
-function strengthPeekAllowed594(){return gameMode576==='strength'&&challengeGeneral394&&peekPrefs588().on&&!spinning&&!transitioning&&!visibleWindow()&&!!strengthFrame594()&&viewed===current&&!stageLocked476(viewed)&&stages.slice(viewed+1).some(hasRealPhoto);}
+function strengthPeekAllowed594(){return gameMode576==='strength'&&challengeGeneral394&&peekPrefs588().on&&!spinning&&!transitioning&&!visibleWindow()&&!!strengthFrame594()&&!stageLocked476(viewed)&&stages.slice(viewed+1).some(hasRealPhoto);}
 function peekSweepAvailable623(frame){
   if(!frame||!challengeGeneral394||spinning||transitioning||visibleWindow()||document.hidden)return false;
   if(gameMode576==='strength'){
-    return frame===strengthFrame594()&&!!strengthFrame594()&&viewed===current&&!stageLocked476(viewed)&&stages.slice(viewed+1).some(hasRealPhoto);
+    return frame===strengthFrame594()&&!!strengthFrame594()&&!stageLocked476(viewed)&&stages.slice(viewed+1).some(hasRealPhoto);
   }
   if(gameMode576==='reveal'){
-    return frame===revealView579?.frame&&revealBrowse579===null&&!revealReplayDisplay588&&!!(revealView579?.front||revealInspectPhotos603().length>0);
+    return frame===revealView579?.frame&&!revealReplayDisplay588&&!!(revealView579?.front||revealInspectPhotos603().length>0);
   }
   return false;
 }
@@ -30772,7 +30773,7 @@ html.peek-touch-ready604 #path .photo-stack *{-webkit-user-select:none!important
     }
     activePairFrame609=frame;
     const currentStage=stages[viewed],next=stages[viewed+1],master=frame.querySelector(':scope > video.photo');
-    const pairReady=!!(viewed===current&&master&&currentStage&&next&&hasRealPhoto(next)&&isVideoSource(safeStageMediaUrl290(next.src))&&!stageLocked476(viewed));
+    const pairReady=!!(master&&currentStage&&next&&hasRealPhoto(next)&&isVideoSource(safeStageMediaUrl290(next.src))&&!stageLocked476(viewed));
     if(!pairReady){
       for(const layer of frame.querySelectorAll(':scope > .strength-peek594[data-pair-video609="true"]'))releaseRevealLayer584(layer);
       frame.__strengthPairKey609='';
