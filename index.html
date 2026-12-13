@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 645차</title>
-<!-- 645차: 행운의 휠 추가 확률은 금색으로 따로 표시하고 다음 도전의 판정에 한 번만 적용. -->
+<title>사진 해금 게임 646차</title>
+<!-- 646차: 도전 이어하기 안내가 표시된 뒤에도 제목에서 게임 모드 선택 창을 열 수 있도록 수정. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1859,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 645차">
+<meta name="generator" content="사진 해금 게임 646차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -28664,8 +28664,8 @@ window.addEventListener('pageshow',()=>{
 document.addEventListener('freeze',()=>{challengePageFrozen468=true;syncChallengeClock468(true);});
 document.addEventListener('resume',()=>{challengePageFrozen468=false;syncChallengeClock468();});
 window.__initialRestoreReady611=offerChallengeResume394().then(async()=>{
-  // A pending challenge-resume dialog must be visible immediately; otherwise restore the edit draft first.
-  if(!challengeResume394)await restoreEditDraft404();
+  // A pending challenge keeps precedence. Draft restoration still marks initialization complete.
+  await restoreEditDraft404();
   if(!visibleWindow()&&!stages.some(hasRealPhoto)&&stages.length===1&&!setTitle403&&!setRatio410)openMode592();
 });
 </script>
