@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 646차</title>
-<!-- 646차: 도전 이어하기 안내가 표시된 뒤에도 제목에서 게임 모드 선택 창을 열 수 있도록 수정. -->
+<title>사진 해금 게임 647차</title>
+<!-- 647차: 처음 저장할 때 세트명을 저장 이름으로 미리 입력. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1859,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 646차">
+<meta name="generator" content="사진 해금 게임 647차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -17578,7 +17578,7 @@ let loadedPresetName440='',loadedPresetId539=null;
 async function saveConfig({replaceWindow=false}={}){
   if(!syncOriginalSave641())return;
   let list=readConfigs();
-  const nameInput=await showInputDialog({kind:'save-name',title:'설정 저장',description:'이 설정의 저장 이름을 입력하세요.',value:loadedPresetName440||`설정 ${list.length+1}`,type:'text',inputMode:'text',replacePrevious:replaceWindow});
+  const nameInput=await showInputDialog({kind:'save-name',title:'설정 저장',description:'이 설정의 저장 이름을 입력하세요.',value:loadedPresetName440||setTitle403||`설정 ${list.length+1}`,type:'text',inputMode:'text',replacePrevious:replaceWindow});
   if(nameInput===null||!syncOriginalSave641())return;
   const name=nameInput.trim()||`설정 ${list.length+1}`;
   const persistentPromise=requestPersistentStorage();
