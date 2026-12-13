@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 668차</title>
+<title>사진 해금 게임 670차</title>
+<!-- 670차: 연속 도전 문구·특별 반응·음성 순서 리셋. -->
 <!-- 668차: 공개 모드 복구 음성은 강화 모드 강등 음성 데이터와 확률을 공유. -->
 <!-- 667차: 결과 음성의 수명을 미니게임 및 성공 연출과 분리, 다음 사용자 지정 음성 재생 시 교체. -->
 <!-- 666차: 등록 음성 파일명은 일반 텍스트, 이름 변경은 독립 연필 아이콘. -->
@@ -1870,7 +1871,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 668차">
+<meta name="generator" content="사진 해금 게임 670차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -9565,7 +9566,7 @@ function saveFreeRun466(){
 function restoreFreeRun466(){
  try{const s=JSON.parse(localStorage.getItem(FREE_RUN_KEY466)||'null');if(!s?.record?.freeMode465||JSON.stringify(s.ids)!==JSON.stringify(stages.map(x=>x.photoId))||!['easy','normal','hard'].includes(s.record.difficulty)||!Number.isInteger(s.current)||s.current<0||s.current>=stages.length-1||!Number.isSafeInteger(s.attempts)||s.attempts<0)return;
   firstCardUnlocked476=s.firstCardUnlocked476!==false;current=s.current;viewed=current;highestReached=Math.max(current,Math.min(stages.length-1,Number(s.highestReached)||0));attempts=s.attempts;if(!s.record.probabilitySettings435?.rules527)probabilitySettings435.rules527=legacyRules527(s.record.difficulty);enterFreePlay418(s.record.difficulty);challengeRun394={...s.record,startedAt:challengeClockStart468()};if(s.ticket)window.restoreChallengeTickets394?.(s.ticket);
-  if(challengeRun394.pending?.won){current=Math.min(stages.length-1,challengeRun394.pending.stage+(challengeRun394.pending.advanceCount452||1));viewed=current;highestReached=Math.max(highestReached,current);settleChallengeSuccess394();}else if(challengeRun394.pending){const demote=shouldRetreatOnFailure(),{state,used}=ticketFailureOutcome394(s.ticket,gameDifficulty,demote);window.restoreChallengeTickets394?.(state);if(demote&&!used&&current>0){current--;viewed=current;gainStrengthRecovery636(current);}settleChallengeFailure394(demote&&!used,used);}
+  if(challengeRun394.pending?.won){current=Math.min(stages.length-1,challengeRun394.pending.stage+(challengeRun394.pending.advanceCount452||1));viewed=current;highestReached=Math.max(highestReached,current);settleChallengeSuccess394(true);}else if(challengeRun394.pending){const demote=shouldRetreatOnFailure(),{state,used}=ticketFailureOutcome394(s.ticket,gameDifficulty,demote);window.restoreChallengeTickets394?.(state);if(demote&&!used&&current>0){current--;viewed=current;gainStrengthRecovery636(current);}settleChallengeFailure394(demote&&!used,used,true);}
  }catch(e){console.warn('자유 모드 기록 복원 실패',e);}
 }
 
@@ -9629,10 +9630,52 @@ function sfxRecord658(value,card=null){
  if(card&&value.cardId&&value.cardId!==card.photoId)return null;
  return value;
 }
+function clipList669(value){return sfxRecord658(value)?[value,...(Array.isArray(value.more669)?value.more669.filter(v=>sfxRecord658(v)):[])]:[];}
+function clipMode669(value){return ['random','order','unique'].includes(value?.mode669)?value.mode669:'unique';}
+function cleanClip669(v){return {name:String(v.name||'음성').slice(0,256),dataUrl:v.dataUrl,...audioDurationMeta642(v)};}
+function packClips669(items,mode='unique'){const list=items.filter(v=>sfxRecord658(v)).map(cleanClip669);if(!list.length)return null;const [first,...more]=list;return {...first,mode669:clipMode669({mode669:mode}),more669:more};}
+let clipHistory669=new WeakMap();
+function resetClipHistory670(){clipHistory669=new WeakMap();pendingReaction670=null;clearReactionVisual670();}
+function pickClip669(value,random=Math.random){const list=clipList669(value);if(!list.length)return null;if(list.length===1)return list[0];const mode=clipMode669(value);let h=clipHistory669.get(value);if(!h||h.n!==list.length||h.mode!==mode){h={n:list.length,mode,next:0,last:-1,bag:[]};clipHistory669.set(value,h);}let i;if(mode==='random')i=Math.floor(random()*list.length);else if(mode==='order'){i=h.next;h.next=(i+1)%list.length;}else{if(!h.bag.length){h.bag=list.map((_,i)=>i);for(let j=h.bag.length-1;j>0;j--){const k=Math.floor(random()*(j+1));[h.bag[j],h.bag[k]]=[h.bag[k],h.bag[j]];}if(h.bag[0]===h.last)[h.bag[0],h.bag[1]]=[h.bag[1],h.bag[0]];}i=h.bag.shift();}h.last=i;return list[i];}
+function mergeClips669(old,items,append=true){return packClips669([...(append?clipList669(old):[]),...items],clipMode669(old));}
+// 670: preset-level streak settings and independent transient presentation state.
+let pendingReaction670=null;
+const reactionKinds670=['win','fail','down','comeback','lose'];
+function reactionNumber670(v,d=2,min=2,max=999999){const n=Number(v);return v==null||v===''||!Number.isFinite(n)?d:Math.max(min,Math.min(max,Math.round(n)));}
+function reactionDesign670(o){return {color:/^#[0-9a-f]{6}$/i.test(o?.color||'')?o.color:'',style:['basic','cinema','impact'].includes(o?.style)?o.style:'cinema',font:['auto','sans','impact','serif'].includes(o?.font)?o.font:'auto'};}
+function normalizeReactionRule670(r){return {id:String(r?.id||'').slice(0,100),type:reactionKinds670.includes(r?.type)?r.type:'win',count:reactionNumber670(r?.count,5),message:['auto','custom','off'].includes(r?.message)?r.message:'auto',main:String(r?.main??'').slice(0,100),sub:String(r?.sub??'').slice(0,160),design:reactionDesign670(r?.design),chance:reactionNumber670(r?.chance,100,0,100),audio:packClips669(clipList669(r?.audio),clipMode669(r?.audio))};}
+function normalizeReaction670(o){return {enabled:o?.enabled!==false,start:reactionNumber670(o?.start),win:o?.win!==false,fail:o?.fail!==false,down:o?.down!==false,design:reactionDesign670(o?.design),rules:(Array.isArray(o?.rules)?o.rules:[]).slice(0,200).map(normalizeReactionRule670)};}
+function reactionNonDefault670(o){return !!o&&(o.rules?.length>0||o.enabled===false||o.start!==2||o.win===false||o.fail===false||o.down===false||o.design?.color||o.design?.style!=='cinema'||o.design?.font!=='auto');}
+function reactionLabel670(type,reveal=gameMode576==='reveal'){return {win:'연속 성공',fail:'연속 실패',down:'연속 '+(reveal?'복구':'강등'),comeback:'연속 실패 후 성공',lose:'연속 성공 후 실패'}[type];}
+function reactionText670(type,count,reveal=gameMode576==='reveal'){return {win:[count+'연속 성공!','거침없는 돌파!'],fail:[count+'연속 실패…','아직 끝나지 않았다!'],down:[count+'연속 '+(reveal?'복구':'강등')+'…',reveal?'다시 도전해 보자!':'끝없는 추락…'],comeback:['마침내 성공!',count+'연속 실패 끝에 돌파!'],lose:['연승 종료!',count+'연속 성공 기록 달성']}[type];}
+function reactionColor670(type,n){return type==='win'?(n>=10?'#ffda70':'#67e5a0'):type==='fail'?'#ff8585':type==='down'?'#c3a0ff':type==='comeback'?'#ffda70':'#ffab80';}
+function reactionMatch670(settings,d,previous,won,down){
+ const count=won?d.streak:-d.streak,kind=won?'win':down?'down':'fail',baseKind=down?'down':won?'win':'fail',baseCount=down?d.downStreak670:count;
+ const matches=settings.rules.filter(r=>r.type==='comeback'?won&&previous<=-r.count:r.type==='lose'?!won&&previous>=r.count:r.type==='win'?won&&count===r.count:r.type==='fail'?!won&&count===r.count:r.type==='down'?down&&d.downStreak670===r.count:false);
+ const priority={comeback:3,lose:3,down:2,win:1,fail:1};matches.sort((a,b)=>priority[b.type]-priority[a.type]||b.count-a.count);const rule=matches[0]||null;
+ const base=settings.enabled&&settings[baseKind]&&baseCount>=settings.start?{type:baseKind,count:baseCount}:down&&settings.enabled&&settings.fail&&count>=settings.start?{type:'fail',count}:null;
+ const actual=rule?(rule.type==='comeback'||rule.type==='lose'?Math.abs(previous):rule.type==='down'?d.downStreak670:count):baseCount;
+ return {kind,base,rule,actual};
+}
+function queueReaction670(d,previous,won,down,index){const settings=presetBgm442.reaction670||normalizeReaction670(null);const match=reactionMatch670(settings,d,previous,won,down);pendingReaction670={...match,index,settings,flushed:false,replaced:false};}
+function clearReactionVisual670(){if(typeof document!=='undefined')document.querySelectorAll('.reaction-overlay670').forEach(n=>n.remove());}
+function showReactionVisual670(type,count,main,sub,design={},preview=false){
+ if(!main&&!sub)return;clearReactionVisual670();const el=document.createElement('div');el.className='reaction-overlay670';el.setAttribute('aria-hidden','true');el.dataset.style670=design.style||'cinema';el.dataset.font670=design.font||'auto';el.dataset.level670=count>=20?'4':count>=10?'3':count>=5?'2':'1';el.style.setProperty('--reaction670',design.color||reactionColor670(type,count));const band=document.createElement('div');band.className='reaction-band670';const h=document.createElement('strong');h.textContent=main;const small=document.createElement('span');small.textContent=sub;band.append(h);if(sub)band.append(small);el.append(band);if(count>=10&&!matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<Math.min(12,Math.floor(count/2));i++){const dot=document.createElement('i');dot.style.setProperty('--x670',((i*71)%100)+'%');dot.style.setProperty('--y670',((i*47)%100)+'%');dot.style.setProperty('--dx670',((i%2?1:-1)*(20+(i*13)%65))+'px');dot.style.setProperty('--dy670',((i%3?1:-1)*(18+(i*7)%40))+'px');el.append(dot);}}
+ // Position above the existing success/clear banner, not on top of it.
+ (preview?document.body:document.documentElement).append(el);setTimeout(()=>el.remove(),1650);
+}
+function flushReaction670(kind,index){const p=pendingReaction670;if(!p||p.kind!==kind||p.index!==index||p.flushed)return false;p.flushed=true;const r=p.rule;
+ if(r&&r.message!=='off'){const [a,b]=reactionText670(r.type,p.actual);showReactionVisual670(r.type,p.actual,r.message==='custom'?r.main:a,r.message==='custom'?r.sub:b,r.design);}
+ else if(p.base){const [a]=reactionText670(p.base.type,p.base.count);showReactionVisual670(p.base.type,p.base.count,a,'',p.settings.design);}
+ if(r?.audio&&typeof sfxOn!=='undefined'&&sfxOn&&r.chance>0&&(r.chance>=100||Math.random()*100<r.chance)){p.replaced=typeof playOutcomeRecord670==='function'&&playOutcomeRecord670(pickClip669(r.audio));}
+ return p.replaced;
+}
+function reactionReplacesAudio670(kind,index){return !!(pendingReaction670?.kind===kind&&pendingReaction670.index===index&&pendingReaction670.replaced);}
+
 function commonSfx658(value){
  const o=value&&typeof value==='object'?value:{};
  const chance=(v,d)=>v==null||!Number.isFinite(Number(v))?d:Math.max(0,Math.min(100,Math.round(Number(v))));
- const audio=v=>{const a=sfxRecord658(v);return a?{name:String(a.name||'음성').slice(0,256),dataUrl:a.dataUrl,...audioDurationMeta642(a)}:null;};
+ const audio=v=>packClips669(clipList669(v),clipMode669(v));
  return {success:audio(o.success),failure:audio(o.failure),down:audio(o.down),successChance:chance(o.successChance,100),failureChance:chance(o.failureChance,100),downChance:chance(o.downChance,100)};
 }
 function effectKey658(target){return ({success:'successAudio294',special:'specialVoice442',failure:'failureAudio658',down:'demotionAudio658'})[target];}
@@ -9642,7 +9685,7 @@ function normalizePresetBgm442(value){
  const colors=Array.isArray(o.colors)?o.colors.filter(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)).slice(0,8):[];
  const audio=o.audio&&typeof o.audio.dataUrl==='string'&&/^data:audio\//i.test(o.audio.dataUrl)?{name:String(o.audio.name||'배경음').slice(0,256),dataUrl:o.audio.dataUrl,...audioDurationMeta642(o.audio)}:null;
  const customVolume=Number.isFinite(Number(o.customVolume442))?Math.max(0,Math.min(100,Number(o.customVolume442))):100;
- return {mode:o.mode==='custom'&&audio?'custom':'default',audio,colors:colors.length?colors:['#9274df'],customVolume442:customVolume,commonSfx658:commonSfx658(o.commonSfx658)};
+ return {mode:o.mode==='custom'&&audio?'custom':'default',audio,colors:colors.length?colors:['#9274df'],customVolume442:customVolume,commonSfx658:commonSfx658(o.commonSfx658),reaction670:normalizeReaction670(o.reaction670)};
 }
 function setPresetBgm442(value){presetBgm442=normalizePresetBgm442(value);window.syncPresetBgm442?.();if(bgmAudio)bgmAudio.volume=mainBgmGain459();}
 
@@ -9851,7 +9894,7 @@ function clearChallengeSave394(){
   try{localStorage.removeItem(CHALLENGE_CHECKPOINT394);}catch(error){warnChallengeStorage394(error);}
   queueChallengeStorage394(()=>configDBRequest('readwrite','delete',CHALLENGE_MEDIA394)).catch(error=>console.warn(error));
 }
-function resetChallenge394({preserveSave=false}={}){window.stopOutcomeAudio667?.();
+function resetChallenge394({preserveSave=false}={}){window.stopOutcomeAudio667?.();resetClipHistory670();
   resetReveal579();
   firstCardUnlocked476=false;
   clearTimeout(luckyButtonTimer466);try{localStorage.removeItem(FREE_RUN_KEY466);}catch{}
@@ -9892,6 +9935,7 @@ function syncFreeChallengeRecord465(){
   }
 }
 function beginChallengeAttempt394(won,advanceCount452=1,gameOverride524=null){
+  pendingReaction670=null;clearReactionVisual670();
   if(gameMode576==='reveal')return revealBegin579(won,gameOverride524,advanceCount452);
   clearPlinkoDraw452();
   const newRun=startChallengeRecord465();
@@ -9913,24 +9957,27 @@ function beginChallengeAttempt394(won,advanceCount452=1,gameOverride524=null){
   if(newRun)persistChallengeMedia394(run,stages);
 }
 // Record only settled outcomes, including a pending result restored from a checkpoint.
-function recordOutcome524(run,won){
+function recordOutcome524(run,won,down670=false,silent670=false){
  const p=run.pending;if(!p)return;
  const d=run.detail524||(run.detail524={stages:{},games:{},covered:0,streak:0,bestWin:0,bestLoss:0});
- if(!p.game524){d.streak=0;return;} // older pending records lack reliable game identity
+ if(!p.game524){d.streak=0;d.downStreak670=0;return;} // older pending records lack reliable game identity
  const game=Object.hasOwn(RESULT_GAMES524,p.game524)?p.game524:'other';
  for(const [map,key] of [[d.stages,String(p.stage+1)],[d.games,game]]){const row=map[key]||(map[key]={n:0,w:0});row.n++;row.w+=Number(won);}
- d.covered++;d.streak=won?Math.max(0,d.streak)+1:Math.min(0,d.streak)-1;
- d.bestWin=Math.max(d.bestWin,d.streak);d.bestLoss=Math.max(d.bestLoss,-d.streak);
+ const previous670=Number(d.streak)||0;
+ d.covered++;d.streak=won?Math.max(0,previous670)+1:Math.min(0,previous670)-1;
+ d.bestWin=Math.max(d.bestWin||0,d.streak);d.bestLoss=Math.max(d.bestLoss||0,-d.streak);
+ d.downStreak670=!won&&down670?(Number(d.downStreak670)||0)+1:0;d.bestDown670=Math.max(Number(d.bestDown670)||0,d.downStreak670);
+ if(!silent670)queueReaction670(d,previous670,won,down670,gameMode576==='reveal'?p.stage:Math.min(stages.length-1,p.stage+(won?(p.advanceCount452||1):1)));
 }
 const RESULT_GAMES524={dice:'주사위',roulette:'룰렛',horse:'경마',card:'하이&로',rps:'가위바위보',coin:'동전 던지기',claw:'인형뽑기',slot:'슬롯머신',plinko:'플링코',lucky:'행운의 휠 · 즉시 강화',other:'기타'};
-function settleChallengeSuccess394(){
+function settleChallengeSuccess394(silent670=false){
   const run=challengeRun394;
   if(!run?.pending)return;
   const target=Math.min(stages.length-1,run.pending.stage+(run.pending.advanceCount452||1));
   if(current<target){highestReached=Math.max(highestReached,current);checkpointChallenge394(run.pending.stage);return;}
   const completed=current===stages.length-1;
   if(completed)checkpointChallenge394(run.pending.stage);
-  recordOutcome524(run,true);run.wins++;run.pending=null;
+  recordOutcome524(run,true,false,silent670);run.wins++;run.pending=null;
   if(completed){
     completeChallengeRecord465(true);
   }else{
@@ -9938,10 +9985,10 @@ function settleChallengeSuccess394(){
     checkpointChallenge394();
   }
 }
-function settleChallengeFailure394(demoted,used){
+function settleChallengeFailure394(demoted,used,silent670=false){
   const run=challengeRun394;
   if(!run?.pending)return;
-  recordOutcome524(run,false);run.losses++;run.demotions+=Number(demoted);run.ticketsUsed+=Number(used);run.pending=null;
+  recordOutcome524(run,false,demoted,silent670);run.losses++;run.demotions+=Number(demoted);run.ticketsUsed+=Number(used);run.pending=null;
   checkpointChallenge394();
 }
 function normalizeTicketBalance448(ticket){const r=rules527();let tickets=Math.max(0,Math.min(r.max,Math.floor(Number(ticket?.tickets)||0))),progress=Math.max(0,Math.floor(Number(ticket?.progress)||0));if(tickets<r.max&&progress>=r.failures){tickets=Math.min(r.max,tickets+Math.floor(progress/r.failures)*r.amount);progress%=r.failures;}return {tickets,progress:tickets>=r.max?0:progress,enabled:ticket?.enabled!==false};}
@@ -9992,7 +10039,7 @@ function renderChallengeResult539(result,archived=false){if(result.gameMode576==
     ['총 도전 횟수',result.trials+'회'],['성공 횟수',result.wins+'회','good394'],
     ['실패 횟수',result.losses+'회','bad394'],['실제 성공률',(100*result.wins/Math.max(1,result.trials)).toFixed(2)+'%'],
     ...(normalizeRules527(result.probabilitySettings435?.rules527||legacyRules527(result.difficulty)).down||result.demotions?[['강등 횟수',result.demotions+'회']]:[]),...(shieldActive527(normalizeRules527(result.probabilitySettings435?.rules527||legacyRules527(result.difficulty)))||result.ticketsUsed?[['강등 방어권 사용 횟수',result.ticketsUsed+'회','ticket394']]:[]),
-    ['최장 연속 성공',result.detail524?.covered?result.detail524.bestWin+'회':result.trials?'—':'0회','good394'],['최장 연속 실패',result.detail524?.covered?result.detail524.bestLoss+'회':result.trials?'—':'0회','bad394']
+    ['최장 연속 성공',result.detail524?.covered?result.detail524.bestWin+'회':result.trials?'—':'0회','good394'],['최장 연속 실패',result.detail524?.covered?result.detail524.bestLoss+'회':result.trials?'—':'0회','bad394'],['최장 연속 강등',result.detail524?.bestDown670!=null?result.detail524.bestDown670+'회':result.trials?'—':'0회']
   ]);
   renderResultDifficulty527(result);$('challengeResultDifficulty394').textContent=result.freeMode465?'자유 모드':'도전 모드';
   $('challengeResultStage394').textContent='최종 도달 단계: '+result.finalStage+' / '+result.total;
@@ -10147,6 +10194,7 @@ function renderResult524(result){
  if(result.gameMode576==='reveal'){const segments=Object.entries(result.segments586||{}).map(([k,r])=>({k,...r}));if(segments.length){const section=resultNode524('h3','구간별 상세 기록','result-section524');list.append(section);for(const r of segments.sort((a,b)=>{const [as,ap]=a.k.split(':').map(Number),[bs,bp]=b.k.split(':').map(Number);return as-bs||ap-bp;})){const row=resultNode524('div',undefined,'result-row524 result-data524');const [stage,part]=r.k.split(':');for(const [v,c] of [[stage+'-'+part,''],[r.n,''],[r.w,'good394'],[r.n-r.w,'bad394'],[resultRate524(r).toFixed(1)+'%','']])row.append(resultNode524('span',String(v),c));list.append(row);}}}
 
  const games=$('resultGameList524');games.replaceChildren();
+ const streakSummary670=resultNode524('div',undefined,'result-game524 result-data524');streakSummary670.append(resultNode524('strong','최장 연속 도전 기록'),resultNode524('p',`성공 ${d?.bestWin??0}회 · 실패 ${d?.bestLoss??0}회 · ${result.gameMode576==='reveal'?'복구':'강등'} ${d?.bestDown670==null?'—':d.bestDown670+'회'}`,'result-note524'));games.append(streakSummary670);
  for(const [key,label] of Object.entries(RESULT_GAMES524)){const r=d?.games?.[key];if(!r?.n)continue;
   const card=resultNode524('div',undefined,'result-game524 result-data524'),head=resultNode524('div',undefined,'result-game-head524'),stats=resultNode524('div',undefined,'result-game-head524');
   head.append(resultNode524('strong',label),resultNode524('strong',resultRate524(r).toFixed(1)+'%','challenge-gold394'));
@@ -10213,13 +10261,13 @@ async function resumeChallenge394(){
     if(run.pending?.won){
       current=Math.min(stages.length-1,current+(run.pending.advanceCount452||1));viewed=current;highestReached=Math.max(highestReached,current);
       if(current===stages.length-1){challengeRun394.startedAt=null;}
-      settleChallengeSuccess394();
+      settleChallengeSuccess394(true);
     }else if(run.pending){
       const wouldDemote=shouldRetreatOnFailure();
       const {state,used}=ticketFailureOutcome394(ticket,gameDifficulty,wouldDemote);
       window.restoreChallengeTickets394?.(state);
       if(wouldDemote&&!used&&current>0){current--;viewed=current;gainStrengthRecovery636(current);}
-      settleChallengeFailure394(wouldDemote&&!used,used);
+      settleChallengeFailure394(wouldDemote&&!used,used,true);
     }
     closeWindow('challengeResumeModal394',{force:true});
     normalizeLoadedSilhouettes641(stages);draw();checkpointChallenge394();prepareMissingSilhouettes();
@@ -11190,6 +11238,7 @@ window.addEventListener('blur',()=>{successSpaceHeld546=false;});
 function trackSuccessAudio545(node){successAudioOwner545?.trackAudio(node);return node;}
 function scheduleSuccessAudio545(sequence,fn,ms){if(sequence)sequence.laterAudio(fn,ms);else setTimeout(fn,ms);}
 async function finishSuccessPresentation545(sequence,rank,{final=false,preview=false,onSettled=null}={}){
+  if(!preview)flushReaction670('win',rank-1);
   // The shared transition already waits 100 ms after landing. Do not wait for
   // the decorative effects a second time; let them finish independently.
   if(sequence.skipped){try{if(final)finishChallengeCelebration394(challengeResult394);}finally{sequence.close();}return;}
@@ -12951,7 +13000,7 @@ const assessment=classify527(result),idx=ratingIndex533(assessment),mean=result.
 finally{if(quickJob533===job)quickJob533=null;}
 if(!best){quickRevealNote587='현재 구간 수 및 확률 순서로 목표 난이도에 도달할 수 없습니다.';refreshRevealQuick587();return;}const r=revealState579();if(r.started&&!challengeGeneral394&&!confirm('도전 중 난이도를 변경하면 자유 모드로 전환됩니다. 계속할까요?'))return;if(r.started){setFreeModePreference394(true);r.free586=true;}quickRevealUndo587={owner:stages,values:targets.map(s=>[s,s.revealProb579?.slice()])};targets.forEach((s,j)=>s.revealProb579=best.arr[j]);const key=revealAnalysis586().key;quickRevealUndo587.key=key;quickRevealBase587={owner:stages,key,base};quickRevealNote587=levels[i][1]+' 난이도로 성공 확률을 조정했습니다.';saveData();renderEdit();draw();toast(quickRevealNote587);}
 function undoRevealQuick587(){if(fairRps590())return undoFairQuick590();const u=quickRevealUndo587;if(!u||u.owner!==stages||u.key!==revealAnalysis586().key||spinning||transitioning)return;for(const [s,v] of u.values){if(v)s.revealProb579=v;else delete s.revealProb579;}quickRevealUndo587=null;quickRevealBase587=null;quickRevealNote587='변경 전 확률을 복원했습니다.';saveData();renderEdit();draw();toast(quickRevealNote587);}
-function renderRevealArchived587(r,archived){const a=r.analysis527||{},d=r.detail524||{},modal=$('challengeResultModal394');modal.dataset.revealResult586='1';$('challengeResultTitle394').textContent='도전 완료!';$('challengeResultTitle394').nextElementSibling.textContent='모든 단계를 돌파했습니다.';$('resultSetTitle403').textContent=normalizeSetTitle403(r.setTitle403);$('resultSetTitle403').hidden=!$('resultSetTitle403').textContent;$('challengeFinalTime394').textContent=formatChallengeTime394(r.elapsedMs);$('resultDifficulty527').textContent=r.configChanged527?'구성 변경':a.label||'미분석';$('resultDifficulty527').style.color=r.configChanged527?'var(--muted)':a.color||'var(--muted)';$('resultEstimate527').textContent=r.configChanged527?'도전 중 성공 확률 또는 복구 규칙 변경':revealEstimateText586(a);fillChallengeGrid394('challengeResultStats394',[['총 도전 횟수',r.trials+'회'],[r.play590==='rps'?'승리 횟수':'성공 횟수',r.wins+'회','good394'],[r.play590==='rps'?'패배 횟수':'실패 횟수',r.losses+'회','bad394'],[r.play590==='rps'?'실제 승리율':'실제 성공률',r.trials?(100*r.wins/r.trials).toFixed(2)+'%':'—'],...(r.play590==='rps'?[['무승부 횟수',(r.draws590||0)+'회']]:[]),['복구 횟수',(r.restores||0)+'회'],['스킵한 구간',(r.skips||0)+'구간'],['일반 스킵',(r.singleSkips586||0)+'회'],['단계 스킵',(r.stageSkips586||0)+'회'],['보상 추가 공개',(r.rewardSegments588||0)+'구간'],['행운의 휠',(r.wheelDraws588||0)+'회'],['확률 UP',(r.wheelUps588||0)+'회'],['휠 구간 스킵',(r.wheelSkips588||0)+'구간'],['플링코 추가 공개',(r.plinkoExtra588||0)+'구간'],['최장 연속 성공',(d.bestWin||0)+'회','good394'],['최장 연속 실패',(d.bestLoss||0)+'회','bad394']]);$('challengeResultStage394').textContent=`최종 도달 단계: ${r.finalStage} / ${r.total} · 전체 ${r.totalSegments587||0}구간`;$('challengeResultDifficulty394').textContent=r.freeMode465?'자유 모드':'도전 모드';renderResult524(r);setResultTab524(0);configureResultArchive539(r,archived);openWindow('challengeResultModal394');}
+function renderRevealArchived587(r,archived){const a=r.analysis527||{},d=r.detail524||{},modal=$('challengeResultModal394');modal.dataset.revealResult586='1';$('challengeResultTitle394').textContent='도전 완료!';$('challengeResultTitle394').nextElementSibling.textContent='모든 단계를 돌파했습니다.';$('resultSetTitle403').textContent=normalizeSetTitle403(r.setTitle403);$('resultSetTitle403').hidden=!$('resultSetTitle403').textContent;$('challengeFinalTime394').textContent=formatChallengeTime394(r.elapsedMs);$('resultDifficulty527').textContent=r.configChanged527?'구성 변경':a.label||'미분석';$('resultDifficulty527').style.color=r.configChanged527?'var(--muted)':a.color||'var(--muted)';$('resultEstimate527').textContent=r.configChanged527?'도전 중 성공 확률 또는 복구 규칙 변경':revealEstimateText586(a);fillChallengeGrid394('challengeResultStats394',[['총 도전 횟수',r.trials+'회'],[r.play590==='rps'?'승리 횟수':'성공 횟수',r.wins+'회','good394'],[r.play590==='rps'?'패배 횟수':'실패 횟수',r.losses+'회','bad394'],[r.play590==='rps'?'실제 승리율':'실제 성공률',r.trials?(100*r.wins/r.trials).toFixed(2)+'%':'—'],...(r.play590==='rps'?[['무승부 횟수',(r.draws590||0)+'회']]:[]),['복구 횟수',(r.restores||0)+'회'],['스킵한 구간',(r.skips||0)+'구간'],['일반 스킵',(r.singleSkips586||0)+'회'],['단계 스킵',(r.stageSkips586||0)+'회'],['보상 추가 공개',(r.rewardSegments588||0)+'구간'],['행운의 휠',(r.wheelDraws588||0)+'회'],['확률 UP',(r.wheelUps588||0)+'회'],['휠 구간 스킵',(r.wheelSkips588||0)+'구간'],['플링코 추가 공개',(r.plinkoExtra588||0)+'구간'],['최장 연속 성공',(d.bestWin||0)+'회','good394'],['최장 연속 실패',(d.bestLoss||0)+'회','bad394'],['최장 연속 복구',d.bestDown670!=null?d.bestDown670+'회':r.trials?'—':'0회']]);$('challengeResultStage394').textContent=`최종 도달 단계: ${r.finalStage} / ${r.total} · 전체 ${r.totalSegments587||0}구간`;$('challengeResultDifficulty394').textContent=r.freeMode465?'자유 모드':'도전 모드';renderResult524(r);setResultTab524(0);configureResultArchive539(r,archived);openWindow('challengeResultModal394');}
 function revealUnlockedCount587(){const r=revealState579();return Math.min(revealPhotos579().length,r.target+revealOffset582()+(revealStageComplete583(r)?1:0));}
 async function shareRevealCatalog587(items,job){const files=[],per=12,w=960,cellW=440,cellH=270;for(let k=0;k<items.length;k+=per){job.check();job.update('도감 이미지 생성 중',k,items.length);const page=items.slice(k,k+per),c=document.createElement('canvas');c.width=w;c.height=94+Math.ceil(page.length/2)*(cellH+52)+25;const ctx=c.getContext('2d');ctx.fillStyle='#101827';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#fff';ctx.font='bold 32px sans-serif';ctx.textAlign='center';ctx.fillText((normalizeSetTitle403(setTitle403)||'도감')+' · 공개 모드',w/2,50);ctx.font='20px sans-serif';for(let i=0;i<page.length;i++){job.check();const {stage,index,locked}=page[i],x=30+(i%2)*470,y=85+Math.floor(i/2)*(cellH+52);ctx.fillStyle='#000';ctx.fillRect(x,y,cellW,cellH);if(locked){ctx.fillStyle='#fff';ctx.fillText('🔒',x+cellW/2,y+cellH/2-22);ctx.fillText('잠긴 단계',x+cellW/2,y+cellH/2+12);}else{let src=safeStageMediaUrl290(stage.src);if(isVideoSource(src)){const p=await getVideoPosterDataUrl228(src);src=typeof p==='string'?p:p?.dataUrl||p?.poster;}if(src){const im=new Image();im.src=src;try{await im.decode();const scale=Math.min(cellW/im.naturalWidth,cellH/im.naturalHeight),iw=im.naturalWidth*scale,ih=im.naturalHeight*scale;ctx.drawImage(im,x+(cellW-iw)/2,y+(cellH-ih)/2,iw,ih);}catch{}}}ctx.fillStyle='#fff';ctx.fillText(`${index+1}단계`,x+cellW/2,y+cellH+30);}const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('공유 이미지 생성 실패')),'image/png'));files.push(new File([blob],`photo-reveal-catalog-${k/per+1}.png`,{type:'image/png'}));}return files;}
 
@@ -12984,7 +13033,7 @@ function restoreRevealProgress636(){
   revealPending579=saved.pending?.stage===stages.indexOf(target)&&saved.pending.segment===r.part+1?saved.pending:null;
   if(revealPending579){
    const pending=revealPending579,result=revealRun579;
-   revealRecord586(result,pending.won);
+   revealRecord586(result,pending.won,!pending.won&&pending.restore&&result.part>0,true);
    if(pending.won){
     const delta=Math.min(revealCount579(target)-result.part,pending.advanceCount452||1);
     result.part+=delta;result.wins++;
@@ -13005,7 +13054,7 @@ function restoreRevealProgress636(){
   }
  }catch(error){console.warn('공개 진행 복원 실패',error);}
 }
-function resetReveal579(){try{localStorage.removeItem(REVEAL_PROGRESS_KEY636);}catch{}clearSync587();revealRun579=null;revealPending579=null;revealBrowse579=null;revealBrowsePart588=null;revealReplayDisplay588=null;disposeRevealFrame584();revealView579=null;}
+function resetReveal579(){resetClipHistory670();try{localStorage.removeItem(REVEAL_PROGRESS_KEY636);}catch{}clearSync587();revealRun579=null;revealPending579=null;revealBrowse579=null;revealBrowsePart588=null;revealReplayDisplay588=null;disposeRevealFrame584();revealView579=null;}
 function revealState579(){
  const sig=revealSignature579(),targets=revealTargets579();
  if(!revealRun579||revealRun579.sig!==sig){if(revealRun579)try{localStorage.removeItem(REVEAL_PROGRESS_KEY636);}catch{}clearSync587();revealRun579={sig,target:0,part:0,wins:0,losses:0,restores:0,skips:0,started:0,finished:0};revealPending579=null;revealBrowse579=null;revealBrowsePart588=null;revealReplayDisplay588=null;disposeRevealFrame584();revealView579=null;attempts=0;}
@@ -13099,11 +13148,11 @@ function drawReveal579(){const r=revealState579(),path=$('path'),d=revealDisplay
  paintRevealStats579();if(!d.back)window.refreshSharedFixedPhotoActionSlot285?.();fitRevealFrame579();syncRevealAudio584();if($('editmodal')?.classList.contains('show'))renderEdit();queueHomeContentRefit();}
 function revealNavigate579(delta){if(spinning||transitioning||visibleWindow())return;const r=revealState579(),photos=revealPhotos579(),offset=revealOffset582(),live=Math.min(photos.length-1,r.target+offset);if(live<0)return;const options=[];for(let i=0;i<=live;i++){if(i<offset){options.push({index:i,part:0});continue;}const count=i<live?revealCount579(photos[i]):Math.min(r.part,revealCount579(photos[i]));for(let part=1;part<=count;part++)if(i!==live||part!==r.part)options.push({index:i,part});}options.push(null);const now=revealBrowse579===null?options.length-1:options.findIndex(x=>x&&x.index===revealBrowse579&&x.part===revealBrowsePart588);const next=options[((now+delta)%options.length+options.length)%options.length];if(revealBrowse579===null&&next)rememberBrowse587();revealBrowse579=next?.index??null;revealBrowsePart588=next?.part??null;draw();if(next===null)restoreBrowse587();}
 function bindRevealReplay588(frame){let press=null,timer=0;const clear=()=>{clearTimeout(timer);timer=0;press=null;};frame.addEventListener('pointerdown',e=>{if(peekAllowed588()||!e.isPrimary||e.button!==0||transitioning||spinning||visibleWindow())return;const r=revealState579(),photos=revealPhotos579(),index=revealBrowse579??r.target+revealOffset582(),part=revealBrowse579===null?r.part:revealBrowsePart588;if(!photos[index]||index<revealOffset582()||!(part>0))return;press={id:e.pointerId,x:e.clientX,y:e.clientY};timer=setTimeout(()=>{if(!press||transitioning||spinning||visibleWindow()||!frame.isConnected)return;frame.__heldReplay588=true;clear();void replayUnlocked588(photos[index],part);},520);},true);frame.addEventListener('pointermove',e=>{if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>12)clear();},true);for(const event of ['pointercancel','pointerleave'])frame.addEventListener(event,clear,true);frame.addEventListener('pointerup',()=>{clear();if(frame.__heldReplay588)setTimeout(()=>{frame.__heldReplay588=false;},450);},true);frame.addEventListener('contextmenu',e=>e.preventDefault());}
-async function replayUnlocked588(stage,part){if(transitioning||spinning||visibleWindow()||!stage||part<1)return;const r=revealState579(),index=revealPhotos579().indexOf(stage),live=r.target+revealOffset582();if(index>live||(index===live&&part>r.part))return;transitioning=true;setTransitionLock(true);let sequence,feedback,clearText;try{revealReplayDisplay588=revealDisplayFor588(stage,part-1,true);drawReveal579();sequence=beginSuccessSequence545();const change=await revealFade579(part-1,part,sequence);const full=part===revealCount579(stage);if(sequence.skipped){sequence.close();sequence=beginSuccessSequence545();}feedback=revealSuccessFeedback581(change,revealProbs579(stage)[part-1]??100,stages.indexOf(stage),full);sequence.onSkip(feedback);if(full){clearText=revealClearText583(stage,stage===revealPhotos579().at(-1));sequence.onSkip(clearText);}await sequence.wait(full?1050:780);}finally{feedback?.();clearText?.();sequence?.close();revealReplayDisplay588=null;transitioning=false;setTransitionLock(false);draw();}}
+async function replayUnlocked588(stage,part){if(transitioning||spinning||visibleWindow()||!stage||part<1)return;const r=revealState579(),index=revealPhotos579().indexOf(stage),live=r.target+revealOffset582();if(index>live||(index===live&&part>r.part))return;transitioning=true;setTransitionLock(true);let sequence,feedback,clearText;try{revealReplayDisplay588=revealDisplayFor588(stage,part-1,true);drawReveal579();sequence=beginSuccessSequence545();const change=await revealFade579(part-1,part,sequence);const full=part===revealCount579(stage);if(sequence.skipped){sequence.close();sequence=beginSuccessSequence545();}feedback=revealSuccessFeedback581(change,revealProbs579(stage)[part-1]??100,stages.indexOf(stage),full,true);sequence.onSkip(feedback);if(full){clearText=revealClearText583(stage,stage===revealPhotos579().at(-1));sequence.onSkip(clearText);}await sequence.wait(full?1050:780);}finally{feedback?.();clearText?.();sequence?.close();revealReplayDisplay588=null;transitioning=false;setTransitionLock(false);draw();}}
 
 function revealStart586(r){if(!r.started){window.scheduleEditDraft404?.(true);r.started=Date.now();r.analysis586=revealAnalysis586();r.play590=revealSet577.play590||'normal';r.prob590=revealSet577.prob590||'custom';r.free586=!!challengeGeneral394;}}
-function revealRecord586(r,won){const p=revealPending579;if(!p)return;r.pending=p;recordOutcome524(r,won);r.pending=null;const key=String(p.stage+1)+':'+p.segment;const row=(r.segments586||={})[key]||((r.segments586||={})[key]={n:0,w:0});row.n++;row.w+=Number(won);}
-function revealBegin579(won,gameOverride=null,advanceCount452=1){const r=revealState579();if(revealPending579)return;revealStart586(r);const stage=revealTargets579()[r.target];revealPending579={won:!!won,stage:stages.indexOf(stage),segment:r.part+1,advanceCount452,game524:gameOverride||$('modal')?.querySelector('.modalbox')?.dataset.gameType||'other',restore:!won&&r.part>0&&revealSet577.restore&&Math.random()*100<revealSet577.chance};delete r.bonus588;saveRevealProgress636();paintRevealStats579();}
+function revealRecord586(r,won,down670=false,silent670=false){const p=revealPending579;if(!p)return;r.pending=p;recordOutcome524(r,won,down670,silent670);r.pending=null;const key=String(p.stage+1)+':'+p.segment;const row=(r.segments586||={})[key]||((r.segments586||={})[key]={n:0,w:0});row.n++;row.w+=Number(won);}
+function revealBegin579(won,gameOverride=null,advanceCount452=1){const r=revealState579();if(revealPending579)return;pendingReaction670=null;clearReactionVisual670();revealStart586(r);const stage=revealTargets579()[r.target];revealPending579={won:!!won,stage:stages.indexOf(stage),segment:r.part+1,advanceCount452,game524:gameOverride||$('modal')?.querySelector('.modalbox')?.dataset.gameType||'other',restore:!won&&r.part>0&&revealSet577.restore&&Math.random()*100<revealSet577.chance};delete r.bonus588;saveRevealProgress636();paintRevealStats579();}
 function revealHighlightMask580(groups,a,b){const c=document.createElement('canvas');const n=Math.round(Math.sqrt(groups.length));c.width=c.height=n;const ctx=c.getContext('2d'),d=ctx.createImageData(n,n);const inside=i=>i>=0&&i<groups.length&&groups[i]>a&&groups[i]<=b;for(let i=0;i<groups.length;i++){if(!inside(i))continue;const x=i%n,y=Math.floor(i/n),edge=(x>0&&!inside(i-1))||(x<n-1&&!inside(i+1))||(y>0&&!inside(i-n))||(y<n-1&&!inside(i+n));d.data[4*i]=edge?255:219;d.data[4*i+1]=edge?246:205;d.data[4*i+2]=255;d.data[4*i+3]=edge?205:80;}ctx.putImageData(d,0,0);return c.toDataURL();}
 async function revealFade579(from,to,sequence=null,onFadeStart=null){
  const v=revealView579;if(v?.frame){clearPeekBrush589(v.frame);endPeek588(v.frame);}if(!v?.front||!v.groups)return null;
@@ -13116,15 +13165,15 @@ async function revealFade579(from,to,sequence=null,onFadeStart=null){
  return {v,a,b,reduced};
 }
 function revealRegionFlash581(change){if(!change||change.reduced||!change.v.frame.isConnected)return null;const {v,a,b}=change,highlight=document.createElement('div');highlight.className='reveal-highlight580';highlight.style.backgroundImage=`url("${revealHighlightMask580(v.groups,a,b)}")`;v.frame.append(highlight);const animation=highlight.animate([{opacity:.88},{opacity:.65,offset:.25},{opacity:0}],{duration:620,easing:'ease-out',fill:'forwards'});animation.finished.catch(()=>{}).finally(()=>highlight.remove());return {highlight,animation};}
-function revealSuccessFeedback581(change,prob,target,full){
+function revealSuccessFeedback581(change,prob,target,full,replay670=false){
  const flash=revealRegionFlash581(change),layer=document.createElement('div');layer.className='reveal-success-flash582';layer.dataset.resultFixed257='success';document.documentElement.append(layer);
- audioStart();successFX(prob,false,target+1,null,true);if(full)window.playCardSuccessAudio294?.(target);
+ audioStart();successFX(prob,false,target+1,null,true);if(full)window.playCardSuccessAudio294?.(target,replay670);else if(!replay670)flushReaction670('win',target);
  return ()=>{flash?.animation.cancel();flash?.highlight.remove();layer.remove();};
 }
 function revealClearText583(target,final){audioStart();for(const [i,f] of (final?[523,659,784,1047]:[659,784,1047]).entries())setTimeout(()=>tone(f,.22,'triangle',.055),i*65);const el=document.createElement('div');el.className='reveal-clear583';el.textContent=final?'최종 목표 달성!':`${stages.indexOf(target)+1}단계 클리어!`;document.documentElement.append(el);return ()=>el.remove();}
 async function revealAdvance579(skip=false,whole=false,bonusCount=1,rewardOnly=false){const r=revealState579(),s=revealTargets579()[r.target];if(!s||revealStageComplete583(r)||(!skip&&!rewardOnly&&!revealPending579?.won)||transitioning)return;revealStart586(r);if(skip)r.free586=true;const prob=effectiveProbability466();revealOutcome620={frame:revealView579?.frame,openingBack:false};transitioning=true;setTransitionLock(true);let sequence=null,feedback=null,stopFeedback=null,clearText=null;
  try{syncRevealAudio584();await closeGameBeforeCardTransition441();sequence=beginSuccessSequence545();const to=whole?revealCount579(s):Math.min(revealCount579(s),r.part+bonusCount),delta=to-r.part;let change;if(skip){const v=revealView579;if(v?.frame){clearPeekBrush589(v.frame);endPeek588(v.frame);}if(v?.front){startRevealVideo584(v.frame);revealFrontMask580(v.front,v.groups,to);revealCoverBack580(v,to);change={v,a:r.part,b:to,reduced:true};}}else change=await revealFade579(r.part,to,sequence);r.part=to;if(skip){r.skips+=delta;if(whole)r.stageSkips586=(r.stageSkips586||0)+1;else r.singleSkips586=(r.singleSkips586||0)+1;}else if(rewardOnly){r.rewardSegments588=(r.rewardSegments588||0)+delta;r.wheelSkips588=(r.wheelSkips588||0)+delta;}else{revealRecord586(r,true);delete r.bonus588;r.wins++;if(delta>1){r.rewardSegments588=(r.rewardSegments588||0)+delta-1;r.plinkoExtra588=(r.plinkoExtra588||0)+delta-1;}}const full=revealStageComplete583(r),final=full&&r.target===revealTargets579().length-1;if(full&&revealView579?.front){releaseRevealLayer584(revealView579.front);revealView579.front=null;revealView579.auto582=false;const bk=revealView579.frame.querySelector('[data-kind="back"]');if(bk){revealMaskStyle579(bk,"none");bk.style.visibility="visible";}}syncRevealAudio584();
- if(!skip||full){if(sequence.skipped){sequence.close();sequence=beginSuccessSequence545();}if(!skip){feedback=revealSuccessFeedback581(change,prob,stages.indexOf(s),full);stopFeedback=sequence.onSkip(feedback);}if(full){if(final){r.finished=Date.now();delete r.recovery636;saveRevealProgress636();celebrateFinal(sequence,()=>showRevealResult586(r));}else{clearText=revealClearText583(s,false);sequence.onSkip(clearText);}}if(!skip)await sequence.wait(full?(final?2050:1050):780);else if(final)await sequence.wait(2050);else if(clearText){const cleanup=clearText;clearText=null;setTimeout(cleanup,1050);}}
+ if(!skip||full){if(sequence.skipped){sequence.close();sequence=beginSuccessSequence545();}if(!skip){feedback=revealSuccessFeedback581(change,prob,stages.indexOf(s),full,rewardOnly);stopFeedback=sequence.onSkip(feedback);}if(full){if(final){r.finished=Date.now();delete r.recovery636;saveRevealProgress636();celebrateFinal(sequence,()=>showRevealResult586(r));}else{clearText=revealClearText583(s,false);sequence.onSkip(clearText);}}if(!skip)await sequence.wait(full?(final?2050:1050):780);else if(final)await sequence.wait(2050);else if(clearText){const cleanup=clearText;clearText=null;setTimeout(cleanup,1050);}}
  if(full){r.viewStarted583=Date.now();if(final&&!r.finished)r.finished=Date.now();}
  }finally{stopFeedback?.();feedback?.();clearText?.();sequence?.close();revealPending579=null;revealOutcome620=null;transitioning=false;setTransitionLock(false);draw();saveData();}}
 async function revealFailure579(restore,prob=revealProbNow579()){
@@ -13145,7 +13194,7 @@ async function revealFailure579(restore,prob=revealProbNow579()){
    const recovery=after>before?{base,after}:null;
    sequence=beginSuccessSequence545();
    try{change=await revealFade579(r.part,part,sequence,recovery?duration=>showRecoveryProbability637(recovery,sequence,duration):null);}
-   finally{revealRecord586(r,false);revealPending579=null;r.losses++;r.part=part;r.restores++;gainRecovery636(r,key,base);showRecoveryProbability637(recovery,sequence);sequence.close();saveRevealProgress636();}
+   finally{revealRecord586(r,false,true);revealPending579=null;r.losses++;r.part=part;r.restores++;gainRecovery636(r,key,base);showRecoveryProbability637(recovery,sequence);sequence.close();saveRevealProgress636();}
    syncRevealAudio584();
   }else{revealRecord586(r,false);revealPending579=null;r.losses++;saveRevealProgress636();}
   revealRegionFlash581(change);audioStart();sharedFailureVisual581(prob);window.playFailureAudio658?.(stages.indexOf(revealTargets579()[r.target]),recover);
@@ -18117,7 +18166,7 @@ function bindConfigDrag(row,handle){
 }
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // 76차: 모든 창을 단일 관리합니다. 창 전환 시 겹치지 않고, 뒤로가기는 열린 창만 닫습니다.
-const WINDOW_IDS=['audioLibrary643','audioEditor642','commonSfxModal658','peekModal594','modeModal592','revealColorModal582','revealAutoModal577','rulesModal527','analysis525','captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','gamePoolModal627','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','archiveLinkModal540','historyModal539','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
+const WINDOW_IDS=['audioLibrary643','audioEditor642','reactionRule670','reactionModal670','commonSfxModal658','peekModal594','modeModal592','revealColorModal582','revealAutoModal577','rulesModal527','analysis525','captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','gamePoolModal627','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','archiveLinkModal540','historyModal539','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
 let windowHistoryActive=false,suppressWindowPop=false;
 function visibleWindow(){return WINDOW_IDS.find(id=>$(id)?.classList.contains('show'))||null}
 let activeInputDialogFinish=null;
@@ -18435,6 +18484,7 @@ function closeWindow(id=visibleWindow(),{fromPopstate=false,force=false}={}){
   if(id==='modal'&&(spinning||transitioning)&&!fromPopstate&&!force)return;
   $(id)?.classList.remove('show');
   if(id==='audioEditor642')window.closeAudioEditor642?.();
+  if(id==='reactionRule670')window.clearReactionDraft670?.();
   if(gameMode576==='reveal'&&(id==='photoPreviewModal'||id==='revealAutoModal577'))requestAnimationFrame(()=>syncRevealAudio584());
   if(id==='modal'){stopMiniMusic459();const gameBox=$('modal')?.querySelector('.modalbox');gameBox?.rpsCleanup489?.();resetDesktopGameFit503(gameBox);}
   queueLuckyButton466();
@@ -20760,7 +20810,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       // moving body would also move the fixed action buttons and the card's reference position.
       sequence545.onSkip(()=>impact.remove());
       sequence545.audio(()=>{audioStart();upgradeImpactSound(tierPitchScale(nextIndex+1));tone(58*tierPitchScale(nextIndex+1),.22,'sine',.13*1.10);});
-      try{window.playCardSuccessAudio294?.(nextIndex);}catch(error){console.warn('카드별 성공 효과음 재생 실패',error);}
+      try{if(!replay)flushReaction670('win',nextIndex);window.playCardSuccessAudio294?.(nextIndex,replay);}catch(error){console.warn('카드별 성공 효과음 재생 실패',error);}
       // 667: ordinary custom result audio is independent of the visual sequence, including skip.
       sequence545.laterAudio(()=>tone(880*tierPitchScale(nextIndex+1),.12,'triangle',.09*1.10),45);sequence545.laterAudio(()=>tone(1320*tierPitchScale(nextIndex+1),.24,'sine',.08*1.10),100);sequence545.laterAudio(()=>tone(1760*tierPitchScale(nextIndex+1),.3,'triangle',.06*1.10),165);setTimeout(()=>impact.remove(),750);
       await sequence545.wait(100);return true;
@@ -23667,7 +23717,9 @@ function fitDesktopPreview384(){
           if(value.cardId!==undefined&&(typeof value.cardId!=='string'||value.cardId.length>256))throw new Error(`${index+1}단계의 성공 효과음 카드 ID가 올바르지 않습니다.`);
           if(value.name!==undefined&&(typeof value.name!=='string'||value.name.length>256))throw new Error(`${index+1}단계의 성공 효과음 이름이 올바르지 않습니다.`);
           if(value.mimeType!==undefined&&(typeof value.mimeType!=='string'||!/^audio\//i.test(value.mimeType)))throw new Error(`${index+1}단계의 성공 효과음 MIME 형식이 올바르지 않습니다.`);
-          const audioMetadata={...value};delete audioMetadata.dataUrl;validateBackupTree291(audioMetadata);
+          const audioMetadata={...value};delete audioMetadata.dataUrl;delete audioMetadata.more669;validateBackupTree291(audioMetadata);
+          if(value.mode669!==undefined&&!['random','order','unique'].includes(value.mode669))throw Error('효과음 재생 방식이 올바르지 않습니다.');
+          if(value.more669!==undefined){if(!Array.isArray(value.more669)||value.more669.length>10000)throw Error('효과음 목록이 올바르지 않습니다.');for(const clip of value.more669){if(!clip||typeof clip!=='object'||Array.isArray(clip)||!/^audio\//i.test(portableMediaMime291(clip.dataUrl,binaryMedia333)))throw Error('추가 효과음 파일 형식이 올바르지 않습니다.');const m={...clip};delete m.dataUrl;validateBackupTree291(m);if(typeof clip.name!=='string'||clip.name.length>256)throw Error('효과음 이름이 올바르지 않습니다.');}}
           continue;
         }
         validateBackupTree291(value);
@@ -24200,7 +24252,7 @@ function fitDesktopPreview384(){
     if(setTitle)payload.setTitle403=setTitle;
     const ratio=normalizeSetRatio410(setRatio);if(ratio)payload.setRatio410=ratio;
     const prob=normalizeProbabilitySettings435(probability);payload.probabilitySettings435=prob;
-    if(presetBgm?.audio||presetBgm?.commonSfx658?.success||presetBgm?.commonSfx658?.failure||presetBgm?.commonSfx658?.down||(presetBgm?.commonSfx658&& (presetBgm.commonSfx658.successChance!==100||presetBgm.commonSfx658.failureChance!==100||presetBgm.commonSfx658.downChance!==100)))payload.presetBgm442={...presetBgm,mode:presetBgm.mode==='custom'?'custom':'default'};
+    if(reactionNonDefault670(presetBgm?.reaction670)||presetBgm?.audio||presetBgm?.commonSfx658?.success||presetBgm?.commonSfx658?.failure||presetBgm?.commonSfx658?.down||(presetBgm?.commonSfx658&& (presetBgm.commonSfx658.successChance!==100||presetBgm.commonSfx658.failureChance!==100||presetBgm.commonSfx658.downChance!==100)))payload.presetBgm442={...presetBgm,mode:presetBgm.mode==='custom'?'custom':'default'};
     const canonical=await canonicalPresetValue334(payload);
     return digestText334(canonical);
   };
@@ -26571,7 +26623,7 @@ function fitDesktopPreview384(){
      player.addEventListener('ended',cleanup);player.addEventListener('error',cleanup);player.addEventListener('pause',paused);
      try{const promise=player.play();if(promise?.catch)promise.catch(error=>{cleanup();console.warn('커스텀 성공 효과음 재생이 차단되었습니다.',error);});return true;}catch(error){cleanup();return false;}
    };
-   window.playCardSuccessAudio294=index=>{const i=Number(index),record=resolveSuccess660(i),chance=commonSfx658(presetBgm442.commonSfx658).successChance;if(!record||chance<=0||(chance<100&&Math.random()*100>=chance))return false;return playRecord(record,i);};
+   window.playCardSuccessAudio294=(index,replay670=false)=>{const i=Number(index);if(!replay670&&gameMode576==='reveal')flushReaction670('win',i);if(!replay670&&reactionReplacesAudio670('win',i))return true;const record=resolveSuccess660(i),chance=commonSfx658(presetBgm442.commonSfx658).successChance;if(!record||chance<=0||(chance<100&&Math.random()*100>=chance))return false;return sfxIsOn()?playRecord(pickClip669(record),i):false;};
    let individualType658='success';
    const individualTabs658=document.createElement('div');individualTabs658.className='pb442-mode effect-tabs658';
    individualTabs658.innerHTML=['success','failure','down'].map(k=>`<button type="button" data-effect658="${k}">${effectLabel658(k).replace(' 효과음','')}</button>`).join('');
@@ -26590,7 +26642,7 @@ function fitDesktopPreview384(){
    window.refreshIndividualAudio665=syncIndividual658;
    individualTabs658.addEventListener('click',e=>{const b=e.target.closest('[data-effect658]');if(!b||b.hidden)return;stopAudioPreview508();individualType658=b.dataset.effect658;syncIndividual658();scheduleDesktopPreviewFit384();});
    window.successAudioTarget642=()=>{const kind=individualType658;return audioCardTarget642(stageAt(),individualRecord658(kind),(stage,record)=>{
-     if(!assignCardAudio506(stage,record,kind))return;
+     if(record){if(!assignCardAudio506(stage,record,kind))return;}else{delete stage[effectKey658(kind)];if(kind==='success')delete stage.successAudioCardId294;}
      if(kind==='success')window.prepareCardSuccessAudio294?.(liveStages().indexOf(stage));editDraft404.enabled=true;saveData();
      if(stageAt()===stage)syncIndividual658();
    });};
@@ -29158,8 +29210,14 @@ async function importPresetBgm442(o,media,decode,mime){
  if(o.audio&&(!/^audio\//i.test(mime(o.audio.dataUrl,media))))throw new Error('프리셋 배경음 파일 형식이 올바르지 않습니다.');
  const meta=normalizePresetBgm442({...o,audio:null});
  const raw=o.commonSfx658;
- if(raw&&typeof raw==='object')for(const kind of ['success','failure','down']){const item=raw[kind];if(!item)continue;if(!/^audio\//i.test(mime(item.dataUrl,media)))throw Error('공통 효과음 파일 형식이 올바르지 않습니다.');meta.commonSfx658[kind]={name:String(item.name||'음성').slice(0,256),dataUrl:await decode(item.dataUrl,0,{nodes:0,binaryMedia333:media}),...audioDurationMeta642(item)};}
+ if(raw&&typeof raw==='object')for(const kind of ['success','failure','down']){const item=raw[kind];if(!item)continue;if(item.more669!==undefined&&(!Array.isArray(item.more669)||item.more669.length>10000))throw Error('공통 효과음 목록이 올바르지 않습니다.');if(item.mode669!==undefined&&!['random','order','unique'].includes(item.mode669))throw Error('공통 효과음 재생 방식이 올바르지 않습니다.');const clips=[];for(const v of [item,...(item.more669||[])]){if(!v||!/^audio\//i.test(mime(v.dataUrl,media)))throw Error('공통 효과음 파일 형식이 올바르지 않습니다.');clips.push({name:String(v.name||'음성').slice(0,256),dataUrl:await decode(v.dataUrl,0,{nodes:0,binaryMedia333:media}),...audioDurationMeta642(v)});}const [first,...more]=clips;meta.commonSfx658[kind]={...first,mode669:clipMode669(item),more669:more};}
 
+ const rawReaction670=o.reaction670;
+ if(rawReaction670&&typeof rawReaction670==='object'){
+  const rules=Array.isArray(rawReaction670.rules)?rawReaction670.rules:[];if(rules.length>200)throw Error('특별 반응 조건이 너무 많습니다.');
+  const restored=[];for(const r of rules){if(!r||typeof r!=='object')continue;let audio=null;const v=r.audio;if(v){if(v.more669!==undefined&&(!Array.isArray(v.more669)||v.more669.length>10000))throw Error('특별 반응 음성 목록이 올바르지 않습니다.');const clips=[];for(const a of [v,...(v.more669||[])]){if(!a||!/^audio\//i.test(mime(a.dataUrl,media)))throw Error('특별 반응 음성 형식이 올바르지 않습니다.');clips.push({name:String(a.name||'음성').slice(0,256),dataUrl:await decode(a.dataUrl,0,{nodes:0,binaryMedia333:media}),...audioDurationMeta642(a)});}audio=packClips669(clips,clipMode669(v));}restored.push({...r,audio});}
+  meta.reaction670=normalizeReaction670({...rawReaction670,rules:restored});
+ }
  if(o.audio){meta.audio={name:String(o.audio.name||'배경음').slice(0,256),dataUrl:await decode(o.audio.dataUrl,0,{nodes:0,binaryMedia333:media}),...audioDurationMeta642(o.audio)};meta.mode=o.mode==='custom'?'custom':'default';}
  return meta;
 }
@@ -29491,7 +29549,7 @@ async function runSpecialSuccess442(stage,rank,targetStack,sequence545=null,acti
   }
   if(specialExit563(stage)==='slash')slashPrep568=prepareSlash568(band,stage,activeShell);
   else if(specialExit563(stage)!=='none')fxPrep570=prepareFx570(band,stage,activeShell);
-  if(voice&&sfxOn)await playVoice442(voice);else if(dialogue)await holdSpecial(1500);
+  if(voice&&sfxOn)await playVoice442(pickClip669(voice));else if(dialogue)await holdSpecial(1500);
   if(skipped)return;
   if(specialExit563(stage)==='slash')await runSlashExit563(band,stage,sequence545,()=>skipped,activeShell,slashPrep568);
   else if(specialExit563(stage)!=='none')await runFx570(band,stage,sequence545,()=>skipped,activeShell,fxPrep570);
@@ -29744,9 +29802,9 @@ document.addEventListener('dragover',e=>{const zone=photoDropZone505(e.target);i
 document.addEventListener('dragleave',e=>{if(dropZone505&&!dropZone505.contains(e.relatedTarget))clearDrop505();});
 document.addEventListener('drop',e=>{const zone=photoDropZone505(e.target);clearDrop505();if(!zone||!e.dataTransfer)return;const files=Array.from(e.dataTransfer.files||[]),links=e.dataTransfer.getData('text/uri-list').split(/\r?\n/).filter(x=>x&&!x.startsWith('#'));if(!files.length&&!links.length)return;e.preventDefault();e.stopPropagation();const start=visibleWindow()==='editmodal'?appendIndex505():viewed;if(files.length){void importPhotos505(files,start);return;}openImageUrl505(start);if(visibleWindow()==='imageUrl505'){$('imageUrlInput505').value=links.join('\n');$('imageUrlAdd505').click();}});
 document.addEventListener('paste',e=>{if(!photoImportContext505()||isTextEntry505(e.target))return;const files=Array.from(e.clipboardData?.files||[]).filter(isSupportedImageFile);if(!files.length){for(const item of Array.from(e.clipboardData?.items||[])){if(item.kind==='file'&&/^image\//i.test(item.type)){const file=item.getAsFile();if(file)files.push(file);}}}if(!files.length){if(editShortcutContext506(e)&&editClipboard506&&e.clipboardData?.getData('text/plain')===editClipboard506.marker){e.preventDefault();if(importBusy505||urlBusy505)return;const copies=editClipboard506.cards.map(cloneEditCard506);const next=stages.length===1&&!hasRealPhoto(stages[0])?copies:[...stages,...copies];finishEditCopies506(next);toast(`${copies.length}개 카드 붙여넣기 완료`);}return;}e.preventDefault();for(const file of files){if(/^image\.(png|jpg|jpeg|webp)$/i.test(file.name))file.__clipboardGeneric505=true;}void importPhotos505(files,visibleWindow()==='editmodal'?appendIndex505():viewed);});
-let audioTargets505=[],audioTarget505='success',audioMethod505='name',audioBusy505=false,audioFinished514=false;
-function syncBatchAudio505(){const root=$('audioBatch505');for(const b of root.querySelectorAll('[data-target505]')){b.hidden=gameMode576==='reveal'&&b.dataset.target505==='special';b.textContent=effectLabel658(b.dataset.target505);}for(const b of root.querySelectorAll('[data-target505],[data-method505]')){const on=b.dataset.target505===audioTarget505||b.dataset.method505===audioMethod505;b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));b.disabled=audioBusy505||audioFinished514;}$('audioBatchCount505').textContent=`선택된 사진 ${audioTargets505.length}장`;$('audioBatchHint505').textContent=audioMethod505==='name'?'파일명 또는 사진 문구가 같은 음성을 연결합니다.':'사진 선택 번호에 맞춰 선택한 음성 파일을 순서대로 연결합니다.';$('audioDrop505').disabled=audioBusy505||audioFinished514;}
-$('editAudio505').onclick=()=>{if(audioBusy505||challengeActive394())return;audioTargets505=Array.from(editSelection405).filter(stage=>stages.includes(stage)&&hasRealPhoto(stage));if(!audioTargets505.length)return;audioTarget505='success';audioMethod505='name';audioFinished514=false;syncBatchAudio505();openWindow('audioBatch505');};
+let audioTargets505=[],audioTarget505='success',audioMethod505='name',audioBusy505=false,audioFinished514=false,batchAppend669=true;
+function syncBatchAudio505(){const root=$('audioBatch505');for(const b of root.querySelectorAll('[data-target505]')){b.hidden=gameMode576==='reveal'&&b.dataset.target505==='special';b.textContent=effectLabel658(b.dataset.target505);}for(const b of root.querySelectorAll('[data-target505],[data-method505]')){const on=b.dataset.target505===audioTarget505||b.dataset.method505===audioMethod505;b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));b.disabled=audioBusy505||audioFinished514;}$('audioBatchCount505').textContent=`선택된 사진 ${audioTargets505.length}장`;$('audioBatchHint505').textContent=audioMethod505==='name'?'파일명 또는 사진 문구가 같은 음성을 연결합니다.':'사진 선택 번호에 맞춰 선택한 음성 파일을 순서대로 연결합니다.';$('audioDrop505').disabled=audioBusy505||audioFinished514;window.syncBatchChoice669?.();}
+$('editAudio505').onclick=()=>{if(audioBusy505||challengeActive394())return;audioTargets505=Array.from(editSelection405).filter(stage=>stages.includes(stage)&&hasRealPhoto(stage));if(!audioTargets505.length)return;audioTarget505='success';audioMethod505='name';batchAppend669=true;audioFinished514=false;syncBatchAudio505();openWindow('audioBatch505');};
 for(const b of $('audioBatch505').querySelectorAll('[data-target505],[data-method505]'))b.onclick=()=>{if(b.dataset.target505)audioTarget505=b.dataset.target505;if(b.dataset.method505)audioMethod505=b.dataset.method505;syncBatchAudio505();};
 for(const id of ['audioBatchClose505','audioBatchDone505'])$(id).onclick=()=>closeWindow('audioBatch505');$('audioBatch505').addEventListener('click',event=>{if(isBackdropClick528(event,$('audioBatch505')))$('audioBatchClose505').click();});
 const audioAccept505='audio/*,video/*,.mov,.m4v,.mkv,.avi,.3gp,.ogv,'+Object.keys(audioMime505).map(x=>'.'+x).join(',');for(const id of ['audioBatchFiles505','successAudioFile294','specialVoiceFile442','customBgmFile442','slashSoundFile563'])$(id).accept=audioAccept505;
@@ -29802,7 +29860,7 @@ async function batchAudioImport505(files){
   for(const item of plan){
    const {file,stage}=item;if(stages!==owner||challengeActive394())break;
    try{
-    if(item.ignored||matched.has(stage)){ignored++;continue;}
+    if(item.ignored){ignored++;continue;}
     if(!stage||!owner.includes(stage)){failed.push(file.name+' ('+(item.reason||'사진이 변경됨')+')');continue;}
     // A file exactly naming an unselected card is not a partial match for a selected one.
     if(method==='name'&&item.rank>=8){const other=audioNameMatch506(file,owner.filter(s=>!targetIds.has(s)&&hasRealPhoto(s)));if(other.rank!==undefined&&other.rank<8){ignored++;continue;}}
@@ -29812,7 +29870,7 @@ async function batchAudioImport505(files){
     if(stages!==owner||challengeActive394()||visibleWindow()!=='audioBatch505')break;
     if(!record){ignored++;continue;}
     if(!owner.includes(stage)||stage.photoId!==targetIds.get(stage)){failed.push(file.name+' (사진이 변경됨)');continue;}
-    const key=effectKey658(target),entry={card:stage,key,before:stage[key],idBefore:stage.successAudioCardId294};if(!assignCardAudio506(stage,record,target))throw Error('연결 확인 실패');entry.after=stage[key];undo658.push(entry);
+    const key=effectKey658(target);let entry=undo658.find(e=>e.card===stage);const first=!entry;if(first)entry={card:stage,key,before:stage[key],idBefore:stage.successAudioCardId294};if(!assignCardAudio506(stage,mergeClips669(stage[key],[record],batchAppend669||!first),target))throw Error('연결 확인 실패');entry.after=stage[key];if(first)undo658.push(entry);
     matched.add(stage);done++;linked.push(`${owner.indexOf(stage)+1}단계 ← ${record.name}`);
    }catch(error){failed.push((file?.name||'음성 파일')+' ('+(error?.message||'오디오 등록 실패')+')');}
   }
@@ -31739,6 +31797,7 @@ if(typeof ResizeObserver==='function')new ResizeObserver(()=>{const s=audioSessi
 const audioLengths642=new WeakMap();
 function syncAudioRow642(id,record){
  const row=$(id)?.closest('.audio-row642');if(!row)return;
+ if(row.__clips669){renderClipRows669(row,record);return;}
  row.toggleAttribute('data-registered',!!record);
  const registered=row.querySelector('.audio-record642'),add=row.querySelector('.audio-upload642 span'),duration=row.querySelector('small');
  registered.hidden=!record;add.textContent=record?'교체':'＋ 음성·영상 추가';row.querySelector('input').setAttribute('aria-label',record?'음성·영상 교체':'음성·영상 추가');
@@ -31777,13 +31836,13 @@ function renameRegisteredAudio665(record,base){
  if(challengeActive394()||!record?.dataUrl)return false;
  const name=audioRenameValue665(record,base),url=record.dataUrl;
  let found=false;
- const change=r=>{if(r?.dataUrl!==url)return;found=true;r.name=name;};
+ const change=r=>{for(const v of clipList669(r)){if(v.dataUrl!==url)continue;found=true;v.name=name;}};
  for(const card of stages)for(const key of ['successAudio294','failureAudio658','demotionAudio658','specialVoice442','specialExitAudio563'])change(card[key]);
- change(presetBgm442.audio);for(const key of ['success','failure','down'])change(presetBgm442.commonSfx658?.[key]);
+ change(presetBgm442.audio);for(const key of ['success','failure','down'])change(presetBgm442.commonSfx658?.[key]);for(const r of presetBgm442.reaction670?.rules||[])change(r.audio);window.renameReactionDraft670?.(change);if(found)presetBgm442={...presetBgm442};
  if(!found)return false;
  // In-place metadata update preserves reference identity for existing batch undo and audio caches.
  editDraft404.enabled=true;saveData();
- window.refreshIndividualAudio665?.();if(specialCard442)syncSpecial442();renderBgm442();renderCommon658();
+ window.refreshIndividualAudio665?.();if(specialCard442)syncSpecial442();renderBgm442();renderCommon658();window.refreshReaction670?.();
  const q=audioLibrarySession643;if(q){for(const item of q.items)if(item.record.dataUrl===url)item.record.name=name;stopAudioPreview508();renderAudioLibrary643();}
  toast('음성 이름을 변경했습니다.');return true;
 }
@@ -31851,7 +31910,7 @@ function audioCardTarget642(card,record,apply){
 new MutationObserver(()=>{if(audioSession642&&!audioModal642.classList.contains('show'))window.closeAudioEditor642();}).observe(audioModal642,{attributes:true,attributeFilter:['class']});
 
 let audioLibrarySession643=null;
-function collectAudio643(){const map=new Map();const add=(r,where)=>{if(!r?.dataUrl||!/^data:audio\//i.test(r.dataUrl))return;let item=map.get(r.dataUrl);if(!item){item={record:{name:r.name||'음성',dataUrl:r.dataUrl,...audioDurationMeta642(r)},uses:new Set(),count:0};map.set(r.dataUrl,item);}item.uses.add(where);item.count++;};for(const card of stages){add(card.successAudio294,'성공 효과음');add(sfxRecord658(card.failureAudio658,card),'실패 효과음');add(sfxRecord658(card.demotionAudio658,card),effectLabel658('down'));add(card.specialVoice442,'특별 성공 효과음');add(card.specialExitAudio563,'특별 종료 효과음');}add(presetBgm442.audio,'배경음');add(presetBgm442.commonSfx658?.success,'공통 성공 효과음');add(presetBgm442.commonSfx658?.failure,'공통 실패 효과음');add(presetBgm442.commonSfx658?.down,'공통 '+effectLabel658('down'));return [...map.values()];}
+function collectAudio643(){const map=new Map();const add=(value,where)=>{for(const r of clipList669(value)){let item=map.get(r.dataUrl);if(!item){item={record:{name:r.name||'음성',dataUrl:r.dataUrl,...audioDurationMeta642(r)},uses:new Set(),count:0};map.set(r.dataUrl,item);}item.uses.add(where);item.count++;}};for(const card of stages){add(card.successAudio294,'성공 효과음');add(sfxRecord658(card.failureAudio658,card),'실패 효과음');add(sfxRecord658(card.demotionAudio658,card),effectLabel658('down'));add(card.specialVoice442,'특별 성공 효과음');add(card.specialExitAudio563,'특별 종료 효과음');}add(presetBgm442.audio,'배경음');add(presetBgm442.commonSfx658?.success,'공통 성공 효과음');add(presetBgm442.commonSfx658?.failure,'공통 실패 효과음');add(presetBgm442.commonSfx658?.down,'공통 '+effectLabel658('down'));for(const r of presetBgm442.reaction670?.rules||[])add(r.audio,'특별 반응');add(window.reactionDraftAudio670?.(),'특별 반응 편집');return [...map.values()];}
 function renderAudioLibrary643(){const q=audioLibrarySession643;if(!q)return;const host=$('audioLibList643'),search=$('audioLibSearch643').value.toLowerCase();host.replaceChildren();for(const item of q.items){const uses=[...item.uses].join(' · ');if(!(item.record.name+' '+uses).toLowerCase().includes(search))continue;const row=document.createElement('div');row.className='audio-lib-item643'+(q.selected===item?' selected643':'');const select=document.createElement('button');select.type='button';select.setAttribute('aria-pressed',String(q.selected===item));const name=document.createElement('strong');name.textContent=item.record.name;const meta=document.createElement('small');meta.textContent=(item.record.duration642?audioTime642(item.record.duration642)+' · ':'')+uses+' · '+item.count+'곳';select.append(name,meta);select.onclick=()=>{q.selected=item;for(const el of host.children){const on=el===row;el.classList.toggle('selected643',on);el.firstElementChild.setAttribute('aria-pressed',String(on));}$('audioLibApply643').disabled=false;};const play=document.createElement('button');play.type='button';play.setAttribute('data-audio-row-play642','');audioIcon642(play,'play','재생');play.onclick=()=>toggleAudioPreview508(play,item.record,1,true);const download=document.createElement('button');download.type='button';audioIcon642(download,'download','음성 다운로드');download.onclick=()=>downloadAudio663(item.record);const rename=document.createElement('button');rename.type='button';audioIcon642(rename,'rename','음성 이름 변경');rename.onclick=()=>openAudioRename665(item.record);row.append(select,play,rename,download);host.append(row);}if(!host.children.length)host.textContent='등록된 음성이 없습니다.';$('audioLibApply643').disabled=!q.selected;}
 function openAudioLibrary643(commit){if(audioLibrarySession643)return;audioLibrarySession643={items:collectAudio643(),selected:null,commit};$('audioLibSearch643').value='';renderAudioLibrary643();openWindow('audioLibrary643');}
 function closeAudioLibrary643(){audioLibrarySession643=null;stopAudioPreview508();closeWindow('audioLibrary643',{force:true});}
@@ -31859,10 +31918,13 @@ $('audioLibClose643').onclick=$('audioLibCancel643').onclick=closeAudioLibrary64
 let batchAudioUndo643=null;
 function batchAudioValid643(){return batchAudioUndo643?.owner===stages&&batchAudioUndo643.entries.every(e=>stages.includes(e.card)&&e.card[e.key]===e.after);}
 function syncBatchUndo643(){const b=$('audioBatchUndo643');if(b)b.disabled=!batchAudioValid643();}
-function batchSameAudio643(record,owner,targets,target){if(stages!==owner||challengeActive394()||!targets.length||targets.some(c=>!owner.includes(c)))return;if(!record?.dataUrl)return;const key=effectKey658(target);const entries=targets.map(card=>({card,key,before:card[key],idBefore:card.successAudioCardId294}));if(entries.some(e=>e.before)&&!confirm('기존 효과음을 덮어쓸까요?'))return;try{for(const e of entries){if(!assignCardAudio506(e.card,{...record},target))throw Error('음성 연결 실패');e.after=e.card[key];}}catch(error){for(const e of entries){if(e.before===undefined)delete e.card[key];else e.card[key]=e.before;if(e.idBefore===undefined)delete e.card.successAudioCardId294;else e.card.successAudioCardId294=e.idBefore;}toast(error.message);return;}batchAudioUndo643={owner,entries};editDraft404.enabled=true;saveData();scheduleEditDraft404(true);clearEditSelection405();audioFinished514=true;syncBatchAudio505();$('audioBatchCount505').textContent='선택 해제됨';renderEdit();window.refreshSpecialUI442?.();$('audioBatchHint505').textContent=targets.length+'장에 동일 음성 적용 완료';syncBatchUndo643();toast(targets.length+'장에 적용했습니다.');}
-const batchSamePanel643=document.createElement('section');batchSamePanel643.className='preview-tool-panel295';batchSamePanel643.innerHTML='<strong>동일 음성 일괄 적용</strong><div class="pb442-mode"><button id="audioBatchNew643" type="button">음성·영상 추가</button><button id="audioBatchReuse643" type="button">등록된 음성</button></div><input id="audioBatchSingle643" type="file" hidden><button type="button" id="audioBatchUndo643" class="pb442-action" disabled>실행 취소</button>';$('audioDrop505').before(batchSamePanel643);$('audioBatchSingle643').accept=audioAccept505;
-function batchSnapshot643(){const owner=stages,targets=audioTargets505.filter(c=>owner.includes(c)&&hasRealPhoto(c)),target=audioTarget505;return record=>batchSameAudio643(record,owner,targets,target);}
-$('audioBatchNew643').onclick=()=>{if(!audioBusy505&&!audioFinished514)$('audioBatchSingle643').click();};$('audioBatchSingle643').onchange=async e=>{const file=e.target.files?.[0];e.target.value='';if(!file||audioBusy505||audioFinished514)return;const apply=batchSnapshot643();try{const record=await openAudioEditor642(file);if(record)apply(record);}catch(error){toast(error.message);}};$('audioBatchReuse643').onclick=()=>{if(!audioBusy505&&!audioFinished514)openAudioLibrary643(batchSnapshot643());};$('audioBatchUndo643').onclick=()=>{if(!batchAudioValid643())return;for(const e of batchAudioUndo643.entries){if(e.before===undefined)delete e.card[e.key];else e.card[e.key]=e.before;if(e.key==='successAudio294'){if(e.idBefore===undefined)delete e.card.successAudioCardId294;else e.card.successAudioCardId294=e.idBefore;}}batchAudioUndo643=null;editDraft404.enabled=true;saveData();renderEdit();syncBatchUndo643();toast('일괄 적용을 취소했습니다.');};
+function batchSameAudio643(record,owner,targets,target,append=batchAppend669){if(stages!==owner||challengeActive394()||!targets.length||targets.some(c=>!owner.includes(c)))return;if(!(Array.isArray(record)?record.length:record?.dataUrl))return;const key=effectKey658(target);const entries=targets.map(card=>({card,key,before:card[key],idBefore:card.successAudioCardId294}));try{for(const e of entries){if(!assignCardAudio506(e.card,mergeClips669(e.card[key],Array.isArray(record)?record:[record],append),target))throw Error('음성 연결 실패');e.after=e.card[key];}}catch(error){for(const e of entries){if(e.before===undefined)delete e.card[key];else e.card[key]=e.before;if(e.idBefore===undefined)delete e.card.successAudioCardId294;else e.card.successAudioCardId294=e.idBefore;}toast(error.message);return;}batchAudioUndo643={owner,entries};editDraft404.enabled=true;saveData();scheduleEditDraft404(true);clearEditSelection405();audioFinished514=true;syncBatchAudio505();$('audioBatchCount505').textContent='선택 해제됨';renderEdit();window.refreshSpecialUI442?.();$('audioBatchHint505').textContent=targets.length+'장에 동일 음성 적용 완료';syncBatchUndo643();toast(targets.length+'장에 적용했습니다.');}
+const batchSamePanel643=document.createElement('section');batchSamePanel643.className='preview-tool-panel295';batchSamePanel643.innerHTML='<strong>동일 음성 일괄 적용</strong><div class="pb442-mode"><button id="audioBatchNew643" type="button">음성·영상 추가</button><button id="audioBatchReuse643" type="button">등록된 음성</button></div><input id="audioBatchSingle643" type="file" hidden><button type="button" id="audioBatchUndo643" class="pb442-action" disabled>실행 취소</button>';$('audioDrop505').before(batchSamePanel643);$('audioBatchSingle643').accept=audioAccept505;$('audioBatchSingle643').multiple=true;
+const batchChoice669=document.createElement('section');batchChoice669.className='preview-tool-panel295';batchChoice669.innerHTML='<strong>등록 방식</strong><div class="pb442-mode"><button type="button" data-append669="1">기존 음성에 추가</button><button type="button" data-append669="0">전체 교체</button></div>';batchSamePanel643.before(batchChoice669);
+window.syncBatchChoice669=syncBatchChoice669;function syncBatchChoice669(){for(const b of batchChoice669.querySelectorAll('button')){const on=(b.dataset.append669==='1')===batchAppend669;b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));b.disabled=audioBusy505||audioFinished514;}}
+for(const b of batchChoice669.querySelectorAll('button'))b.onclick=()=>{if(!audioBusy505&&!audioFinished514){batchAppend669=b.dataset.append669==='1';syncBatchChoice669();}};$('editAudio505').addEventListener('click',syncBatchChoice669);
+function batchSnapshot643(){const owner=stages,targets=audioTargets505.filter(c=>owner.includes(c)&&hasRealPhoto(c)),target=audioTarget505,append=batchAppend669;return record=>batchSameAudio643(record,owner,targets,target,append);}
+$('audioBatchNew643').onclick=()=>{if(!audioBusy505&&!audioFinished514)$('audioBatchSingle643').click();};$('audioBatchSingle643').onchange=async e=>{const files=Array.from(e.target.files||[]);e.target.value='';if(!files.length||audioBusy505||audioFinished514)return;const apply=batchSnapshot643(),records=[];for(const file of files){try{const record=await openAudioEditor642(file);if(record)records.push(record);}catch(error){toast(error.message);}for(let i=0;i<25&&suppressWindowPop;i++)await new Promise(r=>setTimeout(r,20));}if(records.length)apply(records);};$('audioBatchReuse643').onclick=()=>{if(!audioBusy505&&!audioFinished514)openAudioLibrary643(batchSnapshot643());};$('audioBatchUndo643').onclick=()=>{if(!batchAudioValid643())return;for(const e of batchAudioUndo643.entries){if(e.before===undefined)delete e.card[e.key];else e.card[e.key]=e.before;if(e.key==='successAudio294'){if(e.idBefore===undefined)delete e.card.successAudioCardId294;else e.card.successAudioCardId294=e.idBefore;}}batchAudioUndo643=null;editDraft404.enabled=true;saveData();renderEdit();syncBatchUndo643();toast('일괄 적용을 취소했습니다.');};
 $('editAudio505').addEventListener('click',syncBatchUndo643);
 window.syncAudioRow642=syncAudioRow642;
 // 658: common preset effects, isolated from the special-success editor.
@@ -31876,11 +31938,11 @@ let commonType658='success';
 function currentCommon658(){return commonSfx658(presetBgm442.commonSfx658);}
 function renderCommon658(){const o=currentCommon658();
  for(const b of $('commonTabs658').children){b.hidden=false;b.textContent=effectLabel658(b.dataset.common658).replace(' 효과음','');const on=b.dataset.common658===commonType658;b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));}
- $('commonTitle658').textContent=effectLabel658(commonType658);const record=o[commonType658];syncAudioRow642('commonAudioName658',record);$('commonEmpty660').hidden=!!record;$('commonAudioRemove658').disabled=$('commonAudioPreview658').disabled=!record;
+ $('commonTitle658').textContent=effectLabel658(commonType658);const record=presetBgm442.commonSfx658?.[commonType658];syncAudioRow642('commonAudioName658',record);$('commonEmpty660').hidden=!!record;$('commonAudioRemove658').disabled=$('commonAudioPreview658').disabled=!record;
  for(const k of ['success','failure','down']){const slider=$(k+'Chance658');const panel=slider.closest('[data-prob658]');panel.hidden=false;panel.querySelector('label').firstChild.nodeValue=effectLabel658(k)+' ';slider.value=o[k+'Chance'];$(k+'Value658').textContent=slider.value+'%';syncOptionSliderFill535(slider);}
  $('commonStatus658').textContent=[o.success?'성공':null,o.failure?'실패':null,o.down?effectLabel658('down').replace(' 효과음',''):null].filter(Boolean).join(' · ')||'미등록';
 }
-function changeCommon658(change){if(challengeActive394())return;stopAudioPreview508();presetBgm442={...presetBgm442,commonSfx658:commonSfx658({...currentCommon658(),...change})};editDraft404.enabled=true;saveData();renderCommon658();}
+function changeCommon658(change){if(challengeActive394())return;stopAudioPreview508();presetBgm442={...presetBgm442,commonSfx658:{...currentCommon658(),...presetBgm442.commonSfx658,...change}};editDraft404.enabled=true;saveData();renderCommon658();}
 $('commonOpen658').onclick=()=>{if(challengeActive394())return;commonType658='success';renderCommon658();openWindow('commonSfxModal658');};
 $('commonClose658').onclick=()=>{stopAudioPreview508();closeWindow('commonSfxModal658');};commonModal658.addEventListener('click',e=>{if(isBackdropClick528(e,commonModal658))$('commonClose658').click();});
 for(const b of $('commonTabs658').children)b.onclick=()=>{stopAudioPreview508();commonType658=b.dataset.common658;renderCommon658();};
@@ -31893,17 +31955,21 @@ const oldSyncBgm658=window.syncPresetBgm442;window.syncPresetBgm442=(...args)=>{
 let failurePlayer658=null;
 function chooseFailureAudio658(card,common,demoted){
  const o=commonSfx658(common);let kind=demoted?'down':'failure';
- const get=k=>sfxRecord658(card?.[effectKey658(k)],card)||o[k];let record=get(kind);
+ const get=k=>sfxRecord658(card?.[effectKey658(k)],card)||sfxRecord658(common?.[k]);let record=get(kind);
  if(!record&&demoted){kind='failure';record=get(kind);}
  return {record,chance:o[kind+'Chance'],kind};
 }
 window.stopFailureAudio658=()=>{const p=failurePlayer658;failurePlayer658=null;if(p){releaseOutcomeDuck665(p);try{p.pause();p.removeAttribute('src');p.load();}catch{}}};
 window.setFailureVolume658=v=>{if(failurePlayer658)failurePlayer658.volume=.3825*Math.max(0,Math.min(1,Number(v)/100));};
+function playOutcomeRecord670(record){
+ if(!sfxOn||!record)return false;window.stopOutcomeAudio667?.();
+ try{const p=new Audio();failurePlayer658=p;p.preload='auto';p.src=record.dataUrl;window.setFailureVolume658($('sfxVolume').value);const done=()=>{if(failurePlayer658===p)window.stopFailureAudio658();};p.onended=p.onerror=done;trackOutcomeDuck665(p);p.play()?.catch(done);return true;}catch{window.stopFailureAudio658();return false;}
+}
 window.playFailureAudio658=(index,demoted=false)=>{
+ const kind=demoted?'down':'fail';flushReaction670(kind,index);if(reactionReplacesAudio670(kind,index))return true;
  if(!sfxOn||index<0)return false;
  const {record,chance}=chooseFailureAudio658(stages[index],presetBgm442.commonSfx658,demoted);if(!record||chance<=0||(chance<100&&Math.random()*100>=chance))return false;
- window.stopOutcomeAudio667?.();
- try{const p=new Audio();failurePlayer658=p;p.preload='auto';p.src=record.dataUrl;window.setFailureVolume658($('sfxVolume').value);const done=()=>{if(failurePlayer658===p)window.stopFailureAudio658();};p.onended=p.onerror=done;trackOutcomeDuck665(p);p.play()?.catch(done);return true;}catch{window.stopFailureAudio658();return false;}
+ return playOutcomeRecord670(pickClip669(record));
 };
 
 bindAudioRow642('successAudioFile294',()=>window.successAudioTarget642?.());
@@ -31912,14 +31978,127 @@ bindAudioRow642('customBgmFile442',()=>{
  return {record:existing,valid:()=>owner===stages&&!challengeActive394(),commit:next=>updatePreset442({audio:next,mode:existing?presetBgm442.mode:'custom'})};
 });
 bindAudioRow642('specialVoiceFile442',()=>audioCardTarget642(specialCard442,validVoice442(specialCard442),(card,record)=>{
- if(assignCardAudio506(card,record,'special'))saveSpecial442();
+ if(!record){delete card.specialVoice442;saveSpecial442();}else if(assignCardAudio506(card,record,'special'))saveSpecial442();
 }));
 bindAudioRow642('slashSoundFile563',()=>audioCardTarget642(specialCard442,validExitAudio563(specialCard442),(card,record)=>{
  card.specialExitAudio563=record;saveSpecial442();
 }));
-renderBgm442();
 
+function renderClipRows669(row,record){
+ const cfg=row.__clips669,items=clipList669(record),mode=clipMode669(record);row.__record642=record;row.toggleAttribute('data-registered',!!items.length);
+ const legacy=row.querySelector('.audio-record642');legacy.hidden=true;const add=row.querySelector('.audio-upload642 span');if(add)add.textContent='＋ 음성·영상 추가';cfg.input.setAttribute('aria-label','음성·영상 추가');
+ cfg.host.replaceChildren();cfg.host.hidden=!items.length;cfg.modes.hidden=!items.length;cfg.count.hidden=!items.length;cfg.count.textContent=`등록된 음성 ${items.length}개`;
+ const change=(fn)=>{const t=cfg.factory();if(!t||!t.valid())return;stopAudioPreview508();const next=fn(clipList669(t.record).slice(),clipMode669(t.record));t.commit(next);};
+ const move=(from,to)=>change((list,m)=>{if(from<0||to<0||from>=list.length||to>=list.length)return packClips669(list,m);list.splice(to,0,list.splice(from,1)[0]);return packClips669(list,m);});
+ for(const [i,clip] of items.entries()){
+  const line=document.createElement('div');line.className='audio-record642 clip-row669';line.draggable=true;line.dataset.index669=i;
+  const grip=document.createElement('button');grip.type='button';grip.className='clip-grip669';grip.textContent='⋮⋮';grip.title='드래그하여 순서 변경';grip.setAttribute('aria-label','음성 순서 변경');
+  const info=document.createElement('div');info.className='audio-info642';const nameLine=document.createElement('div');nameLine.className='audio-name-line666';const name=document.createElement('span');name.textContent=clip.name||'음성';name.title=name.textContent;
+  const rename=document.createElement('button');rename.type='button';rename.className='audio-rename665';audioIcon642(rename,'rename','음성 이름 변경');rename.onclick=()=>openAudioRename665(clip);nameLine.append(name,rename);const dur=document.createElement('small');dur.textContent=Number(clip.duration642)>0?audioTime642(Number(clip.duration642)):'음성';info.append(nameLine,dur);
+  const actions=document.createElement('div');actions.className='audio-actions642';
+  const btn=(icon,label,fn)=>{const b=document.createElement('button');b.type='button';audioIcon642(b,icon,label);b.onclick=fn;actions.append(b);return b;};
+  const play=btn('play','재생',()=>toggleAudioPreview508(play,clip,.3825*Math.max(0,Math.min(1,Number($('sfxVolume').value)/100)),sfxOn));play.setAttribute('data-audio-row-play642','');
+  btn('scissors','음성 편집',async()=>{const t=cfg.factory();if(!t?.valid())return;try{const next=await openAudioEditor642(storedAudioFile642(clip));if(next&&t.valid()){const list=clipList669(t.record).slice();list[i]=next;t.commit(packClips669(list,clipMode669(t.record)));}}catch(e){toast(e.message||'음성 편집 실패');}});
+  btn('download','음성 다운로드',()=>downloadAudio663(clip));const del=document.createElement('button');del.type='button';del.className='clip-delete669';del.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 10v7m4-7v7"/></svg>';del.title='음성 삭제';del.setAttribute('aria-label','음성 삭제');del.onclick=()=>change((list,m)=>{list.splice(i,1);return packClips669(list,m);});actions.append(del);
+  // Touch drag on handle; HTML drag for desktop; arrows provide keyboard/touch alternative.
+  grip.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();move(i,i+(e.key==='ArrowUp'?-1:1));}};
+  let drag=null;grip.onpointerdown=e=>{if(e.pointerType==='mouse')return;drag={id:e.pointerId,y:e.clientY};grip.setPointerCapture(e.pointerId);line.classList.add('drag669');};grip.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;const delta=Math.abs(e.clientY-drag.y);drag=null;line.classList.remove('drag669');const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.clip-row669');if(delta>8&&target&&cfg.host.contains(target))move(i,Number(target.dataset.index669));};grip.onpointercancel=()=>{drag=null;line.classList.remove('drag669');};
+  line.ondragstart=e=>{cfg.drag=i;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(i));};line.ondragover=e=>{if(cfg.drag!=null)e.preventDefault();};line.ondrop=e=>{e.preventDefault();if(cfg.drag!=null){const from=cfg.drag;cfg.drag=null;move(from,i);}};line.ondragend=()=>cfg.drag=null;
+  line.append(grip,info,actions);cfg.host.append(line);
+ }
+ for(const b of cfg.modes.querySelectorAll('button')){const on=b.dataset.mode669===mode;b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));b.onclick=()=>change((list)=>packClips669(list,b.dataset.mode669));}
+ cfg.hint.textContent=mode==='random'?'등록된 음성 중 하나를 무작위로 재생합니다.':mode==='order'?'등록 순서대로 반복 재생합니다.':'모든 음성을 한 번씩 섞어서 재생하며 연속 중복을 방지합니다.';
+}
+function enableClipRow669(fileId,factory){
+ const input=$(fileId),row=input.closest('.audio-row642'),chooser=row.querySelector('.audio-choose643');input.multiple=true;
+ const host=document.createElement('div');host.className='clip-list669';const count=document.createElement('small');count.className='effect-hint658';const modes=document.createElement('div');modes.className='clip-modes669';modes.innerHTML='<strong>재생 방식</strong><div class="pb442-mode"><button type="button" data-mode669="random">무작위</button><button type="button" data-mode669="order">순차 재생</button><button type="button" data-mode669="unique">중복 방지</button></div><small class="effect-hint658"></small>';
+ chooser.before(count,host);chooser.after(modes);row.__clips669={input,host,count,modes,hint:modes.querySelector('small'),factory};row.classList.add('multi-row669');
+ const append=async(files)=>{const t=factory();if(!t?.valid()||audioSession642||!files.length)return;const clips=[];for(const file of files){if(!t.valid())break;try{const v=await openAudioEditor642(file);if(v)clips.push(v);}catch(e){toast(e.message||'음성 등록 실패');}for(let i=0;i<25&&suppressWindowPop;i++)await new Promise(r=>setTimeout(r,20));}if(clips.length&&t.valid())t.commit(mergeClips669(t.record,clips));};
+ input.onchange=e=>{const files=Array.from(e.target.files||[]);input.value='';void append(files);};chooser.querySelector('button').onclick=()=>{const t=factory();if(t?.valid())openAudioLibrary643(record=>{if(t.valid())t.commit(mergeClips669(t.record,[record]));});};renderClipRows669(row,row.__record642);
+}
+
+// 670: shared editor panels; rule draft is committed only on Apply.
+const reactionModal670=document.createElement('div'),reactionRuleModal670=document.createElement('div');
+for(const [el,id] of [[reactionModal670,'reactionModal670'],[reactionRuleModal670,'reactionRule670']]){el.id=id;el.className='modal pb442-modal';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');$('presetBgmModal442').after(el);}
+const reactionCloseIcon670=$('presetBgmClose442').innerHTML;
+const designFields670=(prefix)=>`<div class="reaction-design670"><label>문구 디자인</label><div class="pb442-mode"><button type="button" data-style670="basic">기본</button><button type="button" data-style670="cinema">시네마</button><button type="button" data-style670="impact">임팩트</button></div><div class="reaction-line670"><label for="${prefix}Font670">글꼴</label><select id="${prefix}Font670"><option value="auto">자동</option><option value="sans">고딕</option><option value="impact">강조</option><option value="serif">명조</option></select></div><div class="reaction-line670"><label for="${prefix}Color670">문구 색상</label><input type="color" id="${prefix}Color670"><button type="button" id="${prefix}Auto670">기본 색상</button></div></div>`;
+reactionModal670.innerHTML=`<div class="modalbox"><div class="pb442-head"><h2>연속 도전 연출</h2><button id="reactionClose670" type="button" aria-label="닫기">${reactionCloseIcon670}</button></div><section class="preview-tool-panel295"><div class="reaction-line670"><strong>기본 연속 문구</strong><div class="pb442-mode reaction-toggle670"><button type="button" data-toggle670="off">OFF</button><button type="button" data-toggle670="on">ON</button></div></div><div id="reactionBase670"><div class="reaction-line670"><label for="reactionStart670">표시 시작 횟수</label><input type="number" id="reactionStart670" min="2" max="999999" inputmode="numeric"> 회</div><div class="pb442-mode reaction-kind670"><button type="button" data-kind670="win">연속 성공</button><button type="button" data-kind670="fail">연속 실패</button><button type="button" data-kind670="down">연속 강등</button></div>${designFields670('base')}<small class="effect-hint658" id="reactionBaseHint670"></small></div></section><section class="preview-tool-panel295"><strong>특별 반응 설정</strong><small class="effect-hint658">지정한 연속 횟수에 도달하면 특별 문구와 음성을 사용할 수 있습니다.</small><div id="reactionList670"></div><button type="button" class="pb442-action" id="reactionAdd670">＋ 발동 조건 추가</button></section><button type="button" class="pb442-action" id="reactionBottom670">닫기</button></div>`;
+reactionRuleModal670.innerHTML=`<div class="modalbox"><div class="pb442-head"><h2>특별 반응 편집</h2><button type="button" id="reactionRuleClose670" aria-label="닫기">${reactionCloseIcon670}</button></div><section class="preview-tool-panel295"><div class="reaction-line670"><select id="reactionType670" aria-label="발동 조건"></select><input type="number" id="reactionCount670" min="2" max="999999" inputmode="numeric" aria-label="연속 횟수"> 회</div><strong>문구 설정</strong><div class="pb442-mode reaction-kind670"><button type="button" data-msg670="auto">기본 문구</button><button type="button" data-msg670="custom">사용자 지정</button><button type="button" data-msg670="off">표시 안 함</button></div><div id="reactionCustom670" class="reaction-fields670"><label for="reactionMain670">메인 문구</label><input id="reactionMain670" maxlength="100"><label for="reactionSub670">보조 문구</label><input id="reactionSub670" maxlength="160" placeholder="선택 사항"></div><div id="reactionDesignHost670">${designFields670('rule')}<div class="reaction-preview670"><strong id="reactionPreviewMain670"></strong><small id="reactionPreviewSub670"></small></div></div></section><section class="preview-tool-panel295" id="reactionAudioHost670"><strong>특별 반응 음성</strong><small id="reactionAudioEmpty670" class="effect-hint658">등록된 음성 없음</small><div class="effect-prob658"><label for="reactionChance670">음성 재생 확률 <strong id="reactionChanceValue670"></strong></label><input id="reactionChance670" class="option-slider534" type="range" min="0" max="100" step="1"></div></section><button type="button" class="pb442-action" id="reactionPreview670">연출 미리 보기</button><div class="pb442-mode reaction-footer670"><button type="button" id="reactionCancel670">취소</button><button type="button" id="reactionApply670">적용</button></div></div>`;
+const reactionRow670=commonRow658.cloneNode(true);
+for(const e of reactionRow670.querySelectorAll('[id]'))e.id=e.id.replace('commonAudio','reactionAudio').replace('658','670');
+for(const e of reactionRow670.querySelectorAll('[for]'))e.htmlFor=e.htmlFor.replace('commonAudio','reactionAudio').replace('658','670');
+$('reactionAudioEmpty670').after(reactionRow670);$('reactionAudioFile670').accept=audioAccept505;
+$('commonSfxControl658').insertAdjacentHTML('afterend','<div class="probability-batch-control352" id="reactionControl670"><strong>연속 도전 연출</strong><span id="reactionStatus670">2연속부터</span><button type="button" id="reactionOpen670" class="probability-batch-apply352">설정</button></div>');
+let reactionDraft670=null,reactionOwner670=null;
+const reactionSettings670=()=>presetBgm442.reaction670||normalizeReaction670(null);
+function updateReaction670(patch){if(challengeActive394())return;const old=reactionSettings670();presetBgm442={...presetBgm442,reaction670:{...old,...patch}};editDraft404.enabled=true;saveData();renderReactionSettings670();}
+function renderReactionStatus670(){const s=reactionSettings670();$('reactionStatus670').textContent=(s.enabled?s.start+'연속부터':'기본 OFF')+(s.rules.length?' · '+s.rules.length+'조건':'');}
+function paintSelected670(button,yes){button.classList.toggle('selected442',yes);button.setAttribute('aria-pressed',String(yes));}
+function drawReactionDesign670(root,prefix,design,autoColor,change){for(const b of root.querySelectorAll('[data-style670]')){paintSelected670(b,b.dataset.style670===design.style);b.onclick=()=>change({...design,style:b.dataset.style670});}const font=$(prefix+'Font670'),color=$(prefix+'Color670');font.value=design.font;color.value=design.color||autoColor;font.onchange=()=>change({...design,font:font.value});color.onchange=()=>change({...design,color:color.value});$(prefix+'Auto670').onclick=()=>change({...design,color:''});}
+function renderReactionSettings670(){const s=reactionSettings670();renderReactionStatus670();$('reactionBase670').hidden=!s.enabled;$('reactionStart670').value=s.start;$('reactionBaseHint670').textContent=s.start+'연속부터 도전 결과에 맞춰 문구를 표시합니다.';
+ for(const b of reactionModal670.querySelectorAll('[data-toggle670]'))paintSelected670(b,(b.dataset.toggle670==='on')===s.enabled);
+ for(const b of reactionModal670.querySelectorAll('[data-kind670]')){b.textContent=reactionLabel670(b.dataset.kind670);paintSelected670(b,s[b.dataset.kind670]);}
+ drawReactionDesign670(reactionModal670,'base',s.design,reactionColor670('win',s.start),design=>updateReaction670({design}));
+ const list=$('reactionList670');list.replaceChildren();if(!s.rules.length){const empty=document.createElement('small');empty.className='effect-hint658';empty.textContent='등록된 특별 반응 없음';list.append(empty);}
+ s.rules.forEach((r,i)=>{const row=document.createElement('div');row.className='reaction-rule-row670';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=reactionLabel670(r.type)+' · '+r.count+'회'+(['comeback','lose'].includes(r.type)?' 이상':'');const desc=document.createElement('small');desc.textContent=({auto:'기본 문구',custom:'사용자 지정',off:'문구 표시 안 함'})[r.message]+' · '+(clipList669(r.audio).length?'음성 '+clipList669(r.audio).length+'개':'음성 미등록');info.append(title,desc);const edit=document.createElement('button');edit.type='button';edit.textContent='편집';edit.onclick=()=>openReactionRule670(i);const del=document.createElement('button');del.type='button';del.className='reaction-delete670';del.innerHTML=configTrashSvg329;del.title='삭제';del.setAttribute('aria-label','특별 반응 삭제');del.onclick=()=>updateReaction670({rules:reactionSettings670().rules.filter((_,j)=>i!==j)});row.append(info,edit,del);list.append(row);});
+}
+function openReactionRule670(index){if(challengeActive394())return;const s=reactionSettings670();if(index<0&&s.rules.length>=200){toast('특별 반응은 최대 200개까지 등록할 수 있습니다.');return;}const old=s.rules[index];reactionDraft670={index,rule:old?normalizeReactionRule670(old):normalizeReactionRule670({id:crypto.randomUUID?.()||String(Date.now())+'-'+Math.random(),type:'win',count:5}),token:{}};reactionOwner670=stages;renderReactionRule670();openWindow('reactionRule670');}
+function reactionDraftValid670(token){return !!reactionDraft670&&reactionDraft670.token===token&&reactionOwner670===stages&&!challengeActive394();}
+function refreshReactionPreview670(){const r=reactionDraft670?.rule;if(!r)return;const [a,b]=reactionText670(r.type,r.count);$('reactionPreviewMain670').textContent=r.message==='custom'?r.main:a;$('reactionPreviewSub670').textContent=r.message==='custom'?r.sub:b;const preview=$('reactionPreviewMain670').parentElement;preview.style.setProperty('--reaction670',r.design.color||reactionColor670(r.type,r.count));preview.dataset.style670=r.design.style;preview.dataset.font670=r.design.font;}
+function renderReactionRule670(){const r=reactionDraft670?.rule;if(!r)return;const type=$('reactionType670');type.replaceChildren(...reactionKinds670.map(k=>{const o=document.createElement('option');o.value=k;o.textContent=reactionLabel670(k);return o;}));type.value=r.type;$('reactionCount670').value=r.count;for(const b of reactionRuleModal670.querySelectorAll('[data-msg670]'))paintSelected670(b,b.dataset.msg670===r.message);$('reactionCustom670').hidden=r.message!=='custom';$('reactionDesignHost670').hidden=r.message==='off';$('reactionMain670').value=r.main;$('reactionSub670').value=r.sub;drawReactionDesign670(reactionRuleModal670,'rule',r.design,reactionColor670(r.type,r.count),design=>{r.design=design;renderReactionRule670();});$('reactionChance670').value=r.chance;$('reactionChanceValue670').textContent=r.chance+'%';syncOptionSliderFill535($('reactionChance670'));$('reactionAudioEmpty670').hidden=!!r.audio;syncAudioRow642('reactionAudioName670',r.audio);refreshReactionPreview670();}
+$('reactionOpen670').onclick=()=>{if(challengeActive394())return;renderReactionSettings670();openWindow('reactionModal670');};$('reactionClose670').onclick=$('reactionBottom670').onclick=()=>closeWindow('reactionModal670');
+for(const b of reactionModal670.querySelectorAll('[data-toggle670]'))b.onclick=()=>updateReaction670({enabled:b.dataset.toggle670==='on'});
+for(const b of reactionModal670.querySelectorAll('[data-kind670]'))b.onclick=()=>updateReaction670({[b.dataset.kind670]:!reactionSettings670()[b.dataset.kind670]});
+$('reactionStart670').onchange=e=>updateReaction670({start:reactionNumber670(e.target.value)});$('reactionAdd670').onclick=()=>openReactionRule670(-1);
+$('reactionType670').onchange=e=>{reactionDraft670.rule.type=e.target.value;renderReactionRule670();};$('reactionCount670').onchange=e=>{reactionDraft670.rule.count=reactionNumber670(e.target.value,5);renderReactionRule670();};
+for(const b of reactionRuleModal670.querySelectorAll('[data-msg670]'))b.onclick=()=>{const r=reactionDraft670.rule;if(b.dataset.msg670==='custom'&&r.message!=='custom'&&!r.main&&!r.sub)[r.main,r.sub]=reactionText670(r.type,r.count);r.message=b.dataset.msg670;renderReactionRule670();};
+$('reactionMain670').oninput=e=>{reactionDraft670.rule.main=e.target.value;refreshReactionPreview670();};$('reactionSub670').oninput=e=>{reactionDraft670.rule.sub=e.target.value;refreshReactionPreview670();};$('reactionChance670').oninput=e=>{reactionDraft670.rule.chance=Number(e.target.value);$('reactionChanceValue670').textContent=e.target.value+'%';syncOptionSliderFill535(e.target);};
+const cancelReactionRule670=()=>{reactionDraft670=null;clearReactionVisual670();closeWindow('reactionRule670');};$('reactionCancel670').onclick=$('reactionRuleClose670').onclick=cancelReactionRule670;
+$('reactionApply670').onclick=()=>{if(!reactionDraftValid670(reactionDraft670?.token))return;const {index,rule}=reactionDraft670,all=reactionSettings670().rules.slice();if(all.some((v,i)=>i!==index&&v.type===rule.type&&v.count===rule.count)){toast('같은 발동 조건이 이미 있습니다.');return;}const next=normalizeReactionRule670(rule);if(index<0)all.push(next);else all[index]=next;updateReaction670({rules:all});cancelReactionRule670();};
+$('reactionPreview670').onclick=()=>{const r=reactionDraft670?.rule;if(!r)return;const [a,b]=reactionText670(r.type,r.count);if(r.message!=='off')showReactionVisual670(r.type,r.count,r.message==='custom'?r.main:a,r.message==='custom'?r.sub:b,r.design,true);const first=clipList669(r.audio)[0];if(first)toggleAudioPreview508($('reactionPreview670'),first,.3825*Math.max(0,Math.min(1,Number($('sfxVolume').value)/100)),sfxOn);};
+reactionModal670.onclick=e=>{if(isBackdropClick528(e,reactionModal670))closeWindow('reactionModal670');};reactionRuleModal670.onclick=e=>{if(isBackdropClick528(e,reactionRuleModal670))cancelReactionRule670();};
+// The original shared multi-clip editor manages all file operations and ordering.
+enableClipRow669('reactionAudioFile670',()=>{const token=reactionDraft670?.token;if(!reactionDraftValid670(token))return null;return {record:reactionDraft670.rule.audio,valid:()=>reactionDraftValid670(token),commit:next=>{if(reactionDraftValid670(token)){reactionDraft670.rule.audio=next;renderReactionRule670();}}};});
+window.clearReactionDraft670=()=>{reactionDraft670=null;clearReactionVisual670();};window.renameReactionDraft670=change=>{if(reactionDraft670)change(reactionDraft670.rule.audio);};window.reactionDraftAudio670=()=>reactionDraft670?.rule.audio;window.refreshReaction670=()=>{if(reactionDraft670)renderReactionRule670();renderReactionStatus670();};
+const syncReactionBgm670=window.syncPresetBgm442;window.syncPresetBgm442=(...args)=>{syncReactionBgm670?.(...args);renderReactionStatus670();};renderReactionStatus670();
+
+enableClipRow669('successAudioFile294',()=>window.successAudioTarget642?.());
+enableClipRow669('commonAudioFile658',()=>{const owner=stages,kind=commonType658;return {record:presetBgm442.commonSfx658?.[kind],valid:()=>owner===stages&&!challengeActive394(),commit:next=>changeCommon658({[kind]:next})};});
+enableClipRow669('specialVoiceFile442',()=>audioCardTarget642(specialCard442,validVoice442(specialCard442),(card,record)=>{if(!record){delete card.specialVoice442;saveSpecial442();}else if(assignCardAudio506(card,record,'special'))saveSpecial442();}));
+renderBgm442();renderCommon658();window.refreshIndividualAudio665?.();
 </script>
+<style id="reaction670Style">
+#reactionModal670 [hidden],#reactionRule670 [hidden]{display:none!important}
+#reactionModal670 .modalbox,#reactionRule670 .modalbox{max-width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+#reactionModal670 .reaction-line670,#reactionRule670 .reaction-line670{display:flex;align-items:center;gap:8px;justify-content:space-between;min-width:0}
+#reactionModal670 .reaction-toggle670{display:flex;gap:5px;flex:0 0 auto}
+#reactionModal670 .reaction-kind670,#reactionRule670 .reaction-kind670{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#reactionModal670 .reaction-kind670 button,#reactionRule670 .reaction-kind670 button{padding:7px 3px;font-size:12px;min-height:38px}
+#reactionModal670 .reaction-design670,#reactionRule670 .reaction-design670,#reactionRule670 .reaction-fields670,#reactionModal670 #reactionBase670{display:grid;gap:8px;min-width:0}
+#reactionModal670 input:not([type=color]):not([type=range]):not([type=file]),#reactionRule670 input:not([type=color]):not([type=range]):not([type=file]),#reactionModal670 select,#reactionRule670 select{background:var(--panel2);color:var(--text);border:1px solid var(--border,#8390b64a);border-radius:10px;min-height:36px;padding:7px 9px;font:inherit;min-width:0;box-sizing:border-box}
+#reactionModal670 input[type=number],#reactionRule670 input[type=number]{width:74px;flex:none;text-align:center}
+#reactionRule670 #reactionType670{flex:1}#reactionModal670 input[type=color],#reactionRule670 input[type=color]{width:40px;height:32px;border:1px solid var(--border,#8390b64a);background:var(--panel2);border-radius:8px;padding:3px}
+#reactionModal670 #reactionList670{display:grid;gap:7px}#reactionModal670 .reaction-rule-row670{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;border:1px solid var(--border,#8390b64a);border-radius:12px;padding:9px}
+#reactionModal670 .reaction-rule-row670 div{display:grid;gap:3px;min-width:0}#reactionModal670 .reaction-rule-row670 small{color:var(--muted);font-size:11px}
+#reactionModal670 .reaction-delete670{background:#87414d;color:white;border-color:#b96c78;width:34px;height:34px;padding:4px} .light-mode #reactionModal670 .reaction-delete670{background:#fbe9ed;color:#a82e43;border-color:#edc2cc}
+#reactionRule670 .reaction-footer670{display:grid;grid-template-columns:1fr 1fr;gap:8px}#reactionRule670 #reactionApply670{background:#65509f;color:#fff}#reactionRule670 .effect-prob658{display:grid;gap:4px}#reactionRule670 .effect-prob658 label{display:flex;justify-content:space-between}#reactionRule670 .effect-prob658 input{width:100%}
+.reaction-preview670{display:grid;gap:5px;text-align:center;padding:15px;border-radius:12px;background:#101626;color:#fff;overflow-wrap:anywhere}.reaction-preview670 strong{color:var(--reaction670);font-size:clamp(18px,5vw,26px);text-shadow:0 0 10px var(--reaction670)}
+.reaction-overlay670{position:fixed;inset:22% 0 auto;z-index:2147483000;pointer-events:none;text-align:center;display:flex;justify-content:center;align-items:center;color:#fff;animation:reaction670Life 1.6s ease both;isolation:isolate;overflow:visible}
+.reaction-band670{position:relative;max-width:95vw;width:min(100%,660px);padding:12px 8px;box-sizing:border-box;display:grid;gap:4px;justify-items:center;background:linear-gradient(90deg,transparent,rgba(7,11,19,.85) 20%,rgba(7,11,19,.85) 80%,transparent);overflow-wrap:anywhere}
+.reaction-band670 strong{position:relative;font-size:clamp(22px,6.4vw,42px);line-height:1.15;letter-spacing:-.035em;font-weight:900;color:var(--reaction670);text-shadow:0 1px 3px #000,0 0 12px var(--reaction670);max-width:100%;white-space:pre-wrap}.reaction-band670 span{font-size:clamp(12px,3.5vw,17px);color:#fff;text-shadow:0 1px 3px #000;white-space:pre-wrap}
+.reaction-overlay670[data-style670=basic] .reaction-band670{background:none}.reaction-overlay670[data-style670=impact] .reaction-band670{border-block:1px solid var(--reaction670);box-shadow:0 0 20px color-mix(in srgb,var(--reaction670) 35%,transparent)}
+.reaction-overlay670[data-font670=serif] strong,.reaction-preview670[data-font670=serif] strong{font-family:Georgia,'Noto Serif KR',serif}.reaction-overlay670[data-font670=impact] strong,.reaction-preview670[data-font670=impact] strong{font-family:Impact,'Arial Black',sans-serif;font-weight:950}.reaction-overlay670[data-font670=sans] strong{font-family:inherit}
+.reaction-overlay670[data-level670="2"] strong,.reaction-overlay670[data-level670="3"] strong,.reaction-overlay670[data-level670="4"] strong{text-shadow:0 1px 3px #000,0 0 14px var(--reaction670),0 0 28px var(--reaction670)}
+.reaction-overlay670[data-level670="3"] .reaction-band670:after,.reaction-overlay670[data-level670="4"] .reaction-band670:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff30 48%,transparent 60%);animation:reactionSweep670 .8s ease both;pointer-events:none}
+.reaction-overlay670 i{position:absolute;left:var(--x670);top:var(--y670);width:4px;height:4px;border-radius:50%;background:var(--reaction670);box-shadow:0 0 7px var(--reaction670);animation:reactionDot670 .9s ease-out both}
+@media(prefers-reduced-motion:no-preference){.reaction-overlay670[data-level670="4"] .reaction-band670:before{content:"";position:absolute;inset:0;border:1px solid var(--reaction670);border-radius:20px;animation:reactionPulse670 .85s ease-out both;pointer-events:none}@keyframes reactionPulse670{from{transform:scale(.85);opacity:.8}to{transform:scale(1.18);opacity:0}}}
+@keyframes reaction670Life{0%{opacity:0;transform:scale(.92)}12%{opacity:1;transform:scale(1.02)}25%,76%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}@keyframes reactionSweep670{from{transform:translateX(-70%);opacity:0}25%{opacity:1}to{transform:translateX(70%);opacity:0}}@keyframes reactionDot670{0%{opacity:0;transform:translate(0,0)}30%{opacity:.8}100%{opacity:0;transform:translate(var(--dx670),var(--dy670))}}
+@media(prefers-reduced-motion:reduce){.reaction-overlay670{animation:none}.reaction-overlay670 .reaction-band670:after,.reaction-overlay670 i{display:none!important}}
+
+</style>
+<style id="multi669Style">
+.multi-row669 .audio-record642:not(.clip-row669){display:none!important}.multi-row669 .audio-upload642{min-height:40px!important;width:100%;font-size:inherit!important;justify-self:stretch!important}.clip-list669{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;min-width:0}.clip-list669[hidden],.clip-modes669[hidden],.multi-row669 [hidden]{display:none!important}.clip-row669{grid-template-columns:18px minmax(0,1fr) auto;gap:5px;padding:5px 0;border-bottom:1px solid var(--border,#7e87a33b);cursor:default}.clip-row669 .audio-actions642{gap:3px}.clip-row669 .audio-actions642 button{width:30px!important;height:30px!important;padding:0!important;flex:none}.clip-row669 .audio-info642{min-width:0}.clip-row669 .clip-grip669{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--muted);padding:0;min-width:0;touch-action:none;cursor:grab}.clip-row669.drag669{opacity:.5}.clip-row669 .clip-delete669{background:#87414d;color:#fff;border-color:#b96c78}.light-mode .clip-row669 .clip-delete669{background:#fbe9ed;color:#a82e43;border-color:#edc2cc}.clip-modes669{display:grid;gap:6px}.clip-modes669 .pb442-mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.clip-modes669 button{min-height:34px;font-size:12px;padding:4px}.clip-modes669 small{text-align:center}
+</style>
 <style id="effect658Style">
 #successAudioSettings294 .effect-tabs658{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:6px;width:100%}
 #successAudioSettings294 .effect-tabs658 button{min-height:34px;border-radius:10px;font-size:13px;padding:5px 4px}
