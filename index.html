@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 678차</title>
-<!-- 678차: 촬영 갤러리 상세 사진의 키보드 및 스와이프 전환. -->
+<title>사진 해금 게임 680차</title>
+<!-- 680차: 타이밍 게이지 배경 패널 제거 및 시작·반전·정지 효과음. -->
 <!-- 673차: 복제 위치 아이콘 및 리스트 실행 취소·복원. -->
 <!-- 672차: 미리보기 균형 배치, 배경음 통합 관리, 복제 위치 선택. -->
 <!-- 671차: 공통 UI 정리·단계별 배경음 크로스페이드. -->
@@ -1875,7 +1875,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 678차">
+<meta name="generator" content="사진 해금 게임 680차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -9333,6 +9333,7 @@ function normalizeProbabilityInput501(value){
 function normalizeProbabilitySettings435(value){
   const valid=(n,fallback)=>normalizeProbabilityInput501(n)??fallback;
   const out={auto:value?.auto===true,start:valid(value?.start,90),end:valid(value?.end,10),rules527:normalizeRules527(value?.rules527)};
+  if(value?.play679==='skill')out.play679='skill';
   const q=value?.quickCurve569;
   const validArray=a=>Array.isArray(a)&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=100);
   if(!out.auto&&q&&validArray(q.base)&&validArray(q.applied)&&q.base.length>0&&q.base.length===q.applied.length&&Array.isArray(q.ids)&&q.ids.length===q.base.length+1&&q.ids.every(id=>typeof id==='string'&&id)&&new Set(q.ids).size===q.ids.length){out.quickCurve569={base:[...q.base],applied:[...q.applied],ids:[...q.ids]};}
@@ -9813,7 +9814,7 @@ function applyGameMode576(value){
   try{localStorage.setItem(GAME_MODE_PREF576,gameMode576);}catch{}
 
   const reveal=gameMode576==='reveal',button=$('addstage');if(!reveal&&$('path')?.dataset.revealFit584==='1'){disposeRevealFrame584();$('path').style.removeProperty('height');$('path').style.removeProperty('min-height');delete $('path').dataset.revealFit584;}
-  document.documentElement.dataset.gameMode576=gameMode576;const playPanel590=$('playSettings590');if(playPanel590)playPanel590.hidden=!reveal;
+  document.documentElement.dataset.gameMode576=gameMode576;
   if(button){button.dataset.mode576=gameMode576;button.querySelector('.mode-value576').textContent='⇄ '+(reveal?'공개 모드':'강화 모드');button.setAttribute('aria-label','게임 모드 전환: '+(reveal?'공개 모드':'강화 모드'));}
   renderSetTitle403();
   renderGameGuide637();
@@ -9973,7 +9974,7 @@ function recordOutcome524(run,won,down670=false,silent670=false){
  d.downStreak670=!won&&down670?(Number(d.downStreak670)||0)+1:0;d.bestDown670=Math.max(Number(d.bestDown670)||0,d.downStreak670);
  if(!silent670)queueReaction670(d,previous670,won,down670,gameMode576==='reveal'?p.stage:Math.min(stages.length-1,p.stage+(won?(p.advanceCount452||1):1)));
 }
-const RESULT_GAMES524={dice:'주사위',roulette:'룰렛',horse:'경마',card:'하이&로',rps:'가위바위보',coin:'동전 던지기',claw:'인형뽑기',slot:'슬롯머신',plinko:'플링코',lucky:'행운의 휠 · 즉시 강화',other:'기타'};
+const RESULT_GAMES524={timing:'타이밍 게이지',dice:'주사위',roulette:'룰렛',horse:'경마',card:'하이&로',rps:'가위바위보',coin:'동전 던지기',claw:'인형뽑기',slot:'슬롯머신',plinko:'플링코',lucky:'행운의 휠 · 즉시 강화',other:'기타'};
 function settleChallengeSuccess394(silent670=false){
   const run=challengeRun394;
   if(!run?.pending)return;
@@ -13505,7 +13506,7 @@ function revealLaunch579(){const r=revealState579();if(revealStageComplete583(r)
 const revealAnalysisCache636=new Map();
 function runRevealAnalysis636(probs,restore,play,probMode,draw,options={}){
  const fair=play==='rps'&&probMode==='fair';
- return simulateShared533(probs.flat(),null,{...options,reveal:{lengths:probs.map(p=>p.length),restore,rps:play==='rps',fair,draw:fair?1/3:draw/100}});
+ return simulateShared533(probs.flat(),null,{...options,reveal:{lengths:probs.map(p=>p.length),restore,rps:play==='rps',timing:play==='skill',fair,draw:fair?1/3:draw/100}});
 }
 function revealAnalysis586(){
  const targets=revealTargets579(),probs=targets.map(s=>fairRps590()?Array(revealCount579(s)).fill(100/3):revealProbs579(s));
@@ -13541,7 +13542,10 @@ function showRevealResult586(r){if(!r.finished)return;const a=r.analysis586||rev
 
 
 // 590: inline rock-paper-scissors shares the existing reveal state and media.
-function rpsMode590(){return gameMode576==='reveal'&&revealSet577?.play590==='rps';}
+function playStyle679(){
+ return gameMode576==='reveal'?revealSet577.play590||'normal':probabilitySettings435.play679||'normal';
+}
+function rpsMode590(){return playStyle679()==='rps';}
 function fairRps590(){return rpsMode590()&&revealSet577.prob590==='fair';}
 function revealDraw590(){return fairRps590()?100/3:(revealSet577.draw590??20);}
 function revealBonus590(){return rpsMode590()?0:revealRun579?.bonus588?.count===attempts?revealRun579.bonus588.value||0:0;}
@@ -13558,8 +13562,59 @@ async function skipReveal590(whole){
  }
  await revealAdvance579(true,whole);
 }
-function syncPlaySettings590(){const host=$('revealRules579');if(!host)return;let section=$('playSettings590');if(!section){section=document.createElement('section');section.id='playSettings590';section.className='probability-batch-control352 edit-settings-panel436 reveal-panel580';section.innerHTML='<div class="reveal-line577"><strong>플레이 방식</strong><div class="play-toggle590"><button type="button" class="reveal-tool584" data-play590="normal">일반</button><button type="button" class="reveal-tool584" data-play590="rps">가위바위보</button></div></div><div id="rpsSettings590"><div class="reveal-line577"><strong>승패 결정 방식</strong><div class="play-toggle590"><button type="button" class="reveal-tool584" data-prob590="custom">설정 확률</button><button type="button" class="reveal-tool584" data-prob590="fair">실제 확률</button></div></div><div class="reveal-line577" id="drawRow590"><label for="drawChance590">무승부 확률</label><div class="reveal-right580"><input id="drawChance590" class="probability-batch-input352" type="number" min="0" max="95" step="1">%</div></div><small id="playNote590"></small></div>';const dest=$('setTitleControl436');if(dest)dest.after(section);else host.prepend(section);const update=patch=>{if(spinning||transitioning||challengeActive394())return;const r=revealRun579;if(r?.started&&!r.finished){toast('플레이 방식을 변경하려면 먼저 진행 기록을 리셋하세요.');syncPlaySettings590();return;}revealSet577=normalizeRevealSet577({...revealSet577,...patch});resetReveal579();saveData();draw();renderEdit();};section.querySelectorAll('[data-play590]').forEach(b=>b.onclick=()=>update({play590:b.dataset.play590}));section.querySelectorAll('[data-prob590]').forEach(b=>b.onclick=()=>update({prob590:b.dataset.prob590}));$('drawChance590').onchange=e=>update({draw590:Number(e.target.value)});}
- const rps=rpsMode590(),fair=fairRps590(),disabled=challengeActive394()||spinning||transitioning;section.hidden=gameMode576!=='reveal';section.querySelectorAll('[data-play590]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.play590===(rps?'rps':'normal')));b.disabled=disabled;});section.querySelectorAll('[data-prob590]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.prob590===(fair?'fair':'custom')));b.disabled=disabled;});$('rpsSettings590').hidden=!rps;$('drawRow590').hidden=fair;$('drawChance590').value=revealDraw590();$('drawChance590').disabled=disabled;$('playNote590').textContent=fair?'기본 승리 · 무승부 · 패배 각 33.33% · 재도달 보정은 승리 확률에 적용':'무승부를 제외한 승패는 구간별 설정 확률을 따릅니다.';const batch=$('revealBatchDetails580');if(batch){batch.querySelector('summary strong').textContent=rps?'승리 확률 일괄 설정':'성공 확률 일괄 설정';batch.classList.toggle('fair590',fair);if(fair)batch.open=false;batch.querySelectorAll('input,select,button').forEach(x=>x.disabled=fair||disabled);}}
+function syncPlaySettings590(){
+ const host=$('revealRules579');
+ if(!host)return;
+ let section=$('playSettings590');
+ if(!section){
+  section=document.createElement('section');
+  section.id='playSettings590';
+  section.className='probability-batch-control352 edit-settings-panel436 reveal-panel580';
+  section.innerHTML=`<div class="reveal-line577"><strong>플레이 방식</strong><div class="play-toggle590"><button type="button" class="reveal-tool584" data-play590="normal">확률형</button><button type="button" class="reveal-tool584" data-play590="skill">실력형</button><button type="button" class="reveal-tool584" data-play590="rps">가위바위보</button></div></div><div id="rpsSettings590"><div class="reveal-line577"><strong>승패 결정 방식</strong><div class="play-toggle590"><button type="button" class="reveal-tool584" data-prob590="custom">설정 확률</button><button type="button" class="reveal-tool584" data-prob590="fair">실제 확률</button></div></div><div class="reveal-line577" id="drawRow590"><label for="drawChance590">무승부 확률</label><div class="reveal-right580"><input id="drawChance590" class="probability-batch-input352" type="number" min="0" max="95" step="1">%</div></div><small id="playNote590"></small></div>`;
+  $('setTitleControl436').after(section);
+  const updateReveal=patch=>{
+   if(spinning||transitioning||challengeActive394())return;
+   const r=revealRun579;
+   if(r?.started&&!r.finished){toast('플레이 방식을 변경하려면 먼저 진행 기록을 리셋하세요.');syncPlaySettings590();return;}
+   revealSet577=normalizeRevealSet577({...revealSet577,...patch});
+   resetReveal579();editDraft404.enabled=true;saveData();draw();renderEdit();
+  };
+  section.querySelectorAll('[data-play590]').forEach(button=>button.onclick=()=>{
+   const play=button.dataset.play590;
+   if(play===playStyle679()||spinning||transitioning||challengeActive394())return;
+   if(gameMode576==='reveal'){updateReveal({play590:play});return;}
+   if(challengeRun394?.pending||challengeResume394)return;
+   probabilitySettings435=normalizeProbabilitySettings435({...probabilitySettings435,play679:play});
+   editDraft404.enabled=true;saveData();draw();renderEdit();
+  });
+  section.querySelectorAll('[data-prob590]').forEach(button=>button.onclick=()=>updateReveal({prob590:button.dataset.prob590}));
+  $('drawChance590').onchange=e=>updateReveal({draw590:Number(e.target.value)});
+ }
+ const reveal=gameMode576==='reveal',play=playStyle679(),rps=play==='rps',fair=fairRps590();
+ const disabled=challengeActive394()||spinning||transitioning||(!reveal&&!!challengeResume394);
+ section.querySelectorAll('[data-play590]').forEach(button=>{
+  button.hidden=!reveal&&button.dataset.play590==='rps';
+  button.setAttribute('aria-pressed',String(button.dataset.play590===play));
+  button.disabled=disabled;
+ });
+ section.querySelectorAll('[data-prob590]').forEach(button=>{
+  button.setAttribute('aria-pressed',String(button.dataset.prob590===(fair?'fair':'custom')));
+  button.disabled=disabled;
+ });
+ $('rpsSettings590').hidden=!rps;
+ $('drawRow590').hidden=fair;
+ $('drawChance590').value=revealDraw590();
+ $('drawChance590').disabled=disabled;
+ $('playNote590').textContent=fair?'기본 승리 · 무승부 · 패배 각 33.33% · 재도달 보정은 승리 확률에 적용':'무승부를 제외한 승패는 구간별 설정 확률을 따릅니다.';
+ if(!reveal)return;
+ const batch=$('revealBatchDetails580');
+ if(batch){
+  batch.querySelector('summary strong').textContent=rps?'승리 확률 일괄 설정':'성공 확률 일괄 설정';
+  batch.classList.toggle('fair590',fair);
+  if(fair)batch.open=false;
+  batch.querySelectorAll('input,select,button').forEach(control=>control.disabled=fair||disabled);
+ }
+}
 function rpsOutcome590(selected,prob,roll=Math.random()){
  const fair=fairRps590();
  if(fair&&prob===100/3){const other=Math.min(2,Math.floor(roll*3));return {other,outcome:other===selected?'draw':other===(selected+2)%3?'win':'lose'};}
@@ -13588,16 +13643,16 @@ async function changeFairQuick590(i){if(spinning||transitioning||quickJob533)ret
  if(!candidate){quickRevealNote587='현재 구간 수로 목표 난이도에 도달할 수 없습니다.';refreshFairQuick590();return;}
  const r=revealState579();if(r.started&&!challengeGeneral394&&!confirm('도전 중 난이도를 변경하면 자유 모드로 전환됩니다. 계속할까요?'))return;if(r.started){setFreeModePreference394(true);r.free586=true;}quickRevealUndo587={owner:stages,fair590:true,restore:revealSet577.restore,chance:revealSet577.chance};revealSet577=normalizeRevealSet577({...revealSet577,restore:candidate.c>0,chance:candidate.c});quickRevealUndo587.key=revealAnalysis586().key;quickRevealNote587='복구 확률을 '+candidate.c+'%로 변경했습니다.';saveData();renderEdit();draw();}
 function undoFairQuick590(){const u=quickRevealUndo587;if(!u?.fair590||u.owner!==stages||u.key!==revealAnalysis586().key||spinning||transitioning)return;revealSet577=normalizeRevealSet577({...revealSet577,restore:u.restore,chance:u.chance});quickRevealUndo587=null;quickRevealNote587='변경 전 복구 규칙을 복원했습니다.';saveData();renderEdit();draw();}
-var rpsContinuous592,rpsHistory592=false,rpsBackIgnore592=false;function pushRpsHistory592(){if(rpsHistory592)return;try{history.pushState({...history.state,rpsSelect592:true},'');rpsHistory592=true;}catch{}}function releaseRpsHistory592(){if(!rpsHistory592)return;rpsHistory592=false;try{if(history.state?.rpsSelect592){rpsBackIgnore592=true;history.back();}}catch{rpsBackIgnore592=false;}}function getContinuous592(){if(rpsContinuous592===undefined){try{rpsContinuous592=localStorage.getItem('rpsContinuous592')==='1';}catch{rpsContinuous592=false;}}return rpsContinuous592;}
-function startRps590(){const r=revealState579(),actions=$('gameActions'),f=revealView579?.frame;if(!f||!actions||spinning||transitioning||visibleWindow()||actions.querySelector('.rps-actions590'))return;audioStart();pushRpsHistory592();endPeek588(f);setGameBusy(true,{preserveSuccess:true});const original=[...actions.children];const controls=document.createElement('div');controls.className='rps-actions590';const layer=document.createElement('div');layer.className='rps-overlay590';layer.innerHTML='<div class="rps-side590"><span>나</span><b class="rps-hand489">✊</b></div><div class="rps-middle590"><b class="rps-chant489">VS</b><strong class="rps-result590" aria-live="polite"></strong></div><div class="rps-side590"><span>상대</span><b class="rps-hand489">✊</b></div>';const [mine,opp]=layer.querySelectorAll('.rps-hand489'),chant=layer.querySelector('.rps-chant489'),status=layer.querySelector('.rps-result590');f.append(layer);actions.classList.add('rps-active590');actions.append(controls);syncRevealAudio584(f);let phase='select',timers=[],round=null;const clear=()=>{timers.forEach(clearTimeout);timers=[];};const valid=()=>r===revealRun579&&f.isConnected&&controls.isConnected;const later=(fn,ms)=>timers.push(setTimeout(()=>{if(valid())fn();else{cleanup();releaseRpsHistory592();}},ms));const cleanup=()=>{clear();layer.remove();controls.remove();actions.classList.remove('rps-active590');document.removeEventListener('keydown',key,true);if(window.cancelRps592===cancelChoice)window.cancelRps592=null;if(spinning)setGameBusy(false);};const cancelChoice=()=>{if(phase!=='select')return false;phase='finished';cleanup();draw();releaseRpsHistory592();return true;};window.cancelRps592=cancelChoice;const pulse=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);};const beat=()=>{pulse(mine,'rps-beat489');pulse(opp,'rps-beat489');};const hit=word=>{chant.textContent=word;pulse(chant,'rps-hit491');rpsStrike491();};const button=(text,fn,cls='secondary')=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=text;b.onclick=fn;controls.append(b);return b;};
+var rpsContinuous592,photoGameHistory679=false,photoGameBackIgnore679=false;function pushPhotoGameHistory679(){if(photoGameHistory679)return;try{history.pushState({...history.state,photoGameSelection679:true},'');photoGameHistory679=true;}catch{}}function releasePhotoGameHistory679(){if(!photoGameHistory679)return;photoGameHistory679=false;try{if(history.state?.photoGameSelection679){photoGameBackIgnore679=true;history.back();}}catch{photoGameBackIgnore679=false;}}function getContinuous592(){if(rpsContinuous592===undefined){try{rpsContinuous592=localStorage.getItem('rpsContinuous592')==='1';}catch{rpsContinuous592=false;}}return rpsContinuous592;}
+function startRps590(){const r=revealState579(),actions=$('gameActions'),f=revealView579?.frame;if(!f||!actions||spinning||transitioning||visibleWindow()||actions.querySelector('.rps-actions590'))return;audioStart();pushPhotoGameHistory679();endPeek588(f);setGameBusy(true,{preserveSuccess:true});const original=[...actions.children];const controls=document.createElement('div');controls.className='rps-actions590';const layer=document.createElement('div');layer.className='rps-overlay590';layer.innerHTML='<div class="rps-side590"><span>나</span><b class="rps-hand489">✊</b></div><div class="rps-middle590"><b class="rps-chant489">VS</b><strong class="rps-result590" aria-live="polite"></strong></div><div class="rps-side590"><span>상대</span><b class="rps-hand489">✊</b></div>';const [mine,opp]=layer.querySelectorAll('.rps-hand489'),chant=layer.querySelector('.rps-chant489'),status=layer.querySelector('.rps-result590');f.append(layer);actions.classList.add('rps-active590');actions.append(controls);syncRevealAudio584(f);let phase='select',timers=[],round=null;const clear=()=>{timers.forEach(clearTimeout);timers=[];};const valid=()=>r===revealRun579&&f.isConnected&&controls.isConnected;const later=(fn,ms)=>timers.push(setTimeout(()=>{if(valid())fn();else{cleanup();releasePhotoGameHistory679();}},ms));const cleanup=()=>{clear();layer.remove();controls.remove();actions.classList.remove('rps-active590');document.removeEventListener('keydown',key,true);if(window.cancelPhotoGame679===cancelChoice)window.cancelPhotoGame679=null;if(spinning)setGameBusy(false);};const cancelChoice=()=>{if(phase!=='select')return false;phase='finished';cleanup();draw();releasePhotoGameHistory679();return true;};window.cancelPhotoGame679=cancelChoice;const pulse=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);};const beat=()=>{pulse(mine,'rps-beat489');pulse(opp,'rps-beat489');};const hit=word=>{chant.textContent=word;pulse(chant,'rps-hit491');rpsStrike491();};const button=(text,fn,cls='secondary')=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=text;b.onclick=fn;controls.append(b);return b;};
  function showChoices(){controls.replaceChildren();RPS_HANDS489.forEach((h,i)=>{const b=button('',()=>play(i));const icon=document.createElement('span');icon.textContent=h;b.append(icon,document.createTextNode(RPS_NAMES489[i]));});controls.classList.remove('rps-skip590');phase='select';}
- async function finish(){if(phase!=='shown'||!valid())return;phase='finished';const {outcome,prob}=round;cleanup();if(outcome==='draw'){r.draws590=(r.draws590||0)+1;const stage=stages.indexOf(revealTargets579()[r.target])+1,k=stage+':'+(r.part+1);const ds=r.drawStages590||=( {} );ds[stage]=(ds[stage]||0)+1;const dp=r.drawSegments590||=( {} );dp[k]=(dp[k]||0)+1;attempts++;if(r.bonus588?.count===attempts-1)r.bonus588.count=attempts;draw();saveData();if(r===revealRun579&&rpsMode590()&&!revealStageComplete583(r))startRps590();else releaseRpsHistory592();return;}const won=outcome==='win';revealBegin579(won,'rps');attempts++;try{if(won)await revealAdvance579();else await revealFailure579(revealPending579?.restore,prob);releaseRpsHistory592();}catch(e){console.error('메인 가위바위보 처리 오류',e);revealPending579=null;releaseRpsHistory592();draw();}}
+ async function finish(){if(phase!=='shown'||!valid())return;phase='finished';const {outcome,prob}=round;cleanup();if(outcome==='draw'){r.draws590=(r.draws590||0)+1;const stage=stages.indexOf(revealTargets579()[r.target])+1,k=stage+':'+(r.part+1);const ds=r.drawStages590||=( {} );ds[stage]=(ds[stage]||0)+1;const dp=r.drawSegments590||=( {} );dp[k]=(dp[k]||0)+1;attempts++;if(r.bonus588?.count===attempts-1)r.bonus588.count=attempts;draw();saveData();if(r===revealRun579&&rpsMode590()&&!revealStageComplete583(r))startRps590();else releasePhotoGameHistory679();return;}const won=outcome==='win';revealBegin579(won,'rps');attempts++;try{if(won)await revealAdvance579();else await revealFailure579(revealPending579?.restore,prob);releasePhotoGameHistory679();}catch(e){console.error('메인 가위바위보 처리 오류',e);revealPending579=null;releasePhotoGameHistory679();draw();}}
  function show(){if(phase!=='chant')return;clear();phase='shown';controls.querySelector('button').disabled=true;mine.classList.remove('rps-beat489');opp.classList.remove('rps-beat489');mine.textContent=RPS_HANDS489[round.selected];opp.textContent=RPS_HANDS489[round.other];hit('보!');status.dataset.outcome=round.outcome;status.textContent=round.outcome==='win'?'승리!':round.outcome==='lose'?'패배!':'무승부!';later(finish,650);}
  function play(selected){if(phase!=='select'||!valid())return;revealStart586(r);const prob=effectiveProbability466();round={selected,prob,...rpsOutcome590(selected,prob)};phase='chant';controls.replaceChildren();controls.classList.add('rps-skip590');button('연출 스킵하기',show,'primary');mine.textContent=opp.textContent='✊';chant.textContent='';beat();later(()=>{hit('가위!');beat();},550);later(()=>{hit('바위!');beat();},1100);later(show,1650);}
  function key(e){if(!valid())return;if(e.repeat)return;const k=e.key;if(phase==='select'&&k==='Escape'){e.preventDefault();e.stopImmediatePropagation();cancelChoice();return;}if(phase==='select'&&['1','2','3'].includes(k)){e.preventDefault();e.stopImmediatePropagation();play(+k-1);}}
  document.addEventListener('keydown',key,true);showChoices();}
 
-function normalizeRevealSet577(value){return {version582:1,cover:value?.cover==='solid'?'solid':'previous',color:!value?.version582&&String(value?.color||'').toLowerCase()==='#151923'?'auto':revealColorValue582(value?.color),probMode:value?.probMode==='repeat'?'repeat':'continuous',play590:value?.play590==='rps'?'rps':'normal',prob590:value?.prob590==='fair'?'fair':'custom',draw590:Number.isFinite(Number(value?.draw590))?Math.max(0,Math.min(95,Math.round(Number(value.draw590)))):20,restore:value?.restore===true,chance:normalizeProbabilityInput501(value?.chance)??50};}
+function normalizeRevealSet577(value){return {version582:1,cover:value?.cover==='solid'?'solid':'previous',color:!value?.version582&&String(value?.color||'').toLowerCase()==='#151923'?'auto':revealColorValue582(value?.color),probMode:value?.probMode==='repeat'?'repeat':'continuous',play590:['rps','skill'].includes(value?.play590)?value.play590:'normal',prob590:value?.prob590==='fair'?'fair':'custom',draw590:Number.isFinite(Number(value?.draw590))?Math.max(0,Math.min(95,Math.round(Number(value.draw590)))):20,restore:value?.restore===true,chance:normalizeProbabilityInput501(value?.chance)??50};}
 function revealSeed577(stage){let hash=2166136261;for(const ch of String(stage?.photoId||stage?.originalFileName505||'photo'))hash=Math.imul(hash^ch.charCodeAt(0),16777619);return hash>>>0;}
 function normalizeRevealAuto577(value,stage){return {effect:normalizeEffect587(value?.effect),pattern:['random','top','bottom','left','right','center','edge'].includes(value?.pattern)?value.pattern:'random',count:Number.isFinite(Number(value?.count))?Math.max(1,Math.min(100,Math.round(Number(value.count)))):5,seed:Number.isInteger(value?.seed)?value.seed>>>0:revealSeed577(stage)};}
 function countRevealTotal577(source,settings){const set=normalizeRevealSet577(settings);const photos=source.filter(stage=>stage?.src&&(typeof stage.src!=='string'||!/^data:image\/svg\+xml/i.test(stage.src)));return photos.slice(revealOffset582(photos,set)).reduce((sum,stage)=>sum+revealCount579(stage),0);}
@@ -13706,7 +13761,7 @@ function syncRevealDialog577(regenerate){const q=revealSession577;if(!q)return;i
 
 function syncGamePoolRow627(){
  const row=$('gamePoolRow627'),pool=gameSelections627[gameMode576];
- row.hidden=rpsMode590();
+ row.hidden=playStyle679()!=='normal';
  $('gamePoolSummary627').textContent=pool.length===RANDOM_GAME_IDS627.length
   ?`전체 ${RANDOM_GAME_IDS627.length}종`
   :pool.length===1?RANDOM_GAME_INFO627[pool[0]][0]:`${pool.length}/${RANDOM_GAME_IDS627.length}종 선택`;
@@ -13743,7 +13798,7 @@ function initGamePoolDialog627(){
   host.append(tile);
  }
  $('gamePoolOpen627').onclick=()=>{
-  if(rpsMode590()||challengeActive394()||spinning||transitioning)return;
+  if(playStyle679()!=='normal'||challengeActive394()||spinning||transitioning)return;
   mode=gameMode576;
   draft=new Set(gameSelections627[mode]);
   paint();
@@ -13756,7 +13811,7 @@ function initGamePoolDialog627(){
  modal.onclick=e=>{if(isBackdropClick528(e,modal))close();};
  $('gamePoolAll627').onclick=()=>{draft=new Set(RANDOM_GAME_IDS627);paint();};
  $('gamePoolApply627').onclick=()=>{
-  if(mode!==gameMode576||rpsMode590()||challengeActive394()||spinning||transitioning)return;
+  if(mode!==gameMode576||playStyle679()!=='normal'||challengeActive394()||spinning||transitioning)return;
   const previous=gameSelections627[mode],selected=normalizeGamePool627([...draft]);
   if(previous.length!==selected.length||previous.some((id,i)=>id!==selected[i])){
    gameSelections627={...gameSelections627,[mode]:selected};
@@ -13770,7 +13825,7 @@ function initGamePoolDialog627(){
 function renderEdit(){window.refreshCommonSfx658?.();window.refreshBgmManager672?.();
   syncOriginalSave641();
   if(!$('editmodal')?.classList.contains('show')&&!modalParentStack294.some(entry=>entry.parent==='editmodal'))return;
-  syncProbabilityBatchControl352();syncTierThemePanel436();syncGamePoolRow627();
+  syncProbabilityBatchControl352();syncTierThemePanel436();syncPlaySettings590();syncGamePoolRow627();
   if(document.activeElement?.closest?.('#editlist .prob'))return;
   const list=$('editlist');
   syncRevealSettings577();
@@ -16241,6 +16296,115 @@ function showGameOutcomePopup(success, message, duration=1450){
   window.setTimeout(()=>popup.remove(),duration);
 }
 
+function timingCue680(frequency,duration,volume){
+ if(!sfxOn||sfxVolume<=0)return;
+ tone(frequency,duration,'triangle',volume);
+}
+function startTiming679(reveal){
+ const frame=reveal?revealView579?.frame:strengthFrame594(),actions=$('gameActions');
+ if(!frame||!actions||visibleWindow())return;
+ const probability=effectiveProbability466();
+ const start=Math.random()*(100-probability),end=start+probability;
+ const oldSrc=stages[current]?.src;
+ const layer=document.createElement('div');
+ layer.className='timing-overlay679';
+ layer.innerHTML=`<div class="timing-heading679">
+   <strong>타이밍 게이지</strong>
+   <span>목표 구간 ${formatProbability636(probability)}%</span>
+ </div>
+ <div class="timing-track679" aria-hidden="true"><i></i><b></b></div>
+ <div class="timing-status679" role="status">초록 구간에서 멈추세요</div>`;
+ const track=layer.querySelector('.timing-track679'),marker=track.querySelector('b');
+ const status=layer.querySelector('.timing-status679');
+ track.style.setProperty('--timing-start',start+'%');
+ track.style.setProperty('--timing-width',probability+'%');
+
+ const controls=document.createElement('div');
+ controls.className='rps-actions590 timing-actions679';
+ controls.innerHTML='<button type="button" class="secondary">취소</button><button type="button" class="primary">멈추기</button>';
+ const [cancel,stop]=controls.children;
+ let finished=false,closed=false,raf=0,startedAt=null,position=0,lastLeg=0;
+ function close(){
+  if(closed)return;
+  closed=true;
+  cancelAnimationFrame(raf);
+  window.removeEventListener('keydown',key,true);
+  if(window.cancelPhotoGame679===cancelRound)window.cancelPhotoGame679=null;
+  layer.remove();
+  controls.remove();
+  actions.classList.remove('rps-active590');
+ }
+ function cancelRound(){
+  if(finished)return false;
+  close();
+  setGameBusy(false);
+  releasePhotoGameHistory679();
+  $('challenge')?.focus({preventScroll:true});
+  return true;
+ }
+ async function stopRound(){
+  if(finished||closed||startedAt===null)return;
+  finished=true;
+  cancelAnimationFrame(raf);
+  const won=probability>0&&position>=start&&position<=end;
+  layer.dataset.result=won?'win':'lose';
+  status.textContent=won?'성공!':'실패!';
+  cancel.disabled=stop.disabled=true;
+  try{
+   timingCue680(620,.07,.052);
+   attempts++;
+   beginChallengeAttempt394(won,1,'timing');
+   await new Promise(resolve=>setTimeout(resolve,360));
+   close();
+   if(won)await advanceWithFade(oldSrc);
+   else if(shouldRetreatOnFailure())await retreatWithFade(oldSrc,probability);
+   else await failureFX(probability);
+   saveData();
+  }catch(error){
+   console.error('타이밍 게이지 결과 처리 오류',error);
+   toast('타이밍 게이지 결과 처리 중 오류가 발생했습니다.');
+  }finally{
+   close();
+   setGameBusy(false);
+   releasePhotoGameHistory679();
+  }
+ }
+ function key(event){
+  if(event.key!=='Escape'&&event.code!=='Space')return;
+  if(event.code==='Space'&&event.target===cancel)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if(event.repeat)return;
+  if(event.key==='Escape')cancelRound();
+  else void stopRound();
+ }
+ function tick(now){
+  if(!layer.isConnected||!controls.isConnected){cancelRound();return;}
+  startedAt??=now;
+  const travel=(now-startedAt)/1200;
+  const leg=Math.floor(travel),progress=travel-leg;
+  if(leg!==lastLeg){
+   lastLeg=leg;
+   if(!document.hidden)timingCue680(870,.045,.024);
+  }
+  position=(leg%2===0?progress:1-progress)*100;
+  marker.style.left=position+'%';
+  raf=requestAnimationFrame(tick);
+ }
+ pushPhotoGameHistory679();
+ setGameBusy(true,{preserveSuccess:true});
+ frame.append(layer);
+ actions.classList.add('rps-active590');
+ actions.append(controls);
+ cancel.onclick=cancelRound;
+ stop.onclick=track.onclick=()=>void stopRound();
+ window.cancelPhotoGame679=cancelRound;
+ window.addEventListener('keydown',key,true);
+ stop.focus({preventScroll:true});
+ timingCue680(465,.11,.048);
+ raf=requestAnimationFrame(tick);
+}
+
 function applyWheel(prob){let wheel=$('wheel');if(!wheel)return;wheel.style.setProperty('--success-angle',(Math.max(0,Math.min(100,prob)))+'%');positionWheelLabels(prob);buildPegs(prob);}function challengeAction(){
   const reveal579=gameMode576==='reveal';
   if(spinning||transitioning||(reveal579?!revealReady579():current>=stages.length-1))return;
@@ -16249,6 +16413,7 @@ function applyWheel(prob){let wheel=$('wheel');if(!wheel)return;wheel.style.setP
     return;
   }
   if(reveal579?luckyEligibleReveal588():luckyEligible466()){openLucky466();return;}
+  if(playStyle679()==='skill'){startTiming679(reveal579);return;}
   const isSlot=reveal579?revealDoneCount579()===countRevealTotal577(revealPhotos579(),revealSet577)-1:current===stages.length-2;
   const parts=liveProbability636(),prob=parts.total;
   const isCoin=prob===50&&!isSlot;
@@ -30415,7 +30580,7 @@ function difficultySimulation525(){
    else p+=cappedBonus636(p,reward.bonus);
   }
   const maxJump=reveal?Math.min(3,remaining[stage]):Math.min(3,n-stage);
-  const plinko=!jackpot&&!reveal?.rps&&maxJump>1&&random()<.05;
+  const plinko=!jackpot&&!reveal?.rps&&!reveal?.timing&&!rules?.timing679&&maxJump>1&&random()<.05;
   counts[stage]++;attempts++;steps++;
   let jump=0;
   if(jackpot){jump=1;}
@@ -30461,10 +30626,10 @@ function renderResultDifficulty527(result){const a=result.analysis527,label=resu
 function difficultyLevels528(){return [[30,'매우 쉬움','#5bc98c'],[100,'쉬움','#a3cf68'],[300,'보통','#77a8ed'],[1000,'어려움','#b69af8'],[3000,'매우 어려움','#f0a354'],[Infinity,'극한','#ff697b']];}
 function difficultyCriteria528(label){const levels=difficultyLevels528(),fmt=n=>n.toLocaleString('ko-KR');return `<details class="difficulty-criteria528"><summary>난이도 판정 기준<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="difficulty-criteria-body528"><small>예상 평균 도전 횟수 기준</small>${levels.map(([upper,name,color],i)=>{const lower=i?levels[i-1][0]:0;return `<div class="difficulty-criteria-row528${label===name?' current528':''}" style="--level-color528:${color}"><b>${name}${label===name?' <span aria-label="현재 난이도">✓</span>':''}</b><span>${i===0?fmt(upper)+'회 미만':upper===Infinity?fmt(lower)+'회 이상':fmt(lower)+'회 이상 ~ '+fmt(upper)+'회 미만'}</span></div>`;}).join('')}<small>전체 단계 수, 성공 확률, 강등·방어권 규칙 및 미니게임 보상을 종합하여 판정합니다.</small></div></details>`;}
 function classify527(r){if(!r)return {label:'미분석',color:'var(--muted)'};const precise=r.count===r.runs&&r.mean!=null,stable=r.automatic&&r.autoStable&&r.count===r.done&&r.mean!=null;if(precise||stable){const a=difficultyLevels528().find(x=>r.mean<x[0]);return {label:a[1],color:a[2],mean:r.mean};}if(r.lowerBound>=3000){const a=difficultyLevels528().at(-1);return {label:a[1],color:a[2],mean:null,lowerBound:r.lowerBound,limited:true};}return {label:'분석 불충분',color:'var(--muted)'};}
-function syncAnalysisAssumptions531(r=rules527()){const el=$('analysisAssumptions531');if(el)el.textContent=`새 게임 기준 · ${shieldActive527(r)?'방어권 자동 사용 ON · ':''}행운의 휠 항상 참여 · 미니게임은 표시 성공 확률을 따르는 것으로 가정합니다.`;}
+function syncAnalysisAssumptions531(r=rules527()){const el=$('analysisAssumptions531');if(el)el.textContent=`새 게임 기준 · ${shieldActive527(r)?'방어권 자동 사용 ON · ':''}행운의 휠 항상 참여 · ${playStyle679()==='skill'?'타이밍 게이지를 임의 위치에서 멈춘다고 가정합니다.':'미니게임은 표시 성공 확률을 따르는 것으로 가정합니다.'}`;}
 function ruleSummary527(r,full=false){return `강등 ${r.down?'ON':'OFF'} · 방어권 ${shieldActive527(r)?'ON':'OFF'}${r.down&&r.checkpoint?' · 체크포인트 ON':''}`+(full?` ${r.down?` · 시작 ${r.start}% · 실패 시 ${r.chance}%`:''}${shieldActive527(r)?` · 실패 ${r.failures}회마다 ${r.amount}장 · 최대 ${r.max}장`:''}${r.down&&r.checkpoint?` · 체크포인트 ${checkpointList532(r,stages.length).length}개`:''}`:'');}
 function ruleCompare527(a,b){a=normalizeRules527(a);b=normalizeRules527(b);return [['강등',a.down?'ON':'OFF',b.down?'ON':'OFF'],['강등 시작',a.start+'%',b.start+'%'],['강등 확률',a.chance+'%',b.chance+'%'],['방어권',shieldActive527(a)?'ON':'OFF',shieldActive527(b)?'ON':'OFF'],['실패 횟수',a.failures,b.failures],['지급 수량',a.amount,b.amount],['최대 보유량',a.max,b.max],['체크포인트',a.down&&a.checkpoint?'ON':'OFF',b.down&&b.checkpoint?'ON':'OFF'],['체크포인트 방식',a.checkpointMode==='manual'?'직접 지정':'일정 간격',b.checkpointMode==='manual'?'직접 지정':'일정 간격'],['간격',a.checkpointInterval,b.checkpointInterval],['직접 지정 단계',a.checkpointPoints.join(', ')||'—',b.checkpointPoints.join(', ')||'—']];}
-function analysisKeyFor533(list,settings){if(!Array.isArray(list)||list.length<2||!list.every(s=>hasRealPhoto(s)||(s?.src?.__pbStoredImageBlob===1&&s.src.blob instanceof Blob&&/^(image|video)\//i.test(s.src.blob.type)&&!/^image\/svg\+xml/i.test(s.src.blob.type))))return '';const normalized=normalizeProbabilitySettings435(settings),{checkpoint,checkpointMode,checkpointInterval,checkpointPoints,...r}=normalized.rules527;if(r.down&&checkpoint)Object.assign(r,{checkpoint:true,checkpointMode,checkpointInterval,checkpointPoints:checkpointPoints.filter(x=>x<list.length)});const n=list.length-1,p=list.slice(0,-1).map((s,i)=>normalized.auto?Math.round(normalized.start+(normalized.end-normalized.start)*(n===1?0:i/(n-1))):Math.max(0,Math.min(100,Number(s.prob)||0)));return JSON.stringify([p,r,636]);}
+function analysisKeyFor533(list,settings){if(!Array.isArray(list)||list.length<2||!list.every(s=>hasRealPhoto(s)||(s?.src?.__pbStoredImageBlob===1&&s.src.blob instanceof Blob&&/^(image|video)\//i.test(s.src.blob.type)&&!/^image\/svg\+xml/i.test(s.src.blob.type))))return '';const normalized=normalizeProbabilitySettings435(settings),{checkpoint,checkpointMode,checkpointInterval,checkpointPoints,...r}=normalized.rules527;if(r.down&&checkpoint)Object.assign(r,{checkpoint:true,checkpointMode,checkpointInterval,checkpointPoints:checkpointPoints.filter(x=>x<list.length)});const n=list.length-1,p=list.slice(0,-1).map((s,i)=>normalized.auto?Math.round(normalized.start+(normalized.end-normalized.start)*(n===1?0:i/(n-1))):Math.max(0,Math.min(100,Number(s.prob)||0)));if(normalized.play679==='skill')r.timing679=true;return JSON.stringify([p,r,636]);}
 function analysisKey527(){return analysisKeyFor533(stages,probabilitySettings435);}
 let auto527={key:'',label:'미분석',color:'var(--muted)'},autoWorker527=null,autoUrl527=null,autoTimer527=null;const cache527=new Map();
 const DIFFICULTY_CACHE_KEY612='photo-strength-difficulty-result-v636';
@@ -30601,7 +30766,7 @@ modal.querySelectorAll('[data-step527]').forEach(b=>b.onclick=()=>{read();draft[
  function killWorker(){if(worker){worker.terminate();worker=null;}if(url){URL.revokeObjectURL(url);url=null;}const reject=rejectWorker;rejectWorker=null;if(reject)reject(Error('취소'));}
  $('analysisCancel526').onclick=()=>cancel();
  function cancel(){if(!job)return;job=null;killWorker();progress.hidden=true;status.textContent='분석을 취소했습니다.';syncControls();}
- function simulate(p,d,count,label,offset,total,seed=527){return new Promise((resolve,reject)=>{if(!job){reject(Error('취소'));return;}rejectWorker=reject;const finish=(error,r)=>{rejectWorker=null;killWorker();error?reject(error):resolve(r);};try{url=URL.createObjectURL(new Blob([workerSource527()],{type:'text/javascript'}));worker=new Worker(url);worker.onmessage=({data})=>{if(data.progress!==undefined){updateProgress520(progress,label,offset+data.progress,total,`${data.progress.toLocaleString()} / ${count.toLocaleString()}회 · 클리어 ${data.completed.toLocaleString()}회`);return;}if(data.error)finish(Error(data.error));else finish(null,data.result);};worker.onerror=()=>finish(Error('분석 작업 오류'));updateProgress520(progress,label,offset,total,'준비 중');worker.postMessage({probs:p,rules:typeof d==='object'?d:rules527(),runs:count,seed,rewards:LUCKY_REWARDS466.map(({p,bonus,shield,jackpot})=>({p,bonus,shield,jackpot}))});}catch(e){finish(e);}});}
+ function simulate(p,d,count,label,offset,total,seed=527){return new Promise((resolve,reject)=>{if(!job){reject(Error('취소'));return;}rejectWorker=reject;const finish=(error,r)=>{rejectWorker=null;killWorker();error?reject(error):resolve(r);};try{url=URL.createObjectURL(new Blob([workerSource527()],{type:'text/javascript'}));worker=new Worker(url);worker.onmessage=({data})=>{if(data.progress!==undefined){updateProgress520(progress,label,offset+data.progress,total,`${data.progress.toLocaleString()} / ${count.toLocaleString()}회 · 클리어 ${data.completed.toLocaleString()}회`);return;}if(data.error)finish(Error(data.error));else finish(null,data.result);};worker.onerror=()=>finish(Error('분석 작업 오류'));updateProgress520(progress,label,offset,total,'준비 중');worker.postMessage({probs:p,rules:{...(typeof d==='object'?d:rules527()),timing679:playStyle679()==='skill'},runs:count,seed,rewards:LUCKY_REWARDS466.map(({p,bonus,shield,jackpot})=>({p,bonus,shield,jackpot}))});}catch(e){finish(e);}});}
  async function run(button,fn){if(job){cancel();return;}if(!valid()){status.textContent='모든 단계에 사진을 추가한 후 분석할 수 있습니다.';return;}const token={button};job=token;progress.querySelector('.analysis-progressbody526').innerHTML=progressMarkup520();progress.hidden=false;box.scrollTop=0;status.textContent='';syncControls();try{await fn(token);}catch(e){if(job===token)status.textContent='분석 실패: '+(e.message||e);}finally{if(job===token){job=null;killWorker();progress.hidden=true;syncControls();}}}
  start.onclick=()=>run(start,async token=>{last=null;result.hidden=true;const p=probs(),count=+runs.value,ds=[rules527()],rs=[];for(let i=0;i<ds.length;i++){const r=await simulate(p,ds[i],count,'현재 강화 규칙 분석 중',i*count,ds.length*count);if(job!==token)return;rs.push(r);}last={...snap(),difficulty,runs:count,results:rs};result.innerHTML=report(rs[0]);bindTime532(result,rs[0]);result.hidden=false;status.textContent='분석 완료';});
  $('analysisBaseline526').onclick=()=>{if(!last||!equal(last.probs,probs())||JSON.stringify(last.settings.rules527)!==JSON.stringify(rules527()))return;baseline={...last,probs:[...last.probs],settings:{...last.settings}};$('compareDifficulty526').value=last.difficulty;refreshCompare();setTab(2);status.textContent='비교 기준을 저장했습니다.';};
@@ -30697,7 +30862,7 @@ html[data-game-mode576="reveal"] #photoPreviewStageCard294 :is(#photoPreviewImag
 .rps-overlay590 .rps-result590{font-size:clamp(23px,min(9cqw,10cqh),50px);}
 @media(max-height:540px){#gameActions>.rps-actions590>button{font-size:clamp(12px,3.4vh,17px)!important;gap:1px;}#gameActions>.rps-actions590:not(.rps-skip590)>button span{font-size:clamp(19px,5.9vh,33px);}}
 /* The setting is now immediately after the title, outside the reveal rules host. */
-html:not([data-game-mode576="reveal"]) #editmodal #playSettings590,#editmodal #playSettings590[hidden]{display:none!important;}
+#editmodal #playSettings590[hidden]{display:none!important;}
 #editmodal #playSettings590{display:block;min-width:0;width:100%;box-sizing:border-box;}
 #editmodal #playSettings590 .reveal-line577{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:32px;}
 #editmodal #playSettings590 .play-toggle590{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:190px;max-width:65%;gap:5px;flex:0 1 190px;}
@@ -30706,6 +30871,34 @@ html:not([data-game-mode576="reveal"]) #editmodal #playSettings590,#editmodal #p
 #editmodal #playSettings590 #rpsSettings590{padding-top:7px;border-top:1px solid var(--border);}
 #editmodal #playSettings590 #rpsSettings590[hidden],#editmodal #playSettings590 #drawRow590[hidden]{display:none!important;}
 @media(max-width:420px){#editmodal #playSettings590 .play-toggle590{width:154px;flex-basis:154px;}#editmodal #playSettings590 .play-toggle590 button{font-size:11px!important;padding:0 3px!important;height:30px!important;min-height:30px!important;}}
+
+#editmodal #playSettings590 [data-play590][hidden]{display:none!important;}
+html[data-game-mode576="reveal"] #editmodal #playSettings590 .play-toggle590:has([data-play590]){
+ grid-template-columns:repeat(3,minmax(0,1fr));width:225px;flex-basis:225px;
+}
+#gameActions>.timing-actions679{grid-template-columns:repeat(2,minmax(0,1fr));}
+#path .timing-overlay679{
+ position:absolute;z-index:1000;top:50%;left:50%;transform:translate(-50%,-50%);
+ display:grid;gap:7px;width:min(80%,390px);box-sizing:border-box;color:#fff;
+ font:650 clamp(12px,3vw,15px)/1.25 system-ui,sans-serif;
+ paint-order:stroke fill;-webkit-text-stroke:2px #10141b;
+ text-shadow:0 1px 3px #000b;
+ pointer-events:none;
+}
+.timing-heading679{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;}
+.timing-status679{text-align:center;}
+.timing-track679{
+ position:relative;height:23px;border:1px solid var(--border);border-radius:8px;
+ background:color-mix(in srgb,var(--panel2) 70%,transparent);overflow:hidden;
+ pointer-events:auto;touch-action:manipulation;cursor:pointer;
+}
+.timing-track679 i{position:absolute;inset:0 auto 0 var(--timing-start);width:var(--timing-width);background:#329361;}
+.timing-track679 b{
+ position:absolute;inset:0 auto 0 0;width:3px;transform:translateX(-50%);
+ background:#fff;box-shadow:0 0 0 1px #141421,0 0 5px #211934;
+}
+.timing-overlay679[data-result="win"] .timing-status679{color:#55cd91;}
+.timing-overlay679[data-result="lose"] .timing-status679{color:#ff7888;}
 /* Both cover choices occupy the same outer width; only the select shrinks. */
 html[data-game-mode576="reveal"] #editmodal #editlist .reveal-row-cover582{width:100px;min-width:100px;max-width:100px;box-sizing:border-box;flex:0 0 100px;gap:5px;}
 html[data-game-mode576="reveal"] #editmodal #editlist .reveal-row-cover582 .reveal-row-mode582{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:100%!important;padding-inline:2px!important;text-align:center;}
@@ -30750,7 +30943,7 @@ const root=document.documentElement,b=$('fullPhoto592'),path=$('path');let full=
 let fullBack594=false,pointer593=null;function place(){const target=gameMode576==='reveal'?path.querySelector('.reveal-frame579'):path.querySelector('.stage-view > .stage > .photo-stack')||path.querySelector('.stage-view > .stage');const ok=!!target&&stages.some(hasRealPhoto)&&!visibleWindow()&&!spinning&&!transitioning;b.dataset.available=String(!full&&ok);if(!target||(!full&&!ok)){b.dataset.hover='false';return;}const r=target.getBoundingClientRect();b.style.left=Math.max(0,Math.min(innerWidth-36,r.right-36))+'px';b.style.top=Math.max(0,r.top+6)+'px';b.dataset.hover=String(!!pointer593&&pointer593.x>=r.left&&pointer593.x<=r.right&&pointer593.y>=r.top&&pointer593.y<=r.bottom);}
 function wake(){if(!full)return;b.dataset.idle='false';clearTimeout(timer);timer=setTimeout(()=>b.dataset.idle='true',2200);}
 function setFull(on,userGesture=false){if(on&&(spinning||transitioning||visibleWindow()||!stages.some(hasRealPhoto)))return;if(full===on)return;if(on){try{history.pushState({...history.state,photoFull594:true},'');}catch{}pathSize=['height','width','min-height','max-height','max-width'].map(k=>[k,path.style.getPropertyValue(k),path.style.getPropertyPriority(k)]);for(const [k,v] of [['height','100dvh'],['width','100vw'],['min-height','0'],['max-height','none'],['max-width','none']])path.style.setProperty(k,v,'important');}else if(pathSize){for(const [k,v,priority] of pathSize){if(v)path.style.setProperty(k,v,priority);else path.style.removeProperty(k);}pathSize=null;}full=on;if(!on&&history.state?.photoFull594){try{fullBack594=true;history.back();}catch{fullBack594=false;}}root.classList.toggle('photo-full592',on);b.setAttribute('aria-label',on?'전체화면 해제':'전체화면 감상');icon(on);b.dataset.idle='false';if(on){wake();if(userGesture&&!document.fullscreenElement&&root.requestFullscreen){try{root.requestFullscreen().then(()=>{if(full)nativeFull=true;else if(document.fullscreenElement===root)document.exitFullscreen?.().catch(()=>{});}).catch(()=>{});}catch{}}}else{clearTimeout(timer);if(nativeFull&&document.fullscreenElement===root){nativeFull=false;document.exitFullscreen?.().catch(()=>{});}nativeFull=false;}requestAnimationFrame(()=>{if(gameMode576==='reveal')fitRevealFrame579();else{window.fitHomeScroll?.();window.refreshSharedFixedPhotoActionSlot285?.();window.fitStagePhotoLayout?.();}place();});}
-b.onclick=e=>{e.stopPropagation();setFull(!full,true);};document.addEventListener('fullscreenchange',()=>{if(full&&nativeFull&&!document.fullscreenElement){nativeFull=false;setFull(false);}else if(full){requestAnimationFrame(()=>{if(gameMode576==='reveal')fitRevealFrame579();else window.fitStagePhotoLayout?.();place();});}});const track593=e=>{pointer593={x:e.clientX,y:e.clientY};place();wake();};window.addEventListener('pointermove',track593,{passive:true});window.addEventListener('pointerdown',track593,{passive:true});window.addEventListener('blur',()=>{pointer593=null;b.dataset.hover='false';});document.addEventListener('pointerleave',e=>{if(e.pointerType==='touch'||e.pointerType==='pen')return;pointer593=null;b.dataset.hover='false';hidePeekArt593();});window.addEventListener('resize',place,{passive:true});document.addEventListener('keydown',e=>{if(full&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();setFull(false);}else if(full&&e.code==='Space'&&!e.target.closest('input,button')){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});window.addEventListener('popstate',e=>{if(fullBack594){fullBack594=false;e.stopImmediatePropagation();return;}if(rpsBackIgnore592){rpsBackIgnore592=false;e.stopImmediatePropagation();return;}if(rpsHistory592&&!history.state?.rpsSelect592){rpsHistory592=false;e.stopImmediatePropagation();if(!window.cancelRps592?.()&&spinning)pushRpsHistory592();return;}if(full){setFull(false);e.stopImmediatePropagation();}},{capture:true});
+b.onclick=e=>{e.stopPropagation();setFull(!full,true);};document.addEventListener('fullscreenchange',()=>{if(full&&nativeFull&&!document.fullscreenElement){nativeFull=false;setFull(false);}else if(full){requestAnimationFrame(()=>{if(gameMode576==='reveal')fitRevealFrame579();else window.fitStagePhotoLayout?.();place();});}});const track593=e=>{pointer593={x:e.clientX,y:e.clientY};place();wake();};window.addEventListener('pointermove',track593,{passive:true});window.addEventListener('pointerdown',track593,{passive:true});window.addEventListener('blur',()=>{pointer593=null;b.dataset.hover='false';});document.addEventListener('pointerleave',e=>{if(e.pointerType==='touch'||e.pointerType==='pen')return;pointer593=null;b.dataset.hover='false';hidePeekArt593();});window.addEventListener('resize',place,{passive:true});document.addEventListener('keydown',e=>{if(full&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();setFull(false);}else if(full&&e.code==='Space'&&!e.target.closest('input,button')){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});window.addEventListener('popstate',e=>{if(fullBack594){fullBack594=false;e.stopImmediatePropagation();return;}if(photoGameBackIgnore679){photoGameBackIgnore679=false;e.stopImmediatePropagation();return;}if(photoGameHistory679&&!history.state?.photoGameSelection679){photoGameHistory679=false;e.stopImmediatePropagation();if(!window.cancelPhotoGame679?.()&&spinning)pushPhotoGameHistory679();return;}if(full){setFull(false);e.stopImmediatePropagation();}},{capture:true});
 let placeQueued=false;const queuePlace=()=>{if(placeQueued)return;placeQueued=true;requestAnimationFrame(()=>{placeQueued=false;place();});};new MutationObserver(queuePlace).observe(path,{childList:true,subtree:true});new MutationObserver(queuePlace).observe(root,{attributes:true,attributeFilter:['class','data-game-mode576']});if(typeof ResizeObserver==='function')new ResizeObserver(queuePlace).observe(path);for(const id of WINDOW_IDS){const el=$(id);if(el)new MutationObserver(queuePlace).observe(el,{attributes:true,attributeFilter:['class']});}place();
 })();</script>
 <style id="fix593">
