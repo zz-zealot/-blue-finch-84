@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 647차</title>
-<!-- 647차: 처음 저장할 때 세트명을 저장 이름으로 미리 입력. -->
+<title>사진 해금 게임 648차</title>
+<!-- 648차: 강화 모드 카드 입체 감상 효과. 647차 저장 이름 개선 유지. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1859,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 647차">
+<meta name="generator" content="사진 해금 게임 648차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -9197,7 +9197,7 @@ html[data-game-mode576="reveal"].game-busy .reveal-frame579.peek-cursor590,html[
           <svg class="pointer-flex" viewBox="0 0 28 30" aria-hidden="true" focusable="false">
             <path id="pointerBlade" d="M4 0 H24 C22 10 19 22 14 29 C9 22 6 10 4 0 Z" fill="#e52e3c" stroke="#86121d" stroke-width="1.1" stroke-linejoin="round"/>
           </svg>
-        </div><div class="wheel" id="wheel"><div class="rim-ticks" id="rimTicks"></div><i class="wheel-divider" id="wheelDividerStart" aria-hidden="true"></i><i class="wheel-divider" id="wheelDividerEnd" aria-hidden="true"></i><span class="wheel-label" id="successlabel">성공</span><span class="wheel-label" id="failLabel">실패</span></div></div><div class="slot-prob wheel-prob">현재 성공 확률 ${stages[current].prob}%</div><div class="result" id="result"></div><div class="modal-actions"><button id="closemodal">닫기</button><button class="spin" id="spin">룰렛 돌리기</button></div></div></div><div class="toast" id="toast"></div><div class="modal" id="configmodal"><div class="modalbox"><div class="config-scroll-content345"><div class="config-modal-heading"><button id="configViewToggle" type="button" class="config-view-toggle" aria-label="숨김 목록 보기" title="숨김 목록 보기"></button><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">📂</span><span>저장된 설정</span></h2><div class="config-heading-actions"><button id="configExportOpen" type="button" aria-label="설정 내보내기" title="설정 내보내기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 17v3h16v-3"/></svg></button><button id="configImportOpen" type="button" aria-label="설정 가져오기" title="설정 가져오기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></button></div></div><p id="configListDescription">브라우저에 저장된 설정 목록입니다.</p><p id="configStorageInfo" style="margin-top:-4px"><span id="configStorageUsage478" class="config-storage-usage478">저장 공간 확인 중…</span><span id="configStorageProtection478" class="config-storage-protection478"><span id="configStorageStatus478" aria-live="polite">보호 상태 확인 중…</span><button id="configStorageRequest478" type="button" onclick="void requestConfigStorageProtection478()" hidden>보호 요청</button></span></p><div class="config-mode550" role="group" aria-label="프리셋 모드"><button type="button" id="configNormal550" aria-pressed="true">일반 모드</button><button type="button" id="configManage550" aria-pressed="false">관리 모드</button></div><div class="config-list-controls328" id="configListControls328"><input id="configSearch328" type="search" placeholder="프리셋 이름 검색…" aria-label="현재 목록에서 프리셋 검색"/><div class="config-list-control-row328"><select id="configFavoriteFilter328" aria-label="현재 목록 즐겨찾기 필터"><option value="all">전체 프리셋</option><option value="favorites">즐겨찾기만</option><option value="strength">사진 강화</option><option value="reveal">사진 공개</option></select><select id="configSort328" aria-label="현재 목록 정렬"><option value="manual">사용자 순서</option><option value="saved">최근 저장순</option><option value="used">최근 사용순</option><option value="name">이름순</option><option value="difficulty-asc">난이도 낮은 순</option><option value="difficulty-desc">난이도 높은 순</option><option value="count">단계 수 많은 순</option><option value="size">용량 큰 순</option></select></div></div><button type="button" id="historyUnlinked539" hidden></button><div id="configlist" style="text-align:left;max-height:55vh;overflow:auto"></div></div><div id="configManageFooter550" class="edit-bulk-footer405 selection-footer552" hidden><div class="edit-bulk-head507"><span id="configCount550" aria-live="polite">프리셋 0개</span><div class="selection-actions552"><button type="button" id="configSelectAll550">전체 선택</button><button id="configClear552" type="button" hidden>선택 해제 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="edit-bulk-tools507"><button type="button" id="configRename550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>이름 변경</span></button><button type="button" id="configDuplicate550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>복제</span></button><button type="button" id="configHide550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M2 12s3.6-7 10-7 10 7 10 7M2 12s3.6 7 10 7c2 0 4-.7 5-1.5"/></svg><span>숨기기</span></button><button type="button" id="configDelete550"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>삭제</span></button></div><div class="edit-bulk-tools507 edit-bulk-move516"><button type="button" id="configFirst550" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16M12 20V8m-6 6 6-6 6 6"/></svg><span>맨 앞으로</span></button><button type="button" id="configLast550" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M12 4v12m-6-6 6 6 6-6"/></svg><span>맨 뒤로</span></button><button type="button" id="configPosition550" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 4h1v5M3 9h2M3 13h2l-2 3h2v2H3"/></svg><span>위치 지정</span></button><button type="button" id="configSortSelected550" aria-expanded="false" aria-controls="configSelectedSort550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>선택 정렬</span></button></div><div id="configSelectedSort550" hidden><select id="configSelectedSortValue550" aria-label="선택 정렬 방식"><option value="selected">선택한 순서</option><option value="asc">이름 오름차순</option><option value="desc">이름 내림차순</option><option value="reverse">현재 순서 뒤집기</option><option value="random">무작위</option></select><button type="button" id="configSortApply550">적용</button></div></div><div class="modal-actions"><button id="configExportSelected433" type="button" hidden>내보내기</button><button id="closeconfigs">닫기</button></div></div></div><div class="modal" id="inputDialogModal" role="dialog" aria-modal="true" aria-labelledby="inputDialogTitle"><div class="modalbox"><div class="input-dialog-header518"><h2 id="inputDialogTitle">입력</h2><button id="inputDialogClose518" type="button" aria-label="닫기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="inputDialogDescription">값을 입력하세요.</p><div class="input-field-wrap519"><input id="inputDialogField" type="text" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:13px 14px;border-radius:12px;border:1px solid #ffffff30;background:#10182b;color:var(--text);font:inherit;text-align:center;font-size:16px"/><div class="input-stepper519" hidden><button type="button" id="inputUp519" aria-label="값 증가"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" id="inputDown519" aria-label="값 감소"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div class="modal-actions"><button id="inputDialogCancel" type="button">취소</button><button class="spin" id="inputDialogConfirm" type="button">확인</button></div></div></div><div class="modal" id="optionmodal" role="dialog" aria-modal="true" aria-labelledby="optionTitle534"><div class="modalbox"><div class="option-header534"><h2 id="optionTitle534" class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">⚙️</span><span>옵션</span></h2><button type="button" id="optionCloseTop534" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="option-content534"><section class="option-section534"><h3>화면 설정</h3><div class="option-card534"><div class="option-line534 option-theme534"><span class="option-label534"><span id="themeIcon534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span>테마</span></span><div class="option-theme-segments534" role="group" aria-label="테마 선택"><button type="button" data-theme534="light" aria-pressed="true">라이트</button><button type="button" data-theme534="dark" aria-pressed="false">다크</button><button type="button" data-theme534="system" aria-pressed="false">기기 설정</button></div></div></div></section><section class="option-section534"><h3>사운드 설정</h3><div class="option-card534"><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m2.8-8a7 7 0 0 1 0 10"/></svg><span>효과음</span></span><span class="option-percent534" id="sfxVolumeLabel">100%</span><button type="button" class="option-switch534" id="sfxToggle" role="switch" aria-label="효과음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="sfxVolume" type="range" min="0" max="100" value="100" aria-label="효과음 볼륨"/></div><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 18V5l11-2v13M9 5l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span>배경음</span></span><span class="option-percent534" id="bgmVolumeLabel">100%</span><button type="button" class="option-switch534" id="bgmToggle" role="switch" aria-label="배경음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="bgmVolume" type="range" min="0" max="100" value="100" aria-label="배경음 볼륨"/><div class="option-source534"><span>배경음 선택</span><button id="bgmSourceToggle445" type="button" disabled>기본 배경음</button></div></div><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 7h12c2 0 3.1 1.6 3.5 3.7l1 5.2c.4 2.1-1.8 3.5-3.4 2.1L16 15H8l-3.1 3c-1.6 1.4-3.8 0-3.4-2.1l1-5.2C2.9 8.6 4 7 6 7Z"/><path d="M7 9v5m-2.5-2.5h5m6.5 0h.01m3 0h.01"/></svg><span>미니게임 배경음</span></span><span class="option-percent534" id="miniMusicLabel459">100%</span><button type="button" class="option-switch534" id="miniMusicToggle459" role="switch" aria-label="미니게임 배경음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="miniMusicVolume459" type="range" min="0" max="100" value="100" aria-label="미니게임 배경음 볼륨"/></div><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><span>영상음</span></span><span class="option-percent534" id="videoVolumeLabel">100%</span><button type="button" class="option-switch534" id="videoToggle" role="switch" aria-label="영상음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="videoVolume" type="range" min="0" max="100" value="100" aria-label="영상음 볼륨"/></div></div></section><section class="option-section534"><h3>연출 설정</h3><div class="option-card534 option-effects534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Zm7-1v4m-2-2h4M4 17v4m-2-2h4"/></svg><span>테두리 효과</span></span><button type="button" class="option-switch534" id="bgmGlow442" role="switch" aria-label="테두리 효과" aria-checked="true">ON</button></div><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 8v8m18-8v8M1 10v4m22-4v4"/></svg><span>흔들림 효과</span></span><button type="button" class="option-switch534" id="bgmShake442" role="switch" aria-label="흔들림 효과" aria-checked="true">ON</button></div></div></section></div><div class="modal-actions"><button id="closeOptions" type="button">닫기</button></div></div></div>
+        </div><div class="wheel" id="wheel"><div class="rim-ticks" id="rimTicks"></div><i class="wheel-divider" id="wheelDividerStart" aria-hidden="true"></i><i class="wheel-divider" id="wheelDividerEnd" aria-hidden="true"></i><span class="wheel-label" id="successlabel">성공</span><span class="wheel-label" id="failLabel">실패</span></div></div><div class="slot-prob wheel-prob">현재 성공 확률 ${stages[current].prob}%</div><div class="result" id="result"></div><div class="modal-actions"><button id="closemodal">닫기</button><button class="spin" id="spin">룰렛 돌리기</button></div></div></div><div class="toast" id="toast"></div><div class="modal" id="configmodal"><div class="modalbox"><div class="config-scroll-content345"><div class="config-modal-heading"><button id="configViewToggle" type="button" class="config-view-toggle" aria-label="숨김 목록 보기" title="숨김 목록 보기"></button><h2 class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">📂</span><span>저장된 설정</span></h2><div class="config-heading-actions"><button id="configExportOpen" type="button" aria-label="설정 내보내기" title="설정 내보내기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 17v3h16v-3"/></svg></button><button id="configImportOpen" type="button" aria-label="설정 가져오기" title="설정 가져오기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></button></div></div><p id="configListDescription">브라우저에 저장된 설정 목록입니다.</p><p id="configStorageInfo" style="margin-top:-4px"><span id="configStorageUsage478" class="config-storage-usage478">저장 공간 확인 중…</span><span id="configStorageProtection478" class="config-storage-protection478"><span id="configStorageStatus478" aria-live="polite">보호 상태 확인 중…</span><button id="configStorageRequest478" type="button" onclick="void requestConfigStorageProtection478()" hidden>보호 요청</button></span></p><div class="config-mode550" role="group" aria-label="프리셋 모드"><button type="button" id="configNormal550" aria-pressed="true">일반 모드</button><button type="button" id="configManage550" aria-pressed="false">관리 모드</button></div><div class="config-list-controls328" id="configListControls328"><input id="configSearch328" type="search" placeholder="프리셋 이름 검색…" aria-label="현재 목록에서 프리셋 검색"/><div class="config-list-control-row328"><select id="configFavoriteFilter328" aria-label="현재 목록 즐겨찾기 필터"><option value="all">전체 프리셋</option><option value="favorites">즐겨찾기만</option><option value="strength">사진 강화</option><option value="reveal">사진 공개</option></select><select id="configSort328" aria-label="현재 목록 정렬"><option value="manual">사용자 순서</option><option value="saved">최근 저장순</option><option value="used">최근 사용순</option><option value="name">이름순</option><option value="difficulty-asc">난이도 낮은 순</option><option value="difficulty-desc">난이도 높은 순</option><option value="count">단계 수 많은 순</option><option value="size">용량 큰 순</option></select></div></div><button type="button" id="historyUnlinked539" hidden></button><div id="configlist" style="text-align:left;max-height:55vh;overflow:auto"></div></div><div id="configManageFooter550" class="edit-bulk-footer405 selection-footer552" hidden><div class="edit-bulk-head507"><span id="configCount550" aria-live="polite">프리셋 0개</span><div class="selection-actions552"><button type="button" id="configSelectAll550">전체 선택</button><button id="configClear552" type="button" hidden>선택 해제 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div><div class="edit-bulk-tools507"><button type="button" id="configRename550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>이름 변경</span></button><button type="button" id="configDuplicate550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>복제</span></button><button type="button" id="configHide550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M2 12s3.6-7 10-7 10 7 10 7M2 12s3.6 7 10 7c2 0 4-.7 5-1.5"/></svg><span>숨기기</span></button><button type="button" id="configDelete550"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>삭제</span></button></div><div class="edit-bulk-tools507 edit-bulk-move516"><button type="button" id="configFirst550" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16M12 20V8m-6 6 6-6 6 6"/></svg><span>맨 앞으로</span></button><button type="button" id="configLast550" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M12 4v12m-6-6 6 6 6-6"/></svg><span>맨 뒤로</span></button><button type="button" id="configPosition550" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 4h1v5M3 9h2M3 13h2l-2 3h2v2H3"/></svg><span>위치 지정</span></button><button type="button" id="configSortSelected550" aria-expanded="false" aria-controls="configSelectedSort550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4M7 4v16m6-4 4 4 4-4M17 20V4"/></svg><span>선택 정렬</span></button></div><div id="configSelectedSort550" hidden><select id="configSelectedSortValue550" aria-label="선택 정렬 방식"><option value="selected">선택한 순서</option><option value="asc">이름 오름차순</option><option value="desc">이름 내림차순</option><option value="reverse">현재 순서 뒤집기</option><option value="random">무작위</option></select><button type="button" id="configSortApply550">적용</button></div></div><div class="modal-actions"><button id="configExportSelected433" type="button" hidden>내보내기</button><button id="closeconfigs">닫기</button></div></div></div><div class="modal" id="inputDialogModal" role="dialog" aria-modal="true" aria-labelledby="inputDialogTitle"><div class="modalbox"><div class="input-dialog-header518"><h2 id="inputDialogTitle">입력</h2><button id="inputDialogClose518" type="button" aria-label="닫기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="inputDialogDescription">값을 입력하세요.</p><div class="input-field-wrap519"><input id="inputDialogField" type="text" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin:12px 0;padding:13px 14px;border-radius:12px;border:1px solid #ffffff30;background:#10182b;color:var(--text);font:inherit;text-align:center;font-size:16px"/><div class="input-stepper519" hidden><button type="button" id="inputUp519" aria-label="값 증가"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" id="inputDown519" aria-label="값 감소"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div class="modal-actions"><button id="inputDialogCancel" type="button">취소</button><button class="spin" id="inputDialogConfirm" type="button">확인</button></div></div></div><div class="modal" id="optionmodal" role="dialog" aria-modal="true" aria-labelledby="optionTitle534"><div class="modalbox"><div class="option-header534"><h2 id="optionTitle534" class="common-modal-title392"><span class="modal-title-icon392" aria-hidden="true">⚙️</span><span>옵션</span></h2><button type="button" id="optionCloseTop534" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="option-content534"><section class="option-section534"><h3>화면 설정</h3><div class="option-card534"><div class="option-line534 option-theme534"><span class="option-label534"><span id="themeIcon534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span><span>테마</span></span><div class="option-theme-segments534" role="group" aria-label="테마 선택"><button type="button" data-theme534="light" aria-pressed="true">라이트</button><button type="button" data-theme534="dark" aria-pressed="false">다크</button><button type="button" data-theme534="system" aria-pressed="false">기기 설정</button></div></div></div></section><section class="option-section534"><h3>사운드 설정</h3><div class="option-card534"><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m2.8-8a7 7 0 0 1 0 10"/></svg><span>효과음</span></span><span class="option-percent534" id="sfxVolumeLabel">100%</span><button type="button" class="option-switch534" id="sfxToggle" role="switch" aria-label="효과음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="sfxVolume" type="range" min="0" max="100" value="100" aria-label="효과음 볼륨"/></div><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M9 18V5l11-2v13M9 5l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span>배경음</span></span><span class="option-percent534" id="bgmVolumeLabel">100%</span><button type="button" class="option-switch534" id="bgmToggle" role="switch" aria-label="배경음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="bgmVolume" type="range" min="0" max="100" value="100" aria-label="배경음 볼륨"/><div class="option-source534"><span>배경음 선택</span><button id="bgmSourceToggle445" type="button" disabled>기본 배경음</button></div></div><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 7h12c2 0 3.1 1.6 3.5 3.7l1 5.2c.4 2.1-1.8 3.5-3.4 2.1L16 15H8l-3.1 3c-1.6 1.4-3.8 0-3.4-2.1l1-5.2C2.9 8.6 4 7 6 7Z"/><path d="M7 9v5m-2.5-2.5h5m6.5 0h.01m3 0h.01"/></svg><span>미니게임 배경음</span></span><span class="option-percent534" id="miniMusicLabel459">100%</span><button type="button" class="option-switch534" id="miniMusicToggle459" role="switch" aria-label="미니게임 배경음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="miniMusicVolume459" type="range" min="0" max="100" value="100" aria-label="미니게임 배경음 볼륨"/></div><div class="option-audio534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><span>영상음</span></span><span class="option-percent534" id="videoVolumeLabel">100%</span><button type="button" class="option-switch534" id="videoToggle" role="switch" aria-label="영상음" aria-checked="true">ON</button></div><input class="audio-slider option-slider534" id="videoVolume" type="range" min="0" max="100" value="100" aria-label="영상음 볼륨"/></div></div></section><section class="option-section534"><h3>연출 설정</h3><div class="option-card534 option-effects534"><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Zm7-1v4m-2-2h4M4 17v4m-2-2h4"/></svg><span>테두리 효과</span></span><button type="button" class="option-switch534" id="bgmGlow442" role="switch" aria-label="테두리 효과" aria-checked="true">ON</button></div><div class="option-line534"><span class="option-label534"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 8v8m18-8v8M1 10v4m22-4v4"/></svg><span>흔들림 효과</span></span><button type="button" class="option-switch534" id="bgmShake442" role="switch" aria-label="흔들림 효과" aria-checked="true">ON</button></div></div></section><section class="option-section534" id="tiltOptions648"><h3>카드 감상 설정</h3><div class="option-card534 option-effects534"><div class="option-line534"><span class="option-label534">카드 입체 효과</span><button type="button" class="option-switch534" id="tiltEnabled648" role="switch" aria-label="카드 입체 효과" aria-checked="true">ON</button></div><div id="tiltDetails648"><div class="option-line534"><span class="option-label534">터치·마우스 반응</span><button type="button" class="option-switch534" id="tiltPointer648" role="switch" aria-label="터치·마우스 반응" aria-checked="true">ON</button></div><div class="option-line534"><span class="option-label534">기기 기울기 반응</span><button type="button" class="option-switch534" id="tiltSensor648" role="switch" aria-label="기기 기울기 반응" aria-checked="false">OFF</button></div><div class="option-audio534"><div class="option-line534"><span class="option-label534">입체 효과 강도</span><span class="option-percent534" id="tiltStrengthLabel648">50%</span></div><input class="audio-slider option-slider534" id="tiltStrength648" type="range" min="0" max="100" step="5" value="50" aria-label="입체 효과 강도"/></div></div></div></section></div><div class="modal-actions"><button id="closeOptions" type="button">닫기</button></div></div></div>
 <div aria-labelledby="siteAlertTitle" aria-modal="true" class="modal" id="siteAlert" role="dialog"><div class="modalbox"><h2 id="siteAlertTitle">🔒 도전할 수 없습니다</h2><p id="siteAlertMessage">도전하려면 현재 단계와 다음 단계의 사진을 모두 추가하세요.</p><button id="siteAlertOk" type="button">확인</button></div></div>
 <input accept="image/*,.gif,video/*,.mp4,.webm,.mov,.m4v,.ogv" id="homePhotoPicker" type="file"/><input accept="image/*,.gif,video/*,.mp4,.webm,.mov,.m4v,.ogv" id="bulkPhotoPicker" type="file" multiple/>
 <script id="230-video-sound-settings-init">
@@ -10514,6 +10514,7 @@ function buildEmptyPhoto585(stack){
   return stack;
 }
 function draw(preparedOverride443=null){
+  window.resetCardTilt648?.();
   if(gameMode576==='reveal')return drawReveal579();
   if($('path')?.querySelector('.reveal-frame579')){disposeRevealFrame584();$('path').style.removeProperty('height');$('path').style.removeProperty('min-height');}
   if(!normalizeStageState())return;
@@ -10650,6 +10651,7 @@ function draw(preparedOverride443=null){
         const enableVideoAudio229=()=>{if(photo===window.__rpsMainVideo491||!photo.isConnected||transitioning||window.__mediaTransitionHold228||$('photoPreviewModal')?.classList.contains('show'))return false;if(window.applyVideoSoundSettings230)window.applyVideoSoundSettings230(photo,true);else{photo.defaultMuted=false;photo.muted=false;photo.volume=1;}return true;};
         const restartVideo229=()=>{if(!enableVideoAudio229())return;try{photo.currentTime=0;}catch{}photo.play().catch(()=>{});};
         photo.addEventListener('pointerup',event=>{
+          if(window.cardTiltConsumedPointer648?.(event))return;
           if(event.pointerType==='mouse'&&event.button!==0)return;
           if(!photo.isConnected||transitioning||window.__mediaTransitionHold228||$('photoPreviewModal')?.classList.contains('show'))return;
           event.preventDefault();
@@ -10666,8 +10668,9 @@ function draw(preparedOverride443=null){
   if(!stageLocked476(i)&&hasRealPhoto(stages[i])&&(i===0||hasRealPhoto(stages[i-1]))){
     let replayTimer=null,replayTriggered=false,pressX=0,pressY=0;
     const cancelReplayPress=()=>{if(replayTimer){clearTimeout(replayTimer);replayTimer=null}};
+    card.__cancelReplay648=cancelReplayPress;
     card.addEventListener('pointerdown',e=>{
-      if(e.pointerType==='mouse'&&e.button!==0)return;
+      if(!e.isPrimary||e.pointerType==='mouse'&&e.button!==0)return;
       if(transitioning||replayTimer)return;
       replayTriggered=false;pressX=e.clientX;pressY=e.clientY;
       replayTimer=setTimeout(async()=>{
@@ -10742,7 +10745,7 @@ function draw(preparedOverride443=null){
   let touchStartX=0,touchStartY=0;
   card.addEventListener('touchstart',e=>{if(e.touches.length===1){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY}},{passive:true});
   card.addEventListener('touchend',e=>{
-    if(!e.changedTouches.length||transitioning)return;
+    if(!e.changedTouches.length||transitioning||window.cardTiltSwipeAllowed648?.(card,e)===false)return;
     const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;
     if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.15){
       navigateMainCard419(dx<0?1:-1);
@@ -11115,6 +11118,7 @@ function discardResidualSuccess557(){const seq=residualSuccessSequence557;if(!se
 function successCelebrationBlocks557(){return challengeCelebrating394&&!residualSuccessSequence557?.final557;}
 const SUCCESS_SKIP545=Symbol('success presentation skipped');
 function beginSuccessSequence545(){
+  window.resetCardTilt648?.();
   discardResidualSuccess557();activeSuccessSequence545?.close();
   const controller=new AbortController(),callbacks=new Set(),audioNodes=new Set(),animations=new Set();
   let freshPress=false,closed=false,resolveSkip,resolveSettled;
@@ -11178,7 +11182,7 @@ async function finishSuccessPresentation545(sequence,rank,{final=false,preview=f
 // A new control action can start immediately. Remove the old sequence's own
 // effects without consuming the input or opening an old final-results modal.
 window.addEventListener('click',e=>{if(residualSuccessSequence557&&e.target?.closest?.('button,[role="button"],a,input,select,textarea'))discardResidualSuccess557();},true);
-function setTransitionLock(on){document.documentElement.classList.toggle('transition-lock',on);document.body.classList.toggle('transition-lock',on);syncChallengeCloseDisabled324?.();if(!on&&gameMode576==='strength')requestAnimationFrame(()=>{if(gameMode576==='strength')syncStrengthPeekVideo607(strengthFrame594());});}
+function setTransitionLock(on){if(on)window.resetCardTilt648?.();document.documentElement.classList.toggle('transition-lock',on);document.body.classList.toggle('transition-lock',on);syncChallengeCloseDisabled324?.();if(!on&&gameMode576==='strength')requestAnimationFrame(()=>{if(gameMode576==='strength')syncStrengthPeekVideo607(strengthFrame594());});}
 function transitionBlock(e){if(transitioning){e.preventDefault();e.stopPropagation();}}
 window.addEventListener('touchmove',transitionBlock,{passive:false});window.addEventListener('wheel',transitionBlock,{passive:false});window.addEventListener('keydown',e=>{if(transitioning&&['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))e.preventDefault();});
 function triggerPhotoSweep(stack,index){
@@ -12324,6 +12328,7 @@ let previewVideoPrepareToken228=0;
 let photoPreviewOpenRequestToken325=0;
 let pendingPreviewIndex379=-1;
 function setPhotoPreviewStage(index,preparedPhoto=null){
+  window.resetCardTilt648?.();
   const stage=stages[index];if(!hasRealPhoto(stage))return false;
   if(index!==photoPreviewCurrentIndex)stopAudioPreview508();
   const requestToken=++previewVideoPrepareToken228;
@@ -18288,6 +18293,7 @@ function toggleAudioPreview508(button,record,volume,enabled=true){
  try{Promise.resolve(audio.play()).catch(finish);}catch{finish();}
 }
 function openWindow(id,{replace=false}={}){
+  window.resetCardTilt648?.();
   if(!WINDOW_IDS.includes(id))return;
   if(document.documentElement.classList.contains('peek-tool-active593')){const f=activePeekFrame594();if(f)endSharedPeek594(f);else hidePeekArt593();}
   const parent=visibleWindow();
@@ -18324,6 +18330,7 @@ function openWindow(id,{replace=false}={}){
   history.pushState({gameWindow:true,nested:!!parent,windowId:id},'');
 }
 function closeWindow(id=visibleWindow(),{fromPopstate=false,force=false}={}){
+  window.resetCardTilt648?.();
   if(!id||!WINDOW_IDS.includes(id))return;
   if(typeof cancelQuick533==='function'&&['editmodal','challengeModeModal418'].includes(id))cancelQuick533(true);
   if($('shareProgress520')?.open&&!force){$('shareProgress520').querySelector('button')?.click();if(fromPopstate)history.pushState({gameWindow:true,nested:!!modalParentStack294.length,windowId:id},'');return;}
@@ -18988,6 +18995,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
     pendingSingleTap.set(stack,{timer});
   });
   document.addEventListener('pointerup',event=>{
+    if(window.cardTiltConsumedPointer648?.(event))return;
     if(!event.isPrimary)return;
     if(event.pointerType==='mouse'&&event.button!==0)return;
     const target=event.target instanceof Element?event.target:null;
@@ -19838,7 +19846,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       const t=event.touches[0];start={x:t.clientX,y:t.clientY};
     },{passive:true});
     wrap.addEventListener('touchend',event=>{
-      if(!start||!preview.classList.contains('show')){start=null;return;}
+      if(!start||!preview.classList.contains('show')||window.cardTiltSwipeAllowed648?.(document.getElementById('photoPreviewStageCard294'),event)===false){start=null;return;}
       const t=event.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;
       start=null;
       if(Math.abs(dx)>=52&&Math.abs(dx)>Math.abs(dy)*1.25){
@@ -26603,6 +26611,7 @@ function fitDesktopPreview384(){
   imageWrap.addEventListener('pointerup',event=>{
     if(!pressState||event.pointerId!==pressState.pointerId)return;
     const state=pressState;pressState=null;
+    if(window.cardTiltConsumedPointer648?.(event))return;
     if(state.moved||state.media.tagName!=='IMG')return;
     if(event.pointerType==='mouse'&&event.button!==0)return;
     processPreviewTap(state.media,{x:event.clientX,y:event.clientY,pointerType:state.pointerType});
@@ -31510,6 +31519,157 @@ bindAudioRow642('slashSoundFile563',()=>audioCardTarget642(specialCard442,validE
 }));
 renderBgm442();
 
+</script>
+<style id="cardTilt648Style">
+/* 648: isolated viewing transform, never used by success clones. */
+html[data-game-mode576="strength"] :is(#path .stage-view > .stage,#photoPreviewStageCard294).tilt-active648{transform:perspective(900px) rotateX(var(--tilt-x648,0deg)) rotateY(var(--tilt-y648,0deg))!important;transform-origin:center center;}
+.tilt-shine648{position:absolute;inset:0;border-radius:inherit;pointer-events:none!important;z-index:19;opacity:0;background:radial-gradient(ellipse at var(--shine-x648,50%) var(--shine-y648,50%),var(--shine-color648,rgba(255,255,255,.75)),transparent 66%);mix-blend-mode:screen;}
+.tilt-depth648{position:absolute;pointer-events:none!important;overflow:hidden;opacity:0;z-index:2;isolation:isolate;}
+.tilt-depth648.tilt-depth-on648{opacity:1;}
+.tilt-depth648 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none!important;}
+.tilt-front648{z-index:1;}
+.photo.tilt-media648{opacity:0!important;}
+html[data-game-mode576="strength"][data-tilt-pointer648="true"] #photoPreviewStageCard294>.photo-stack,html[data-game-mode576="strength"][data-tilt-pointer648="true"] #path .stage-view>.stage>.photo-stack:not(.empty-photo,.locked-silhouette){touch-action:pinch-zoom!important;}
+#tiltDetails648[hidden],#tiltOptions648[hidden]{display:none!important;}
+
+#tiltDetails648{padding-top:8px;margin-top:8px;border-top:1px solid var(--opt-border);}
+#tiltDetails648>.option-audio534{padding-top:8px;margin-top:8px;border-top:1px solid var(--opt-border);}
+html[data-game-mode576="strength"][data-tilt-pointer648="true"] #photoPreviewModal .photo-preview-image-wrap{touch-action:pan-y pinch-zoom!important;}
+</style>
+<script id="cardTilt648">
+(()=>{
+'use strict';
+const root=document.documentElement, key='photoBreakthrough.cardTilt648';
+const defaults={enabled:true,pointer:true,sensor:false,strength:50};let prefs={...defaults};
+try{const v=JSON.parse(localStorage.getItem(key)||'null');if(v&&typeof v==='object'){for(const k of ['enabled','pointer','sensor'])if(typeof v[k]==='boolean')prefs[k]=v[k];if(Number.isFinite(v.strength))prefs.strength=Math.max(0,Math.min(100,v.strength));}}catch{}
+const $id=id=>document.getElementById(id), main='#path .stage-view > .stage', preview='#photoPreviewStageCard294', selector=main+','+preview;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let active=null,press=null,raf=0,clickBlock=null,swipeBlock=null,base=null,sensorBound=false,sensorPermissionPending=false,sensorTarget=null,orientationAngle=0;
+const depthCache=new Map();
+const permitted=card=>{
+ if(!card?.isConnected||!prefs.enabled||prefs.strength<=0||gameMode576!=='strength'||document.hidden||transitioning||spinning||challengeCelebrating394||activeSuccessSequence545||window.__mediaTransitionHold228||root.classList.contains('transition-lock')||root.classList.contains('photo-full592'))return false;
+ const win=visibleWindow();if(card.matches(main)){if(win||strengthPeekAllowed594())return false;}
+ else if(card.matches(preview)){if(win!=='photoPreviewModal')return false;}
+ else return false;
+ const i=Number(card.dataset.stageIndex),stack=card.querySelector(':scope > .photo-stack');
+ return Number.isInteger(i)&&hasRealPhoto(stages[i])&&(!card.matches(main)||!stageLocked476(i))&&!!stack&&!stack.matches('.empty-photo,.locked-silhouette,.final-upgrade-destination-hidden')&&card.getClientRects().length>0;
+};
+const cardAt=e=>{const c=e.target instanceof Element?e.target.closest(selector):null;if(!c||!permitted(c))return null;
+ // The preview video has native controls; keep their bottom control strip stable and clickable.
+ const v=e.target.closest?.('video[controls]');if(v&&c.matches(preview)&&e.clientY>v.getBoundingClientRect().bottom-48)return null;return c;};
+const cardNow=()=>{const w=visibleWindow();const c=w==='photoPreviewModal'?$id('photoPreviewStageCard294'):!w?document.querySelector(main):null;return permitted(c)?c:null;};
+function disposeLayers(a){if(!a)return;a.shine?.remove();a.depth?.remove();a.media?.classList.remove('tilt-media648');a.card.classList.remove('tilt-active648');for(const k of ['--tilt-x648','--tilt-y648'])a.card.style.removeProperty(k);}
+function reset(){if(raf)cancelAnimationFrame(raf);raf=0;if(active)disposeLayers(active);active=null;}
+function clearGesture(){if(press){press.card.__cancelReplay648?.();press=null;}reset();base=null;sensorTarget=null;}
+window.resetCardTilt648=clearGesture;
+function markConsumed(p){clickBlock={card:p.card,until:performance.now()+700};swipeBlock={card:p.card,until:performance.now()+700,allow:false};}
+window.cardTiltSwipeAllowed648=(card,event)=>{if(press?.card===card&&press.drag&&event?.changedTouches?.length){const t=event.changedTouches[0];return fastSwipe(press,{clientX:t.clientX,clientY:t.clientY});}return !swipeBlock||swipeBlock.card!==card||performance.now()>swipeBlock.until||swipeBlock.allow;};
+window.cardTiltConsumedPointer648=e=>!!(clickBlock&&performance.now()<clickBlock.until&&clickBlock.card.contains(e.target));
+function newCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+// Only prepare a separate background when the visible boundary is demonstrably close to a uniform colour.
+// Complex backgrounds, transparency, edited crops or mismatched masks fall back to a flat card.
+async function depthData(stage,media){
+ if(!popoutStrength541(stage)||isMotionMediaSource(stage.src)||hasComposition411(stage.composition411)||!media||media.tagName!=='IMG'||media.hasAttribute('data-composition411'))return null;
+ if(!media.complete||!media.naturalWidth)return null;
+ const source=media.currentSrc||media.src,cutout=stage.backgroundAlternateSrc335,edit=JSON.stringify(stage.editSettings404||null),old=depthCache.get(stage);
+ if(old&&old.source===source&&old.cutout===cutout&&old.edit===edit)return old.promise;
+ const entry={source,cutout,edit};entry.promise=(async()=>{
+  const src=await editedSource404(cutout,normEdit404(stage.editSettings404));
+  const [original,fg]=await Promise.all([loadEditImage404(source),loadEditImage404(src)]);
+  if(Math.abs(original.naturalWidth/original.naturalHeight-fg.naturalWidth/fg.naturalHeight)>.015)return null;
+  const scale=Math.min(1,1000/Math.max(original.naturalWidth,original.naturalHeight));
+  const w=Math.max(1,Math.round(original.naturalWidth*scale)),h=Math.max(1,Math.round(original.naturalHeight*scale));if(w<20||h<20)return null;
+  const bg=newCanvas(w,h),front=newCanvas(w,h),bc=bg.getContext('2d',{willReadFrequently:true}),fc=front.getContext('2d',{willReadFrequently:true});
+  bc.drawImage(original,0,0,w,h);fc.drawImage(fg,0,0,w,h);const pixels=bc.getImageData(0,0,w,h),p=pixels.data,f=fc.getImageData(0,0,w,h).data;
+  const mask=new Uint8Array(w*h),N=w*h;let count=0;
+  for(let i=0;i<N;i++){if(p[i*4+3]<250)return null;if(f[i*4+3]>8){mask[i]=1;count++;}}
+  if(count<N*.015||count>N*.78)return null;
+  // A mask of a different crop/image is unsafe even when its aspect ratio happens to match.
+  let matches=0,sampled=0;for(let i=0;i<N;i+=11){const j=i*4;if(f[j+3]<245)continue;sampled++;if(Math.max(Math.abs(p[j]-f[j]),Math.abs(p[j+1]-f[j+1]),Math.abs(p[j+2]-f[j+2]))<32)matches++;}if(sampled<20||matches/sampled<.90)return null;
+  // Expand the hole a few pixels to include antialiased original subject edges.
+  let expanded=mask;for(let pass=0;pass<3;pass++){const next=expanded.slice();for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(expanded[i-1]||expanded[i+1]||expanded[i-w]||expanded[i+w])next[i]=1;}expanded=next;}
+  let n=0,sum=[0,0,0],sq=[0,0,0];
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;if(expanded[i]||!(expanded[i-1]||expanded[i+1]||expanded[i-w]||expanded[i+w]))continue;n++;for(let c=0;c<3;c++){const v=p[i*4+c];sum[c]+=v;sq[c]+=v*v;}}
+  if(n<30)return null;const mean=sum.map(v=>v/n);if(sq.some((v,c)=>Math.sqrt(Math.max(0,v/n-mean[c]**2))>15))return null;
+  for(let i=0;i<N;i++)if(expanded[i])for(let c=0;c<3;c++)p[i*4+c]=mean[c];
+  bc.putImageData(pixels,0,0);return {bg,front,w,h};
+ })().catch(()=>null);depthCache.set(stage,entry);while(depthCache.size>2)depthCache.delete(depthCache.keys().next().value);return entry.promise;
+}
+function start(card){
+ if(!permitted(card))return null;
+ if(active?.card===card&&active.index===Number(card.dataset.stageIndex)&&active.stack===card.querySelector(':scope > .photo-stack'))return active;
+ reset();const stack=card.querySelector(':scope > .photo-stack'),i=Number(card.dataset.stageIndex),media=stack.querySelector(':scope > img.photo:not([hidden]):not(.silhouette-photo):not(.video-poster-placeholder228)');
+ const rect=card.getBoundingClientRect(),tier=clamp(Number(card.dataset.colorTier279||stack.dataset.tier)||1,1,10);
+ const shine=document.createElement('div');shine.className='tilt-shine648';shine.setAttribute('aria-hidden','true');stack.append(shine);
+ const a=active={card,stack,index:i,stage:stages[i],media,shine,rect,tier,x:0,y:0,tx:0,ty:0,source:stages[i]?.src};
+ // Delay independent canvas preparation until idle and only for a card with existing 3D data.
+ if(media&&popoutStrength541(a.stage)&&!isMotionMediaSource(a.stage.src)){
+  const prepare=()=>{if(active!==a||!permitted(card))return;depthData(a.stage,media).then(d=>{
+   if(!d||active!==a||!permitted(card)||a.source!==a.stage.src||!media.isConnected)return;
+   const layer=document.createElement('div');layer.className='tilt-depth648';layer.setAttribute('aria-hidden','true');
+   const style=getComputedStyle(media),w=media.offsetWidth,h=media.offsetHeight;if(!w||!h||media.offsetParent!==stack)return;
+   Object.assign(layer.style,{left:media.offsetLeft+'px',top:media.offsetTop+'px',width:w+'px',height:h+'px',borderRadius:style.borderRadius});
+   const b=newCanvas(d.w,d.h),f=newCanvas(d.w,d.h);b.getContext('2d').drawImage(d.bg,0,0);f.getContext('2d').drawImage(d.front,0,0);
+   for(const c of [b,f]){c.style.objectFit=style.objectFit;c.style.objectPosition=style.objectPosition;layer.append(c);}f.className='tilt-front648';b.className='tilt-back648';
+   stack.insertBefore(layer,media.nextSibling);a.depth=layer;a.front=f;a.back=b;queue();
+  });};if('requestIdleCallback' in window)requestIdleCallback(prepare,{timeout:300});else setTimeout(prepare,80);
+ }
+ return a;
+}
+function queue(){if(!raf)raf=requestAnimationFrame(paint);}
+function paint(){raf=0;const a=active;if(!a)return;if(!permitted(a.card)||a.index!==Number(a.card.dataset.stageIndex)||a.source!==stages[a.index]?.src||a.stack!==a.card.querySelector(':scope > .photo-stack')){reset();return;}
+ a.x+=(a.tx-a.x)*.24;a.y+=(a.ty-a.y)*.24;const settled=Math.abs(a.tx-a.x)+Math.abs(a.ty-a.y)<.07;if(settled){a.x=a.tx;a.y=a.ty;}
+ const mag=Math.min(1,Math.hypot(a.x,a.y)/10),moving=mag>.008;
+ a.card.classList.toggle('tilt-active648',moving);a.card.style.setProperty('--tilt-x648',a.x.toFixed(3)+'deg');a.card.style.setProperty('--tilt-y648',a.y.toFixed(3)+'deg');
+ a.shine.style.setProperty('--shine-x648',clamp(50-a.y*4,0,100)+'%');a.shine.style.setProperty('--shine-y648',clamp(50+a.x*4,0,100)+'%');a.shine.style.opacity=String(mag*(.10+.018*a.tier));a.shine.style.setProperty('--shine-color648',a.tier>=8?'rgba(170,195,255,.72)':'rgba(255,255,255,.75)');
+ if(a.depth){const use=moving&&a.media.isConnected&&!a.media.hidden;a.depth.classList.toggle('tilt-depth-on648',use);a.media.classList.toggle('tilt-media648',use);const strength=(.23+.035*a.tier)*(popoutStrength541(a.stage)/30);a.front.style.transform=`translate(${(a.y*strength).toFixed(2)}px,${(-a.x*strength).toFixed(2)}px)`;}
+ if(!moving&&settled&&a.tx===0&&a.ty===0){reset();return;}if(!settled)queue();
+}
+function aim(card,nx,ny){const a=start(card);if(!a)return;const max=15*prefs.strength/100;a.tx=clamp(-ny,-1,1)*max;a.ty=clamp(nx,-1,1)*max;queue();}
+function point(card,x,y){const a=start(card);if(!a)return;const r=a.rect;aim(card,(x-r.left-r.width/2)/Math.max(1,r.width/2),(y-r.top-r.height/2)/Math.max(1,r.height/2));}
+function release(){if(active){active.tx=active.ty=0;queue();}}
+function fastSwipe(p,e){const dx=e.clientX-p.x,dy=e.clientY-p.y;if(performance.now()-p.time>320||p.type!=='touch')return false;return (Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)||(p.card.matches(main)&&peekSweepAvailable623(p.card.querySelector('.photo-stack'))&&Math.abs(dy)>56&&Math.abs(dy)>Math.abs(dx)*1.6);}
+// Capture before existing video taps/double taps. Existing replay is cancelled explicitly, never replaced.
+window.addEventListener('pointerdown',e=>{
+ if(press&&press.id!==e.pointerId){markConsumed(press);press.card.__cancelReplay648?.();press=null;release();return;}
+ if(!prefs.pointer||!e.isPrimary||e.button!==0)return;const c=cardAt(e);if(!c)return;clickBlock=null;swipeBlock=null;
+ press={id:e.pointerId,card:c,x:e.clientX,y:e.clientY,time:performance.now(),type:e.pointerType,drag:false};
+},true);
+window.addEventListener('pointermove',e=>{
+ const p=press;if(p&&p.id===e.pointerId){if(!permitted(p.card)){clearGesture();return;}
+  if(!p.drag&&Math.hypot(e.clientX-p.x,e.clientY-p.y)>=9){p.drag=true;p.card.__cancelReplay648?.();}
+  if(p.drag){point(p.card,e.clientX,e.clientY);if(e.cancelable)e.preventDefault();}return;
+ }
+ if(e.pointerType==='mouse'&&prefs.pointer&&!e.buttons){const c=cardAt(e);if(c)point(c,e.clientX,e.clientY);else if(active&&!prefs.sensor)release();}
+},true);
+window.addEventListener('pointerup',e=>{
+ const p=press;if(!p||p.id!==e.pointerId)return;press=null;if(!p.drag)return;
+ p.card.__cancelReplay648?.();markConsumed(p);const swipe=fastSwipe(p,e);swipeBlock.allow=swipe;release();base=null;
+ if(swipe)reset();else if(e.cancelable)e.preventDefault();
+},true);
+window.addEventListener('pointercancel',e=>{if(press?.id===e.pointerId){if(press.drag)markConsumed(press);press.card.__cancelReplay648?.();press=null;release();}},true);
+window.addEventListener('lostpointercapture',e=>{if(press?.id===e.pointerId){press.card.__cancelReplay648?.();press=null;release();}},true);
+window.addEventListener('click',e=>{if(clickBlock&&performance.now()<clickBlock.until&&e.detail!==0&&clickBlock.card.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();clickBlock=null;}},true);
+window.addEventListener('pointerout',e=>{if(!e.relatedTarget&&!press&&e.pointerType==='mouse'&&!prefs.sensor)release();},true);
+window.addEventListener('dragstart',e=>{if(prefs.pointer&&cardAt(e))e.preventDefault();},true);
+window.addEventListener('blur',clearGesture);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearGesture();});
+window.addEventListener('resize',clearGesture,{passive:true});
+function orientation(e){if(!prefs.enabled||!prefs.sensor||sensorPermissionPending||press)return;const c=cardNow();if(!c||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma)){base=null;return;}
+ const angle=screen.orientation?.angle??window.orientation??0;if(!base||sensorTarget!==c||orientationAngle!==angle){base={b:e.beta,g:e.gamma};sensorTarget=c;orientationAngle=angle;return;}
+ const delta=(v,b)=>((v-b+540)%360)-180;const x=delta(e.gamma,base.g),y=delta(e.beta,base.b),rad=angle*Math.PI/180;
+ const nx=x*Math.cos(rad)+y*Math.sin(rad),ny=-x*Math.sin(rad)+y*Math.cos(rad);aim(c,Math.abs(nx)<.8?0:nx/25,Math.abs(ny)<.8?0:ny/25);
+}
+function syncSensor(){const want=prefs.enabled&&prefs.sensor&&'DeviceOrientationEvent' in window;if(want&&!sensorBound){window.addEventListener('deviceorientation',orientation,{passive:true});sensorBound=true;}else if(!want&&sensorBound){window.removeEventListener('deviceorientation',orientation);sensorBound=false;}base=null;sensorTarget=null;}
+const section=$id('tiltOptions648'),slider=$id('tiltStrength648');
+function refresh(){section.hidden=gameMode576!=='strength';root.dataset.tiltPointer648=String(prefs.enabled&&prefs.pointer&&prefs.strength>0);for(const [id,k] of [['tiltEnabled648','enabled'],['tiltPointer648','pointer'],['tiltSensor648','sensor']]){const el=$id(id);el.setAttribute('aria-checked',String(prefs[k]));el.textContent=prefs[k]?'ON':'OFF';}const details=$id('tiltDetails648');details.hidden=!prefs.enabled;slider.value=prefs.strength;$id('tiltStrengthLabel648').textContent=prefs.strength+'%';slider.style.setProperty('--option-slider-progress',prefs.strength+'%');}
+function save(){try{localStorage.setItem(key,JSON.stringify(prefs));}catch{}refresh();clearGesture();syncSensor();}
+$id('tiltEnabled648').onclick=()=>{prefs.enabled=!prefs.enabled;save();};$id('tiltPointer648').onclick=()=>{prefs.pointer=!prefs.pointer;save();};
+$id('tiltSensor648').onclick=async()=>{if(prefs.sensor){prefs.sensor=false;save();return;}if(!('DeviceOrientationEvent' in window)){toast('이 환경에서는 기기 기울기 센서를 지원하지 않습니다.');return;}try{sensorPermissionPending=true;if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted'){toast('기기 기울기 센서 권한이 필요합니다.');return;}prefs.sensor=true;save();}catch{toast('기기 기울기 센서를 사용할 수 없습니다.');}finally{sensorPermissionPending=false;}};
+slider.oninput=()=>{prefs.strength=Number(slider.value);save();};
+const observer=new MutationObserver(()=>{if(active&&!permitted(active.card))clearGesture();if(press&&!permitted(press.card))clearGesture();if(section.hidden!==(gameMode576!=='strength'))refresh();});
+observer.observe(root,{attributes:true,attributeFilter:['class','data-game-mode576']});for(const id of WINDOW_IDS){const el=$id(id);if(el)observer.observe(el,{attributes:true,attributeFilter:['class']});}
+refresh();syncSensor();
+})();
 </script>
 </body>
 </html>
