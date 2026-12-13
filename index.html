@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 656차</title>
+<title>사진 해금 게임 657차</title>
+<!-- 657차: 감상용 누끼 배경 복원 경계 보간 및 이동 시 빈 가장자리 방지. -->
 <!-- 656차: 투시 모드에서 감상용 입체 반응 중지 및 스킵 중 누끼 사전 준비 지연·취소, 배경 보완 분할 처리. 655차: 강화 모드 투시 전체 카드 cover 크롭 및 프레임·뱃지·문구 투시. 654차: 누끼 피사체 시차 확대 및 강화 모드 투시 카드 표시. 653차: 누끼 3D 배경 제거 옵션(개별·일괄), 국소 홀로그램 색상 강화. 652차: 국소 스크린 반사광으로 원본 색감 보존. 651차: 홀로그램 반사광 강도 35% 감소. 650차: 누끼 입체 효과 사전 준비 및 홀로그램 반사광 강화. 649차: 카드 입체 효과 강도 확대 및 색상 연동 홀로그램 반사광 추가. 648차 카드 입체 감상 효과 유지. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
@@ -1859,7 +1860,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 656차">
+<meta name="generator" content="사진 해금 게임 657차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -31644,6 +31645,65 @@ function resolveHologram648(stage,index,tier,card,stack){
 }
 // Only prepare a separate background when the visible boundary is demonstrably close to a uniform colour.
 // Complex backgrounds, transparency, edited crops or mismatched masks fall back to a flat card.
+// 657: reconstruct masked pixels from multiple scales of *known* background.
+// Unlike the old nearest-neighbour flood, a single white pixel cannot paint a large solid wedge.
+// Keep the unmasked original intact, and never change the original/cutout media assets.
+async function fillDepthHole657(p,mask,w,h,checkpoint){
+ const levels=[];let sw=w,sh=h,prev=null;
+ while(sw>1||sh>1){
+  const dw=Math.ceil(sw/2),dh=Math.ceil(sh/2),a=new Float32Array(dw*dh*4);
+  for(let y=0;y<dh;y++){
+   if((y&15)===0&&!await checkpoint())return false;
+   for(let x=0;x<dw;x++){
+    let r=0,g=0,b=0,weight=0,children=0;
+    for(let yy=y*2;yy<Math.min(sh,y*2+2);yy++)for(let xx=x*2;xx<Math.min(sw,x*2+2);xx++){
+     children++;const i=yy*sw+xx,j=i*4,known=prev?prev[j+3]:mask[i]?0:1;
+     if(known<=0)continue;weight+=known;r+=(prev?prev[j]:p[j])*known;g+=(prev?prev[j+1]:p[j+1])*known;b+=(prev?prev[j+2]:p[j+2])*known;
+    }
+    const j=(y*dw+x)*4;if(weight>0){a[j]=r/weight;a[j+1]=g/weight;a[j+2]=b/weight;}a[j+3]=weight/children;
+   }
+  }
+  levels.push({a,w:dw,h:dh});prev=a;sw=dw;sh=dh;
+ }
+ if(!levels.length||levels[levels.length-1].a[3]<=0)return false;
+ // Bilinear sampling with clamped edge coordinates. All parent RGBs are already reconstructed.
+ const sample=(src,x,y,out)=>{
+  const u=Math.max(0,Math.min(src.w-1,(x-.5)/2)),v=Math.max(0,Math.min(src.h-1,(y-.5)/2));
+  const x0=Math.floor(u),y0=Math.floor(v),x1=Math.min(src.w-1,x0+1),y1=Math.min(src.h-1,y0+1),fx=u-x0,fy=v-y0;
+  const a=(y0*src.w+x0)*4,b=(y0*src.w+x1)*4,c=(y1*src.w+x0)*4,d=(y1*src.w+x1)*4;
+  for(let k=0;k<3;k++)out[k]=(src.a[a+k]*(1-fx)+src.a[b+k]*fx)*(1-fy)+(src.a[c+k]*(1-fx)+src.a[d+k]*fx)*fy;
+ };
+ const rgb=[0,0,0];
+ for(let l=levels.length-2;l>=0;l--){
+  const cur=levels[l],parent=levels[l+1];
+  for(let y=0;y<cur.h;y++){
+   if((y&15)===0&&!await checkpoint())return false;
+   for(let x=0;x<cur.w;x++){
+    const j=(y*cur.w+x)*4,coverage=cur.a[j+3];if(coverage>=.9999)continue;
+    sample(parent,x,y,rgb);const k=Math.sqrt(coverage); // favour local detail where samples exist
+    for(let c=0;c<3;c++)cur.a[j+c]=cur.a[j+c]*k+rgb[c]*(1-k);
+   }
+  }
+ }
+ const finest=levels[0];
+ for(let y=0;y<h;y++){
+  if((y&15)===0&&!await checkpoint())return false;
+  for(let x=0;x<w;x++){
+   const i=y*w+x;if(!mask[i])continue;const j=i*4;sample(finest,x,y,rgb);
+   p[j]=rgb[0];p[j+1]=rgb[1];p[j+2]=rgb[2];p[j+3]=255;
+  }
+ }
+ return true;
+}
+// Size the background overscan from its actual painted image, not just the surrounding box.
+function depthBackZoom657(w,h,iw,ih,fit,bx,by){
+ w=Math.max(1,w);h=Math.max(1,h);let pw=w,ph=h;
+ if(iw>0&&ih>0&&['contain','cover','scale-down','none'].includes(fit)){
+  const scale=fit==='cover'?Math.max(w/iw,h/ih):fit==='none'?1:Math.min(fit==='scale-down'?1:Infinity,w/iw,h/ih);
+  pw=iw*scale;ph=ih*scale;
+ }
+ return 1+2*Math.max((Math.abs(bx)+.65)/Math.max(1,Math.min(pw,w)),(Math.abs(by)+.65)/Math.max(1,Math.min(ph,h)));
+}
 function depthData(stage,media){
  if(!popoutStrength541(stage)||isMotionMediaSource(stage.src)||!media||media.tagName!=='IMG')return null;
  if(!media.complete||!media.naturalWidth)return null;
@@ -31673,17 +31733,13 @@ function depthData(stage,media){
   // A mask of a different crop/image is unsafe even when its aspect ratio happens to match.
   let matches=0,sampled=0;for(let i=0;i<N;i+=11){const j=i*4;if(f[j+3]<245)continue;sampled++;if(Math.max(Math.abs(p[j]-f[j]),Math.abs(p[j+1]-f[j+1]),Math.abs(p[j+2]-f[j+2]))<32)matches++;}if(sampled<20||matches/sampled<.90)return null;
   // Expand the hole a few pixels to include antialiased original subject edges.
-  let expanded=mask;for(let pass=0;pass<3;pass++){const next=expanded.slice();for(let y=1;y<h-1;y++){if((y&31)===0&&performance.now()-sliceStart>9&&!await yieldSlice())return null;for(let x=1;x<w-1;x++){const i=y*w+x;if(expanded[i-1]||expanded[i+1]||expanded[i-w]||expanded[i+w])next[i]=1;}}expanded=next;}
+  let expanded=mask;for(let pass=0;pass<3;pass++){const next=expanded.slice();for(let y=0;y<h;y++){if((y&31)===0&&performance.now()-sliceStart>9&&!await yieldSlice())return null;for(let x=0;x<w;x++){const i=y*w+x;if((x>0&&expanded[i-1])||(x+1<w&&expanded[i+1])||(y>0&&expanded[i-w])||(y+1<h&&expanded[i+w]))next[i]=1;}}expanded=next;}
   let n=0,sum=[0,0,0],sq=[0,0,0];
   for(let y=1;y<h-1;y++){if((y&31)===0&&performance.now()-sliceStart>9&&!await yieldSlice())return null;for(let x=1;x<w-1;x++){const i=y*w+x;if(expanded[i]||!(expanded[i-1]||expanded[i+1]||expanded[i-w]||expanded[i+w]))continue;n++;for(let c=0;c<3;c++){const v=p[i*4+c];sum[c]+=v;sq[c]+=v*v;}}}
   if(n<30)return null;const mean=sum.map(v=>v/n),variation=Math.max(...sq.map((v,c)=>Math.sqrt(Math.max(0,v/n-mean[c]**2))));
-  // 654: extend nearby background pixels into the subject hole; preserve textured backgrounds
-  // at the exposed rim instead of using a single average colour. Highly textured rims retain
-  // a shorter parallax distance to avoid exposing the synthetic interior.
-  if(variation<=15){for(let i=0;i<N;i++){if((i&16383)===0&&performance.now()-sliceStart>9&&!await yieldSlice())return null;if(expanded[i])for(let c=0;c<3;c++)p[i*4+c]=mean[c];}}
-  else {const filled=new Uint8Array(N),queue=new Int32Array(N);let head=0,tail=0;for(let i=0;i<N;i++)if(!expanded[i]){filled[i]=1;queue[tail++]=i;}if(!tail)return null;
-    while(head<tail){if((head&16383)===0&&performance.now()-sliceStart>9&&!await yieldSlice())return null;const i=queue[head++],x=i%w,b=i*4;for(let dir=0;dir<4;dir++){const j=dir===0?(x?i-1:-1):dir===1?(x<w-1?i+1:-1):dir===2?i-w:i+w;if(j<0||j>=N||filled[j])continue;filled[j]=1;queue[tail++]=j;const a=j*4;p[a]=p[b];p[a+1]=p[b+1];p[a+2]=p[b+2];p[a+3]=255;}}
-  }
+  // 657: multiscale interpolation avoids the sharp, flat wedges of nearest-pixel expansion.
+  // Work remains cancellable and is prepared once, never inside the drag animation loop.
+  if(!await fillDepthHole657(p,expanded,w,h,async()=>performance.now()-sliceStart>8?await yieldSlice():valid()))return null;
   if(!valid())return null;bc.putImageData(pixels,0,0);return {bg,front,w,h,variation};
  })().catch(()=>null).then(data=>{if(!valid()){if(depthCache.get(stage)===entry)depthCache.delete(stage);return null;}entry.data=data;entry.ready=true;entry.media=null;return data;});depthCache.set(stage,entry);while(depthCache.size>2)depthCache.delete(depthCache.keys().next().value);return entry;
 }
@@ -31703,6 +31759,8 @@ function attachDepth650(a,d){
  Object.assign(layer.style,{left:media.offsetLeft+'px',top:media.offsetTop+'px',width:w+'px',height:h+'px',borderRadius:style.borderRadius});
  // Reuse prepared canvases; only one viewing card can be active, and reset removes its layer.
  const b=d.bg,f=d.front;for(const c of [b,f]){c.style.objectFit=style.objectFit;c.style.objectPosition=style.objectPosition;c.style.transform='';for(const k of ['left','top','width','height','right','bottom'])c.style.removeProperty(k);if(media.hasAttribute('data-composition411')){const g=compositionGeometry411(d.w/d.h,w/h,a.stage.composition411);Object.assign(c.style,{left:g.left*100+'%',top:g.top*100+'%',width:g.w*100+'%',height:g.h*100+'%',right:'auto',bottom:'auto',objectFit:'fill',objectPosition:'center'});}layer.append(c);}f.className='tilt-front648';b.className='tilt-back648';a.depthVariation=d.variation||0;
+ const geometry=media.hasAttribute('data-composition411')?compositionGeometry411(d.w/d.h,w/h,a.stage.composition411):null;
+ a.depthBackGeometry657={w:geometry?geometry.w*w:w,h:geometry?geometry.h*h:h,iw:d.w,ih:d.h,fit:geometry?'fill':style.objectFit};
  stack.insertBefore(layer,media.nextSibling);a.depth=layer;a.front=f;a.back=b;queue();
 }
 function start(card){
@@ -31722,7 +31780,7 @@ function paint(){raf=0;const a=active;if(!a)return;if(!permitted(a.card)||a.inde
  const mag=Math.min(1,Math.hypot(a.x,a.y)/10),moving=mag>.008;
  a.card.classList.toggle('tilt-active648',moving);a.card.style.setProperty('--tilt-x648',a.x.toFixed(3)+'deg');a.card.style.setProperty('--tilt-y648',a.y.toFixed(3)+'deg');
  a.shine.style.setProperty('--shine-x648',clamp(50-a.y*4.8,0,100)+'%');a.shine.style.setProperty('--shine-y648',clamp(50+a.x*4.8,0,100)+'%');a.shine.style.setProperty('--holo-angle648',((132+a.y*7-a.x*3)).toFixed(2)+'deg');a.shine.style.opacity=String(clamp(Math.pow(mag,.65)*(.30+.037*a.tier)*(0.55+prefs.strength/100),0,.82)*.65);a.shine.style.setProperty('--holo-grain650',String(.05+.018*a.tier));
- if(a.depth){const use=moving&&a.media.isConnected&&!a.media.hidden;a.depth.classList.toggle('tilt-depth-on648',use);a.media.classList.toggle('tilt-media648',use);const removed=a.stage.backgroundRemovedActive335===true, strength=(.23+.035*a.tier)*(popoutStrength541(a.stage)/30)*2.6,limit=Math.max(1,Math.min(a.depth.offsetWidth,a.depth.offsetHeight)*(removed?.115:a.depthVariation>45?.045:.075));const dx=clamp(a.y*strength,-limit,limit),dy=clamp(-a.x*strength,-limit,limit);a.front.style.transform=`translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px)`;const backFactor=removed?0:a.depthVariation>45?.22:.38;const bx=-dx*backFactor,by=-dy*backFactor,zoom=1+2*Math.max(Math.abs(bx)/Math.max(1,a.depth.offsetWidth),Math.abs(by)/Math.max(1,a.depth.offsetHeight));a.back.style.transform=`translate(${bx.toFixed(2)}px,${by.toFixed(2)}px) scale(${zoom.toFixed(4)})`;}
+ if(a.depth){const use=moving&&a.media.isConnected&&!a.media.hidden;a.depth.classList.toggle('tilt-depth-on648',use);a.media.classList.toggle('tilt-media648',use);const removed=a.stage.backgroundRemovedActive335===true, strength=(.23+.035*a.tier)*(popoutStrength541(a.stage)/30)*2.6,limit=Math.max(1,Math.min(a.depth.offsetWidth,a.depth.offsetHeight)*(removed?.115:a.depthVariation>45?.045:.075));const dx=clamp(a.y*strength,-limit,limit),dy=clamp(-a.x*strength,-limit,limit);a.front.style.transform=`translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px)`;const backFactor=removed?0:a.depthVariation>45?.22:.38;const bx=-dx*backFactor,by=-dy*backFactor,zoom=removed?1:depthBackZoom657(a.depthBackGeometry657.w,a.depthBackGeometry657.h,a.depthBackGeometry657.iw,a.depthBackGeometry657.ih,a.depthBackGeometry657.fit,bx,by);a.back.style.transform=`translate(${bx.toFixed(2)}px,${by.toFixed(2)}px) scale(${zoom.toFixed(4)})`;}
  if(!moving&&settled&&a.tx===0&&a.ty===0){reset();return;}if(!settled)queue();
 }
 function aim(card,nx,ny){const a=start(card);if(!a)return;const max=30*prefs.strength/100;a.tx=clamp(-ny,-1,1)*max;a.ty=clamp(nx,-1,1)*max;queue();}
