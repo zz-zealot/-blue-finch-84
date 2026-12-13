@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 674차</title>
-<!-- 674차: 해금된 이전 단계에서도 자유 모드 투시 지원. -->
+<title>사진 해금 게임 675차</title>
+<!-- 675차: 스마트폰 일반 카메라, 연속 촬영 및 로컬 촬영 갤러리. -->
 <!-- 673차: 복제 위치 아이콘 및 리스트 실행 취소·복원. -->
 <!-- 672차: 미리보기 균형 배치, 배경음 통합 관리, 복제 위치 선택. -->
 <!-- 671차: 공통 UI 정리·단계별 배경음 크로스페이드. -->
@@ -1875,7 +1875,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 674차">
+<meta name="generator" content="사진 해금 게임 675차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -12762,12 +12762,225 @@ function peekPlacement598(f,pt){const p=peekPrefs588(),v=PEEK_ASSETS595[p.tool],
 function peekMask593(f,pt){const g=peekPlacement598(f,pt),{p,v,r,rad}=g;if(!v){const inner=rad*(1-p.soft/100);return `radial-gradient(circle at ${pt[0]*100}% ${pt[1]*100}%, black ${inner}px, transparent ${rad}px)`;}const w=Math.max(1,r.width),h=Math.max(1,r.height),svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><g transform="translate(${g.left} ${g.top}) scale(${g.width/v.pixelW} ${g.height/v.pixelH})"><path fill="black" d="${v.path}"/></g></svg>`;return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;}
 
 // 600: optical preview, camera controls and transient in-memory capture.
+const PHONE_DELAY675=250,PHONE_SLOP675=5;
+let lastPhoneSession675=null,phoneTouch675=null;
+function phoneNormal675(){const p=peekPrefs588();return p.tool==='phone'&&p.phoneNormal675===true;}
+function phoneReady675(frame){
+ const art=$('peekArt593');
+ return !!(frame?.isConnected&&frame.__peek588&&frame.__peekPoint589&&!frame.__peekSweepLocked611&&
+  !frame.__peekKeyboardSuppressed609&&!frame.__peekKeyboardLowering609&&art&&!art.hidden&&art.dataset.tool==='phone'&&peekAllowed588());
+}
+function paintPhone675(frame,point){
+ if(frame.__strength594)paintStrengthPeek594(frame,point);
+ else if(revealView579?.front||revealInspect603(frame))paintPeek589(frame,point);
+ else showPeekArt593(frame,point);
+}
+function togglePhone675(frame){
+ if(!phoneReady675(frame))return;
+ peekZoomPrefs600({phoneNormal675:!phoneNormal675()});
+ paintPhone675(frame,frame.__peekPoint589);
+ const art=$('peekArt593'),canvas=art.querySelector('.peek-optical600'),focus=art.querySelector('.phone-focus675');
+ for(const element of [canvas,focus])element?.getAnimations().forEach(a=>a.cancel());
+ canvas?.animate([{filter:'blur(4px)'},{filter:'blur(1.3px)',offset:.46},{filter:'blur(0px)'}],{duration:250,easing:'ease-out'});
+ focus?.animate([{opacity:0,offset:0},{opacity:1,offset:.27},{opacity:0}],{duration:250});
+}
+function resetPhone675(){stopPhoneCapture675();if(peekPrefs588().phoneNormal675)peekZoomPrefs600({phoneNormal675:false});}
+function endPhonePress675(press){
+ if(!press)return;
+ clearTimeout(press.timer);clearInterval(press.interval);
+ press.timer=press.interval=0;
+ if(lastPhoneSession675===press)lastPhoneSession675=null;
+}
+function stopPhoneCapture675(){
+ if(lastPhoneSession675)lastPhoneSession675.state='cancelled';
+ endPhonePress675(lastPhoneSession675);phoneTouch675=null;
+}
+function beginPhonePress675(frame,e,capture){
+ stopPhoneCapture675();
+ const press={frame,id:e.pointerId,x:e.clientX,y:e.clientY,started:performance.now(),state:'pending',capture,timer:0,interval:0,group:null};
+ lastPhoneSession675=press;
+ if(capture)press.timer=setTimeout(()=>{
+  if(press.state!=='pending'||!phoneReady675(frame)||document.hidden){endPhonePress675(press);press.state='cancelled';return;}
+  press.state='burst';press.group=galleryId675();
+  const snap=()=>{
+   if(press.state!=='burst'||!phoneReady675(frame)||document.hidden){endPhonePress675(press);return;}
+   peekCapture600(frame,frame.__peekPoint589,press.group);
+  };
+  snap();press.interval=setInterval(snap,PHONE_DELAY675);
+ },PHONE_DELAY675);
+ return press;
+}
+function movePhonePress675(press,e,drag='brush'){
+ if(press?.state==='pending'&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>PHONE_SLOP675){
+  endPhonePress675(press);press.state=drag;
+ }
+}
+function finishPhonePress675(press,point){
+ endPhonePress675(press);
+ if(press.state!=='pending'||!phoneReady675(press.frame))return;
+ if(press.capture)peekCapture600(press.frame,point);
+ else if(performance.now()-press.started<PHONE_DELAY675)togglePhone675(press.frame);
+}
+function phoneControlHit675(e){
+ const a=$('peekArt593'),r=a?.getBoundingClientRect();
+ if(!r?.width||!r.height)return '';
+ const x=(e.clientX-r.left)*646/r.width,y=(e.clientY-r.top)*1000/r.height;
+ return [[276,58,'capture'],[170,31,'gallery'],[382,32,'mode']].find(([cx,rad])=>(x-cx)**2+(y-644)**2<=rad**2)?.[2]||'';
+}
+function phoneTouchRoute675(e){
+ if(e.pointerType!=='touch')return false;
+ if(phoneTouch675?.id===e.pointerId){
+  const p=phoneTouch675;
+  if(e.type==='pointermove'){
+   if(Math.hypot(e.clientX-p.x,e.clientY-p.y)>10)p.moved=true;
+   if(p.press&&p.moved)movePhonePress675(p.press,e,'cancelled');
+  }else if(e.type==='pointerup'||e.type==='pointercancel'){
+   phoneTouch675=null;
+   if(e.type==='pointercancel'||p.moved||!phoneReady675(p.frame)){endPhonePress675(p.press);return true;}
+   if(p.press)finishPhonePress675(p.press,p.frame.__peekPoint589);
+   else if(p.action==='mode')togglePhone675(p.frame);
+   else openPhoneGallery675(p.frame,true);
+  }
+  return true;
+ }
+ if(e.type!=='pointerdown'||phoneTouch675)return false;
+ const frame=activePeekFrame594(),action=phoneReady675(frame)?phoneControlHit675(e):'';
+ if(!action)return false;
+ const press=action==='capture'?beginPhonePress675(frame,e,true):null;
+ phoneTouch675={frame,id:e.pointerId,x:e.clientX,y:e.clientY,action,press,moved:false};
+ return true;
+}
+function consumePhoneTouch675(e){
+ if(!phoneTouchRoute675(e))return;
+ e.preventDefault();e.stopImmediatePropagation();
+}
+for(const name of ['pointerdown','pointermove','pointerup','pointercancel'])window.addEventListener(name,consumePhoneTouch675,{capture:true,passive:false});
+for(const name of ['blur','pagehide'])window.addEventListener(name,stopPhoneCapture675);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPhoneCapture675();});
+function activeMainMedia675(frame){
+ if(frame.__strength594){
+  return frame.querySelector(':scope > video.photo:not([data-video-poster-wait228]),:scope > img.photo:not(.silhouette-photo)');
+ }
+ const v=revealView579;
+ return v?.frame===frame&&(v.front?.querySelector('.reveal-media579')||frame.querySelector(':scope > [data-kind=back] .reveal-media579'));
+}
+function opticalMedia675(frame){
+ if(phoneNormal675())return activeMainMedia675(frame);
+ const layer=peekOverlay603(frame)?frame.querySelector(':scope > .strength-peek594[data-depth589="1"]'):frame.querySelector(':scope > .reveal-layer579[data-kind="back"]');
+ return layer?.querySelector(frame.__strength594?'img.photo,video.photo':'img,video');
+}
+let phoneMaskCache675=null,phoneScratch675=null;
+function phoneRevealMask675(groups,part,back){
+ if(phoneMaskCache675?.groups!==groups||phoneMaskCache675.part!==part)phoneMaskCache675={groups,part};
+ const key=back?'back':'front';
+ return phoneMaskCache675[key]||=(revealMaskCanvas583(groups,g=>back?g<=part:g>part));
+}
+function phonePhoto675(ctx,media,stage,useObjectFit){
+ const r=media?.getBoundingClientRect(),iw=media?.videoWidth||media?.naturalWidth,ih=media?.videoHeight||media?.naturalHeight;
+ if(!r?.width||!r.height||!iw||!ih||media.tagName==='VIDEO'&&media.readyState<2)return false;
+ ctx.save();ctx.beginPath();ctx.rect(r.left,r.top,r.width,r.height);ctx.clip();
+ let x=r.left,y=r.top,w=r.width,h=r.height;
+ if(useObjectFit){
+  const cs=getComputedStyle(media);
+  if(media.hasAttribute('data-composition411')){
+   const g=compositionGeometry411(iw/ih,w/h,stage?.composition411);
+   x+=g.left*w;y+=g.top*h;w*=g.w;h*=g.h;
+  }else if(cs.objectFit==='contain'||cs.objectFit==='cover'){
+   const z=(cs.objectFit==='cover'?Math.max:Math.min)(w/iw,h/ih);
+   const [px,py]=cs.objectPosition.split(/\s+/).map(v=>v.endsWith('%')?parseFloat(v)/100:.5);
+   x+=(w-iw*z)*(px??.5);y+=(h-ih*z)*(py??.5);w=iw*z;h=ih*z;
+  }
+ }
+ try{ctx.drawImage(media,x,y,w,h);return true;}catch{return false;}finally{ctx.restore();}
+}
+function drawPhoneScene675(ctx,frame,g,z,normal){
+ const centerX=g.r.left+g.left+274.5*g.width/646,centerY=g.r.top+g.top+313*g.height/1000;
+ const tx=646/g.width*z,ty=1000/g.height*z;
+ const transform=k=>{k.translate(274.5,313);k.scale(tx,ty);k.translate(-centerX,-centerY);k.beginPath();k.rect(g.r.left,g.r.top,g.r.width,g.r.height);k.clip();};
+ const fill=(k,style)=>{if(style!=='transparent'){k.fillStyle=style;k.fillRect(g.r.left,g.r.top,g.r.width,g.r.height);}};
+ const renderLayer=(layer,mask)=>{
+  if(!layer)return false;
+  const media=layer.querySelector('img.photo,video.photo,.reveal-media579');
+  const stage=layer.__stage654||layer.__stage584;
+  if(!mask){
+   ctx.save();transform(ctx);if(normal&&!media)fill(ctx,getComputedStyle(layer).backgroundColor);
+   const ok=media?phonePhoto675(ctx,media,stage,media.classList.contains('photo')):true;
+   ctx.restore();return ok;
+  }
+  const temp=phoneScratch675||=(document.createElement('canvas'));
+  if(temp.width!==ctx.canvas.width||temp.height!==ctx.canvas.height){temp.width=ctx.canvas.width;temp.height=ctx.canvas.height;}
+  const layerCtx=temp.getContext('2d'),matrix=ctx.getTransform();
+  layerCtx.resetTransform();layerCtx.clearRect(0,0,temp.width,temp.height);layerCtx.save();layerCtx.setTransform(matrix);transform(layerCtx);
+  if(normal&&!media)fill(layerCtx,getComputedStyle(layer).backgroundColor);
+  const drawn=media?phonePhoto675(layerCtx,media,stage,media.classList.contains('photo')):true;
+  layerCtx.globalCompositeOperation='destination-in';layerCtx.drawImage(mask,g.r.left,g.r.top,g.r.width,g.r.height);layerCtx.restore();
+  ctx.save();ctx.resetTransform();ctx.drawImage(temp,0,0);ctx.restore();return drawn;
+ };
+ if(normal){
+  if(frame.__strength594){
+   ctx.save();transform(ctx);const drew=phonePhoto675(ctx,activeMainMedia675(frame),stages[viewed],true);ctx.restore();return drew;
+  }
+  const v=revealView579,r=revealDisplay579(),back=frame.querySelector(':scope > .reveal-layer579[data-kind=back]');
+  if(!v?.front||v.frame!==frame)return renderLayer(back);
+  if(!r.part)return renderLayer(v.front);
+  const first=renderLayer(back,v.auto582?phoneRevealMask675(v.groups,r.part,true):null);
+  const last=renderLayer(v.front,phoneRevealMask675(v.groups,r.part,false));return first||last;
+ }
+ const selector=peekOverlay603(frame)?'.strength-peek594':'.peek-deep589';
+ const back=peekOverlay603(frame)?frame.querySelector(':scope > .strength-peek594[data-depth589="1"]'):frame.querySelector(':scope > .reveal-layer579[data-kind=back]');
+ let drawn=renderLayer(back);
+ for(const [level,mask] of frame.__scratch589?.masks||[]){
+  if(level<2)continue;
+  scratchUrl589(mask);
+  drawn=renderLayer(frame.querySelector(`:scope > ${selector}[data-depth589="${level}"]`),mask.canvas)||drawn;
+ }
+ return drawn;
+}
+function cleanPhoneShot675(frame,pt){
+ const g=peekPlacement598(frame,pt),out=document.createElement('canvas');
+ out.width=656;out.height=842;
+ const ctx=out.getContext('2d',{alpha:false});
+ ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#111827';ctx.fillRect(0,0,out.width,out.height);
+ ctx.setTransform(2,0,0,2,-222,-206);
+ return drawPhoneScene675(ctx,frame,g,peekZoomCurrent600,phoneNormal675())?out:null;
+}
+let galleryReturn675=null;
+function openPhoneGallery675(frame,touch=false){
+ if(visibleWindow()||!phoneReady675(frame))return;
+ const pt=frame.__peekPoint589,r=frame.getBoundingClientRect();
+ galleryReturn675={frame,x:r.left+pt[0]*r.width,y:r.top+pt[1]*r.height,mobile:touch||frame.__peekMobileOut623,mode:gameMode576};
+ stopPhoneCapture675();openWindow('phoneGallery675');loadPhoneGallery675();
+}
+function restoreGalleryPhone675(){
+ const saved=galleryReturn675;
+ galleryReturn675=null;releaseGalleryUrls675();if(!saved)return;
+ requestAnimationFrame(()=>{
+  const f=activePeekFrame594();if(saved.frame!==f||saved.mode!==gameMode576||!f?.isConnected||!peekAllowed588()||peekPrefs588().tool!=='phone')return;
+  const r=f.getBoundingClientRect();if(!r.width||!r.height)return;
+  f.__peekMobileOut623=saved.mobile;f.__peek588=true;f.__peekPoint589=[(saved.x-r.left)/r.width,(saved.y-r.top)/r.height];
+  paintPhone675(f,f.__peekPoint589);
+ });
+}
+window.addEventListener('keydown',e=>{
+ if(e.isComposing||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable=false])'))return;
+ const key=e.key.toLowerCase(),win=visibleWindow();
+ if(win==='phoneGallery675'&&(key==='g'||key==='escape')){e.preventDefault();e.stopImmediatePropagation();closeWindow(win);return;}
+ if(win==='phonePhoto675'&&(key==='g'||key==='escape')){
+  e.preventDefault();e.stopImmediatePropagation();closeWindow(win);
+  if(key==='g')setTimeout(()=>{if(visibleWindow()==='phoneGallery675')closeWindow('phoneGallery675');},100);
+  return;
+ }
+ if(key==='g'&&!win&&phoneReady675(activePeekFrame594())){
+  e.preventDefault();e.stopImmediatePropagation();openPhoneGallery675(activePeekFrame594());
+ }
+},true);
+
 const phoneZoomLevels600=[.6,1,2,3,5,10,100];
 let peekOpticalVideoMedia609=null,peekOpticalVideoFrameId609=0,peekOpticalFallbackTimer609=0;let peekZoomFrame600=null,peekZoomRaf600=0,peekZoomCurrent600=1,peekZoomTarget600=1,peekZoomTool600='',peekZoomTime600=0,peekZoomThumb600=null,peekZoomWheel600=0,peekZoomWheelTime600=0,peekShotTimer600=0;
 function peekZoomValue600(p=peekPrefs588()){return p.tool==='phone'?phoneZoomLevels600[p.phoneZoom600]:p.tool==='magnifier'?p.magnifierZoom600:1;}
 function peekZoomPrefs600(patch){const p=peekPrefs588();Object.assign(p,patch);try{localStorage.setItem('revealPeek588',JSON.stringify(p));}catch{}}
-function peekZoomArt600(a,v,p){const c=document.createElement('canvas');c.className='peek-optical600';c.setAttribute('aria-hidden','true');a.prepend(c);if(p.tool!=='phone')return;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${v.pixelW} ${v.pixelH}`);svg.classList.add('peek-camera600');svg.innerHTML=`<defs><clipPath id="peekFlashClip600"><path d="${v.path}"/></clipPath><clipPath id="peekThumbClip600"><circle cx="170" cy="643" r="25"/></clipPath></defs><g clip-path="url(#peekFlashClip600)" stroke="white" stroke-width="1.2" opacity=".50"><path d="M220 103V524M329 103V524M111 243H439M111 383H439"/></g><rect class="peek-flash600" x="0" y="0" width="646" height="1000" fill="white" clip-path="url(#peekFlashClip600)" opacity="0"/><rect x="156" y="539" width="243" height="46" rx="17" fill="#0a0c0e"/><rect x="160" y="544" width="235" height="36" rx="18" fill="#292929"/><g class="peek-zoom-labels600"></g><circle cx="276" cy="644" r="41" fill="#0a0c0e"/><circle cx="276" cy="644" r="39" fill="#f8f8f8" stroke="#d8d8d8" stroke-width="1" class="peek-shutter600"/><circle cx="276" cy="644" r="33" fill="none" stroke="#222" stroke-width="1.5"/><rect x="284" y="64" width="29" height="29" rx="3" fill="#0a0c0e"/><path class="peek-flash-icon600" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><image class="peek-thumb600" x="145" y="618" width="50" height="50" preserveAspectRatio="xMidYMid slice" clip-path="url(#peekThumbClip600)" visibility="hidden"/>`;a.append(svg);peekCameraUI600(a);}
-function peekCameraUI600(a=$('peekArt593')){if(!a||a.dataset.tool!=='phone')return;const p=peekPrefs588(),g=a.querySelector('.peek-zoom-labels600');if(!g)return;if(g.dataset.idx!==String(p.phoneZoom600)){g.dataset.idx=p.phoneZoom600;g.innerHTML=phoneZoomLevels600.map((z,i)=>{const x=177+i*33,selected=i===p.phoneZoom600;return `${selected?`<circle cx="${x}" cy="562" r="16" fill="#606060"/>`:''}<text x="${x}" y="562" text-anchor="middle" dominant-baseline="central" fill="${selected?'white':'#ddd'}" font-size="${z===100?12:14}" font-weight="${selected?600:400}" font-family="system-ui,sans-serif">${z===.6?'.6':z}${selected?'×':''}</text>`;}).join('');}const icon=a.querySelector('.peek-flash-icon600');icon.setAttribute('d','M301 69l-8 10h6l-2 9 9-12h-6l2-7'+(p.flash600?'':' M289 68l18 21'));icon.setAttribute('stroke',p.flash600?'#ffe08b':'#fff');const thumb=a.querySelector('.peek-thumb600');if(peekZoomThumb600){thumb.setAttribute('href',peekZoomThumb600);thumb.setAttribute('visibility','visible');}}
+function peekZoomArt600(a,v,p){const c=document.createElement('canvas');c.className='peek-optical600';c.setAttribute('aria-hidden','true');a.prepend(c);if(p.tool!=='phone')return;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${v.pixelW} ${v.pixelH}`);svg.classList.add('peek-camera600');svg.innerHTML=`<defs><clipPath id="peekFlashClip600"><path d="${v.path}"/></clipPath><clipPath id="peekThumbClip600"><circle cx="170" cy="643" r="25"/></clipPath></defs><g clip-path="url(#peekFlashClip600)" stroke="white" stroke-width="1.2" opacity=".50"><path d="M220 103V524M329 103V524M111 243H439M111 383H439"/></g><rect class="peek-flash600" x="0" y="0" width="646" height="1000" fill="white" clip-path="url(#peekFlashClip600)" opacity="0"/><rect x="156" y="539" width="243" height="46" rx="17" fill="#0a0c0e"/><rect x="160" y="544" width="235" height="36" rx="18" fill="#292929"/><g class="peek-zoom-labels600"></g><circle cx="276" cy="644" r="41" fill="#0a0c0e"/><circle cx="276" cy="644" r="39" fill="#f8f8f8" stroke="#d8d8d8" stroke-width="1" class="peek-shutter600"/><circle cx="276" cy="644" r="33" fill="none" stroke="#222" stroke-width="1.5"/><rect x="284" y="64" width="29" height="29" rx="3" fill="#0a0c0e"/><path class="peek-flash-icon600" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><image class="peek-thumb600" x="145" y="618" width="50" height="50" preserveAspectRatio="xMidYMid slice" clip-path="url(#peekThumbClip600)" visibility="hidden"/><path class="phone-mode675" opacity=".68" fill-rule="evenodd" d="M382 615a28 28 0 1 0 0 56 28 28 0 0 0 0-56Zm0 3a25 25 0 1 1 0 50 25 25 0 0 1 0-50Z"/><circle cx="382" cy="643" r="21" fill="#303135"/><path class="phone-mode-arrow675" d="M367 642a15 15 0 0 1 27-8m1-5v7h-7m9 8a15 15 0 0 1-27 8m-1 5v-7h7" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="phone-focus675" d="M240 293v-16h16m37 0h16v16m0 36v16h-16m-37 0h-16v-16" stroke="currentColor" fill="none" stroke-width="2" opacity="0"/>`;a.append(svg);peekCameraUI600(a);}
+function peekCameraUI600(a=$('peekArt593')){if(!a||a.dataset.tool!=='phone')return;a.dataset.phoneMode675=phoneNormal675()?'normal':'xray';const p=peekPrefs588(),g=a.querySelector('.peek-zoom-labels600');if(!g)return;if(g.dataset.idx!==String(p.phoneZoom600)){g.dataset.idx=p.phoneZoom600;g.innerHTML=phoneZoomLevels600.map((z,i)=>{const x=177+i*33,selected=i===p.phoneZoom600;return `${selected?`<circle cx="${x}" cy="562" r="16" fill="#606060"/>`:''}<text x="${x}" y="562" text-anchor="middle" dominant-baseline="central" fill="${selected?'white':'#ddd'}" font-size="${z===100?12:14}" font-weight="${selected?600:400}" font-family="system-ui,sans-serif">${z===.6?'.6':z}${selected?'×':''}</text>`;}).join('');}const icon=a.querySelector('.peek-flash-icon600');icon.setAttribute('d','M301 69l-8 10h6l-2 9 9-12h-6l2-7'+(p.flash600?'':' M289 68l18 21'));icon.setAttribute('stroke',p.flash600?'#ffe08b':'#fff');const thumb=a.querySelector('.peek-thumb600');if(peekZoomThumb600){thumb.setAttribute('href',peekZoomThumb600);thumb.setAttribute('visibility','visible');}}
 function peekOpticalStop600(){peekZoomFrame600=null;if(peekZoomRaf600)cancelAnimationFrame(peekZoomRaf600);peekZoomRaf600=0;if(peekOpticalVideoMedia609&&peekOpticalVideoFrameId609&&peekOpticalVideoMedia609.cancelVideoFrameCallback)try{peekOpticalVideoMedia609.cancelVideoFrameCallback(peekOpticalVideoFrameId609);}catch{}peekOpticalVideoFrameId609=0;peekOpticalVideoMedia609=null;if(peekOpticalFallbackTimer609)clearTimeout(peekOpticalFallbackTimer609);peekOpticalFallbackTimer609=0;}
 function drawPeekCard654(layer,media,ctx,g,v,cx,cy,gx,gy,z,draw){
  const card=layer.querySelector('.peek-card654'),stack=card?.querySelector('.photo-stack');if(!stack){draw(media,ctx);return;}
@@ -12782,7 +12995,7 @@ function drawPeekCard654(layer,media,ctx,g,v,cx,cy,gx,gy,z,draw){
  text(caption,layer.__stage654.caption);text(badge,'⭐︎ '+(Number(card.dataset.stageIndex)+1),true);const border=stack.querySelector(':scope > .frame-animated-border'),stroke=Math.max(1,(parseFloat(border&&getComputedStyle(border).borderTopWidth)||3)*unit),inset=stroke/2;rounded({x:r.x+inset,y:r.y+inset,w:Math.max(1,r.w-stroke),h:Math.max(1,r.h-stroke)},Math.max(0,(parseFloat(getComputedStyle(stack).borderTopLeftRadius)||18)*unit-inset));ctx.strokeStyle=grad;ctx.lineWidth=stroke;ctx.stroke();ctx.restore();
 }
 function peekOpticalDraw600(f,pt,force=false){const a=$('peekArt593'),p=peekPrefs588();if(!a||!pt||!['phone','magnifier'].includes(p.tool)||a.dataset.tool!==p.tool)return false;const g=peekPlacement598(f,pt),v=g.v,c=a.querySelector('.peek-optical600');if(!c||!g.width||!g.height)return false;
- const layer=peekOverlay603(f)?f.querySelector(':scope > .strength-peek594[data-depth589="1"]'):f.querySelector(':scope > .reveal-layer579[data-kind="back"]');const media=layer?.querySelector(f.__strength594?'img.photo,video.photo':'img,video');if(!media||!(media.videoWidth||media.naturalWidth)||media.tagName==='VIDEO'&&media.readyState<2){c.style.visibility='hidden';return false;}
+ const normal=phoneNormal675(),layer=peekOverlay603(f)?f.querySelector(':scope > .strength-peek594[data-depth589="1"]'):f.querySelector(':scope > .reveal-layer579[data-kind="back"]');const media=opticalMedia675(f);if(!normal&&(!media||!(media.videoWidth||media.naturalWidth)||media.tagName==='VIDEO'&&media.readyState<2)){c.style.visibility='hidden';return false;}
  // Canvas and artwork share the exact same pixel coordinate system. The path is the original 598 alpha-hole contour.
  const scale=Math.min(1,Math.max(.4,g.width*devicePixelRatio/v.pixelW)),W=Math.round(v.pixelW*scale),H=Math.round(v.pixelH*scale);if(c.width!==W||c.height!==H){c.width=W;c.height=H;}const ctx=c.getContext('2d'),sx=W/v.pixelW,sy=H/v.pixelH;const z=force?peekZoomTarget600:peekZoomCurrent600;
  const cx=p.tool==='phone'?274.5:250.5,cy=p.tool==='phone'?313:221.5, gx=g.left+cx*g.width/v.pixelW,gy=g.top+cy*g.height/v.pixelH;
@@ -12790,12 +13003,13 @@ function peekOpticalDraw600(f,pt,force=false){const a=$('peekArt593'),p=peekPref
  const ox=-g.left*v.pixelW/g.width,oy=-g.top*v.pixelH/g.height,fw=g.r.width*v.pixelW/g.width,fh=g.r.height*v.pixelH/g.height;
  // Keep the optical view inside the actual photo frame, even when the tool extends beyond it.
  ctx.beginPath();if(f.__strength594){const rr=parseFloat(getComputedStyle(f).borderTopLeftRadius)||0;ctx.roundRect(ox,oy,fw,fh,Math.min(fw/2,fh/2,rr*Math.min(v.pixelW/g.width,v.pixelH/g.height)));}else ctx.rect(ox,oy,fw,fh);ctx.clip();ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#111827';ctx.fillRect(0,0,v.pixelW,v.pixelH);
+ if(normal){const ok=drawPhoneScene675(ctx,f,g,z,true);ctx.restore();c.style.visibility=ok?'visible':'hidden';return ok;}
  const draw=(m,k)=>{if(!m||!(m.videoWidth||m.naturalWidth)||m.tagName==='VIDEO'&&m.readyState<2)return;const r=m.getBoundingClientRect();const x=cx+(r.left-g.r.left-gx)*v.pixelW/g.width*z,y=cy+(r.top-g.r.top-gy)*v.pixelH/g.height*z;try{k.drawImage(m,x,y,r.width*v.pixelW/g.width*z,r.height*v.pixelH/g.height*z);}catch{}};
  ctx.save();ctx.beginPath();ctx.rect(cx+(ox-cx)*z,cy+(oy-cy)*z,fw*z,fh*z);ctx.clip();if(f.__strength594&&layer?.__stage654)drawPeekCard654(layer,media,ctx,g,v,cx,cy,gx,gy,z,draw);else draw(media,ctx);ctx.restore();
  // Preserve existing multilayer brush visibility in the live preview.
  const scratch=f.__scratch589;if(scratch){for(const [level,m] of scratch.masks){if(level<2)continue;const el=f.querySelector(`:scope > ${peekOverlay603(f)?'.strength-peek594':'.peek-deep589'}[data-depth589="${level}"] img,:scope > ${peekOverlay603(f)?'.strength-peek594':'.peek-deep589'}[data-depth589="${level}"] video`);if(!el||!(el.videoWidth||el.naturalWidth))continue;scratchUrl589(m);const tmp=c.__temp600||(c.__temp600=document.createElement('canvas'));if(tmp.width!==W||tmp.height!==H){tmp.width=W;tmp.height=H;}const tc=tmp.getContext('2d');tc.setTransform(1,0,0,1,0,0);tc.globalCompositeOperation='source-over';tc.clearRect(0,0,W,H);tc.setTransform(sx,0,0,sy,0,0);if(f.__strength594&&el.closest('.strength-peek594')?.__stage654)drawPeekCard654(el.closest('.strength-peek594'),el,tc,g,v,cx,cy,gx,gy,z,draw);else draw(el,tc);tc.globalCompositeOperation='destination-in';tc.drawImage(m.canvas,cx+(ox-cx)*z,cy+(oy-cy)*z,fw*z,fh*z);tc.globalCompositeOperation='source-over';ctx.drawImage(tmp,0,0,v.pixelW,v.pixelH);}}
  ctx.restore();c.style.visibility='visible';return true;}
-function peekOpticalUpdate600(f,pt){const p=peekPrefs588();if(!['magnifier','phone'].includes(p.tool)){peekOpticalStop600();return;}const a=$('peekArt593');if(!a)return;if(!a.querySelector('.peek-optical600'))peekZoomArt600(a,PEEK_ASSETS595[p.tool],p);peekCameraUI600(a);const goal=peekZoomValue600(p);if(peekZoomTool600!==p.tool||peekZoomFrame600!==f){if(peekOpticalVideoMedia609&&peekOpticalVideoFrameId609&&peekOpticalVideoMedia609.cancelVideoFrameCallback)try{peekOpticalVideoMedia609.cancelVideoFrameCallback(peekOpticalVideoFrameId609);}catch{}if(peekOpticalFallbackTimer609)clearTimeout(peekOpticalFallbackTimer609);peekOpticalVideoFrameId609=0;peekOpticalFallbackTimer609=0;peekOpticalVideoMedia609=null;peekZoomTool600=p.tool;peekZoomCurrent600=goal;peekZoomTime600=0;}peekZoomTarget600=goal;peekZoomFrame600=f;peekOpticalDraw600(f,pt);const layer=peekOverlay603(f)?f.querySelector(':scope > .strength-peek594[data-depth589="1"]'):f.querySelector(':scope > .reveal-layer579[data-kind="back"]'),media=layer?.querySelector('video,img[src*="image/gif"]');if(media!==peekOpticalVideoMedia609){if(peekOpticalVideoMedia609&&peekOpticalVideoFrameId609&&peekOpticalVideoMedia609.cancelVideoFrameCallback)try{peekOpticalVideoMedia609.cancelVideoFrameCallback(peekOpticalVideoFrameId609);}catch{}if(peekOpticalFallbackTimer609)clearTimeout(peekOpticalFallbackTimer609);peekOpticalVideoFrameId609=0;peekOpticalFallbackTimer609=0;peekOpticalVideoMedia609=media||null;}const redraw=()=>{const current=peekZoomFrame600,art=$('peekArt593');if(!current?.isConnected||!current.__peekPoint589||!art||art.hidden||!peekAllowed588()){peekOpticalStop600();return;}peekOpticalDraw600(current,current.__peekPoint589);};if(media?.tagName==='VIDEO'&&media.requestVideoFrameCallback){if(!peekOpticalVideoFrameId609){const tick=()=>{peekOpticalVideoFrameId609=0;redraw();if(peekOpticalVideoMedia609===media&&peekZoomFrame600?.isConnected&&peekZoomFrame600.__peekPoint589&&$('peekArt593')&&!$('peekArt593').hidden)peekOpticalVideoFrameId609=media.requestVideoFrameCallback(tick);};peekOpticalVideoFrameId609=media.requestVideoFrameCallback(tick);}}else if(media){if(!peekOpticalFallbackTimer609){const tick=()=>{peekOpticalFallbackTimer609=0;redraw();if(peekOpticalVideoMedia609===media&&peekZoomFrame600?.isConnected&&peekZoomFrame600.__peekPoint589&&$('peekArt593')&&!$('peekArt593').hidden)peekOpticalFallbackTimer609=setTimeout(tick,media.tagName==='VIDEO'?50:85);};peekOpticalFallbackTimer609=setTimeout(tick,media.tagName==='VIDEO'?50:85);}}if(!peekZoomRaf600&&Math.abs(Math.log(peekZoomCurrent600/peekZoomTarget600))>.004){const tick=t=>{peekZoomRaf600=0;const current=peekZoomFrame600,art=$('peekArt593');if(!current?.isConnected||!current.__peekPoint589||!art||art.hidden||!peekAllowed588()){peekOpticalStop600();return;}const dt=peekZoomTime600?Math.min(50,t-peekZoomTime600):16;peekZoomTime600=t;const a1=1-Math.exp(-dt/45);peekZoomCurrent600=Math.exp(Math.log(peekZoomCurrent600)+(Math.log(peekZoomTarget600)-Math.log(peekZoomCurrent600))*a1);if(Math.abs(Math.log(peekZoomCurrent600/peekZoomTarget600))<.004)peekZoomCurrent600=peekZoomTarget600;peekOpticalDraw600(current,current.__peekPoint589);if(peekZoomCurrent600!==peekZoomTarget600)peekZoomRaf600=requestAnimationFrame(tick);};peekZoomRaf600=requestAnimationFrame(tick);}
+function peekOpticalUpdate600(f,pt){const p=peekPrefs588();if(!['magnifier','phone'].includes(p.tool)){peekOpticalStop600();return;}const a=$('peekArt593');if(!a)return;if(!a.querySelector('.peek-optical600'))peekZoomArt600(a,PEEK_ASSETS595[p.tool],p);peekCameraUI600(a);const goal=peekZoomValue600(p);if(peekZoomTool600!==p.tool||peekZoomFrame600!==f){if(peekOpticalVideoMedia609&&peekOpticalVideoFrameId609&&peekOpticalVideoMedia609.cancelVideoFrameCallback)try{peekOpticalVideoMedia609.cancelVideoFrameCallback(peekOpticalVideoFrameId609);}catch{}if(peekOpticalFallbackTimer609)clearTimeout(peekOpticalFallbackTimer609);peekOpticalVideoFrameId609=0;peekOpticalFallbackTimer609=0;peekOpticalVideoMedia609=null;peekZoomTool600=p.tool;peekZoomCurrent600=goal;peekZoomTime600=0;}peekZoomTarget600=goal;peekZoomFrame600=f;peekOpticalDraw600(f,pt);const optical=opticalMedia675(f),media=optical?.tagName==='VIDEO'||isGifSource(optical?.src)?optical:null;if(media!==peekOpticalVideoMedia609){if(peekOpticalVideoMedia609&&peekOpticalVideoFrameId609&&peekOpticalVideoMedia609.cancelVideoFrameCallback)try{peekOpticalVideoMedia609.cancelVideoFrameCallback(peekOpticalVideoFrameId609);}catch{}if(peekOpticalFallbackTimer609)clearTimeout(peekOpticalFallbackTimer609);peekOpticalVideoFrameId609=0;peekOpticalFallbackTimer609=0;peekOpticalVideoMedia609=media||null;}const redraw=()=>{const current=peekZoomFrame600,art=$('peekArt593');if(!current?.isConnected||!current.__peekPoint589||!art||art.hidden||!peekAllowed588()){peekOpticalStop600();return;}peekOpticalDraw600(current,current.__peekPoint589);};if(media?.tagName==='VIDEO'&&media.requestVideoFrameCallback){if(!peekOpticalVideoFrameId609){const tick=()=>{peekOpticalVideoFrameId609=0;redraw();if(peekOpticalVideoMedia609===media&&peekZoomFrame600?.isConnected&&peekZoomFrame600.__peekPoint589&&$('peekArt593')&&!$('peekArt593').hidden)peekOpticalVideoFrameId609=media.requestVideoFrameCallback(tick);};peekOpticalVideoFrameId609=media.requestVideoFrameCallback(tick);}}else if(media){if(!peekOpticalFallbackTimer609){const tick=()=>{peekOpticalFallbackTimer609=0;redraw();if(peekOpticalVideoMedia609===media&&peekZoomFrame600?.isConnected&&peekZoomFrame600.__peekPoint589&&$('peekArt593')&&!$('peekArt593').hidden)peekOpticalFallbackTimer609=setTimeout(tick,media.tagName==='VIDEO'?50:85);};peekOpticalFallbackTimer609=setTimeout(tick,media.tagName==='VIDEO'?50:85);}}if(!peekZoomRaf600&&Math.abs(Math.log(peekZoomCurrent600/peekZoomTarget600))>.004){const tick=t=>{peekZoomRaf600=0;const current=peekZoomFrame600,art=$('peekArt593');if(!current?.isConnected||!current.__peekPoint589||!art||art.hidden||!peekAllowed588()){peekOpticalStop600();return;}const dt=peekZoomTime600?Math.min(50,t-peekZoomTime600):16;peekZoomTime600=t;const a1=1-Math.exp(-dt/45);peekZoomCurrent600=Math.exp(Math.log(peekZoomCurrent600)+(Math.log(peekZoomTarget600)-Math.log(peekZoomCurrent600))*a1);if(Math.abs(Math.log(peekZoomCurrent600/peekZoomTarget600))<.004)peekZoomCurrent600=peekZoomTarget600;peekOpticalDraw600(current,current.__peekPoint589);if(peekZoomCurrent600!==peekZoomTarget600)peekZoomRaf600=requestAnimationFrame(tick);};peekZoomRaf600=requestAnimationFrame(tick);}
 }
 // Circle and glasses resize their aperture. Phone and magnifier zoom the image inside it.
 function peekUsesRadius625(tool){return tool==='circle'||tool==='glasses';}
@@ -12809,9 +13023,18 @@ function peekFocusSound601(){if(!sfxOn||sfxVolume<=0)return;audioStart();if(!aud
 function peekFocus601(f,pt){if(!pt||!peekAllowed588()||peekPrefs588().tool!=='glasses')return false;f.__peekPoint589=pt;f.__peek588=true;if(f.__strength594)paintStrengthPeek594(f,pt);else paintPeek589(f,pt);const a=$('peekArt593');if(!a||a.hidden||a.dataset.tool!=='glasses')return false;let el=a.querySelector('.peek-focus601');if(!el){el=document.createElement('div');el.className='peek-focus601';const v=PEEK_ASSETS595.glasses,svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${v.pixelW} ${v.pixelH}" preserveAspectRatio="none"><path fill="white" d="${v.path}"/></svg>`;el.style.maskImage=el.style.webkitMaskImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`;a.append(el);}el.getAnimations().forEach(x=>x.cancel());el.animate([{backdropFilter:'blur(5px)',backgroundColor:'rgba(230,245,255,.25)',opacity:1},{backdropFilter:'blur(1.5px)',backgroundColor:'rgba(230,245,255,.14)',opacity:1,offset:.38},{backdropFilter:'blur(0px)',backgroundColor:'rgba(230,245,255,0)',opacity:0}],{duration:280,easing:'ease-out'});peekFocusSound601();return true;}
 function peekZoomAdjust600(f,delta){const p=peekPrefs588();if(p.tool==='phone')peekZoomPrefs600({phoneZoom600:Math.max(0,Math.min(6,p.phoneZoom600+delta))});else if(p.tool==='magnifier')peekZoomPrefs600({magnifierZoom600:Math.max(1,Math.min(10,p.magnifierZoom600+delta*.25))});else if(peekUsesRadius625(p.tool)){setPeekToolRadius625(p.radius+delta*2);if(f.__strength594)paintStrengthPeek594(f,f.__peekPoint589);else paintPeek589(f,f.__peekPoint589);return;}else return;peekOpticalUpdate600(f,f.__peekPoint589);}
 function peekShutterSound600(){if(!sfxOn||sfxVolume<=0)return;audioStart();if(!audioCtx)return;const t=audioCtx.currentTime;raceNoise(t,.045,.22,3500);raceNoise(t+.052,.065,.17,2100);tone(270,.055,'triangle',.035);}
-function peekCapture600(f,pt){if(!peekAllowed588()||peekPrefs588().tool!=='phone'||!pt)return;peekOpticalUpdate600(f,pt);if(!peekOpticalDraw600(f,pt))return;const a=$('peekArt593'),c=a?.querySelector('.peek-optical600');if(!c)return;try{const out=document.createElement('canvas');out.width=160;out.height=205;out.getContext('2d').drawImage(c,111*c.width/646,103*c.height/1000,328*c.width/646,421*c.height/1000,0,0,160,205);peekZoomThumb600=out.toDataURL('image/webp',.85);}catch{return;}peekCameraUI600(a);peekShutterSound600();const flash=a.querySelector('.peek-flash600'),shutter=a.querySelector('.peek-shutter600');flash.getAnimations().forEach(x=>x.cancel());shutter.getAnimations().forEach(x=>x.cancel());if(peekPrefs588().flash600)flash.animate([{opacity:.95},{opacity:0}],{duration:150,easing:'ease-out'});shutter.animate([{fill:'#bdbdbd'},{fill:'#f8f8f8'}],{duration:150});}
+function peekCapture600(f,pt,group=null){
+ if(!phoneReady675(f)||!pt)return;
+ try{
+  const shot=cleanPhoneShot675(f,pt);if(!shot)return;
+  const thumb=document.createElement('canvas');thumb.width=160;thumb.height=205;
+  thumb.getContext('2d').drawImage(shot,0,0,160,205);
+  peekZoomThumb600=thumb.toDataURL('image/webp',.85);
+  savePhoneShot675(shot,thumb,group);
+ }catch(error){console.warn('사진 촬영 실패',error);return;}
+ const a=$('peekArt593');peekCameraUI600(a);peekShutterSound600();const flash=a.querySelector('.peek-flash600'),shutter=a.querySelector('.peek-shutter600');flash.getAnimations().forEach(x=>x.cancel());shutter.getAnimations().forEach(x=>x.cancel());if(peekPrefs588().flash600)flash.animate([{opacity:.95},{opacity:0}],{duration:150,easing:'ease-out'});shutter.animate([{fill:'#bdbdbd'},{fill:'#f8f8f8'}],{duration:150});}
 
-function hidePeekArt593(){peekOpticalStop600();const a=$('peekArt593');if(a){a.hidden=true;a.style.clipPath='';a.style.webkitClipPath='';a.querySelector('.peek-focus601')?.getAnimations().forEach(x=>x.cancel());}document.documentElement.classList.remove('peek-tool-active593');}
+function hidePeekArt593(){stopPhoneCapture675();peekOpticalStop600();const a=$('peekArt593');if(a){a.hidden=true;a.style.clipPath='';a.style.webkitClipPath='';a.querySelector('.peek-focus601')?.getAnimations().forEach(x=>x.cancel());}document.documentElement.classList.remove('peek-tool-active593');}
 function showPeekArt593(f,pt){if(!pt||!peekAllowed588()){hidePeekArt593();return;}f.__peekPaintedPoint623=pt;const g=peekPlacement598(f,pt),{p,v,r}=g;if(!v){hidePeekArt593();document.documentElement.classList.add('peek-tool-active593');return;}let a=$('peekArt593');if(!a){a=document.createElement('div');a.id='peekArt593';a.setAttribute('aria-hidden','true');document.body.append(a);}const host=document.fullscreenElement||document.body;if(a.parentElement!==host)host.append(a);if(a.dataset.tool!==p.tool){a.dataset.tool=p.tool;const im=new Image();im.alt='';im.draggable=false;im.src=v.src;a.replaceChildren(im);}a.style.width=g.width+'px';a.style.height=g.height+'px';const screen=f.__peekSweepScreen618;
 const left=screen?screen.x+v.x*g.rad:r.left+g.left;
 const top=screen?screen.y+v.y*g.rad:r.top+g.top;
@@ -12822,7 +13045,7 @@ function revealInspectPhotos603(){if(gameMode576!=='reveal'||revealReplayDisplay
 function revealInspect603(f){return gameMode576==='reveal'&&revealView579?.frame===f&&!revealView579.front&&revealInspectPhotos603().length>0;}
 function peekOverlay603(f){return !!f.__strength594||revealInspect603(f);}
 function peekOverlayPhotos603(f){return f.__strength594?stages.slice(viewed+1).filter(hasRealPhoto):revealInspectPhotos603();}
-function peekAllowed588(){if(gameMode576==='strength')return strengthPeekAllowed594();return gameMode576==='reveal'&&challengeGeneral394&&peekPrefs588().on&&!revealReplayDisplay588&&!spinning&&!transitioning&&!visibleWindow()&&(!!revealView579?.front||revealInspectPhotos603().length>0);}
+function peekAllowed588(){if(gameMode576==='strength')return strengthPeekAllowed594();return gameMode576==='reveal'&&challengeGeneral394&&peekPrefs588().on&&!revealReplayDisplay588&&!spinning&&!transitioning&&!visibleWindow()&&(!!revealView579?.front||revealInspectPhotos603().length>0||peekPrefs588().tool==='phone'&&!!revealView579?.frame?.querySelector('.reveal-media579'));}
 function holdPeekVideo588(frame){return false;}
 function peekKey589(){if(gameMode576==='strength')return 'strength:'+viewed+':'+current+':'+(stages[viewed]?.photoId||'');const r=revealState579(),d=revealDisplay579();return [d.back?.photoId,d.part,r.target,r.part,revealBrowse579,revealBrowsePart588].join(':');}
 function clearPeekBrush589(f){if(!f)return;hidePeekArt593();f.__scratch589=null;f.__scratchUrl589=null;f.__scratchKey589=null;f.__peekPoint589=null;f.__peek588=false;if(f.__peekRaf589){cancelAnimationFrame(f.__peekRaf589);f.__peekRaf589=0;}if(f.__deepRaf589){cancelAnimationFrame(f.__deepRaf589);f.__deepRaf589=0;}for(const el of f.querySelectorAll(':scope > .peek-deep589,:scope > .strength-peek594'))releaseRevealLayer584(el);f.classList.remove('peek-cursor590');if(revealView579?.frame===f&&revealView579.front){const v=revealView579,p=revealDisplay579().part;revealFrontMask580(v.front,v.groups,p);revealCoverBack580(v,p);}}
@@ -12835,19 +13058,19 @@ function scratchUrl589(m){if(m.dirty||!m.url){m.ctx.putImageData(m.image,0,0);m.
 function syncPeekDeep589(f){if(f.__deepRaf589)return;const tick=()=>{f.__deepRaf589=0;if(!f.isConnected)return;const extras=[...f.querySelectorAll(':scope > .peek-deep589 video')];if(!extras.length)return;const master=f.querySelector(':scope > .reveal-layer579[data-kind="front"] video')||f.querySelector(':scope > .reveal-layer579[data-kind="back"] video'),ctrl=syncControllers587?.get(f),hold=holdPeekVideo588(f)||spinning||transitioning||visibleWindow()||!!master?.paused;for(const video of extras){video.muted=true;video.volume=0;if(hold){video.pause();continue;}if(video.readyState>=2&&master){const t=pairTime587(ctrl?.clock??master.currentTime,video);if(!video.seeking&&distTime587(video.currentTime,t,video)>.065)try{video.currentTime=t;}catch{}}if(video.paused&&!video.__deepPending589){video.__deepPending589=true;video.play().catch(()=>{}).finally(()=>video.__deepPending589=false);}}f.__deepRaf589=requestAnimationFrame(tick);};f.__deepRaf589=requestAnimationFrame(tick);}
 function paintDeepPeek589(f,c){if(!c)return;for(const [level,m] of c.masks){if(level<2||level>c.maxDepth)continue;let layer=f.querySelector(`:scope > .peek-deep589[data-depth589="${level}"]`);if(!layer){const stage=c.photos[level-1];if(!stage)continue;layer=revealMediaLayer579(stage,'peek',f);layer.className='peek-deep589';layer.dataset.depth589=level;Object.assign(layer.style,{position:'absolute',inset:'0',overflow:'hidden',pointerEvents:'none',zIndex:String(level+1),background:'var(--bg,#111827)'});const media=layer.querySelector('.reveal-media579');if(media){Object.assign(media.style,{position:'absolute',maxWidth:'none',maxHeight:'none',objectFit:'cover'});if(media.tagName==='VIDEO'){media.muted=true;media.volume=0;}}f.append(layer);media?.__fit579?.();}revealMaskStyle579(layer,scratchUrl589(m));layer.style.maskSize=layer.style.webkitMaskSize='100% 100%';}syncPeekDeep589(f);}
 function queuePeekPaint589(f){if(f.__peekRaf589)return;f.__peekRaf589=requestAnimationFrame(()=>{f.__peekRaf589=0;paintPeek589(f,f.__peekPoint589);});}
-function paintPeek589(f,pt){if(revealInspect603(f)){paintStrengthPeek594(f,pt);return;}const v=revealView579;if(v?.frame!==f||!v.front||!v.groups)return;const part=revealDisplay579().part,back=f.querySelector('[data-kind="back"]'),p=peekPrefs588();if(!back)return;revealFrontMask580(v.front,v.groups,part);revealCoverBack580(v,part);const masks=[],c=f.__scratch589,first=c?.masks.get(1);if(first)masks.push(scratchUrl589(first));if(pt)masks.push(peekMask593(f,pt));showPeekArt593(f,pt);if(masks.length){const base=part===0?'linear-gradient(black,black)':revealMask579(v.groups,g=>g>part,'front'+part);v.front.style.maskImage=[base,...masks].join(',');v.front.style.maskSize='100% 100%';v.front.style.maskComposite=['subtract',...Array(masks.length-1).fill('add')].join(',');back.style.visibility='visible';if(v.auto582){const baseBack=revealMask579(v.groups,g=>g<=part,'back'+part);back.style.maskImage=[baseBack,...masks].join(',');back.style.maskSize='100% 100%';back.style.maskComposite='add';}}paintDeepPeek589(f,c);}
+function paintPeek589(f,pt){if(revealInspect603(f)){paintStrengthPeek594(f,pt);return;}const v=revealView579;if(v?.frame!==f)return;if(!v.front||!v.groups){if(peekPrefs588().tool==='phone')showPeekArt593(f,pt);return;}const part=revealDisplay579().part,back=f.querySelector('[data-kind="back"]'),p=peekPrefs588();if(!back)return;revealFrontMask580(v.front,v.groups,part);revealCoverBack580(v,part);const masks=[],c=f.__scratch589,first=c?.masks.get(1);if(first)masks.push(scratchUrl589(first));if(pt&&!phoneNormal675())masks.push(peekMask593(f,pt));showPeekArt593(f,pt);if(masks.length){const base=part===0?'linear-gradient(black,black)':revealMask579(v.groups,g=>g>part,'front'+part);v.front.style.maskImage=[base,...masks].join(',');v.front.style.maskSize='100% 100%';v.front.style.maskComposite=['subtract',...Array(masks.length-1).fill('add')].join(',');back.style.visibility='visible';if(v.auto582){const baseBack=revealMask579(v.groups,g=>g<=part,'back'+part);back.style.maskImage=[baseBack,...masks].join(',');back.style.maskSize='100% 100%';back.style.maskComposite='add';}}paintDeepPeek589(f,c);}
 function paintRevealLucky589(r=revealState579()){const gold=!rpsMode590()&&attempts>0&&attempts%10===7&&!transitioning&&(!luckyAnimating466||luckyCountReveal467)&&(r.luckySeen589===attempts||!luckyEligibleReveal588());$('gameStats')?.querySelector('.reveal-attempt579 .ticket-attempts271')?.classList.toggle('lucky-count466',gold);}
 function syncRevealLucky589(){if(luckyAnimating466||spinning||transitioning||visibleWindow()||revealBrowse579!==null)return;const r=revealState579(),b=$('challenge'),n=attempts;if(!b||!luckyEligibleReveal588()||r.luckySeen589===n){paintRevealLucky589(r);return;}luckyAnimating466=true;luckyCountReveal467=false;luckyControls466(true);setGameBusy(true,{preserveSuccess:true});(async()=>{try{b.classList.add('lucky-sweep466');luckySound466([440,660,880,1320],.047);await luckyPause466(320);if(gameMode576!=='reveal'||r!==revealRun579||n!==attempts)return;r.luckySeen589=n;luckySetMain466(true);luckyCountReveal467=true;paintRevealLucky589(r);await luckyPause466(380);}finally{b.classList.remove('lucky-sweep466');luckyAnimating466=false;luckyCountReveal467=false;luckyControls466(false);setGameBusy(false);if(gameMode576==='reveal')paintRevealStats579();}})();}
 function endPeek588(frame){hidePeekArt593();if(!frame)return;const was=frame.__peek588;frame.__peekMobileOut623=false;frame.__peek588=false;frame.__peekPoint589=null;if(revealView579?.frame===frame&&(revealView579.front||revealInspect603(frame)))paintPeek589(frame,null);if(was)syncRevealAudio584(frame);}
 function strengthFrame594(){return $('path')?.querySelector('.stage-view > .stage > .photo-stack:not(.empty-photo)');}
-function strengthPeekAllowed594(){return gameMode576==='strength'&&challengeGeneral394&&peekPrefs588().on&&!spinning&&!transitioning&&!visibleWindow()&&!!strengthFrame594()&&!stageLocked476(viewed)&&stages.slice(viewed+1).some(hasRealPhoto);}
+function strengthPeekAllowed594(){return gameMode576==='strength'&&challengeGeneral394&&peekPrefs588().on&&!spinning&&!transitioning&&!visibleWindow()&&!!strengthFrame594()&&!stageLocked476(viewed)&&(peekPrefs588().tool==='phone'||stages.slice(viewed+1).some(hasRealPhoto));}
 function peekSweepAvailable623(frame){
   if(!frame||!challengeGeneral394||spinning||transitioning||visibleWindow()||document.hidden)return false;
   if(gameMode576==='strength'){
-    return frame===strengthFrame594()&&!!strengthFrame594()&&!stageLocked476(viewed)&&stages.slice(viewed+1).some(hasRealPhoto);
+    return frame===strengthFrame594()&&!!strengthFrame594()&&!stageLocked476(viewed)&&(peekPrefs588().tool==='phone'||stages.slice(viewed+1).some(hasRealPhoto));
   }
   if(gameMode576==='reveal'){
-    return frame===revealView579?.frame&&!revealReplayDisplay588&&!!(revealView579?.front||revealInspectPhotos603().length>0);
+    return frame===revealView579?.frame&&!revealReplayDisplay588&&!!(revealView579?.front||revealInspectPhotos603().length>0||peekPrefs588().tool==='phone'&&frame.querySelector('.reveal-media579'));
   }
   return false;
 }
@@ -12869,35 +13092,41 @@ function strengthLayer594(f,stage,level){
   if(video&&setRatio410&&hasComposition411(stage.composition411)){const g=compositionGeometry411(w/h,ratio,stage.composition411);m.style.setProperty('object-fit','cover','important');m.style.setProperty('object-position',g.position,'important');}
  };l.__fit594=fit;m.__fit594=fit;m.addEventListener(video?'loadedmetadata':'load',fit);m.src=src;fit();return l;
 }
-function paintStrengthPeek594(f,pt){if(!f?.isConnected)return;if(!peekAllowed588()||!peekOverlay603(f)){clearStrengthPeek594(f);return;}const c=f.__scratch589,photos=c?.photos||peekOverlayPhotos603(f),masks=new Map();if(c)for(const [level,m] of c.masks)masks.set(level,[scratchUrl589(m)]);if(pt){if(!masks.has(1))masks.set(1,[]);masks.get(1).push(peekMask593(f,pt));}for(const layer of f.querySelectorAll(':scope > .strength-peek594'))if(!masks.has(Number(layer.dataset.depth589))){layer.style.visibility='hidden';if(Number(layer.dataset.depth589)!==1&&layer.dataset.pairVideo609!=='true')layer.querySelector('video')?.pause();}for(const [level,arr] of masks){const st=photos[level-1];if(!st)continue;const l=strengthLayer594(f,st,level);if(!l)continue;l.style.visibility='visible';l.style.maskImage=l.style.webkitMaskImage=arr.join(',');l.style.maskSize=l.style.webkitMaskSize='100% 100%';l.style.maskComposite='add';const m=l.querySelector('img.photo,video.photo');l.__fit594?.();if(m?.tagName==='VIDEO'&&m.paused&&l.dataset.pairVideo609!=='true')m.play().catch(()=>{});}f.classList.toggle('peek-cursor590',!!pt);showPeekArt593(f,pt);syncStrengthPeekVideo607(f);}
+function paintStrengthPeek594(f,pt){if(!f?.isConnected)return;if(!peekAllowed588()||!peekOverlay603(f)){clearStrengthPeek594(f);return;}const c=f.__scratch589,photos=c?.photos||peekOverlayPhotos603(f),masks=new Map();if(c)for(const [level,m] of c.masks)masks.set(level,[scratchUrl589(m)]);if(pt&&!phoneNormal675()){if(!masks.has(1))masks.set(1,[]);masks.get(1).push(peekMask593(f,pt));}for(const layer of f.querySelectorAll(':scope > .strength-peek594'))if(!masks.has(Number(layer.dataset.depth589))){layer.style.visibility='hidden';if(Number(layer.dataset.depth589)!==1&&layer.dataset.pairVideo609!=='true')layer.querySelector('video')?.pause();}for(const [level,arr] of masks){const st=photos[level-1];if(!st)continue;const l=strengthLayer594(f,st,level);if(!l)continue;l.style.visibility='visible';l.style.maskImage=l.style.webkitMaskImage=arr.join(',');l.style.maskSize=l.style.webkitMaskSize='100% 100%';l.style.maskComposite='add';const m=l.querySelector('img.photo,video.photo');l.__fit594?.();if(m?.tagName==='VIDEO'&&m.paused&&l.dataset.pairVideo609!=='true')m.play().catch(()=>{});}f.classList.toggle('peek-cursor590',!!pt);showPeekArt593(f,pt);syncStrengthPeekVideo607(f);}
 function endSharedPeek594(f){if(!f)return;f.__peekMobileOut623=false;f.__peekKeyboardLowering609=false;f.__peekKeyboardActive609=false;if(f.__strength594){f.__peek588=false;f.__peekPoint589=null;paintStrengthPeek594(f,null);hidePeekArt593();}else endPeek588(f);}
 function peekHeader603(e){const h=document.querySelector('body > header');if(!h)return false;const r=h.getBoundingClientRect();return r.width>0&&r.height>0&&e.clientX>=r.left&&e.clientX<r.right&&e.clientY>=r.top&&e.clientY<r.bottom;}
 function peekPhotoHit603(f,e){if(!f)return false;const r=f.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<r.right&&e.clientY>=r.top&&e.clientY<r.bottom;}
 function peekBlockMouse603(e){
  if(e.pointerType&&e.pointerType!=='mouse'||e.sourceCapabilities?.firesTouchEvents||((e.type==='click'||e.type==='dblclick')&&e.detail===0))return;
- if(!peekAllowed588()||peekHeader603(e))return;
- const f=activePeekFrame594();if(!f)return;
+ const f=activePeekFrame594();
+ if(e.type==='pointerup'&&f?.__phoneMouseUp675?.(e)){e.preventDefault();e.stopImmediatePropagation();return;}
+ if(!f||!peekAllowed588()||peekHeader603(e))return;
  if(e.type==='pointerdown'&&!f.contains(e.target)){f.__peekDown593?.(e);if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();return;}
  if(e.type==='pointerdown'&&f.contains(e.target))return;
  if(e.type==='pointerup'&&f.hasPointerCapture?.(e.pointerId))return;
  e.preventDefault();e.stopImmediatePropagation();
 }
-function peekPhoneShutterHit604(frame,e){const p=peekPrefs588(),pt=frame?.__peekPoint589;if(p.tool!=='phone'||!pt)return false;const g=peekPlacement598(frame,pt);if(!g.v||!g.width||!g.height)return false;const x=(e.clientX-(g.r.left+g.left))*g.v.pixelW/g.width,y=(e.clientY-(g.r.top+g.top))*g.v.pixelH/g.height;return (x-276)**2+(y-644)**2<=58**2;}
+
 window.__peekAudioGesture607=!!window.__peekAudioGesture607;
 window.addEventListener('pointerdown',()=>{window.__peekAudioGesture607=true;},true);
-function peekVideoAreaActive609(frame,pt=frame?.__peekPoint589){const p=peekPrefs588();if(!frame?.isConnected||!p.on||!frame.__peek588||!pt||!peekAllowed588())return false;const r=frame.getBoundingClientRect(),rad=peekRad593(r.width,r.height),q=peekBounds593(peekShapes593()),x=pt[0]*r.width,y=pt[1]*r.height;return x+q[2]*rad>=0&&x+q[0]*rad<=r.width&&y+q[3]*rad>=0&&y+q[1]*rad<=r.height;}
+function peekVideoAreaActive609(frame,pt=frame?.__peekPoint589){const p=peekPrefs588();if(!frame?.isConnected||!p.on||phoneNormal675()||!frame.__peek588||!pt||!peekAllowed588())return false;const r=frame.getBoundingClientRect(),rad=peekRad593(r.width,r.height),q=peekBounds593(peekShapes593()),x=pt[0]*r.width,y=pt[1]*r.height;return x+q[2]*rad>=0&&x+q[0]*rad<=r.width&&y+q[3]*rad>=0&&y+q[1]*rad<=r.height;}
 function peekAudioAreaActive607(frame){const p=peekPrefs588();return p.videoAudio607&&p.videoAudioVolume607>0&&window.videoSoundOn230===true&&Number(window.videoVolume230)>0&&peekVideoAreaActive609(frame);}
 function setPeekVideoAudio607(video,active){if(!video)return;const p=peekPrefs588(),base=Number(window.videoVolume230),audible=!!active&&window.__peekAudioGesture607&&window.videoSoundOn230===true&&Number.isFinite(base)&&base>0&&p.videoAudio607&&p.videoAudioVolume607>0;try{video.defaultMuted=!audible;video.muted=!audible;video.volume=audible?Math.max(0,Math.min(1,base*p.videoAudioVolume607/100)):0;}catch{}}
 function nextVideoAudioEnabled609(){const p=peekPrefs588();return !!(window.__peekAudioGesture607&&window.videoSoundOn230===true&&Number(window.videoVolume230)>0&&p.videoAudio607&&p.videoAudioVolume607>0);}
 function syncStrengthPeekVideo607(frame){if(!frame?.isConnected)return;const layer=frame.querySelector(':scope > .strength-peek594[data-depth589="1"]'),next=layer?.querySelector('video'),master=frame.querySelector(':scope > video.photo')||[...frame.querySelectorAll('video')].find(v=>!v.closest('.strength-peek594')),previewOpen=!!$('photoPreviewModal')?.classList.contains('show'),locked=!!master?.closest('.photo-stack.locked-silhouette'),blocked=previewOpen||document.hidden||window.__mediaTransitionHold228||spinning||transitioning||locked;if(!next){if(master)window.applyVideoSoundSettings230?.(master,!blocked);return;}if(master&&frame.__strengthPairKey609)playPairDirect609([master,next],blocked);const exposed=layer.style.visibility!=='hidden'&&(peekVideoAreaActive609(frame)||!!frame.__scratch589?.masks?.has(1)),nextAudible=exposed&&nextVideoAudioEnabled609()&&!blocked;setPeekVideoAudio607(next,exposed&&!blocked);if(master)window.applyVideoSoundSettings230?.(master,!nextAudible&&!blocked);if(master&&frame.__strengthPairKey609&&window.__strengthPairState609?.key===frame.__strengthPairKey609)window.__strengthPairState609.time=Number(master.currentTime)||0;}
-function bindSharedPeek594(frame,strength){if(frame.__peekBound594)return;frame.__peekBound594=true;frame.__strength594=strength;let down=null,focusRelease601=0,cameraPress604=null;const allowed=()=>strength?strengthPeekAllowed594()&&strengthFrame594()===frame:peekAllowed588()&&revealView579?.frame===frame;
+function bindSharedPeek594(frame,strength){if(frame.__peekBound594)return;frame.__peekBound594=true;frame.__strength594=strength;let down=null,focusRelease601=0;const allowed=()=>strength?strengthPeekAllowed594()&&strengthFrame594()===frame:peekAllowed588()&&revealView579?.frame===frame;
  const point=(e,adjust=true)=>{const r=frame.getBoundingClientRect(),p=peekPrefs588(),off=adjust&&e.pointerType!=='mouse'?p.mobileOffset:0;return [(e.clientX-r.left)/Math.max(1,r.width),(e.clientY-r.top-off)/Math.max(1,r.height)];};
  const pointFromTouch=(xy)=>{const r=frame.getBoundingClientRect(),p=peekPrefs588();return [(xy[0]-r.left)/Math.max(1,r.width),(xy[1]-r.top-p.mobileOffset)/Math.max(1,r.height)];};
  const inside=pt=>pt.every(x=>x>=0&&x<=1);const intersects=pt=>{const r=frame.getBoundingClientRect(),rad=peekRad593(r.width,r.height),q=peekBounds593(peekShapes593()),x=pt[0]*r.width,y=pt[1]*r.height;return x+q[2]*rad>=0&&x+q[0]*rad<=r.width&&y+q[3]*rad>=0&&y+q[1]*rad<=r.height;};
  const queue=()=>{if(strength){if(!frame.__peekRaf589)frame.__peekRaf589=requestAnimationFrame(()=>{frame.__peekRaf589=0;paintStrengthPeek594(frame,frame.__peekPoint589);});}else queuePeekPaint589(frame);};
  const onHeader603=e=>peekHeader603(e);
- const hover=e=>{if(frame.__peekSweepLocked611||frame.__peekKeyboardLowering609||frame.__peekKeyboardRising611||frame.__peekKeyboardSuppressed609)return;if(!allowed()){if(frame.__peek588||frame.__scratch589){if(strength)clearStrengthPeek594(frame);else endPeek588(frame);}return;}if(onHeader603(e)){if(frame.__peek588||$('peekArt593')&&!$('peekArt593').hidden)endSharedPeek594(frame);return;}const pt=point(e);frame.__peek588=true;frame.__peekPoint589=pt;if(!strength&&!revealBackStarted609(frame)&&peekVideoAreaActive609(frame,pt))startRevealVideo584(frame);if(down&&down.id===e.pointerId&&down.brush&&down.stroke){const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y)>5;if(moved||down.draw){down.draw=true;stampPeek589(frame,down.outside603?pt:down.last,pt,down.stroke);down.outside603=false;down.last=pt;}}queue();if(strength)syncStrengthPeekVideo607(frame);else syncRevealAudio584(frame);};
- const press=e=>{if(frame.__peekKeyboardSuppressed609||frame.__peekKeyboardLowering609||frame.__peekKeyboardRising611||![0,2].includes(e.button)||!e.isPrimary||!allowed()||onHeader603(e)||down)return;clearTimeout(focusRelease601);const pt=point(e),prefs=peekPrefs588(),mode=prefs.mobileMode595,brush=e.pointerType==='mouse'||mode!=='normal',restore=e.pointerType==='mouse'?e.button===2:mode==='restore';if(restore&&e.cancelable)e.preventDefault();if(e.pointerType!=='mouse')frame.__scratchTouch589=true;window.__peekAudioGesture607=true;down={id:e.pointerId,x:e.clientX,y:e.clientY,last:pt,draw:false,brush,camera:e.pointerType==='mouse'&&e.button===0&&prefs.tool==='phone',focus601:e.button===0&&prefs.tool==='glasses'&&(e.pointerType==='mouse'||mode==='normal'),stroke:brush&&intersects(pt)?pickPeekDepth589(frame,pt,restore):null};if(brush&&!down.stroke)down.stroke=pickPeekDepth589(frame,pt,restore);try{frame.setPointerCapture?.(e.pointerId);}catch{}if(e.cancelable&&e.pointerType!=='mouse')e.preventDefault();if(strength||restore||e.pointerType!=='mouse')e.stopPropagation();hover(e);};
+ const hover=e=>{if(frame.__peekSweepLocked611||frame.__peekKeyboardLowering609||frame.__peekKeyboardRising611||frame.__peekKeyboardSuppressed609)return;if(!allowed()){if(frame.__peek588||frame.__scratch589){if(strength)clearStrengthPeek594(frame);else endPeek588(frame);}return;}if(onHeader603(e)){if(frame.__peek588||$('peekArt593')&&!$('peekArt593').hidden)endSharedPeek594(frame);return;}const pt=point(e);
+ if(down?.id===e.pointerId&&down.phone){
+  movePhonePress675(down.phone,e);
+  if(down.phone.state==='brush'&&!down.stroke){down.stroke=pickPeekDepth589(frame,down.last,!down.phone.capture);down.draw=true;}
+ }
+ frame.__peek588=true;frame.__peekPoint589=pt;if(!strength&&!revealBackStarted609(frame)&&peekVideoAreaActive609(frame,pt))startRevealVideo584(frame);if(down&&down.id===e.pointerId&&down.brush&&down.stroke){const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y)>5;if(moved||down.draw){down.draw=true;stampPeek589(frame,down.outside603?pt:down.last,pt,down.stroke);down.outside603=false;down.last=pt;}}queue();if(strength)syncStrengthPeekVideo607(frame);else syncRevealAudio584(frame);};
+ const press=e=>{if(frame.__peekKeyboardSuppressed609||frame.__peekKeyboardLowering609||frame.__peekKeyboardRising611||![0,2].includes(e.button)||!e.isPrimary||!allowed()||onHeader603(e)||down)return;clearTimeout(focusRelease601);const pt=point(e),prefs=peekPrefs588(),mode=prefs.mobileMode595,phoneMouse=e.pointerType==='mouse'&&prefs.tool==='phone',brush=e.pointerType==='mouse'||mode!=='normal',restore=e.pointerType==='mouse'?e.button===2:mode==='restore';if(restore&&e.cancelable)e.preventDefault();if(e.pointerType!=='mouse')frame.__scratchTouch589=true;window.__peekAudioGesture607=true;down={id:e.pointerId,x:e.clientX,y:e.clientY,last:pt,draw:false,brush,phone:phoneMouse?beginPhonePress675(frame,e,e.button===0):null,focus601:e.button===0&&prefs.tool==='glasses'&&(e.pointerType==='mouse'||mode==='normal'),stroke:brush&&!phoneMouse&&intersects(pt)?pickPeekDepth589(frame,pt,restore):null};if(brush&&!down.stroke&&!down.phone)down.stroke=pickPeekDepth589(frame,pt,restore);try{frame.setPointerCapture?.(e.pointerId);}catch{}if(e.cancelable&&e.pointerType!=='mouse')e.preventDefault();if(strength||restore||e.pointerType!=='mouse')e.stopPropagation();hover(e);};
  let pinch600=null;const touches600=new Map();
  frame.__peekReleaseSwipe623=id=>{
   clearTimeout(focusRelease601);
@@ -12907,20 +13136,20 @@ function bindSharedPeek594(frame,strength){if(frame.__peekBound594)return;frame.
   frame.__peekRaf589=0;
  };
  const handleTouchDown607=e=>{const p=peekPrefs588();if(frame.__peekKeyboardSuppressed609||frame.__peekKeyboardLowering609||frame.__peekKeyboardRising611||e.pointerType!=='touch'||!allowed()||p.mobileMode595!=='normal'||onHeader603(e))return false;if(touches600.size>=2){e.preventDefault();e.stopImmediatePropagation();return true;}touches600.set(e.pointerId,[e.clientX,e.clientY]);if(touches600.size!==2||!down)return true;const entries=[...touches600.entries()],anchor=touches600.has(down.id)?[down.id,touches600.get(down.id)]:entries[0],other=entries.find(([id])=>id!==anchor[0]);if(!other)return true;
-  // A second finger may press the real on-screen shutter while the first finger holds the phone in place.
-  if(p.tool==='phone'&&peekPhoneShutterHit604(frame,e)){cameraPress604={id:e.pointerId,primaryId:down.id,x:e.clientX,y:e.clientY,moved:false};try{frame.setPointerCapture?.(e.pointerId);}catch{}e.preventDefault();e.stopImmediatePropagation();return true;}
   pinch600={d:Math.max(1,Math.hypot(anchor[1][0]-other[1][0],anchor[1][1]-other[1][1])),z:peekUsesRadius625(p.tool)?p.radius:peekZoomValue600(),anchorId:anchor[0],otherId:other[0],tool:p.tool};down.draw=true;down.brush=false;down.focus601=false;down.camera=false;clearTimeout(focusRelease601);try{frame.setPointerCapture?.(e.pointerId);}catch{}e.preventDefault();e.stopImmediatePropagation();return true;
  };
  frame.addEventListener('pointerdown',handleTouchDown607,true);
- frame.addEventListener('pointermove',e=>{if(cameraPress604?.id===e.pointerId){if(Math.hypot(e.clientX-cameraPress604.x,e.clientY-cameraPress604.y)>10)cameraPress604.moved=true;touches600.set(e.pointerId,[e.clientX,e.clientY]);e.preventDefault();e.stopImmediatePropagation();return;}if(!touches600.has(e.pointerId))return;touches600.set(e.pointerId,[e.clientX,e.clientY]);if(!pinch600||touches600.size!==2)return;const anchor=touches600.get(pinch600.anchorId)||touches600.get(pinch600.otherId),other=touches600.get(pinch600.anchorId)===anchor?touches600.get(pinch600.otherId):touches600.get(pinch600.anchorId);if(!anchor||!other)return;const z=pinch600.z*Math.hypot(anchor[0]-other[0],anchor[1]-other[1])/pinch600.d,p=peekPrefs588();if(p.tool==='phone'){let i=phoneZoomLevels600.reduce((best,x,j)=>Math.abs(Math.log(x/Math.max(.1,z)))<Math.abs(Math.log(phoneZoomLevels600[best]/Math.max(.1,z)))?j:best,0);peekZoomPrefs600({phoneZoom600:i});}else if(peekUsesRadius625(p.tool))setPeekToolRadius625(z);else peekZoomPrefs600({magnifierZoom600:Math.max(1,Math.min(10,Math.round(z*4)/4))});
+ frame.addEventListener('pointermove',e=>{if(!touches600.has(e.pointerId))return;touches600.set(e.pointerId,[e.clientX,e.clientY]);if(!pinch600||touches600.size!==2)return;const anchor=touches600.get(pinch600.anchorId)||touches600.get(pinch600.otherId),other=touches600.get(pinch600.anchorId)===anchor?touches600.get(pinch600.otherId):touches600.get(pinch600.anchorId);if(!anchor||!other)return;const z=pinch600.z*Math.hypot(anchor[0]-other[0],anchor[1]-other[1])/pinch600.d,p=peekPrefs588();if(p.tool==='phone'){let i=phoneZoomLevels600.reduce((best,x,j)=>Math.abs(Math.log(x/Math.max(.1,z)))<Math.abs(Math.log(phoneZoomLevels600[best]/Math.max(.1,z)))?j:best,0);peekZoomPrefs600({phoneZoom600:i});}else if(peekUsesRadius625(p.tool))setPeekToolRadius625(z);else peekZoomPrefs600({magnifierZoom600:Math.max(1,Math.min(10,Math.round(z*4)/4))});
   // Keep the optical tool anchored to the first finger; the second finger changes only zoom/size.
   frame.__peekPoint589=pointFromTouch(anchor);frame.__peek588=true;queue();e.preventDefault();e.stopImmediatePropagation();
  },true);
- frame.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;if(cameraPress604?.id===e.pointerId){const cp=cameraPress604;cameraPress604=null;touches600.delete(e.pointerId);if(!cp.moved&&down?.id===cp.primaryId&&touches600.has(cp.primaryId)&&allowed())peekCapture600(frame,frame.__peekPoint589);e.preventDefault();e.stopImmediatePropagation();return;}if(!touches600.has(e.pointerId))return;touches600.delete(e.pointerId);if(cameraPress604?.primaryId===e.pointerId)cameraPress604=null;if(pinch600&&(pinch600.anchorId===e.pointerId||pinch600.otherId===e.pointerId)){pinch600=null;if(touches600.size===1){const [id,xy]=[...touches600.entries()][0];if(down?.id===e.pointerId)down={id,x:xy[0],y:xy[1],last:pointFromTouch(xy),draw:true,brush:false,camera:false,focus601:false,stroke:null};else if(down)down.draw=true;frame.__peekPoint589=pointFromTouch(xy);frame.__peek588=true;try{frame.setPointerCapture?.(id);}catch{}queue();}else if(!touches600.size&&down?.id!==e.pointerId){down=null;endSharedPeek594(frame);}e.preventDefault();e.stopPropagation();}},true);
- frame.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')return;const cancelCameraPrimary=cameraPress604?.primaryId===e.pointerId,cancelCameraSecondary=cameraPress604?.id===e.pointerId;if(cancelCameraPrimary){cameraPress604=null;touches600.clear();down=null;pinch600=null;endSharedPeek594(frame);e.preventDefault();e.stopImmediatePropagation();return;}if(cancelCameraSecondary){cameraPress604=null;touches600.delete(e.pointerId);e.preventDefault();e.stopImmediatePropagation();return;}touches600.delete(e.pointerId);if(pinch600&&(pinch600.anchorId===e.pointerId||pinch600.otherId===e.pointerId)){pinch600=null;if(touches600.size===1){const [id,xy]=[...touches600.entries()][0];if(down?.id===e.pointerId)down={id,x:xy[0],y:xy[1],last:pointFromTouch(xy),draw:true,brush:false,camera:false,focus601:false,stroke:null};else if(down)down.draw=true;frame.__peekPoint589=pointFromTouch(xy);frame.__peek588=true;try{frame.setPointerCapture?.(id);}catch{}queue();}else{down=null;endSharedPeek594(frame);}}else if(down?.id===e.pointerId){if(touches600.size===1){const [id,xy]=[...touches600.entries()][0];down={id,x:xy[0],y:xy[1],last:pointFromTouch(xy),draw:true,brush:false,camera:false,focus601:false,stroke:null};frame.__peekPoint589=pointFromTouch(xy);try{frame.setPointerCapture?.(id);}catch{}queue();}else{down=null;endSharedPeek594(frame);}}e.preventDefault();e.stopImmediatePropagation();},true);
+ frame.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;if(!touches600.has(e.pointerId))return;touches600.delete(e.pointerId);if(pinch600&&(pinch600.anchorId===e.pointerId||pinch600.otherId===e.pointerId)){pinch600=null;if(touches600.size===1){const [id,xy]=[...touches600.entries()][0];if(down?.id===e.pointerId)down={id,x:xy[0],y:xy[1],last:pointFromTouch(xy),draw:true,brush:false,camera:false,focus601:false,stroke:null};else if(down)down.draw=true;frame.__peekPoint589=pointFromTouch(xy);frame.__peek588=true;try{frame.setPointerCapture?.(id);}catch{}queue();}else if(!touches600.size&&down?.id!==e.pointerId){down=null;endSharedPeek594(frame);}e.preventDefault();e.stopPropagation();}},true);
+ frame.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')return;touches600.delete(e.pointerId);if(pinch600&&(pinch600.anchorId===e.pointerId||pinch600.otherId===e.pointerId)){pinch600=null;if(touches600.size===1){const [id,xy]=[...touches600.entries()][0];if(down?.id===e.pointerId)down={id,x:xy[0],y:xy[1],last:pointFromTouch(xy),draw:true,brush:false,camera:false,focus601:false,stroke:null};else if(down)down.draw=true;frame.__peekPoint589=pointFromTouch(xy);frame.__peek588=true;try{frame.setPointerCapture?.(id);}catch{}queue();}else{down=null;endSharedPeek594(frame);}}else if(down?.id===e.pointerId){if(touches600.size===1){const [id,xy]=[...touches600.entries()][0];down={id,x:xy[0],y:xy[1],last:pointFromTouch(xy),draw:true,brush:false,camera:false,focus601:false,stroke:null};frame.__peekPoint589=pointFromTouch(xy);try{frame.setPointerCapture?.(id);}catch{}queue();}else{down=null;endSharedPeek594(frame);}}e.preventDefault();e.stopImmediatePropagation();},true);
  frame.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){syncPeekCursor590();hover(e);}});frame.__peekMove592=e=>{if(e.pointerType==='mouse'||down?.id===e.pointerId)hover(e);};frame.addEventListener('pointerdown',press,true);frame.__peekDown593=e=>{if(!allowed()||onHeader603(e))return;if(e.pointerType==='touch'){const handled=handleTouchDown607(e);if(!e.isPrimary&&handled)return;}press(e);};frame.__peekContext595=e=>allowed()&&!onHeader603(e);
- const finish=e=>{if(down?.id!==e.pointerId)return;const tap=!down.draw&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<=5&&!frame.__heldReplay588&&allowed();let focused=false;if(down.camera&&tap){peekCapture600(frame,point(e));}else if(down.focus601&&tap){focused=peekFocus601(frame,point(e));}else if(down.brush&&down.stroke&&!down.draw&&!frame.__heldReplay588&&allowed())stampPeek589(frame,down.last,down.last,down.stroke);down=null;if(e.pointerType!=='mouse'){if(focused){clearTimeout(focusRelease601);focusRelease601=setTimeout(()=>{if(!down&&allowed()&&!frame.__peekMobileOut623&&peekPrefs588().tool==='glasses')endSharedPeek594(frame);},285);}else if(e.pointerType!=='touch'||!frame.__peekMobileOut623||!allowed())endSharedPeek594(frame);}else hover(e);if(strength||e.pointerType!=='mouse'){if(e.cancelable)e.preventDefault();e.stopPropagation();}};
- frame.addEventListener('pointerup',finish,true);frame.addEventListener('pointercancel',e=>{clearTimeout(focusRelease601);if(e.pointerType==='touch'&&touches600.has(e.pointerId))return;if(down?.id===e.pointerId){down=null;endSharedPeek594(frame);}},true);frame.addEventListener('lostpointercapture',e=>{if(cameraPress604?.id===e.pointerId)return;if(down?.id===e.pointerId&&!touches600.has(e.pointerId)){down=null;endSharedPeek594(frame);}});
+ const finish=e=>{if(down?.id!==e.pointerId)return;const tap=!down.draw&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<=5&&!frame.__heldReplay588&&allowed();let focused=false;if(down.phone){const p=down.phone;movePhonePress675(p,e);if(p.state==='brush'&&!down.draw&&allowed()){const stroke=down.stroke||pickPeekDepth589(frame,down.last,!p.capture);stampPeek589(frame,down.last,point(e),stroke);}if(p.state==='pending'&&allowed()&&!peekHeader603(e)&&!phoneReady675(frame))paintPhone675(frame,frame.__peekPoint589||point(e));finishPhonePress675(p,point(e));}else if(down.focus601&&tap){focused=peekFocus601(frame,point(e));}else if(down.brush&&down.stroke&&!down.draw&&!frame.__heldReplay588&&allowed())stampPeek589(frame,down.last,down.last,down.stroke);down=null;if(e.pointerType!=='mouse'){if(focused){clearTimeout(focusRelease601);focusRelease601=setTimeout(()=>{if(!down&&allowed()&&!frame.__peekMobileOut623&&peekPrefs588().tool==='glasses')endSharedPeek594(frame);},285);}else if(e.pointerType!=='touch'||!frame.__peekMobileOut623||!allowed())endSharedPeek594(frame);}else hover(e);if(strength||e.pointerType!=='mouse'){if(e.cancelable)e.preventDefault();e.stopPropagation();}};
+ frame.__phoneMouseUp675=e=>{if(!down?.phone||down.id!==e.pointerId)return false;finish(e);return true;};
+ frame.__phoneCancel675=()=>{if(down?.phone){endPhonePress675(down.phone);down=null;}};
+ frame.addEventListener('pointerup',finish,true);frame.addEventListener('pointercancel',e=>{clearTimeout(focusRelease601);if(e.pointerType==='touch'&&touches600.has(e.pointerId))return;if(down?.id===e.pointerId){endPhonePress675(down.phone);down=null;endSharedPeek594(frame);}},true);frame.addEventListener('lostpointercapture',e=>{if(down?.id===e.pointerId&&!touches600.has(e.pointerId)){endPhonePress675(down.phone);down=null;endSharedPeek594(frame);}});
  if(strength){frame.addEventListener('click',e=>{if(allowed()&&e.target.closest('.photo')){e.preventDefault();e.stopImmediatePropagation();}},true);frame.addEventListener('contextmenu',e=>{if(allowed())e.preventDefault();});}
 }
 function refreshPeekSettings594(){const p=peekPrefs588(),b=$('peekIcon594'),active=p.on&&challengeGeneral394;window.syncCardTiltPeek656?.();if(!b)return;document.documentElement.classList.toggle('peek-touch-ready604',!!active&&!!window.matchMedia?.('(any-pointer:coarse)').matches);const frame=gameMode576==='reveal'?revealView579?.frame:strengthFrame594();
@@ -14887,7 +15116,7 @@ $('applyProbabilityBatch352').onclick=()=>{
   const values=readProbabilityRange435();if(!values){showSiteAlert('시작 확률과 끝 확률을 0~100 사이의 정수로 입력해주세요.');return;}
   Object.assign(probabilitySettings435,values);distributeProbability435();commitProbability435();toast('확률을 일괄 적용했습니다.');
 };
-$('resetPhotoSettings').onclick=()=>{if(!confirm('사진과 확률을 포함한 모든 단계 설정을 처음 상태(기본 1단계)로 초기화할까요?'))return;resetChallenge394();clearEditSelection405();window.clearEditDraft404?.();gameSelections627=normalizeGameSelections627();revealSet577=normalizeRevealSet577(null);setPhotoSetTitle403('');setPhotoSetRatio410(null);setPresetBgm442(null);resetProbability435();setEditThumbsHidden438(false);clearMediaCaches439();loadedPresetName440='';loadedPresetId539=null;stages=[createEmptyStage(0)];current=0;viewed=0;highestReached=0;attempts=0;draw();saveData();prepareMissingSilhouettes();if($('editmodal')?.classList.contains('show'))renderEdit();toast('사진 설정을 처음 상태로 초기화했습니다.');};
+$('resetPhotoSettings').onclick=()=>{if(!confirm('사진과 확률을 포함한 모든 단계 설정을 처음 상태(기본 1단계)로 초기화할까요?'))return;resetPhone675();resetChallenge394();clearEditSelection405();window.clearEditDraft404?.();gameSelections627=normalizeGameSelections627();revealSet577=normalizeRevealSet577(null);setPhotoSetTitle403('');setPhotoSetRatio410(null);setPresetBgm442(null);resetProbability435();setEditThumbsHidden438(false);clearMediaCaches439();loadedPresetName440='';loadedPresetId539=null;stages=[createEmptyStage(0)];current=0;viewed=0;highestReached=0;attempts=0;draw();saveData();prepareMissingSilhouettes();if($('editmodal')?.classList.contains('show'))renderEdit();toast('사진 설정을 처음 상태로 초기화했습니다.');};
 function replacePhoto(i){pickHomePhoto(i)}
 function removeStage(i){removeStages405([i]);}
 function removeStages405(indexes){
@@ -17262,7 +17491,7 @@ async function spinChallenge(){if(spinning)return;audioStart();let isSlot=gameMo
   }
   saveData();setGameBusy(false);closeWindow('modal',{force:true});
 }
-function saveData(){window.scheduleStageBgm671?.();saveRevealProgress636();clearTimeout(probabilityRangeTimer531);probabilityRangeTimer531=0;if(typeof scheduleDifficulty527==='function')scheduleDifficulty527();window.invalidateShareCache520?.();syncOriginalSave641();checkpointChallenge394();window.scheduleEditDraft404?.();}function restartAction(){if(!spinning&&!transitioning&&confirm('진행 위치와 도전 횟수를 초기화할까요?')){window.stopFailureAudio658?.();clearPlinkoDraw452();resetChallenge394();current=0;highestReached=0;attempts=0;viewed=0;draw();saveData()}};
+function saveData(){window.scheduleStageBgm671?.();saveRevealProgress636();clearTimeout(probabilityRangeTimer531);probabilityRangeTimer531=0;if(typeof scheduleDifficulty527==='function')scheduleDifficulty527();window.invalidateShareCache520?.();syncOriginalSave641();checkpointChallenge394();window.scheduleEditDraft404?.();}function restartAction(){if(!spinning&&!transitioning&&confirm('진행 위치와 도전 횟수를 초기화할까요?')){window.stopFailureAudio658?.();resetPhone675();clearPlinkoDraw452();resetChallenge394();current=0;highestReached=0;attempts=0;viewed=0;draw();saveData()}};
 // 335차: 타이틀 클릭 시 현재 메인 세션의 사진·단계 데이터를 비우고 최초 빈 화면으로 복귀한다. 저장 프리셋/개인 설정은 보존한다.
 
 function openMode592(){if(!draftReady485||spinning||transitioning||visibleWindow())return;if(!$('modeModal592'))return;const modal=$('modeModal592');modal.querySelectorAll('[data-mode592]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode592===gameMode576)));openWindow('modeModal592');}
@@ -18174,7 +18403,7 @@ function bindConfigDrag(row,handle){
 }
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // 76차: 모든 창을 단일 관리합니다. 창 전환 시 겹치지 않고, 뒤로가기는 열린 창만 닫습니다.
-const WINDOW_IDS=['audioLibrary643','audioEditor642','reactionRule670','reactionModal670','copyPosition672','stageBgmPick672','stageBgmModal671','commonSfxModal658','peekModal594','modeModal592','revealColorModal582','revealAutoModal577','rulesModal527','analysis525','captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','gamePoolModal627','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','archiveLinkModal540','historyModal539','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
+const WINDOW_IDS=['phonePhoto675','phoneGallery675','audioLibrary643','audioEditor642','reactionRule670','reactionModal670','copyPosition672','stageBgmPick672','stageBgmModal671','commonSfxModal658','peekModal594','modeModal592','revealColorModal582','revealAutoModal577','rulesModal527','analysis525','captionBatch517','audioBatch505','imageUrl505','specialSuccessModal442','presetBgmModal442','challengeModeModal418','batchBackgroundModal412','setRatioModal410','gamePoolModal627','photoEditor404','sharePreview403','shareCatalog403','challengeResumeModal394','archiveLinkModal540','historyModal539','challengeResultModal394','demotionTicketDetail271','gradeCatalog384','photoPreviewModal','backgroundRemovalModal335','infoModal','editmodal','modal','configmodal','inputDialogModal','optionmodal','siteAlert'];
 let windowHistoryActive=false,suppressWindowPop=false;
 function visibleWindow(){return WINDOW_IDS.find(id=>$(id)?.classList.contains('show'))||null}
 let activeInputDialogFinish=null;
@@ -18492,6 +18721,8 @@ function closeWindow(id=visibleWindow(),{fromPopstate=false,force=false}={}){
   if(id==='modal'&&(spinning||transitioning)&&!fromPopstate&&!force)return;
   $(id)?.classList.remove('show');
   if(id==='audioEditor642')window.closeAudioEditor642?.();
+  if(id==='phoneGallery675')restoreGalleryPhone675();
+  if(id==='phonePhoto675')releasePhonePreview675();
   if(id==='reactionRule670')window.clearReactionDraft670?.();
   if(gameMode576==='reveal'&&(id==='photoPreviewModal'||id==='revealAutoModal577'))requestAnimationFrame(()=>syncRevealAudio584());
   if(id==='modal'){stopMiniMusic459();const gameBox=$('modal')?.querySelector('.modalbox');gameBox?.rpsCleanup489?.();resetDesktopGameFit503(gameBox);}
@@ -28835,6 +29066,7 @@ initArchive539();
 $('challengeResultClose394').onclick=()=>closeWindow('challengeResultModal394');
 $('challengeResultModal394').onclick=event=>{if(isBackdropClick528(event,$('challengeResultModal394')))closeWindow('challengeResultModal394');};
 $('challengeResumeNew394').onclick=()=>{
+  resetPhone675();
   resetChallenge394();
   closeWindow('challengeResumeModal394',{force:true});
   draw();
@@ -30449,7 +30681,7 @@ header #homeTitle334{justify-content:flex-start;gap:6px;cursor:pointer;white-spa
 <script id="ui592">(()=>{
 const modal=$('modeModal592');modal.querySelectorAll('[data-mode592]').forEach(b=>b.onclick=()=>chooseMode592(b.dataset.mode592));$('modeClose592').onclick=()=>closeWindow('modeModal592');$('modeLoad592').onclick=()=>{closeWindow('modeModal592');$('loadIcon').click();};modal.addEventListener('click',e=>{if(isBackdropClick528(e,modal))closeWindow('modeModal592');});
 for(const event of ['pointerdown','pointerup','mousedown','mouseup','click','dblclick','auxclick','contextmenu'])window.addEventListener(event,peekBlockMouse603,true);
-window.addEventListener('contextmenu',e=>{if(activePeekFrame594()?.__peekContext595?.(e))e.preventDefault();},true);window.addEventListener('wheel',e=>{const f=activePeekFrame594();if(!f?.__peekPoint589||!f.__peek588||!peekAllowed588()||peekHeader603(e))return;if(e.ctrlKey||e.deltaY===0)return;e.preventDefault();const now=performance.now(),dy=e.deltaY;if(now-peekZoomWheelTime600>180||Math.sign(dy)!==Math.sign(peekZoomWheel600))peekZoomWheel600=0;peekZoomWheelTime600=now;peekZoomWheel600+=dy;const unit=e.deltaMode===0?30:1;if(Math.abs(peekZoomWheel600)>=unit){peekZoomAdjust600(f,peekZoomWheel600<0?1:-1);peekZoomWheel600=0;}},{passive:false});window.addEventListener('pointermove',e=>{const f=activePeekFrame594();if(f)f.__peekMove592?.(e);else if(document.documentElement.classList.contains('peek-tool-active593'))hidePeekArt593();},{passive:true});window.addEventListener('pointerdown',e=>{const f=activePeekFrame594();if(f&&!f.contains(e.target))f.__peekDown593?.(e);},{passive:false});window.addEventListener('blur',()=>{const f=activePeekFrame594();if(f)endSharedPeek594(f);});
+window.addEventListener('contextmenu',e=>{if(activePeekFrame594()?.__peekContext595?.(e))e.preventDefault();},true);window.addEventListener('wheel',e=>{const f=activePeekFrame594();if(!f?.__peekPoint589||!f.__peek588||!peekAllowed588()||peekHeader603(e))return;if(e.ctrlKey||e.deltaY===0)return;e.preventDefault();const now=performance.now(),dy=e.deltaY;if(now-peekZoomWheelTime600>180||Math.sign(dy)!==Math.sign(peekZoomWheel600))peekZoomWheel600=0;peekZoomWheelTime600=now;peekZoomWheel600+=dy;const unit=e.deltaMode===0?30:1;if(Math.abs(peekZoomWheel600)>=unit){peekZoomAdjust600(f,peekZoomWheel600<0?1:-1);peekZoomWheel600=0;}},{passive:false});window.addEventListener('pointermove',e=>{const f=activePeekFrame594();if(f)f.__peekMove592?.(e);else if(document.documentElement.classList.contains('peek-tool-active593'))hidePeekArt593();},{passive:true});window.addEventListener('pointerdown',e=>{const f=activePeekFrame594();if(f&&!f.contains(e.target))f.__peekDown593?.(e);},{passive:false});window.addEventListener('blur',()=>{const f=activePeekFrame594();if(f){f.__phoneCancel675?.();endSharedPeek594(f);}});
 const root=document.documentElement,b=$('fullPhoto592'),path=$('path');let full=false,timer=0,pathSize=null,nativeFull=false;const icon=(on)=>b.querySelector('path').setAttribute('d',on?'M3 8h5V3M21 8h-5V3M16 21v-5h5M8 21v-5H3':'M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5');
 let fullBack594=false,pointer593=null;function place(){const target=gameMode576==='reveal'?path.querySelector('.reveal-frame579'):path.querySelector('.stage-view > .stage > .photo-stack')||path.querySelector('.stage-view > .stage');const ok=!!target&&stages.some(hasRealPhoto)&&!visibleWindow()&&!spinning&&!transitioning;b.dataset.available=String(!full&&ok);if(!target||(!full&&!ok)){b.dataset.hover='false';return;}const r=target.getBoundingClientRect();b.style.left=Math.max(0,Math.min(innerWidth-36,r.right-36))+'px';b.style.top=Math.max(0,r.top+6)+'px';b.dataset.hover=String(!!pointer593&&pointer593.x>=r.left&&pointer593.x<=r.right&&pointer593.y>=r.top&&pointer593.y<=r.bottom);}
 function wake(){if(!full)return;b.dataset.idle='false';clearTimeout(timer);timer=setTimeout(()=>b.dataset.idle='true',2200);}
@@ -32540,5 +32772,336 @@ html:not([data-game-mode576="reveal"]) #photoPreviewModal #previewToolbar510>:is
 #copyPosition672 .copy-option672 small{font-size:11px;font-weight:500;color:var(--muted);}
 #stageVolumeReset672{font-size:12px;}
 </style>
+<style id="phone-gallery-css675">
+#peekArt593[data-tool=phone] .peek-optical600{clip-path:inset(10.3% 32.04% 47.6% 17.18%)}
+#peekArt593 .phone-mode675{fill:#ad87ff}
+#peekArt593 .phone-mode-arrow675{stroke:#ad87ff}
+#peekArt593[data-phone-mode675=normal] .phone-mode675{fill:#fff}
+#peekArt593[data-phone-mode675=normal] .phone-mode-arrow675{stroke:#fff}
+#peekArt593 .phone-focus675{color:#bd9aff}
+#peekArt593[data-phone-mode675=normal] .phone-focus675{color:#fff}
+#phoneGallery675,#phonePhoto675{z-index:10031}
+#phoneGallery675 .phone-box675,#phonePhoto675 .phone-box675{width:min(570px,94vw);max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;}
+.phone-heading675{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border,#8796b44b);}
+.phone-heading675 .phone-close675{grid-column:3;justify-self:end;padding:0;width:32px;height:32px;min-width:32px;border-radius:9px}
+.phone-heading675 .common-modal-title392{grid-column:2;grid-row:1;margin:0;white-space:nowrap;}
+.phone-heading675 .phone-close675{grid-row:1}
+.phone-toolbar675,.phone-bottom675,.phone-backup675,.phone-restore675{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;}
+.phone-toolbar675 button,.phone-bottom675 button,.phone-backup675 button,.phone-restore675 button,.phone-burst-head675 button{padding:6px 9px;line-height:1.3;min-height:32px;}
+.phone-toolbar675 small{flex:1;min-width:115px;color:var(--muted);}
+.phone-bottom675{border-top:1px solid var(--border,#8796b44b);flex-wrap:nowrap;}
+.phone-bottom675 button{flex:1}
+.phone-backup675{padding-top:0;justify-content:center;}
+#phoneGalleryList675{overflow:auto;overscroll-behavior:contain;min-height:88px;padding:0 10px 10px;flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start;}
+.phone-burst675,.phone-empty675{grid-column:1/-1;}
+.phone-burst675{border:1px solid var(--border,#8796b44b);border-radius:12px;padding:6px;}
+.phone-burst-head675{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:13px;padding:2px 0 6px;}
+.phone-grid675{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.phone-single675 .phone-grid675{grid-template-columns:1fr;}
+.phone-tile675{display:grid;gap:3px;min-width:0;}
+.phone-tile675 .phone-preview675{display:block;width:100%;aspect-ratio:328/421;padding:0;overflow:hidden;border-radius:9px;box-shadow:none;}
+.phone-tile675 img{display:block;width:100%;height:100%;object-fit:cover;}
+.phone-tile675 button[data-shot675]{width:100%;border-radius:8px;padding:3px;font-size:12px;}
+.phone-tile675 button[aria-pressed=true],.phone-burst-head675 button[aria-pressed=true]{border-color:#409d7c;background:color-mix(in srgb,var(--panel2) 73%,#36af83);}
+.phone-empty675,.phone-photo-meta675{text-align:center;color:var(--muted);font-size:13px;}
+.phone-restore675{justify-content:center;background:var(--panel2);}
+.phone-restore675[hidden]{display:none;}
+.phone-restore675 small{width:100%;text-align:center}
+#phonePhotoImage675{display:block;object-fit:contain;width:100%;max-height:68dvh;min-height:0;flex:1;}
+</style>
+<div class="modal photo-preview-modal" id="phoneGallery675" role="dialog" aria-modal="true" aria-labelledby="phoneTitle675">
+ <div class="modalbox photo-preview-box phone-box675">
+  <div class="phone-heading675"><strong class="common-modal-title392" id="phoneTitle675">촬영 갤러리</strong><button type="button" class="secondary phone-close675" id="phoneGalleryClose675" aria-label="닫기">✕</button></div>
+  <div class="phone-toolbar675"><small id="phoneGalleryStatus675" role="status"></small><button type="button" class="secondary" id="phoneSort675" aria-pressed="false">최신순</button><button type="button" class="secondary" id="phoneSelectAll675">전체 선택</button></div>
+  <div id="phoneGalleryList675"></div>
+  <div class="phone-restore675" id="phoneRestoreChoices675" hidden><small id="phoneRestoreCount675"></small><button type="button" class="secondary" id="phoneRestoreCancel675">취소</button><button type="button" class="secondary" id="phoneAppend675">추가 복원</button><button type="button" class="secondary" id="phoneReplace675">전체 교체</button></div>
+  <div class="phone-bottom675 modal-actions"><button type="button" class="secondary" id="phoneDownload675">다운로드</button><button type="button" class="secondary" id="phoneShare675">공유</button><button type="button" class="secondary" id="phoneDelete675">삭제</button></div>
+  <div class="phone-backup675"><button type="button" class="secondary" id="phoneBackup675">전체 백업</button><button type="button" class="secondary" id="phoneRestore675">백업 복원</button><input id="phoneBackupFile675" type="file" accept=".pbgallery,application/octet-stream" hidden></div>
+ </div>
+</div>
+<div class="modal photo-preview-modal" id="phonePhoto675" role="dialog" aria-modal="true" aria-labelledby="phonePhotoTitle675">
+ <div class="modalbox photo-preview-box phone-box675">
+  <div class="phone-heading675"><strong class="common-modal-title392" id="phonePhotoTitle675">촬영 사진</strong><button type="button" class="secondary phone-close675" id="phonePhotoClose675" aria-label="닫기">✕</button></div>
+  <img id="phonePhotoImage675" alt="촬영한 사진"><p id="phonePhotoMeta675" class="phone-photo-meta675"></p>
+  <div class="phone-bottom675 modal-actions"><button type="button" class="secondary" id="phonePhotoBack675">뒤로</button><button type="button" class="secondary" id="phonePhotoSave675">다운로드</button></div>
+ </div>
+</div>
+
+<script id="phone-camera-gallery675">
+const galleryDbName675='photoBreakthrough.phoneGallery675',galleryStore675='photos';
+const galleryMagic675='PBGAL675';
+const galleryLimit675=512*1024*1024;
+const galleryId675=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+let galleryDb675=null,gallerySerial675=0,galleryReads675=0,galleryEntries675=[],galleryBusy675=false,galleryImport675=null;
+const gallerySelected675=new Set(),galleryUrls675=new Set(),galleryWrites675=new Set();
+let previewUrl675=null;
+function openGalleryDb675(){
+ if(galleryDb675)return galleryDb675;
+ galleryDb675=new Promise((resolve,reject)=>{
+  const request=indexedDB.open(galleryDbName675,1);
+  request.onupgradeneeded=()=>request.result.createObjectStore(galleryStore675,{keyPath:'id'});
+  request.onerror=()=>reject(request.error);
+  request.onblocked=()=>reject(Error('촬영 갤러리 저장소가 열려 있습니다.'));
+  request.onsuccess=()=>{
+   const db=request.result;
+   db.onversionchange=()=>{db.close();galleryDb675=null;};
+   resolve(db);
+  };
+ }).catch(error=>{galleryDb675=null;throw error;});
+ return galleryDb675;
+}
+async function galleryDbAction675(mode,operate){
+ const db=await openGalleryDb675();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(galleryStore675,mode);
+  tx.onabort=()=>reject(tx.error||Error('저장 작업이 취소되었습니다.'));
+  tx.onerror=()=>reject(tx.error);
+  let result;
+  tx.oncomplete=()=>resolve(result?.result);
+  try{result=operate(tx.objectStore(galleryStore675));}catch(error){tx.abort();reject(error);}
+ });
+}
+function jpegPhone675(canvas,quality){
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?.type==='image/jpeg'?resolve(blob):reject(Error('촬영 이미지를 만들 수 없습니다.')),'image/jpeg',quality));
+}
+function savePhoneShot675(canvas,thumb,group){
+ const record={id:galleryId675(),group:group||null,time:Date.now(),order:++gallerySerial675,mode:phoneNormal675()?'normal':'xray'};
+ const pending=Promise.all([jpegPhone675(canvas,.91),jpegPhone675(thumb,.83)]).then(([blob,thumbnail])=>
+  galleryDbAction675('readwrite',store=>store.add({...record,blob,thumbnail}))
+ ).then(()=>{
+  if(visibleWindow()==='phoneGallery675')loadPhoneGallery675({keepSelection:true});
+ }).catch(error=>{
+  console.warn('촬영 갤러리 저장 실패',error);stopPhoneCapture675();toast('사진을 저장하지 못했습니다. 브라우저 저장 공간을 확인해주세요.');
+ }).finally(()=>{canvas.width=canvas.height=thumb.width=thumb.height=0;galleryWrites675.delete(pending);});
+ galleryWrites675.add(pending);
+}
+function releaseGalleryUrls675(){
+ for(const url of galleryUrls675)URL.revokeObjectURL(url);
+ galleryUrls675.clear();
+ $('phoneGalleryList675').replaceChildren();galleryEntries675=[];gallerySelected675.clear();
+ galleryImport675=null;$('phoneRestoreChoices675').hidden=true;galleryReads675++;
+}
+function releasePhonePreview675(){
+ if(previewUrl675)URL.revokeObjectURL(previewUrl675);
+ previewUrl675=null;$('phonePhotoImage675').removeAttribute('src');
+}
+function galleryNode675(tag,text,css){
+ const el=document.createElement(tag);if(text)el.textContent=text;if(css)el.className=css;return el;
+}
+function galleryButton675(text,action){
+ const b=galleryNode675('button',text,'secondary');b.type='button';b.onclick=action;return b;
+}
+const gallerySort675=(a,b)=>a.time-b.time||a.order-b.order||a.id.localeCompare(b.id);
+function groupPhonePhotos675(rows,newest){
+ const map=new Map();
+ for(const row of rows){
+  const key=row.group?'g:'+row.group:'i:'+row.id;
+  if(!map.has(key))map.set(key,[]);
+  map.get(key).push(row);
+ }
+ const groups=Array.from(map.values());
+ const edge=g=>newest?g.at(-1):g[0];
+ groups.sort((a,b)=>(newest?-1:1)*gallerySort675(edge(a),edge(b)));
+ return groups.map(g=>newest?g.slice().reverse():g);
+}
+function updateGallerySelection675(){
+ const size=gallerySelected675.size;
+ $('phoneGalleryStatus675').textContent=`사진 ${galleryEntries675.length}장 · 선택 ${size}장`;
+ $('phoneSelectAll675').textContent=galleryEntries675.length&&size===galleryEntries675.length?'전체 해제':'전체 선택';
+ $('phoneSelectAll675').disabled=galleryBusy675||!galleryEntries675.length;
+ $('phoneBackup675').disabled=galleryBusy675||!galleryEntries675.length;
+ $('phoneRestore675').disabled=galleryBusy675;
+ for(const id of ['phoneDownload675','phoneShare675','phoneDelete675'])$(id).disabled=galleryBusy675||!size;
+ for(const input of $('phoneGalleryList675').querySelectorAll('button[data-shot675]'))input.setAttribute('aria-pressed',String(gallerySelected675.has(input.dataset.shot675)));
+ const incompleteGroups=new Set(galleryEntries675.filter(row=>row.group&&!gallerySelected675.has(row.id)).map(row=>row.group));
+ for(const button of $('phoneGalleryList675').querySelectorAll('button[data-group675]')){
+  const all=!incompleteGroups.has(button.dataset.group675);
+  button.textContent=all?'묶음 해제':'묶음 선택';button.setAttribute('aria-pressed',String(all));
+ }
+}
+function toggleGalleryRows675(rows){
+ const all=rows.every(row=>gallerySelected675.has(row.id));
+ for(const row of rows)all?gallerySelected675.delete(row.id):gallerySelected675.add(row.id);
+ updateGallerySelection675();
+}
+function phonePhotoFile675(row){
+ return new File([row.blob],`촬영_${new Date(row.time).toISOString().replace(/[:.]/g,'-')}_${row.id.slice(0,8)}.jpg`,{type:'image/jpeg'});
+}
+function detailPhonePhoto675(row){
+ releasePhonePreview675();previewUrl675=URL.createObjectURL(row.blob);
+ $('phonePhotoImage675').src=previewUrl675;
+ $('phonePhotoMeta675').textContent=new Date(row.time).toLocaleString('ko-KR')+' · '+(row.mode==='normal'?'일반 카메라':'투시 카메라');
+ $('phonePhotoSave675').onclick=()=>downloadShare403(phonePhotoFile675(row));
+ openWindow('phonePhoto675');
+}
+function renderGallery675(){
+ const host=$('phoneGalleryList675');
+ for(const url of galleryUrls675)URL.revokeObjectURL(url);
+ galleryUrls675.clear();host.replaceChildren();
+ if(!galleryEntries675.length)host.append(galleryNode675('p','촬영한 사진이 여기에 표시됩니다.','phone-empty675'));
+ const groups=groupPhonePhotos675(galleryEntries675,$('phoneSort675').getAttribute('aria-pressed')!=='true');
+ const fragment=document.createDocumentFragment();
+ for(const rows of groups){
+  const section=galleryNode675('section',null,rows[0].group?'phone-burst675':'phone-single675');
+  if(rows[0].group){
+   const heading=galleryNode675('div',null,'phone-burst-head675');
+   const button=galleryButton675('묶음 선택',()=>toggleGalleryRows675(rows));button.dataset.group675=rows[0].group;
+   heading.append(galleryNode675('strong',`연속 촬영 · ${rows.length}장`),button);section.append(heading);
+  }
+  const grid=galleryNode675('div',null,'phone-grid675');
+  for(const row of rows){
+   const tile=galleryNode675('div',null,'phone-tile675'),date=new Date(row.time).toLocaleTimeString('ko-KR');
+   const image=galleryNode675('img');image.alt=`${date} 촬영 사진`;image.loading='lazy';image.decoding='async';
+   image.src=URL.createObjectURL(row.thumbnail||row.blob);galleryUrls675.add(image.src);
+   const preview=galleryButton675('',()=>detailPhonePhoto675(row));preview.classList.add('phone-preview675');preview.setAttribute('aria-label',`${date} 사진 크게 보기`);preview.append(image);
+   const choose=galleryButton675('선택',()=>toggleGalleryRows675([row]));choose.dataset.shot675=row.id;
+   choose.setAttribute('aria-label',`${date} 사진 선택`);tile.append(preview,choose);grid.append(tile);
+  }
+  section.append(grid);fragment.append(section);
+ }
+ host.append(fragment);updateGallerySelection675();
+}
+async function loadPhoneGallery675({keepSelection=false}={}){
+ const view=++galleryReads675;
+ if(!keepSelection){gallerySelected675.clear();$('phoneGalleryStatus675').textContent='사진 불러오는 중…';}
+ try{
+  if(!keepSelection)await Promise.allSettled(galleryWrites675);
+  const rows=await galleryDbAction675('readonly',store=>store.getAll());
+  if(view!==galleryReads675||!['phoneGallery675','phonePhoto675'].includes(visibleWindow()))return;
+  galleryEntries675=rows.sort(gallerySort675);
+  const valid=new Set(rows.map(row=>row.id));
+  for(const id of gallerySelected675)if(!valid.has(id))gallerySelected675.delete(id);
+  renderGallery675();
+ }catch(error){
+  if(view===galleryReads675)$('phoneGalleryStatus675').textContent='갤러리를 열 수 없습니다.';
+  console.warn(error);
+ }
+}
+async function galleryOperation675(action){
+ if(galleryBusy675)return;
+ galleryBusy675=true;updateGallerySelection675();
+ try{await action();}
+ catch(error){if(error.name!=='AbortError'){console.warn('갤러리 작업 실패',error);toast(error.message||'갤러리 작업을 완료하지 못했습니다.');}}
+ finally{galleryBusy675=false;updateGallerySelection675();}
+}
+const gallerySizes675=['blob','thumbnail'];
+function makeGalleryBackup675(rows){
+ let bytes=0;
+ const records=rows.map(({blob,thumbnail,...meta})=>{
+  bytes+=blob.size+(thumbnail?.size||0);
+  return {...meta,length:blob.size,thumbLength:thumbnail?.size||0};
+ });
+ const body=new TextEncoder().encode(JSON.stringify({version:1,records}));
+ if(bytes+body.length>galleryLimit675||records.length>20000||body.length>8*1024*1024)throw Error('백업 파일에 담을 수 있는 용량을 초과했습니다.');
+ const header=new Uint8Array(12);header.set(new TextEncoder().encode(galleryMagic675));new DataView(header.buffer).setUint32(8,body.length,true);
+ return new File([header,body,...rows.flatMap(row=>gallerySizes675.map(key=>row[key]).filter(Boolean))],`사진_갤러리_${new Date().toISOString().slice(0,10)}.pbgallery`,{type:'application/octet-stream'});
+}
+async function readGalleryBackup675(file){
+ if(file.size<12||file.size>galleryLimit675)throw Error('지원하는 갤러리 백업 크기가 아닙니다.');
+ const header=await file.slice(0,12).arrayBuffer(),length=new DataView(header).getUint32(8,true);
+ if(new TextDecoder().decode(header.slice(0,8))!==galleryMagic675||length<2||length>8*1024*1024||file.size<12+length)throw Error('유효한 갤러리 백업이 아닙니다.');
+ let parsed;
+ try{parsed=JSON.parse(await file.slice(12,12+length).text());}catch{throw Error('백업 목록을 읽지 못했습니다.');}
+ const records=parsed?.records,seen=new Set(),idPattern=/^[a-z0-9-]{1,100}$/i;
+ if(parsed?.version!==1||!Array.isArray(records)||records.length>20000)throw Error('지원하는 갤러리 백업 형식이 아닙니다.');
+ let pos=12+length;
+ const rows=[];
+ for(const item of records){
+  const {id,group,time,order,mode,length,thumbLength}=item||{};
+  if(typeof id!=='string'||!idPattern.test(id)||seen.has(id)||group!==null&&(typeof group!=='string'||!idPattern.test(group))||
+   !Number.isSafeInteger(time)||time<0||time>8640000000000000||!Number.isSafeInteger(order)||order<0||!['normal','xray'].includes(mode)||
+   !Number.isSafeInteger(length)||length<4||!Number.isSafeInteger(thumbLength)||thumbLength<0||
+   pos+length+thumbLength>file.size)throw Error('촬영 정보가 손상된 백업입니다.');
+  seen.add(id);
+  const blob=file.slice(pos,pos+length,'image/jpeg');pos+=length;
+  const thumbnail=thumbLength?file.slice(pos,pos+thumbLength,'image/jpeg'):null;pos+=thumbLength;
+  rows.push({id,group,time,order,mode,blob,thumbnail});
+ }
+ if(pos!==file.size)throw Error('백업 사진 데이터의 길이가 일치하지 않습니다.');
+ async function isJpeg(blob){
+  if(!blob)return true;
+  if(blob.size<4)return false;
+  const [head,tail]=await Promise.all([blob.slice(0,3).arrayBuffer(),blob.slice(-2).arrayBuffer()]);
+  const h=new Uint8Array(head),t=new Uint8Array(tail);
+  return h[0]===255&&h[1]===216&&h[2]===255&&t[0]===255&&t[1]===217;
+ }
+ for(let i=0;i<rows.length;i+=32){
+  const checks=await Promise.all(rows.slice(i,i+32).flatMap(row=>gallerySizes675.map(key=>isJpeg(row[key]))));
+  if(checks.includes(false))throw Error('백업에 손상된 사진이 있습니다.');
+ }
+ return rows;
+}
+function restoreGalleryRows675(rows,replace){
+ const groups=new Map();
+ return galleryDbAction675('readwrite',store=>{
+  if(replace)store.clear();
+  for(const row of rows){
+   if(replace){store.add(row);continue;}
+   if(row.group&&!groups.has(row.group))groups.set(row.group,galleryId675());
+   store.add({...row,id:galleryId675(),group:row.group?groups.get(row.group):null});
+  }
+ });
+}
+const phoneCrcTable675=Uint32Array.from({length:256},(_,i)=>{
+ let n=i;for(let b=0;b<8;b++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n;
+});
+async function phoneZip675(files){
+ if(files.length>65535||files.reduce((n,f)=>n+f.size,0)>galleryLimit675)throw Error('선택 용량이 너무 큽니다. 나눠서 저장해주세요.');
+ const bodies=[],dir=[];let offset=0,dirSize=0;
+ for(const file of files){
+  const name=new TextEncoder().encode(file.name),data=new Uint8Array(await file.arrayBuffer());
+  let crc=0xffffffff;
+  for(const byte of data)crc=phoneCrcTable675[(crc^byte)&255]^(crc>>>8);
+  const h=new Uint8Array(30+name.length),c=new Uint8Array(46+name.length),v=new DataView(h.buffer),d=new DataView(c.buffer);
+  v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);
+  v.setUint32(14,(crc^0xffffffff)>>>0,true);v.setUint32(18,file.size,true);v.setUint32(22,file.size,true);v.setUint16(26,name.length,true);h.set(name,30);
+  d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);c.set(h.subarray(4,30),6);d.setUint32(42,offset,true);c.set(name,46);
+  dir.push(c);bodies.push(h,file);offset+=h.length+file.size;dirSize+=c.length;
+ }
+ const e=new Uint8Array(22),v=new DataView(e.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,dirSize,true);v.setUint32(16,offset,true);
+ return new File([...bodies,...dir,e],'촬영_사진.zip',{type:'application/zip'});
+}
+const selectedGalleryRows675=()=>galleryEntries675.filter(row=>gallerySelected675.has(row.id));
+async function downloadPhonePhotos675(files){
+ if(files.length===1)downloadShare403(files[0]);else if(files.length)downloadShare403(await phoneZip675(files));
+}
+$('phoneGalleryClose675').onclick=()=>closeWindow('phoneGallery675');
+$('phonePhotoClose675').onclick=$('phonePhotoBack675').onclick=()=>closeWindow('phonePhoto675');
+for(const id of ['phoneGallery675','phonePhoto675'])$(id).onclick=e=>{if(isBackdropClick528(e,$(id)))closeWindow(id);};
+$('phoneSelectAll675').onclick=()=>toggleGalleryRows675(galleryEntries675);
+$('phoneSort675').onclick=()=>{
+ const button=$('phoneSort675'),old=button.getAttribute('aria-pressed')==='true';button.setAttribute('aria-pressed',String(!old));button.textContent=old?'최신순':'오래된순';renderGallery675();
+};
+$('phoneDownload675').onclick=()=>galleryOperation675(()=>downloadPhonePhotos675(selectedGalleryRows675().map(phonePhotoFile675)));
+$('phoneShare675').onclick=()=>galleryOperation675(async()=>{
+ const files=selectedGalleryRows675().map(phonePhotoFile675),payload={files};
+ if(!files.length)return;
+ if(navigator.share&&navigator.canShare?.(payload))await navigator.share(payload);
+ else{await downloadPhonePhotos675(files);toast('이 브라우저에서는 공유 대신 다운로드합니다.');}
+});
+$('phoneDelete675').onclick=()=>galleryOperation675(async()=>{
+ const rows=selectedGalleryRows675();
+ if(!rows.length||!confirm(`선택한 사진 ${rows.length}장을 삭제할까요?`))return;
+ await galleryDbAction675('readwrite',store=>{for(const row of rows)store.delete(row.id);});
+ await loadPhoneGallery675();
+});
+$('phoneBackup675').onclick=()=>galleryOperation675(()=>downloadShare403(makeGalleryBackup675(galleryEntries675)));
+$('phoneRestore675').onclick=()=>$('phoneBackupFile675').click();
+$('phoneBackupFile675').onchange=e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ void galleryOperation675(async()=>{
+  const rows=await readGalleryBackup675(file);
+  if(visibleWindow()!=='phoneGallery675')return;
+  galleryImport675=rows;$('phoneRestoreCount675').textContent=`백업에서 사진 ${rows.length}장을 찾았습니다.`;$('phoneRestoreChoices675').hidden=false;
+ });
+};
+$('phoneRestoreCancel675').onclick=()=>{galleryImport675=null;$('phoneRestoreChoices675').hidden=true;};
+for(const [id,replace] of [['phoneAppend675',false],['phoneReplace675',true]])$(id).onclick=()=>galleryOperation675(async()=>{
+ if(!galleryImport675||replace&&!confirm('현재 갤러리의 모든 사진을 지우고 이 백업으로 교체할까요?'))return;
+ await restoreGalleryRows675(galleryImport675,replace);galleryImport675=null;$('phoneRestoreChoices675').hidden=true;await loadPhoneGallery675();
+ toast('갤러리 사진을 복원했습니다.');
+});
+
+</script>
 </body>
 </html>
