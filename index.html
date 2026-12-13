@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 649차</title>
-<!-- 649차: 카드 입체 효과 강도 확대 및 색상 연동 홀로그램 반사광 추가. 648차 카드 입체 감상 효과 유지. -->
+<title>사진 해금 게임 653차</title>
+<!-- 653차: 누끼 3D 배경 제거 옵션(개별·일괄), 국소 홀로그램 색상 강화. 652차: 국소 스크린 반사광으로 원본 색감 보존. 651차: 홀로그램 반사광 강도 35% 감소. 650차: 누끼 입체 효과 사전 준비 및 홀로그램 반사광 강화. 649차: 카드 입체 효과 강도 확대 및 색상 연동 홀로그램 반사광 추가. 648차 카드 입체 감상 효과 유지. -->
 <!-- 346차: 345차 승인본 기반 스크롤 초기화·드래그 자동 스크롤·사진 편집/저장 설정 UI·편집 창 표시 지연 개선. -->
 <!-- 322차: 321차 승인본 기반 동영상 초기화·미리보기·성공 연출 보완. -->
 <!-- 수정 기준: 사진 강화 게임 321차. 사진 강화 게임 320차 원본 보존. -->
@@ -1859,7 +1859,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 649차">
+<meta name="generator" content="사진 해금 게임 653차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -8743,8 +8743,8 @@ body.light-mode #optionmodal{--opt-card:#f1f3f8;--opt-border:#d7deea;--opt-contr
 #optionmodal .option-section534{display:grid;gap:6px;flex:none;min-width:0;}
 #optionmodal .option-section534 h3{font:600 12px/1.3 system-ui,sans-serif;color:var(--opt-muted);margin:0 0 0 2px;text-align:left;}
 #optionmodal .option-card534{background:var(--opt-card);border:1px solid var(--opt-border);border-radius:12px;padding:11px 12px;min-width:0;}
-#optionmodal .option-line534{display:flex;align-items:center;gap:9px;min-width:0;min-height:30px;}
-#optionmodal .option-label534{display:flex;align-items:center;gap:8px;min-width:0;flex:1;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;color:var(--text);}
+:is(#optionmodal,.popout-mode541) .option-line534{display:flex;align-items:center;gap:9px;min-width:0;min-height:30px;}
+:is(#optionmodal,.popout-mode541) .option-label534{display:flex;align-items:center;gap:8px;min-width:0;flex:1;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;color:var(--text);}
 #optionmodal .option-label534 svg{width:18px;height:18px;flex:none;display:block;color:var(--opt-muted);}
 #optionmodal #themeIcon534{display:flex;flex:none;align-items:center;}
 #optionmodal .option-theme-segments534{display:flex;align-items:stretch;flex:none;gap:2px;padding:3px;background:var(--opt-control);border-radius:9px;}
@@ -8753,10 +8753,10 @@ body.light-mode #optionmodal{--opt-card:#f1f3f8;--opt-border:#d7deea;--opt-contr
 #optionmodal .option-audio534{display:grid;gap:5px;}
 #optionmodal .option-audio534+.option-audio534{margin-top:8px;padding-top:8px;border-top:1px solid var(--opt-border);}
 #optionmodal .option-percent534{font-size:12px;color:var(--opt-muted);font-variant-numeric:tabular-nums;min-width:36px;text-align:right;}
-#optionmodal .option-switch534{position:relative;display:block!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:26px!important;min-height:26px!important;max-height:26px!important;padding:0!important;border:0!important;border-radius:99px!important;background:var(--opt-track)!important;color:transparent!important;font-size:0!important;line-height:0!important;cursor:pointer;box-shadow:none!important;filter:none!important;}
-#optionmodal .option-switch534::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .15s ease;pointer-events:none;}
-#optionmodal .option-switch534[aria-checked="true"]{background:#299b70!important;}
-#optionmodal .option-switch534[aria-checked="true"]::after{transform:translateX(18px);}
+:is(#optionmodal,.popout-mode541) .option-switch534{position:relative;display:block!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:26px!important;min-height:26px!important;max-height:26px!important;padding:0!important;border:0!important;border-radius:99px!important;background:var(--opt-track,#64748b)!important;color:transparent!important;font-size:0!important;line-height:0!important;cursor:pointer;box-shadow:none!important;filter:none!important;}
+:is(#optionmodal,.popout-mode541) .option-switch534::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .15s ease;pointer-events:none;}
+:is(#optionmodal,.popout-mode541) .option-switch534[aria-checked="true"]{background:#299b70!important;}
+:is(#optionmodal,.popout-mode541) .option-switch534[aria-checked="true"]::after{transform:translateX(18px);}
 :is(#optionmodal,#audioEditor642) .option-slider534{display:block;width:100%;min-width:0;height:22px;margin:0!important;accent-color:#528bea;touch-action:pan-x;cursor:pointer;}
 :is(#optionmodal,#audioEditor642) .option-slider534:disabled{opacity:.42;cursor:default;}
 /* Light theme: explicit white unfilled tracks, independent of native browser theme. */
@@ -8775,7 +8775,7 @@ body.light-mode :is(#optionmodal,#audioEditor642) .option-slider534:focus-visibl
 #optionmodal .modal-actions{flex:none;display:block!important;margin:0!important;padding:0!important;}
 #optionmodal #closeOptions{width:100%;}
 #optionmodal button:focus-visible{outline:2px solid #9b87ff;outline-offset:2px;}
-@media(max-width:360px){#optionmodal>.modalbox{padding:12px!important;gap:9px;}#optionmodal .option-card534{padding:9px;}#optionmodal .option-theme-segments534 button{padding:6px!important;font-size:11px!important;}#optionmodal .option-line534{gap:6px;}#optionmodal .option-label534{font-size:13px;gap:5px;}}
+@media(max-width:360px){#optionmodal>.modalbox{padding:12px!important;gap:9px;}#optionmodal .option-card534{padding:9px;}#optionmodal .option-theme-segments534 button{padding:6px!important;font-size:11px!important;}:is(#optionmodal,.popout-mode541) .option-line534{gap:6px;}:is(#optionmodal,.popout-mode541) .option-label534{font-size:13px;gap:5px;}}
 </style>
 <style id="archive-design539">
 #saveResult539{position:absolute;top:9px;left:9px;z-index:1;}
@@ -9131,7 +9131,7 @@ html[data-game-mode576="reveal"].game-busy .reveal-frame579.peek-cursor590,html[
     <div class="batch-content412">
       <div class="background-removal-status335" role="status"><div class="background-removal-statusline335"><span id="batchBackgroundMessage412">준비 중</span><strong id="batchBackgroundPercent412">0%</strong></div><div class="background-removal-track335"><div id="batchBackgroundFill412"></div></div><small id="batchBackgroundDetail412">사진은 이 기기에서 처리됩니다.</small></div>
       <div class="batch-compare412" id="batchBackgroundCompare412" hidden><div><strong>원본</strong><img id="batchBackgroundOriginal412" alt="원본 사진"></div><div><strong>배경 제거 결과</strong><img id="batchBackgroundResult412" alt="배경 제거 결과"></div></div>
-      <section id="batchPopoutMode541" class="popout-mode541" hidden><div class="popout-choices541"><button type="button" data-mode541="cutout" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3M12 12l2 2"/></svg>배경 제거</button><button type="button" data-mode541="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3D 연출</button></div><div class="popout-strength541" hidden><label>추가 확대율 <strong>30%</strong></label><input type="range" min="10" max="50" step="5" value="30" aria-label="피사체 추가 확대율"></div><small>평상시 배경을 제거한 사진 표시</small></section>
+      <section id="batchPopoutMode541" class="popout-mode541" hidden><div class="popout-choices541"><button type="button" data-mode541="cutout" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3M12 12l2 2"/></svg>배경 제거</button><button type="button" data-mode541="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3D 연출</button></div><div class="popout-strength541" hidden><label>추가 확대율 <strong>30%</strong></label><input type="range" min="10" max="50" step="5" value="30" aria-label="피사체 추가 확대율"><div class="option-line534"><span class="option-label534">배경 제거</span><button type="button" class="option-switch534" data-remove653 role="switch" aria-label="3D 연출과 함께 배경 제거" aria-checked="false">OFF</button></div></div><small>평상시 배경을 제거한 사진 표시</small></section>
       <div class="batch-rows412" id="batchBackgroundRows412"></div>
     </div>
     <div class="modal-actions"><button id="batchBackgroundCancel412" type="button">중단</button><button id="batchBackgroundApply412" type="button" disabled>선택 적용 (0)</button></div>
@@ -9187,7 +9187,7 @@ html[data-game-mode576="reveal"].game-busy .reveal-frame579.peek-cursor590,html[
       <div class="background-removal-track335"><div id="backgroundRemovalFill335"></div></div>
       <small id="backgroundRemovalDetail335">사진을 서버로 전송하지 않습니다.</small>
     </div>
-    <section id="singlePopoutMode541" class="popout-mode541" hidden><div class="popout-choices541"><button type="button" data-mode541="cutout" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3M12 12l2 2"/></svg>배경 제거</button><button type="button" data-mode541="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3D 연출</button></div><div class="popout-strength541" hidden><label>추가 확대율 <strong>30%</strong></label><input type="range" min="10" max="50" step="5" value="30" aria-label="피사체 추가 확대율"></div><small>평상시 배경을 제거한 사진 표시</small></section>
+    <section id="singlePopoutMode541" class="popout-mode541" hidden><div class="popout-choices541"><button type="button" data-mode541="cutout" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3M12 12l2 2"/></svg>배경 제거</button><button type="button" data-mode541="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3D 연출</button></div><div class="popout-strength541" hidden><label>추가 확대율 <strong>30%</strong></label><input type="range" min="10" max="50" step="5" value="30" aria-label="피사체 추가 확대율"><div class="option-line534"><span class="option-label534">배경 제거</span><button type="button" class="option-switch534" data-remove653 role="switch" aria-label="3D 연출과 함께 배경 제거" aria-checked="false">OFF</button></div></div><small>평상시 배경을 제거한 사진 표시</small></section>
     <div class="background-removal-actions335"><button id="backgroundRemovalCancel335" type="button">취소</button><button id="backgroundRemovalApply335" type="button" disabled>적용하고 실루엣 재생성</button></div>
   </div>
 </div>
@@ -11586,8 +11586,8 @@ function updateSilhouetteProgressDOM228(photoId,mode,progress=0){
   }
 }
 
-function popoutStrength541(stage){const n=Number(stage?.popoutStrength541);return Number.isFinite(n)&&n>=10&&n<=50&&/^data:image\//i.test(stage?.backgroundAlternateSrc335||'')&&!stage.backgroundRemovedActive335?Math.round(n/5)*5:0;}
-function backgroundMode541(stage){return stage?.backgroundRemovedActive335===true&&/^data:image\//i.test(stage.backgroundAlternateSrc335||'')?'cutout':popoutStrength541(stage)?'3d':'original';}
+function popoutStrength541(stage){const n=Number(stage?.popoutStrength541);return Number.isFinite(n)&&n>=10&&n<=50&&/^data:image\//i.test(stage?.backgroundAlternateSrc335||'')?Math.round(n/5)*5:0;}
+function backgroundMode541(stage){return popoutStrength541(stage)?'3d':stage?.backgroundRemovedActive335===true&&/^data:image\//i.test(stage.backgroundAlternateSrc335||'')?'cutout':'original';}
 function backgroundPair541(stage){const active=editImageSource404(stage),alt=stage.backgroundAlternateSrc335||'';return stage.backgroundRemovedActive335===true&&alt?{original:alt,cutout:active}:{original:active,cutout:alt};}
 const popoutPrepared541=new Map();
 const mobilePopout551=()=>Math.min(window.innerWidth||Infinity,window.screen?.width||Infinity)<=767||window.matchMedia?.('(pointer: coarse)').matches;
@@ -11624,7 +11624,7 @@ function takePopoutImage551(stage){
 }
 async function preparePopout541(stage,warmGeneration555=null){
   if(!popoutStrength541(stage))return null;
-  const src=stage.backgroundAlternateSrc335,settings=normEdit404(stage.editSettings404),key=JSON.stringify(settings);
+  const src=backgroundPair541(stage).cutout,settings=normEdit404(stage.editSettings404),key=JSON.stringify(settings);
   let entry=popoutPrepared541.get(stage);if(!entry||entry.src!==src||entry.key!==key){entry={src,key,promise:editedSource404(src,settings)};popoutPrepared541.set(stage,entry);while(popoutPrepared541.size>2)popoutPrepared541.delete(popoutPrepared541.keys().next().value);}
   try{const source=await entry.promise;if(popoutPrepared541.get(stage)===entry&&(warmGeneration555===null||warmGeneration555===photoWarmGeneration439))primePopout551(stage,entry,source);return source;}catch(error){if(popoutPrepared541.get(stage)===entry)popoutPrepared541.delete(stage);console.warn('3D 피사체 준비 실패',error);return null;}
 }
@@ -20612,6 +20612,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       if(hasPopout){
         popoutHost.style.setProperty('visibility','visible','important');
         popoutHost.dataset.active541='1';
+        if(stages[previousIndex]?.backgroundRemovedActive335===true)outgoing.img.style.setProperty('opacity','0','important');
       }else shell.style.removeProperty('visibility');
       // The incoming shell is completely hidden until the 3D reveal. Its peak
       // transform is identical without running a second invisible animation.
@@ -26647,13 +26648,15 @@ function fitDesktopPreview384(){
   let objectUrl=null;
   let resultDataUrl=null;
   let activeSourceSnapshot=null;
-  let singleMode541='cutout',singlePower541=30,batchUndo541=null;
-  const modePanel541=(id,mode,power,visible=true)=>{const panel=$335(id);if(!panel)return;panel.hidden=!visible;for(const b of panel.querySelectorAll('[data-mode541]'))b.setAttribute('aria-pressed',String(b.dataset.mode541===mode));panel.querySelector('.popout-strength541').hidden=mode!=='3d';const range=panel.querySelector('input');range.value=power;panel.querySelector('strong').textContent=power+'%';panel.querySelector('small').textContent=mode==='3d'?'평상시 원본 유지 · 성공 시 3D 연출':mode==='original'?'원본 복원 · 3D 연출 해제':'평상시 배경을 제거한 사진 표시';};
-  function syncSingle541(){modePanel541('singlePopoutMode541',singleMode541,singlePower541,!!resultDataUrl);const b=$335('backgroundRemovalApply335');if(b){b.disabled=!resultDataUrl;b.textContent=singleMode541==='3d'?'3D 적용':'선택 적용';}const cancel=$335('backgroundRemovalCancel335');if(cancel)cancel.textContent=activeSourceSnapshot&&backgroundMode541(activeSourceSnapshot.stage)!=='original'?'원본 복원':'취소';}
+  let singleMode541='cutout',singlePower541=30,singleRemove653=false,batchUndo541=null;
+  const modePanel541=(id,mode,power,visible=true,remove=false)=>{const panel=$335(id);if(!panel)return;panel.hidden=!visible;for(const b of panel.querySelectorAll('[data-mode541]'))b.setAttribute('aria-pressed',String(b.dataset.mode541===mode));panel.querySelector('.popout-strength541').hidden=mode!=='3d';const range=panel.querySelector('input');range.value=power;panel.querySelector('strong').textContent=power+'%';const toggle=panel.querySelector('[data-remove653]');toggle.setAttribute('aria-checked',String(!!remove));toggle.textContent=remove?'ON':'OFF';panel.querySelector('small').textContent=mode==='3d'?(remove?'평상시 배경 제거 · 성공 시 3D 연출':'평상시 원본 유지 · 성공 시 3D 연출'):mode==='original'?'원본 복원 · 3D 연출 해제':'평상시 배경을 제거한 사진 표시';};
+  function syncSingle541(){modePanel541('singlePopoutMode541',singleMode541,singlePower541,!!resultDataUrl,singleRemove653);const b=$335('backgroundRemovalApply335');if(b){b.disabled=!resultDataUrl;b.textContent=singleMode541==='3d'?'3D 적용':'선택 적용';}const cancel=$335('backgroundRemovalCancel335');if(cancel)cancel.textContent=activeSourceSnapshot&&backgroundMode541(activeSourceSnapshot.stage)!=='original'?'원본 복원':'취소';}
   for(const b of $335('singlePopoutMode541').querySelectorAll('[data-mode541]'))b.onclick=()=>{singleMode541=b.dataset.mode541;syncSingle541();};
   $335('singlePopoutMode541').querySelector('input').oninput=e=>{singlePower541=+e.target.value;syncSingle541();};
+  $335('singlePopoutMode541').querySelector('[data-remove653]').onclick=()=>{singleRemove653=!singleRemove653;syncSingle541();};
   for(const b of $335('batchPopoutMode541').querySelectorAll('[data-mode541]'))b.onclick=()=>{if(batch412?.phase!=='review')return;batch412.mode=b.dataset.mode541;updateBatchControls412(batch412);};
   $335('batchPopoutMode541').querySelector('input').oninput=e=>{if(batch412?.phase!=='review')return;batch412.power=+e.target.value;updateBatchControls412(batch412);};
+  $335('batchPopoutMode541').querySelector('[data-remove653]').onclick=()=>{if(batch412?.phase!=='review')return;batch412.remove653=!batch412.remove653;updateBatchControls412(batch412);};
   let transformersRuntimePromise=null;
   let animeModel=null;
   let backgroundProvider='wasm';
@@ -26667,7 +26670,7 @@ function fitDesktopPreview384(){
   const cleanPreviewUrl=()=>{if(objectUrl){try{URL.revokeObjectURL(objectUrl);}catch{}objectUrl=null;}};
   const resetModalState=()=>{
     const modal=$335(modalId);if(modal)modal.style.visibility='';
-    cleanPreviewUrl();resultDataUrl=null;activeSourceSnapshot=null;activeRun=null;singleMode541='cutout';singlePower541=30;modePanel541('singlePopoutMode541','cutout',30,false);
+    cleanPreviewUrl();resultDataUrl=null;activeSourceSnapshot=null;activeRun=null;singleMode541='cutout';singlePower541=30;singleRemove653=false;modePanel541('singlePopoutMode541','cutout',30,false);
     const original=$335('backgroundRemovalOriginal335'),result=$335('backgroundRemovalResult335');
     if(original)original.removeAttribute('src');if(result){result.removeAttribute('src');result.hidden=true;}
     const apply=$335('backgroundRemovalApply335');if(apply)apply.disabled=true;
@@ -26961,7 +26964,7 @@ function fitDesktopPreview384(){
     const stage=stages[index];
     if(!stage||!hasRealPhoto(stage)||isVideoSource(stage.src)||isGifSource(stage.src))return;
     const pair=backgroundPair541(stage),source=pair.original;
-    singleMode541=gameMode576==='reveal'?'cutout':backgroundMode541(stage)==='3d'?'3d':'cutout';singlePower541=popoutStrength541(stage)||30;
+    singleMode541=gameMode576==='reveal'?'cutout':backgroundMode541(stage)==='3d'?'3d':'cutout';singlePower541=popoutStrength541(stage)||30;singleRemove653=stage.backgroundRemovedActive335===true;
     if(!/^data:image\//i.test(source)){toast('이 사진의 원본 데이터를 확인할 수 없습니다.');return;}
     if(activeRun||batch412){toast('이미 배경 제거 작업이 진행 중입니다.');return;}
     const token={index,stage,photoId:String(stage.photoId||''),source,controller:new AbortController()};
@@ -27025,7 +27028,7 @@ function fitDesktopPreview384(){
       if(stage.editSettings404)stage.editBase404=newSource;
       stage.backgroundAlternateSrc335=alternateSource;
       stage.backgroundRemovedActive335=!!removedActive;
-      if(!removedActive&&power>=10&&power<=50)stage.popoutStrength541=power;else delete stage.popoutStrength541;
+      if(power>=10&&power<=50)stage.popoutStrength541=power;else delete stage.popoutStrength541;
       popoutPrepared541.delete(stage);
       editMediaChanged404(stage,effective);
       return {photoId,effective,changed};
@@ -27054,7 +27057,7 @@ function fitDesktopPreview384(){
     const snapshot=activeSourceSnapshot;if(!snapshot||!resultDataUrl)return;
     const live=stages[snapshot.index];
     if(live!==snapshot.stage||String(live.photoId||'')!==snapshot.photoId||live.src!==snapshot.displaySource){toast('사진이 변경되어 결과를 적용하지 않았습니다.');closeAndCancel();return;}
-    const original=snapshot.source,removed=resultDataUrl,cutout=!restore&&singleMode541==='cutout',power=!restore&&singleMode541==='3d'?singlePower541:0;
+    const original=snapshot.source,removed=resultDataUrl,cutout=!restore&&(singleMode541==='cutout'||(singleMode541==='3d'&&singleRemove653)),power=!restore&&singleMode541==='3d'?singlePower541:0;
     const silhouetteTask=regenerateSilhouetteForStage(snapshot.index,live,cutout?removed:original,cutout?original:removed,cutout,power);
     activeRun=null;closeWindow(modalId);resetModalState();
     try{await silhouetteTask;setPhotoPreviewStage(snapshot.index);}catch(error){console.warn('사진 효과 적용 실패',error);toast('사진 효과를 적용하지 못했습니다.');}
@@ -27085,7 +27088,7 @@ function fitDesktopPreview384(){
     cancel.disabled=session.phase==='applying'||(session.phase==='running'&&session.stopped)||(session.phase!=='running'&&(!review||!eligible.length));
     apply.disabled=!review||!selected;apply.textContent=`${session.mode==='original'?'원본 복원':session.mode==='3d'?'3D 적용':'선택 적용'} (${selected})`;
     if(session.phase==='applied'){cancel.disabled=false;cancel.textContent='닫기';}
-    modePanel541('batchPopoutMode541',session.mode,session.power,review);
+    modePanel541('batchPopoutMode541',session.mode,session.power,review,session.remove653);
     $335('batchPopoutUndo541').hidden=!(batchUndo541&&batchUndo541.every(v=>stages.includes(v.stage)&&v.stage.photoId===v.id&&v.stage.src===v.afterSrc&&v.stage.backgroundAlternateSrc335===v.afterAlt&&v.stage.backgroundRemovedActive335===v.afterRemoved&&popoutStrength541(v.stage)===v.afterPower&&v.stage.editSettings404===v.settings));
     for(const item of eligible)updateBatchRow412(item);
     $335('batchBackgroundClose412').disabled=session.phase==='applying';
@@ -27171,7 +27174,7 @@ function fitDesktopPreview384(){
     const items=stages.flatMap((stage,index)=>editSelection405.has(stage)?[{stage,index,photoId:stage.photoId,displaySource:stage.src,source:backgroundPair541(stage).original,cutout:backgroundPair541(stage).cutout,status:'waiting',checked:false,result:null}]:[]);
     if(!items.length)return;
     const restoring=items.every(item=>backgroundMode541(item.stage)!=='original'&&/^data:image\//i.test(item.cutout||''));
-    const session=batch412={items,restoring,mode:restoring?'original':gameMode576==='reveal'?'cutout':items.every(item=>backgroundMode541(item.stage)==='3d')?'3d':'cutout',power:popoutStrength541(items[0].stage)||30,phase:restoring?'review':'running',controller:new AbortController(),stopped:false,viewing:null,url:null};
+    const session=batch412={items,restoring,mode:restoring?'original':gameMode576==='reveal'?'cutout':items.every(item=>backgroundMode541(item.stage)==='3d')?'3d':'cutout',power:popoutStrength541(items[0].stage)||30,remove653:items.every(item=>item.stage.backgroundRemovedActive335===true),phase:restoring?'review':'running',controller:new AbortController(),stopped:false,viewing:null,url:null};
     $335('batchBackgroundTitle412').querySelector('span:last-child').textContent=restoring?'일괄 원본 복원':gameMode576==='reveal'?'일괄 배경 제거':'일괄 배경 제거·3D';
     $335('batchBackgroundCompare412').querySelector(':scope > div:last-child > strong').textContent='배경 제거 결과';
     $335('batchBackgroundCompare412').querySelector(':scope > div:first-child > strong').textContent='원본';
@@ -27208,7 +27211,7 @@ function fitDesktopPreview384(){
           if(!liveBatchItem412(item))throw new Error('사진이 변경되었습니다.');
           const stage=item.stage,keys=['src','editBase404','backgroundAlternateSrc335','backgroundRemovedActive335','popoutStrength541','silhouette','silhouetteFill','silhouetteFailed','silhouetteStatus','silhouetteProgress','silhouetteVersion','showSilhouetteOutline'];
           const before=Object.fromEntries(keys.filter(k=>Object.hasOwn(stage,k)).map(k=>[k,stage[k]]));
-          const cutout=session.mode==='cutout';
+          const cutout=session.mode==='cutout'||(session.mode==='3d'&&session.remove653);
           const applied=await applyBackgroundSource335(stage,cutout?removed:item.source,cutout?item.source:removed,cutout,session.mode==='3d'?session.power:0);
           if(!applied)throw new Error('사진이 변경되었습니다.');
           editDraft404.enabled=true;success++;undo.push({stage,id:stage.photoId,keys,before,afterSrc:stage.src,afterAlt:stage.backgroundAlternateSrc335,afterRemoved:stage.backgroundRemovedActive335,afterPower:popoutStrength541(stage),settings:stage.editSettings404});
@@ -31523,7 +31526,11 @@ renderBgm442();
 <style id="cardTilt648Style">
 /* 648: isolated viewing transform, never used by success clones. */
 html[data-game-mode576="strength"] :is(#path .stage-view > .stage,#photoPreviewStageCard294).tilt-active648{transform:perspective(900px) rotateX(var(--tilt-x648,0deg)) rotateY(var(--tilt-y648,0deg))!important;transform-origin:center center;}
-.tilt-shine648{position:absolute;inset:0;border-radius:inherit;pointer-events:none!important;z-index:19;opacity:0;background:linear-gradient(var(--holo-angle648,132deg),var(--holo-stops648,transparent 10%,rgba(255,255,255,.25) 45%,transparent 82%)),radial-gradient(ellipse at var(--shine-x648,50%) var(--shine-y648,50%),var(--shine-color648,rgba(255,255,255,.75)),transparent 66%);background-repeat:no-repeat;background-size:160% 160%,100% 100%;background-position:var(--shine-x648,50%) var(--shine-y648,50%),center;mix-blend-mode:screen;}
+.tilt-shine648{position:absolute;inset:0;border-radius:inherit;pointer-events:none!important;z-index:19;opacity:0;
+ background-image:radial-gradient(ellipse at var(--shine-x648,50%) var(--shine-y648,50%),rgba(255,255,255,.42) 0%,var(--shine-color648,rgba(255,255,255,.30)) 9%,rgba(255,255,255,.07) 19%,transparent 33%);
+ background-repeat:no-repeat;mix-blend-mode:screen;}
+.tilt-shine648::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:linear-gradient(var(--holo-angle648,132deg),var(--holo-stops648,transparent 0%,transparent 34%,rgba(255,255,255,.38) 50%,transparent 66%,transparent 100%));background-size:155% 155%;background-position:var(--shine-x648,50%) var(--shine-y648,50%);background-repeat:no-repeat;mask-image:radial-gradient(ellipse at var(--shine-x648,50%) var(--shine-y648,50%),#000 0%,rgba(0,0,0,.75) 22%,transparent 57%);-webkit-mask-image:radial-gradient(ellipse at var(--shine-x648,50%) var(--shine-y648,50%),#000 0%,rgba(0,0,0,.75) 22%,transparent 57%);}
+.tilt-shine648::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(var(--holo-angle648,132deg),transparent 0px,transparent 5px,rgba(255,255,255,.12) 6px,transparent 8px);opacity:var(--holo-grain650,.08);mask-image:radial-gradient(ellipse at var(--shine-x648,50%) var(--shine-y648,50%),#000 0%,transparent 35%);-webkit-mask-image:radial-gradient(ellipse at var(--shine-x648,50%) var(--shine-y648,50%),#000 0%,transparent 35%);}
 .tilt-depth648{position:absolute;pointer-events:none!important;overflow:hidden;opacity:0;z-index:2;isolation:isolate;}
 .tilt-depth648.tilt-depth-on648{opacity:1;}
 .tilt-depth648 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none!important;}
@@ -31545,7 +31552,7 @@ try{const v=JSON.parse(localStorage.getItem(key)||'null');if(v&&typeof v==='obje
 const $id=id=>document.getElementById(id), main='#path .stage-view > .stage', preview='#photoPreviewStageCard294', selector=main+','+preview;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let active=null,press=null,raf=0,clickBlock=null,swipeBlock=null,base=null,sensorBound=false,sensorPermissionPending=false,sensorTarget=null,orientationAngle=0;
-const depthCache=new Map();
+const depthCache=new Map();let warmRaf650=0;
 const permitted=card=>{
  if(!card?.isConnected||!prefs.enabled||prefs.strength<=0||gameMode576!=='strength'||document.hidden||transitioning||spinning||challengeCelebrating394||activeSuccessSequence545||window.__mediaTransitionHold228||root.classList.contains('transition-lock')||root.classList.contains('photo-full592'))return false;
  const win=visibleWindow();if(card.matches(main)){if(win||strengthPeekAllowed594())return false;}
@@ -31583,19 +31590,22 @@ function resolveHologram648(stage,index,tier,card,stack){
  if(!palette.length){const cs=getComputedStyle(stack);const c=parseRgb(cs.getPropertyValue('--theme-primary'))||parseRgb(getComputedStyle(card).getPropertyValue('--theme-primary'));if(c)palette=[c];}
  if(!palette.length)palette=[tierColor648(tier)];
  const first=palette[0],mid=palette[Math.floor((palette.length-1)/2)]||first;
- const hotspot=mix648(mix648(first,{r:255,g:255,b:255},.46),mid,.24);
- const accents=palette.length>1?palette.map(c=>mix648(c,{r:255,g:255,b:255},.18)):[rotateHue648(first,-24,.05),rotateHue648(first,24,.11),rotateHue648(first,58,.09)];
- const stops=accents.map((c,i)=>rgba648(c,.28)+' '+(23+i*45/Math.max(1,accents.length-1)).toFixed(2)+'%');
- return {hotspot:rgba648(hotspot,.78),foil:['transparent 10%',...stops,'transparent 82%'].join(',')};
+ const hotspot=mix648(first,mid,.20);
+ // Preserve every configured colour; single colours get adjacent iridescent hues.
+ const accent=c=>{const h=rgbToHsl648(c);return hslToRgb648(h.h,clamp(h.s*1.22,.15,1),clamp(h.l,.38,.68));};
+ const accents=palette.length>1?palette.map(accent):[rotateHue648(accent(first),-34,.07),accent(first),rotateHue648(accent(first),28,.11),rotateHue648(accent(first),65,.10)];
+ const stops=accents.map((c,i)=>rgba648(mix648(c,{r:255,g:255,b:255},.06),.64)+' '+(39+i*22/Math.max(1,accents.length-1)).toFixed(2)+'%');
+ return {hotspot:rgba648(hotspot,.48),foil:['transparent 0%','transparent 30%',...stops,'transparent 70%','transparent 100%'].join(',')};
 }
 // Only prepare a separate background when the visible boundary is demonstrably close to a uniform colour.
 // Complex backgrounds, transparency, edited crops or mismatched masks fall back to a flat card.
-async function depthData(stage,media){
+function depthData(stage,media){
  if(!popoutStrength541(stage)||isMotionMediaSource(stage.src)||hasComposition411(stage.composition411)||!media||media.tagName!=='IMG'||media.hasAttribute('data-composition411'))return null;
  if(!media.complete||!media.naturalWidth)return null;
- const source=media.currentSrc||media.src,cutout=stage.backgroundAlternateSrc335,edit=JSON.stringify(stage.editSettings404||null),old=depthCache.get(stage);
- if(old&&old.source===source&&old.cutout===cutout&&old.edit===edit)return old.promise;
- const entry={source,cutout,edit};entry.promise=(async()=>{
+ const source=media.currentSrc||media.src,removed=stage.backgroundRemovedActive335===true,cutout=backgroundPair541(stage).cutout,edit=JSON.stringify([stage.editSettings404||null,removed]),old=depthCache.get(stage);
+ if(old&&old.source===source&&old.cutout===cutout&&old.edit===edit){depthCache.delete(stage);depthCache.set(stage,old);return old;}
+ const entry={source,cutout,edit,ready:false,data:null};entry.promise=(async()=>{
+  if(removed){const scale=Math.min(1,1000/Math.max(media.naturalWidth,media.naturalHeight)),w=Math.max(1,Math.round(media.naturalWidth*scale)),h=Math.max(1,Math.round(media.naturalHeight*scale));const bg=newCanvas(w,h),front=newCanvas(w,h);front.getContext('2d').drawImage(media,0,0,w,h);return {bg,front,w,h};}
   const src=await editedSource404(cutout,normEdit404(stage.editSettings404));
   const [original,fg]=await Promise.all([loadEditImage404(source),loadEditImage404(src)]);
   if(Math.abs(original.naturalWidth/original.naturalHeight-fg.naturalWidth/fg.naturalHeight)>.015)return null;
@@ -31615,7 +31625,20 @@ async function depthData(stage,media){
   if(n<30)return null;const mean=sum.map(v=>v/n);if(sq.some((v,c)=>Math.sqrt(Math.max(0,v/n-mean[c]**2))>15))return null;
   for(let i=0;i<N;i++)if(expanded[i])for(let c=0;c<3;c++)p[i*4+c]=mean[c];
   bc.putImageData(pixels,0,0);return {bg,front,w,h};
- })().catch(()=>null);depthCache.set(stage,entry);while(depthCache.size>2)depthCache.delete(depthCache.keys().next().value);return entry.promise;
+ })().catch(()=>null).then(data=>{entry.data=data;entry.ready=true;return data;});depthCache.set(stage,entry);while(depthCache.size>2)depthCache.delete(depthCache.keys().next().value);return entry;
+}
+function photoMedia650(card){return card?.querySelector(':scope > .photo-stack > img.photo:not([hidden]):not(.silhouette-photo):not(.video-poster-placeholder228)');}
+function warmCard650(card){if(!permitted(card)||(!prefs.pointer&&!prefs.sensor))return;const media=photoMedia650(card),stage=stages[Number(card.dataset.stageIndex)];if(media&&stage)depthData(stage,media);}
+function scheduleWarm650(){if(warmRaf650||!prefs.enabled||prefs.strength<=0||(!prefs.pointer&&!prefs.sensor))return;warmRaf650=requestAnimationFrame(()=>{warmRaf650=0;const card=cardNow();if(card)warmCard650(card);});}
+function attachDepth650(a,d){
+ const {card,media,stack}=a;
+ if(!d||active!==a||a.depth||!permitted(card)||a.index!==Number(card.dataset.stageIndex)||a.stage!==stages[a.index]||a.source!==a.stage.src||!media.isConnected||media.hidden||photoMedia650(card)!==media||stack!==card.querySelector(':scope > .photo-stack'))return;
+ const style=getComputedStyle(media),w=media.offsetWidth,h=media.offsetHeight;if(!w||!h||media.offsetParent!==stack)return;
+ const layer=document.createElement('div');layer.className='tilt-depth648';layer.setAttribute('aria-hidden','true');
+ Object.assign(layer.style,{left:media.offsetLeft+'px',top:media.offsetTop+'px',width:w+'px',height:h+'px',borderRadius:style.borderRadius});
+ // Reuse prepared canvases; only one viewing card can be active, and reset removes its layer.
+ const b=d.bg,f=d.front;for(const c of [b,f]){c.style.objectFit=style.objectFit;c.style.objectPosition=style.objectPosition;c.style.transform='';layer.append(c);}f.className='tilt-front648';b.className='tilt-back648';
+ stack.insertBefore(layer,media.nextSibling);a.depth=layer;a.front=f;a.back=b;queue();
 }
 function start(card){
  if(!permitted(card))return null;
@@ -31624,18 +31647,8 @@ function start(card){
  const rect=card.getBoundingClientRect(),tier=clamp(Number(card.dataset.colorTier279||stack.dataset.tier)||1,1,10);
  const shine=document.createElement('div');shine.className='tilt-shine648';shine.setAttribute('aria-hidden','true');stack.append(shine);
  const a=active={card,stack,index:i,stage:stages[i],media,shine,rect,tier,x:0,y:0,tx:0,ty:0,source:stages[i]?.src};a.holo=resolveHologram648(a.stage,a.index,a.tier,a.card,a.stack);shine.style.setProperty('--shine-color648',a.holo.hotspot);shine.style.setProperty('--holo-stops648',a.holo.foil);
- // Delay independent canvas preparation until idle and only for a card with existing 3D data.
- if(media&&popoutStrength541(a.stage)&&!isMotionMediaSource(a.stage.src)){
-  const prepare=()=>{if(active!==a||!permitted(card))return;depthData(a.stage,media).then(d=>{
-   if(!d||active!==a||!permitted(card)||a.source!==a.stage.src||!media.isConnected)return;
-   const layer=document.createElement('div');layer.className='tilt-depth648';layer.setAttribute('aria-hidden','true');
-   const style=getComputedStyle(media),w=media.offsetWidth,h=media.offsetHeight;if(!w||!h||media.offsetParent!==stack)return;
-   Object.assign(layer.style,{left:media.offsetLeft+'px',top:media.offsetTop+'px',width:w+'px',height:h+'px',borderRadius:style.borderRadius});
-   const b=newCanvas(d.w,d.h),f=newCanvas(d.w,d.h);b.getContext('2d').drawImage(d.bg,0,0);f.getContext('2d').drawImage(d.front,0,0);
-   for(const c of [b,f]){c.style.objectFit=style.objectFit;c.style.objectPosition=style.objectPosition;layer.append(c);}f.className='tilt-front648';b.className='tilt-back648';
-   stack.insertBefore(layer,media.nextSibling);a.depth=layer;a.front=f;a.back=b;queue();
-  });};if('requestIdleCallback' in window)requestIdleCallback(prepare,{timeout:300});else setTimeout(prepare,80);
- }
+ // Warmed layers attach synchronously before the first paint; a cold card starts immediately without an idle delay.
+ if(media){const entry=depthData(a.stage,media);if(entry){if(entry.ready)attachDepth650(a,entry.data);else entry.promise.then(d=>attachDepth650(a,d));}}
  return a;
 }
 function queue(){if(!raf)raf=requestAnimationFrame(paint);}
@@ -31643,7 +31656,7 @@ function paint(){raf=0;const a=active;if(!a)return;if(!permitted(a.card)||a.inde
  a.x+=(a.tx-a.x)*.24;a.y+=(a.ty-a.y)*.24;const settled=Math.abs(a.tx-a.x)+Math.abs(a.ty-a.y)<.07;if(settled){a.x=a.tx;a.y=a.ty;}
  const mag=Math.min(1,Math.hypot(a.x,a.y)/10),moving=mag>.008;
  a.card.classList.toggle('tilt-active648',moving);a.card.style.setProperty('--tilt-x648',a.x.toFixed(3)+'deg');a.card.style.setProperty('--tilt-y648',a.y.toFixed(3)+'deg');
- a.shine.style.setProperty('--shine-x648',clamp(50-a.y*4.8,0,100)+'%');a.shine.style.setProperty('--shine-y648',clamp(50+a.x*4.8,0,100)+'%');a.shine.style.setProperty('--holo-angle648',((132+a.y*7-a.x*3)).toFixed(2)+'deg');a.shine.style.opacity=String(clamp(mag*(.12+.019*a.tier)*(0.55+prefs.strength/100),0,.92));
+ a.shine.style.setProperty('--shine-x648',clamp(50-a.y*4.8,0,100)+'%');a.shine.style.setProperty('--shine-y648',clamp(50+a.x*4.8,0,100)+'%');a.shine.style.setProperty('--holo-angle648',((132+a.y*7-a.x*3)).toFixed(2)+'deg');a.shine.style.opacity=String(clamp(Math.pow(mag,.65)*(.30+.037*a.tier)*(0.55+prefs.strength/100),0,.82)*.65);a.shine.style.setProperty('--holo-grain650',String(.05+.018*a.tier));
  if(a.depth){const use=moving&&a.media.isConnected&&!a.media.hidden;a.depth.classList.toggle('tilt-depth-on648',use);a.media.classList.toggle('tilt-media648',use);const strength=(.23+.035*a.tier)*(popoutStrength541(a.stage)/30);a.front.style.transform=`translate(${(a.y*strength).toFixed(2)}px,${(-a.x*strength).toFixed(2)}px)`;}
  if(!moving&&settled&&a.tx===0&&a.ty===0){reset();return;}if(!settled)queue();
 }
@@ -31655,7 +31668,7 @@ function fastSwipe(p,e){const dx=e.clientX-p.x,dy=e.clientY-p.y;if(performance.n
 window.addEventListener('pointerdown',e=>{
  if(press&&press.id!==e.pointerId){markConsumed(press);press.card.__cancelReplay648?.();press=null;release();return;}
  if(!prefs.pointer||!e.isPrimary||e.button!==0)return;const c=cardAt(e);if(!c)return;clickBlock=null;swipeBlock=null;
- press={id:e.pointerId,card:c,x:e.clientX,y:e.clientY,time:performance.now(),type:e.pointerType,drag:false};
+ press={id:e.pointerId,card:c,x:e.clientX,y:e.clientY,time:performance.now(),type:e.pointerType,drag:false};warmCard650(c);
 },true);
 window.addEventListener('pointermove',e=>{
  const p=press;if(p&&p.id===e.pointerId){if(!permitted(p.card)){clearGesture();return;}
@@ -31684,13 +31697,19 @@ function orientation(e){if(!prefs.enabled||!prefs.sensor||sensorPermissionPendin
 function syncSensor(){const want=prefs.enabled&&prefs.sensor&&'DeviceOrientationEvent' in window;if(want&&!sensorBound){window.addEventListener('deviceorientation',orientation,{passive:true});sensorBound=true;}else if(!want&&sensorBound){window.removeEventListener('deviceorientation',orientation);sensorBound=false;}base=null;sensorTarget=null;}
 const section=$id('tiltOptions648'),slider=$id('tiltStrength648');
 function refresh(){section.hidden=gameMode576!=='strength';root.dataset.tiltPointer648=String(prefs.enabled&&prefs.pointer&&prefs.strength>0);for(const [id,k] of [['tiltEnabled648','enabled'],['tiltPointer648','pointer'],['tiltSensor648','sensor']]){const el=$id(id);el.setAttribute('aria-checked',String(prefs[k]));el.textContent=prefs[k]?'ON':'OFF';}const details=$id('tiltDetails648');details.hidden=!prefs.enabled;slider.value=prefs.strength;$id('tiltStrengthLabel648').textContent=prefs.strength+'%';slider.style.setProperty('--option-slider-progress',prefs.strength+'%');}
-function save(){try{localStorage.setItem(key,JSON.stringify(prefs));}catch{}refresh();clearGesture();syncSensor();}
+function save(){try{localStorage.setItem(key,JSON.stringify(prefs));}catch{}refresh();clearGesture();syncSensor();scheduleWarm650();}
 $id('tiltEnabled648').onclick=()=>{prefs.enabled=!prefs.enabled;save();};$id('tiltPointer648').onclick=()=>{prefs.pointer=!prefs.pointer;save();};
 $id('tiltSensor648').onclick=async()=>{if(prefs.sensor){prefs.sensor=false;save();return;}if(!('DeviceOrientationEvent' in window)){toast('이 환경에서는 기기 기울기 센서를 지원하지 않습니다.');return;}try{sensorPermissionPending=true;if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted'){toast('기기 기울기 센서 권한이 필요합니다.');return;}prefs.sensor=true;save();}catch{toast('기기 기울기 센서를 사용할 수 없습니다.');}finally{sensorPermissionPending=false;}};
 slider.oninput=()=>{prefs.strength=Number(slider.value);save();};
-const observer=new MutationObserver(()=>{if(active&&!permitted(active.card))clearGesture();if(press&&!permitted(press.card))clearGesture();if(section.hidden!==(gameMode576!=='strength'))refresh();});
+const observer=new MutationObserver(()=>{if(active&&!permitted(active.card))clearGesture();if(press&&!permitted(press.card))clearGesture();if(section.hidden!==(gameMode576!=='strength'))refresh();scheduleWarm650();});
 observer.observe(root,{attributes:true,attributeFilter:['class','data-game-mode576']});for(const id of WINDOW_IDS){const el=$id(id);if(el)observer.observe(el,{attributes:true,attributeFilter:['class']});}
-refresh();syncSensor();
+// The main and preview cards can be rebuilt on every navigation. Warm only the currently visible card,
+// not the whole collection. Image load also covers delayed decode; do not observe animated style changes.
+const warmObserver650=new MutationObserver(scheduleWarm650);
+for(const host of [$id('path'),$id('photoPreviewModal')])if(host)warmObserver650.observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['src','hidden','data-stage-index']});
+document.addEventListener('load',e=>{if(e.target?.matches?.('img.photo')&&e.target.closest(selector))scheduleWarm650();},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleWarm650();});
+refresh();syncSensor();scheduleWarm650();
 })();
 </script>
 </body>
