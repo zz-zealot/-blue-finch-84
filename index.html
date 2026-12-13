@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 667차</title>
+<title>사진 해금 게임 668차</title>
+<!-- 668차: 공개 모드 복구 음성은 강화 모드 강등 음성 데이터와 확률을 공유. -->
 <!-- 667차: 결과 음성의 수명을 미니게임 및 성공 연출과 분리, 다음 사용자 지정 음성 재생 시 교체. -->
 <!-- 666차: 등록 음성 파일명은 일반 텍스트, 이름 변경은 독립 연필 아이콘. -->
 <!-- 665차: 등록 음성 이름 변경, 음성 편집 파일명 입력, 일반 성공·실패·강등 음성 재생 중 배경음 덕킹. -->
@@ -1869,7 +1870,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 667차">
+<meta name="generator" content="사진 해금 게임 668차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -9635,7 +9636,7 @@ function commonSfx658(value){
  return {success:audio(o.success),failure:audio(o.failure),down:audio(o.down),successChance:chance(o.successChance,100),failureChance:chance(o.failureChance,100),downChance:chance(o.downChance,100)};
 }
 function effectKey658(target){return ({success:'successAudio294',special:'specialVoice442',failure:'failureAudio658',down:'demotionAudio658'})[target];}
-function effectLabel658(target){return ({success:'성공 효과음',special:'특별 성공 연출 음성',failure:'실패 효과음',down:'강등 효과음'})[target];}
+function effectLabel658(target){return ({success:'성공 효과음',special:'특별 성공 연출 음성',failure:'실패 효과음',down:gameMode576==='reveal'?'복구 효과음':'강등 효과음'})[target];}
 function normalizePresetBgm442(value){
  const o=value&&typeof value==='object'?value:{};
  const colors=Array.isArray(o.colors)?o.colors.filter(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)).slice(0,8):[];
@@ -13147,7 +13148,7 @@ async function revealFailure579(restore,prob=revealProbNow579()){
    finally{revealRecord586(r,false);revealPending579=null;r.losses++;r.part=part;r.restores++;gainRecovery636(r,key,base);showRecoveryProbability637(recovery,sequence);sequence.close();saveRevealProgress636();}
    syncRevealAudio584();
   }else{revealRecord586(r,false);revealPending579=null;r.losses++;saveRevealProgress636();}
-  revealRegionFlash581(change);audioStart();sharedFailureVisual581(prob);window.playFailureAudio658?.(stages.indexOf(revealTargets579()[r.target]),false);
+  revealRegionFlash581(change);audioStart();sharedFailureVisual581(prob);window.playFailureAudio658?.(stages.indexOf(revealTargets579()[r.target]),recover);
   await new Promise(resolve=>setTimeout(resolve,620));
  }finally{revealOutcome620=null;transitioning=false;setTransitionLock(false);draw();saveData();}
 }
@@ -26580,8 +26581,7 @@ function fitDesktopPreview384(){
     const card=liveStages()[index];return kind==='success'?getAudioRecord(index):sfxRecord658(card?.[effectKey658(kind)],card);
    }
    function syncIndividual658(){
-    if(gameMode576==='reveal'&&individualType658==='down')individualType658='success';
-    for(const b of individualTabs658.children){const on=b.dataset.effect658===individualType658;b.hidden=gameMode576==='reveal'&&b.dataset.effect658==='down';b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));}
+    for(const b of individualTabs658.children){const on=b.dataset.effect658===individualType658;b.hidden=false;b.textContent=effectLabel658(b.dataset.effect658).replace(' 효과음','');b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));}
     const record=individualRecord658();window.syncAudioRow642?.('successAudioName294',record);
     $('successAudioRemove294').disabled=$('successAudioPreview294').disabled=!record;
     individualHint658.hidden=!!record;
@@ -29745,7 +29745,7 @@ document.addEventListener('dragleave',e=>{if(dropZone505&&!dropZone505.contains(
 document.addEventListener('drop',e=>{const zone=photoDropZone505(e.target);clearDrop505();if(!zone||!e.dataTransfer)return;const files=Array.from(e.dataTransfer.files||[]),links=e.dataTransfer.getData('text/uri-list').split(/\r?\n/).filter(x=>x&&!x.startsWith('#'));if(!files.length&&!links.length)return;e.preventDefault();e.stopPropagation();const start=visibleWindow()==='editmodal'?appendIndex505():viewed;if(files.length){void importPhotos505(files,start);return;}openImageUrl505(start);if(visibleWindow()==='imageUrl505'){$('imageUrlInput505').value=links.join('\n');$('imageUrlAdd505').click();}});
 document.addEventListener('paste',e=>{if(!photoImportContext505()||isTextEntry505(e.target))return;const files=Array.from(e.clipboardData?.files||[]).filter(isSupportedImageFile);if(!files.length){for(const item of Array.from(e.clipboardData?.items||[])){if(item.kind==='file'&&/^image\//i.test(item.type)){const file=item.getAsFile();if(file)files.push(file);}}}if(!files.length){if(editShortcutContext506(e)&&editClipboard506&&e.clipboardData?.getData('text/plain')===editClipboard506.marker){e.preventDefault();if(importBusy505||urlBusy505)return;const copies=editClipboard506.cards.map(cloneEditCard506);const next=stages.length===1&&!hasRealPhoto(stages[0])?copies:[...stages,...copies];finishEditCopies506(next);toast(`${copies.length}개 카드 붙여넣기 완료`);}return;}e.preventDefault();for(const file of files){if(/^image\.(png|jpg|jpeg|webp)$/i.test(file.name))file.__clipboardGeneric505=true;}void importPhotos505(files,visibleWindow()==='editmodal'?appendIndex505():viewed);});
 let audioTargets505=[],audioTarget505='success',audioMethod505='name',audioBusy505=false,audioFinished514=false;
-function syncBatchAudio505(){const root=$('audioBatch505');for(const b of root.querySelectorAll('[data-target505]'))b.hidden=gameMode576==='reveal'&&['special','down'].includes(b.dataset.target505);for(const b of root.querySelectorAll('[data-target505],[data-method505]')){const on=b.dataset.target505===audioTarget505||b.dataset.method505===audioMethod505;b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));b.disabled=audioBusy505||audioFinished514;}$('audioBatchCount505').textContent=`선택된 사진 ${audioTargets505.length}장`;$('audioBatchHint505').textContent=audioMethod505==='name'?'파일명 또는 사진 문구가 같은 음성을 연결합니다.':'사진 선택 번호에 맞춰 선택한 음성 파일을 순서대로 연결합니다.';$('audioDrop505').disabled=audioBusy505||audioFinished514;}
+function syncBatchAudio505(){const root=$('audioBatch505');for(const b of root.querySelectorAll('[data-target505]')){b.hidden=gameMode576==='reveal'&&b.dataset.target505==='special';b.textContent=effectLabel658(b.dataset.target505);}for(const b of root.querySelectorAll('[data-target505],[data-method505]')){const on=b.dataset.target505===audioTarget505||b.dataset.method505===audioMethod505;b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));b.disabled=audioBusy505||audioFinished514;}$('audioBatchCount505').textContent=`선택된 사진 ${audioTargets505.length}장`;$('audioBatchHint505').textContent=audioMethod505==='name'?'파일명 또는 사진 문구가 같은 음성을 연결합니다.':'사진 선택 번호에 맞춰 선택한 음성 파일을 순서대로 연결합니다.';$('audioDrop505').disabled=audioBusy505||audioFinished514;}
 $('editAudio505').onclick=()=>{if(audioBusy505||challengeActive394())return;audioTargets505=Array.from(editSelection405).filter(stage=>stages.includes(stage)&&hasRealPhoto(stage));if(!audioTargets505.length)return;audioTarget505='success';audioMethod505='name';audioFinished514=false;syncBatchAudio505();openWindow('audioBatch505');};
 for(const b of $('audioBatch505').querySelectorAll('[data-target505],[data-method505]'))b.onclick=()=>{if(b.dataset.target505)audioTarget505=b.dataset.target505;if(b.dataset.method505)audioMethod505=b.dataset.method505;syncBatchAudio505();};
 for(const id of ['audioBatchClose505','audioBatchDone505'])$(id).onclick=()=>closeWindow('audioBatch505');$('audioBatch505').addEventListener('click',event=>{if(isBackdropClick528(event,$('audioBatch505')))$('audioBatchClose505').click();});
@@ -31851,7 +31851,7 @@ function audioCardTarget642(card,record,apply){
 new MutationObserver(()=>{if(audioSession642&&!audioModal642.classList.contains('show'))window.closeAudioEditor642();}).observe(audioModal642,{attributes:true,attributeFilter:['class']});
 
 let audioLibrarySession643=null;
-function collectAudio643(){const map=new Map();const add=(r,where)=>{if(!r?.dataUrl||!/^data:audio\//i.test(r.dataUrl))return;let item=map.get(r.dataUrl);if(!item){item={record:{name:r.name||'음성',dataUrl:r.dataUrl,...audioDurationMeta642(r)},uses:new Set(),count:0};map.set(r.dataUrl,item);}item.uses.add(where);item.count++;};for(const card of stages){add(card.successAudio294,'성공 효과음');add(sfxRecord658(card.failureAudio658,card),'실패 효과음');add(sfxRecord658(card.demotionAudio658,card),'강등 효과음');add(card.specialVoice442,'특별 성공 효과음');add(card.specialExitAudio563,'특별 종료 효과음');}add(presetBgm442.audio,'배경음');add(presetBgm442.commonSfx658?.success,'공통 성공 효과음');add(presetBgm442.commonSfx658?.failure,'공통 실패 효과음');add(presetBgm442.commonSfx658?.down,'공통 강등 효과음');return [...map.values()];}
+function collectAudio643(){const map=new Map();const add=(r,where)=>{if(!r?.dataUrl||!/^data:audio\//i.test(r.dataUrl))return;let item=map.get(r.dataUrl);if(!item){item={record:{name:r.name||'음성',dataUrl:r.dataUrl,...audioDurationMeta642(r)},uses:new Set(),count:0};map.set(r.dataUrl,item);}item.uses.add(where);item.count++;};for(const card of stages){add(card.successAudio294,'성공 효과음');add(sfxRecord658(card.failureAudio658,card),'실패 효과음');add(sfxRecord658(card.demotionAudio658,card),effectLabel658('down'));add(card.specialVoice442,'특별 성공 효과음');add(card.specialExitAudio563,'특별 종료 효과음');}add(presetBgm442.audio,'배경음');add(presetBgm442.commonSfx658?.success,'공통 성공 효과음');add(presetBgm442.commonSfx658?.failure,'공통 실패 효과음');add(presetBgm442.commonSfx658?.down,'공통 '+effectLabel658('down'));return [...map.values()];}
 function renderAudioLibrary643(){const q=audioLibrarySession643;if(!q)return;const host=$('audioLibList643'),search=$('audioLibSearch643').value.toLowerCase();host.replaceChildren();for(const item of q.items){const uses=[...item.uses].join(' · ');if(!(item.record.name+' '+uses).toLowerCase().includes(search))continue;const row=document.createElement('div');row.className='audio-lib-item643'+(q.selected===item?' selected643':'');const select=document.createElement('button');select.type='button';select.setAttribute('aria-pressed',String(q.selected===item));const name=document.createElement('strong');name.textContent=item.record.name;const meta=document.createElement('small');meta.textContent=(item.record.duration642?audioTime642(item.record.duration642)+' · ':'')+uses+' · '+item.count+'곳';select.append(name,meta);select.onclick=()=>{q.selected=item;for(const el of host.children){const on=el===row;el.classList.toggle('selected643',on);el.firstElementChild.setAttribute('aria-pressed',String(on));}$('audioLibApply643').disabled=false;};const play=document.createElement('button');play.type='button';play.setAttribute('data-audio-row-play642','');audioIcon642(play,'play','재생');play.onclick=()=>toggleAudioPreview508(play,item.record,1,true);const download=document.createElement('button');download.type='button';audioIcon642(download,'download','음성 다운로드');download.onclick=()=>downloadAudio663(item.record);const rename=document.createElement('button');rename.type='button';audioIcon642(rename,'rename','음성 이름 변경');rename.onclick=()=>openAudioRename665(item.record);row.append(select,play,rename,download);host.append(row);}if(!host.children.length)host.textContent='등록된 음성이 없습니다.';$('audioLibApply643').disabled=!q.selected;}
 function openAudioLibrary643(commit){if(audioLibrarySession643)return;audioLibrarySession643={items:collectAudio643(),selected:null,commit};$('audioLibSearch643').value='';renderAudioLibrary643();openWindow('audioLibrary643');}
 function closeAudioLibrary643(){audioLibrarySession643=null;stopAudioPreview508();closeWindow('audioLibrary643',{force:true});}
@@ -31874,11 +31874,11 @@ $('presetBgmModal442').after(commonModal658);$('commonRowHost658').append(common
 $('presetBgmControl442').insertAdjacentHTML('afterend','<div class="probability-batch-control352" id="commonSfxControl658"><strong>공통 효과음</strong><span id="commonStatus658">미등록</span><button type="button" id="commonOpen658" class="probability-batch-apply352">설정</button></div>');
 let commonType658='success';
 function currentCommon658(){return commonSfx658(presetBgm442.commonSfx658);}
-function renderCommon658(){const o=currentCommon658();if(gameMode576==='reveal'&&commonType658==='down')commonType658='success';
- for(const b of $('commonTabs658').children){b.hidden=gameMode576==='reveal'&&b.dataset.common658==='down';const on=b.dataset.common658===commonType658;b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));}
+function renderCommon658(){const o=currentCommon658();
+ for(const b of $('commonTabs658').children){b.hidden=false;b.textContent=effectLabel658(b.dataset.common658).replace(' 효과음','');const on=b.dataset.common658===commonType658;b.classList.toggle('selected442',on);b.setAttribute('aria-pressed',String(on));}
  $('commonTitle658').textContent=effectLabel658(commonType658);const record=o[commonType658];syncAudioRow642('commonAudioName658',record);$('commonEmpty660').hidden=!!record;$('commonAudioRemove658').disabled=$('commonAudioPreview658').disabled=!record;
- for(const k of ['success','failure','down']){const slider=$(k+'Chance658');slider.closest('[data-prob658]').hidden=k==='down'&&gameMode576==='reveal';slider.value=o[k+'Chance'];$(k+'Value658').textContent=slider.value+'%';syncOptionSliderFill535(slider);}
- $('commonStatus658').textContent=[o.success?'성공':null,o.failure?'실패':null,o.down&&gameMode576!=='reveal'?'강등':null].filter(Boolean).join(' · ')||'미등록';
+ for(const k of ['success','failure','down']){const slider=$(k+'Chance658');const panel=slider.closest('[data-prob658]');panel.hidden=false;panel.querySelector('label').firstChild.nodeValue=effectLabel658(k)+' ';slider.value=o[k+'Chance'];$(k+'Value658').textContent=slider.value+'%';syncOptionSliderFill535(slider);}
+ $('commonStatus658').textContent=[o.success?'성공':null,o.failure?'실패':null,o.down?effectLabel658('down').replace(' 효과음',''):null].filter(Boolean).join(' · ')||'미등록';
 }
 function changeCommon658(change){if(challengeActive394())return;stopAudioPreview508();presetBgm442={...presetBgm442,commonSfx658:commonSfx658({...currentCommon658(),...change})};editDraft404.enabled=true;saveData();renderCommon658();}
 $('commonOpen658').onclick=()=>{if(challengeActive394())return;commonType658='success';renderCommon658();openWindow('commonSfxModal658');};
@@ -31888,7 +31888,7 @@ for(const k of ['success','failure','down']){const slider=$(k+'Chance658');slide
 $('commonAudioPreview658').onclick=()=>toggleAudioPreview508($('commonAudioPreview658'),currentCommon658()[commonType658],.3825*Math.max(0,Math.min(1,Number($('sfxVolume').value)/100)),sfxOn);
 $('commonAudioRemove658').onclick=()=>{stopAudioPreview508();changeCommon658({[commonType658]:null});};
 bindAudioRow642('commonAudioFile658',()=>{const owner=stages,kind=commonType658;return {record:currentCommon658()[kind],valid:()=>owner===stages&&!challengeActive394(),commit:next=>changeCommon658({[kind]:next})};});
-const oldSyncBgm658=window.syncPresetBgm442;window.syncPresetBgm442=(...args)=>{oldSyncBgm658?.(...args);renderCommon658();};window.refreshCommonSfx658=()=>{const o=presetBgm442.commonSfx658;$('commonStatus658').textContent=[o?.success?'성공':null,o?.failure?'실패':null,o?.down&&gameMode576!=='reveal'?'강등':null].filter(Boolean).join(' · ')||'미등록';};renderCommon658();
+const oldSyncBgm658=window.syncPresetBgm442;window.syncPresetBgm442=(...args)=>{oldSyncBgm658?.(...args);renderCommon658();};window.refreshCommonSfx658=()=>{const o=presetBgm442.commonSfx658;$('commonStatus658').textContent=[o?.success?'성공':null,o?.failure?'실패':null,o?.down?effectLabel658('down').replace(' 효과음',''):null].filter(Boolean).join(' · ')||'미등록';};renderCommon658();
 // Exactly one custom clip per failed outcome; only actual demotion selects the down clip.
 let failurePlayer658=null;
 function chooseFailureAudio658(card,common,demoted){
@@ -31921,13 +31921,14 @@ renderBgm442();
 
 </script>
 <style id="effect658Style">
-#successAudioSettings294 .effect-tabs658{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:6px;width:100%}html[data-game-mode576="reveal"] #successAudioSettings294 .effect-tabs658{grid-template-columns:repeat(2,minmax(0,1fr))}
+#successAudioSettings294 .effect-tabs658{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:6px;width:100%}
 #successAudioSettings294 .effect-tabs658 button{min-height:34px;border-radius:10px;font-size:13px;padding:5px 4px}
 #successAudioSettings294 .effect-hint658{font-size:11px;color:var(--muted);text-align:center;margin-bottom:5px}
 #audioBatch505 [data-target505][hidden],#successAudioSettings294 [hidden],#commonSfxModal658 [hidden]{display:none!important}
 #audioBatch505 .pb442-mode:has([data-target505]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-game-mode576="reveal"] #audioBatch505 [data-target505="down"]{grid-column:1/-1}
 #commonSfxModal658 #commonTabs658{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-html[data-game-mode576="reveal"] #commonSfxModal658 #commonTabs658{grid-template-columns:repeat(2,minmax(0,1fr))}
+
 #commonSfxModal658 .audio-row642{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
 #commonSfxModal658 .audio-actions642 button{width:34px;height:34px;padding:0;flex:none}
 #commonSfxModal658 .audio-choose643{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
