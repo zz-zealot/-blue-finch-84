@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 729차</title>
-<meta name="application-version" content="729">
+<title>사진 해금 게임 734차</title>
+<meta name="application-version" content="734">
 <!-- 713차: 등장 게임·이벤트 분류, 최종 게임 지정 및 공통 최종 성공 연출. -->
 <!-- 712차: 렌티큘러 일괄 설정 명칭 정리 및 일괄 해제 시 수동 효과도 비활성화. -->
 <!-- 711차: 렌티큘러 일괄 설정 적용 대상 선택 제거. -->
@@ -9092,6 +9092,25 @@ html[data-game-mode576="reveal"].game-busy .reveal-frame579.peek-cursor590,html[
 .recovery-config708 small{display:block;margin-top:8px;color:var(--muted);line-height:1.4}
 </style>
 <!-- 714차: YES or NO, 최종 게임별 연출, 플링코 등장 확률 -->
+<style id="yn-basic-list-734">
+#ynQuestionModal717 .yn-built-row734 .yn-num717{height:40px;min-height:40px;flex-shrink:0;touch-action:manipulation}
+#ynQuestionModal717 .yn-batch-off734{min-height:38px;padding:7px 10px!important;white-space:normal}
+#ynQuestionModal717 .yn-list-head733 .yn-count733{min-width:0}
+@media(max-width:420px){#ynQuestionModal717 .yn-built-row734 .yn-num717{height:42px;min-height:42px}#ynQuestionModal717 .yn-batch-off734{font-size:11px;padding:6px!important}}
+
+#ynQuestionModal717 .yn-tabs723>button[data-yn-tab723="all"]{--yn-tab-bg723:#28725c;--yn-tab-border723:#70d6b0;}
+#ynQuestionModal717 .yn-tabs723{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+#ynQuestionModal717 .yn-tabs723>button{min-width:0;white-space:nowrap;padding:6px 3px!important;min-height:36px;}
+#ynQuestionModal717 .yn-info733 .yn-kind734[data-kind734="positive"]{color:#78aaff;}
+#ynQuestionModal717 .yn-info733 .yn-kind734[data-kind734="negative"]{color:#f49199;}
+#ynQuestionModal717 .yn-info733 .yn-kind734[data-kind734="mixed"]{color:#d8a4ff;}
+body.light-mode #ynQuestionModal717 .yn-info733 .yn-kind734[data-kind734="positive"]{color:#28539a;}
+body.light-mode #ynQuestionModal717 .yn-info733 .yn-kind734[data-kind734="negative"]{color:#943d48;}
+body.light-mode #ynQuestionModal717 .yn-info733 .yn-kind734[data-kind734="mixed"]{color:#8139a5;}
+#ynQuestionModal717 .yn-list-head733{flex-wrap:wrap!important;}
+#ynQuestionModal717 .yn-all-toggle734{min-width:76px;min-height:38px;white-space:nowrap;}
+@media(max-width:420px){#ynQuestionModal717 .yn-tabs723>button{font-size:10px!important;}#ynQuestionModal717 .yn-count733{min-width:64px!important;}}
+</style>
 </head><body><script>document.body.classList.toggle("light-mode",document.documentElement.dataset.initialTheme395==="light");
 window.addEventListener('keydown',event=>{
   const loader=document.getElementById('presetLoadProgress690');
@@ -9746,14 +9765,20 @@ async function applyYesNo714(q){
  else if(['media','audio','wait'].includes(q.kind))await ynForced717(q);
  else if(q.kind==='wheel'){if(q.value){run.yesNoExtraWheel714=true;if(gameMode576==='reveal')delete run.lucky588;else delete run.lucky466;}else run.yesNoSkipWheel714=nextWheelCount714(attempts);saveEvent714();}
 }
+function ynEffectName733(q){const risk=gameMode576==='reveal'?'복구 확률':'강등 확률';switch(q.kind){case 'prob':return q.value>eventProbability714()?'성공 확률 증가!':'성공 확률 감소!';case 'ticket':return q.value>(window.challengeTicketState394?.().tickets||0)?'강등 방어권 획득!':'강등 방어권 감소!';case 'risk':return risk+(q.value>ynRisk717().value?' 증가!':' 감소!');case 'series':return q.value===100?'연속 성공 확정!':'연속 실패 확정!';case 'move':return (gameMode576==='reveal'?'구간':'단계')+(q.value>0?' 전진!':' 후퇴!');case 'wheel':return q.value?'행운의 휠 획득!':'다음 행운의 휠 포기';case 'wait':return '일정 시간 대기';default:return ynResult717(q);}}
+function ynStatBefore733(q){if(q.kind==='prob'||q.kind==='series')return {value:eventProbability714(),kind:'prob'};if(q.kind==='risk')return {value:ynRisk717().value,kind:'risk'};if(q.kind==='ticket')return {value:window.challengeTicketState394?.().tickets||0,kind:'ticket'};if(q.kind==='move'){const stats=$('gameStats');return {kind:'move',value:eventProgress714().at,stage:stats?.querySelector('.stage-stat strong')?.textContent,part:stats?.querySelector('.stage-stat small')?.textContent};}return null;}
+async function ynStatAfter733(q,before,run){const kind=before.kind,stats=$('gameStats');if(!stats)return;let target,after,format,restore;
+ if(kind==='ticket'){target=stats.querySelector('.ticket-compact-count271');after=window.challengeTicketState394?.().tickets??q.value;format=v=>`${Math.round(v)}/${rules527().max}장`;}
+ else if(kind==='move'){target=stats.querySelector('.stage-stat strong');after=eventProgress714().at;const final=target?.textContent||'',part=stats.querySelector('.stage-stat small'),partFinal=part?.textContent;const a=String(before.stage||'').match(/^(\d+)\s*\/\s*(\d+)$/),b=final.match(/^(\d+)\s*\/\s*(\d+)$/);if(gameMode576==='reveal'&&part&&a&&b&&a[1]===b[1]&&before.part&&partFinal){const pa=before.part.match(/구간 (\d+) \/ (\d+)/),pb=partFinal.match(/구간 (\d+) \/ (\d+)/);if(pa&&pb){target=part;before.value=Number(pa[1]);after=Number(pb[1]);format=v=>`구간 ${Math.round(v)} / ${pb[2]}`;}}if(!format&&a&&b){before.value=Number(a[1]);after=Number(b[1]);format=v=>`${Math.round(v)} / ${b[2]}`;}if(!format){pulseLuckyStat466(target?.parentElement,{color:q.value>0?'#35c77a':'#f45c70',duration:850});return;}}
+ else{riskPage717=kind==='risk';updateProbabilityStats435();target=stats.querySelector('.prob-stat > strong');after=kind==='risk'?ynRisk717().value:eventProbability714();format=v=>formatProbability636(v)+'%';restore=()=>{if(kind==='risk')riskPage717=true;else riskPage717=false;updateProbabilityStats435();};}
+ if(!target||!Number.isFinite(after)||!Number.isFinite(before.value))return;const color=after>=before.value?'#35c77a':'#f45c70',saved=target.innerHTML,style=target.style.getPropertyValue('color'),priority=target.style.getPropertyPriority('color');const cell=target.closest('.prob-stat,.stage-stat,.ticket-stat-card271');target.style.setProperty('color',color,'important');pulseLuckyStat466(cell,{color,duration:850});const started=performance.now();try{await new Promise(resolve=>{const tick=now=>{if(!target.isConnected||eventRun714()!==run){resolve();return;}const x=Math.min(1,(now-started)/800),ease=1-Math.pow(1-x,3);target.textContent=format(before.value+(after-before.value)*ease);if(x<1)requestAnimationFrame(tick);else resolve();};target.textContent=format(before.value);requestAnimationFrame(tick);});await luckyPause466(180);}finally{if(target.isConnected){target.innerHTML=saved;if(style)target.style.setProperty('color',style,priority);else target.style.removeProperty('color');}restore?.();}}
 function openYesNo714(){
  const q=yesNoPending714(),run=eventRun714();if(!q||spinning||transitioning||visibleWindow()||yesNoModal714||yesNoHandoff714)return;
  const box=$('modal').querySelector('.modalbox');resetDesktopGameFit503(box);box.style.height='';box.style.minHeight='';box.style.removeProperty('zoom');box.style.removeProperty('width');box.onkeydown=box.onkeyup=box.onfocusout=null;clearModalOutcomeEffect();box.dataset.gameType='yesno';delete box.dataset.final713;delete box.dataset.finalPlayed713;
  box.innerHTML=`<h2 class="yesno-title714"><span class="yn-title-yes717">YES</span> or <span class="yn-title-no717">NO</span></h2><div class="yesno-question714"><canvas class="yesno-mosaic714 yesno-pixel716" role="img" aria-label="가려진 질문"></canvas><strong id="yesNoQuestion714" class="yesno-secret716" aria-hidden="true"></strong></div><div class="yesno-options714"><button type="button" class="secondary yesno-choice714 yes714">YES</button><button type="button" class="secondary yesno-choice714 no714">NO</button></div><div id="yesNoOutcome714" class="yesno-outcome714" aria-live="polite" hidden></div><button type="button" class="secondary yesno-skip714" id="yesNoSkip714" hidden disabled>연출 스킵하기</button><button class="challenge-close" type="button" aria-label="YES or NO 닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
  const question=$('yesNoQuestion714'),mosaic=box.querySelector('.yesno-mosaic714'),out=$('yesNoOutcome714'),skip=$('yesNoSkip714'),buttons=[...box.querySelectorAll('.yesno-choice714')];
  let phase='intro',choice=null,skipped=false,waitResolve=null,waitTimer=0,raf=0,heart=0,heartSecond=0;
- let grow729=null;
- const showArea729=node=>{if(!node.hidden)return;grow729?.cancel();const from=box.offsetHeight;node.hidden=false;const to=box.offsetHeight;if(to!==from&&box.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){grow729=box.animate([{height:from+'px'},{height:to+'px'}],{duration:180,easing:'ease-out'});}};
+ const showArea730=node=>{node.hidden=false;};
  buttons.forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&phase==='select'&&!b.disabled)ynHover729();});b.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&phase==='select'&&!b.disabled)ynHover729();});});
  // 716: pixelate a raster of the actual question, not a random overlay.
  question.textContent=q.text;
@@ -9795,21 +9820,20 @@ function openYesNo714(){
  const click=e=>{if((phase==='intro'||phase==='reveal'||phase==='result')&&!e.target.closest('button')){e.stopImmediatePropagation();skipNow();}};
  document.addEventListener('keydown',key,true);box.addEventListener('click',click,true);skip.onclick=skipNow;
  const canClose=()=>phase==='intro'||phase==='select';
- const cleanupBeforeChoice=()=>{phase='done';resize716?.disconnect();skipped=true;cutWait();stopHeart();stopYesNoMusic714();updateMiniDuck459(1);cancelAnimationFrame(raf);document.removeEventListener('keydown',key,true);box.removeEventListener('click',click,true);box.classList.remove('yesno-intro714');grow729?.cancel();stopYnHover729();yesNoModal714=null;luckyControls466(false);setGameBusy(false);retainYesNoButton729();};
+ const cleanupBeforeChoice=()=>{phase='done';resize716?.disconnect();skipped=true;cutWait();stopHeart();stopYesNoMusic714();updateMiniDuck459(1);cancelAnimationFrame(raf);document.removeEventListener('keydown',key,true);box.removeEventListener('click',click,true);box.classList.remove('yesno-intro714');stopYnHover729();yesNoModal714=null;luckyControls466(false);setGameBusy(false);retainYesNoButton729();};
  yesNoModal714={run,canClose,cleanupBeforeChoice};box.querySelector('.challenge-close').onclick=()=>closeWindow('modal');openWindow('modal');setGameBusy(true,{preserveSuccess:true});luckyControls466(true);startYesNoMusic714();drawPixel716();resize716?.observe(host716);box.classList.add('yesno-intro714');buttons.forEach(b=>b.disabled=true);
  (async()=>{await wait(420);if(phase!=='intro')return;box.classList.remove('yesno-intro714');skipped=false;phase='select';buttons.forEach(b=>b.disabled=false);skip.disabled=true;skip.hidden=true;})().catch(console.error);
  const pick=async(yes,button)=>{
-  if(phase!=='select')return;const mixed=q.kind==='mixed725',selected=mixed?q[yes?'yes725':'no725']:q,apply=mixed||yes;choice=yes;phase='reveal';syncChallengeCloseDisabled324();skipped=false;buttons.forEach(b=>b.disabled=true);button.classList.add('yesno-chosen714');showArea729(skip);skip.disabled=false;stopYesNoMusic714();audioStart();heartbeat();heart=setInterval(heartbeat,690);
+  if(phase!=='select')return;const mixed=q.kind==='mixed725',selected=mixed?q[yes?'yes725':'no725']:q,apply=mixed||yes;choice=yes;phase='reveal';syncChallengeCloseDisabled324();skipped=false;buttons.forEach(b=>b.disabled=true);button.classList.add('yesno-chosen714');showArea730(skip);skip.disabled=false;stopYesNoMusic714();audioStart();heartbeat();heart=setInterval(heartbeat,690);
   try{
    await wait(1150);stopHeart();if(!skipped){tone(480,.1,'triangle',.05);tone(920,.15,'sine',.04);}sourceKey716='';await revealPixels716();mosaic.hidden=true;resize716?.disconnect();question.classList.remove('yesno-secret716');question.removeAttribute('aria-hidden');phase='reading';skipped=false;skip.disabled=true;await wait(650);skip.disabled=false;
-   phase='result';const neutral=selected.positive===null,good=mixed?selected.positive===true:yes===selected.positive;out.classList.toggle('yesno-good714',!neutral&&good);out.classList.toggle('yesno-bad714',!neutral&&!good);if(!neutral)playSharedOutcomeEffect(good,1);if(!skipped&&!neutral){if(gameMode576==='reveal')luckySound466(good?[523,659,784]:[220,165],.048);else resultAudio(good);}
-   const showResult725=text=>{out.textContent=mixed&&selected.resultText725?`${selected.resultText725}\n${text}`:text;showArea729(out);};
-   if(!apply)showResult725('현재 상태 유지');else if(selected.kind==='prob'||selected.kind==='ticket'){
-    const old=selected.kind==='prob'?eventProbability714():(window.challengeTicketState394?.().tickets||0),suffix=selected.kind==='prob'?'%':'장';const t0=performance.now();await new Promise(resolve=>{const tick=now=>{const x=skipped?1:Math.min(1,(now-t0)/800);showResult725(`${Math.round(old)}${suffix} → ${Math.round(old+(selected.value-old)*x)}${suffix}`);if(x<1)raf=requestAnimationFrame(tick);else resolve();};raf=requestAnimationFrame(tick);});
-   }else if(selected.kind==='move')showResult725(`${Math.abs(selected.value)}${gameMode576==='reveal'?'구간':'단계'} ${selected.value>0?'전진':'후퇴'}`);else if(selected.kind==='wheel')showResult725(selected.value?'행운의 휠 획득!':'다음 행운의 휠 포기');else showResult725(ynResult717(selected));
-   await wait(1600);phase='done';delete run.yesNoPending714;saveEvent714();await closeWindow('modal',{force:true});clearModalOutcomeEffect();grow729?.cancel();if(apply&&eventRun714()===run)await applyYesNo714(selected);
+   phase='result';const neutral=selected.positive===null,good=mixed?selected.positive===true:yes===selected.positive;out.className=`challenge-outcome-popup game-element-center global-top-result yesno-result730 ${neutral?'neutral730':good?'success':'failure'}`;out.setAttribute('role','status');if(!neutral)playSharedOutcomeEffect(good,1);if(!skipped&&!neutral){if(gameMode576==='reveal')luckySound466(good?[523,659,784]:[220,165],.048);else resultAudio(good);}
+   const showResult725=text=>{const label=mixed&&selected.resultText725?`${selected.resultText725}\n${text}`:text;if(out.textContent!==label)out.textContent=label;showArea730(out);};
+    if(!apply)showResult725('현재 상태 유지');else showResult725(ynEffectName733(selected));
+    await wait(1600);phase='done';const before733=apply?ynStatBefore733(selected):null;delete run.yesNoPending714;saveEvent714();await closeWindow('modal',{force:true});clearModalOutcomeEffect();if(apply&&eventRun714()===run){await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));await applyYesNo714(selected);if(before733&&eventRun714()===run)await ynStatAfter733(selected,before733,run);}
+
   }catch(e){console.error('YES or NO 결과 처리 실패',e);toast('이벤트 처리 중 오류가 발생했습니다.');}
-  finally{grow729?.cancel();stopYnHover729();clearModalOutcomeEffect();resize716?.disconnect();stopHeart();stopYesNoMusic714();updateMiniDuck459(1);cancelAnimationFrame(raf);clearTimeout(waitTimer);document.removeEventListener('keydown',key,true);box.removeEventListener('click',click,true);box.classList.remove('yesno-intro714');yesNoModal714=null;luckyControls466(false);setGameBusy(false);draw();saveData();if(apply&&selected.kind==='again'&&eventRun714()===run&&yesNoPending714()){setTimeout(()=>{if(eventRun714()===run&&!visibleWindow()&&!spinning&&!transitioning)openYesNo714();},180);}if(apply&&selected.kind==='wheel'&&selected.value&&eventRun714()===run){if(gameMode576==='reveal'&&revealStageComplete583(run))await revealNextStage583();const launch=()=>{if(eventRun714()!==run||!run.yesNoExtraWheel714)return;if(visibleWindow()||spinning||transitioning){setTimeout(launch,70);return;}openLucky466();};setTimeout(launch,100);}}
+  finally{stopYnHover729();clearModalOutcomeEffect();resize716?.disconnect();stopHeart();stopYesNoMusic714();updateMiniDuck459(1);cancelAnimationFrame(raf);clearTimeout(waitTimer);document.removeEventListener('keydown',key,true);box.removeEventListener('click',click,true);box.classList.remove('yesno-intro714');yesNoModal714=null;luckyControls466(false);setGameBusy(false);draw();saveData();if(apply&&selected.kind==='again'&&eventRun714()===run&&yesNoPending714()){setTimeout(()=>{if(eventRun714()===run&&!visibleWindow()&&!spinning&&!transitioning)openYesNo714();},180);}if(apply&&selected.kind==='wheel'&&selected.value&&eventRun714()===run){if(gameMode576==='reveal'&&revealStageComplete583(run))await revealNextStage583();const launch=()=>{if(eventRun714()!==run||!run.yesNoExtraWheel714)return;if(visibleWindow()||spinning||transitioning){setTimeout(launch,70);return;}openLucky466();};setTimeout(launch,100);}}
  };
  buttons[0].onclick=()=>void pick(true,buttons[0]);buttons[1].onclick=()=>void pick(false,buttons[1]);
 }
@@ -14609,15 +14633,56 @@ function syncGamePoolRow627(){
  $('gamePoolSummary627').textContent=`${pool.filter(id=>id!==opt.final).length+Number(opt.plinko)+Number(opt.lucky)+Number(opt.yesNo)+1}종 활성화`;
  $('gamePoolOpen627').disabled=challengeActive394()||spinning||transitioning;
 }
-function editYnQuestions717(value,onApply,mode){let draft=ynNormalize717(value),tab=true,editing=null,editingBaseline722=null;const baseline722=ynNormalize717(value);const host=$('ynQuestionBody717'),modal=$('ynQuestionModal717');const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};const btn=(text,fn)=>{const b=el('button',text,'secondary');b.type='button';b.onclick=fn;return b;};const select=(options,value,change)=>{const s=el('select',null,'game-pool-final713');for(const [v,label] of options){const o=el('option',label);o.value=v;s.append(o);}s.value=value;s.onchange=()=>change(s.value);return s;};const input=(value,effect,change)=>{const e=effect==='divide'?['','','배',1.01,100]:ynEffects717().find(x=>x[0]===effect);const n=el('input',null,'game-pool-final713 yn-num717');n.type='number';n.min=e[3];n.max=e[4];n.step=['mult','divide'].includes(effect)?'.01':'1';n.value=value;n.oninput=()=>{if(n.value!=='')change(ynValue717(effect,n.value,value));};n.onchange=()=>{n.value=ynValue717(effect,n.value,value);change(Number(n.value));};return n;};const line=(...nodes)=>{const d=el('div',null,'yn-line717');d.append(...nodes);return d;};const label=(text)=>el('strong',text);const styleQuestionRow719=(row,q,toggle)=>{row.classList.add('yn-question-row717','game-pool-tile627','secondary');row.setAttribute('aria-pressed',String(q.enabled));row.dataset.selected718=String(q.enabled);toggle.classList.add('game-pool-state627','yn-toggle719');row.onclick=e=>{if(!e.target.closest('button,input,select,textarea,label,a'))toggle.click();};};const render=()=>{editing=null;editingBaseline722=null;host.replaceChildren();$('ynQuestionTitle717').textContent='YES or NO 질문 설정';$('ynQuestionApply717').textContent='적용';$('ynQuestionCancel717').textContent='취소';$('ynQuestionCancel717').onclick=()=>closeWindow('ynQuestionModal717');$('ynQuestionApply717').onclick=()=>{onApply(ynNormalize717(draft));closeWindow('ynQuestionModal717');};const tabs=line(...[true,false,null].map(p=>{const all=[...draft.built,...draft.custom].filter(q=>q.positive===p);const b=btn(`${p===null?'혼합':p?'긍정':'부정'} (${all.filter(q=>q.enabled).length}/${all.length})`,()=>{tab=p;render();});b.setAttribute('aria-pressed',String(p===tab));b.dataset.ynTab723=p===null?'mixed':p?'positive':'negative';return b;}));tabs.classList.add('yn-tabs723');host.append(tabs,line(btn('전체 선택',()=>{[...draft.built,...draft.custom].filter(q=>q.positive===tab).forEach(q=>q.enabled=true);render();}),btn('전체 해제',()=>{[...draft.built,...draft.custom].filter(q=>q.positive===tab).forEach(q=>q.enabled=false);render();})));let prev='';for(const q of draft.built.filter(q=>q.positive===tab)){const cat=q.effect==='forward'||q.effect==='back'?'단계 이동':['mult','divide','plus','minus','fixed'].includes(q.effect)?'성공 확률':q.effect.startsWith('ticket')?'강등 방어권':'행운의 휠';if(cat!==prev){host.append(el('h4',cat));prev=cat;}const text=el('span',ynText717(q,mode==='reveal'));const toggle=btn(q.enabled?'✓ 선택':'미선택',()=>{q.enabled=!q.enabled;render();});toggle.setAttribute('aria-pressed',String(q.enabled));const d=line(text);if(q.value!==undefined&&q.effect!=='fixed'){const n=input(q.value,q.effect,v=>{q.value=v;const pairs={forward1:'back1',forward2:'back2',forward3:'back3',back1:'forward1',back2:'forward2',back3:'forward3',double:'half',half:'double',plus10:'minus10',minus10:'plus10',ticketPlus1:'ticketMinus1',ticketPlus3:'ticketMinus3',ticketMinus1:'ticketPlus1',ticketMinus3:'ticketPlus3'};const other=draft.built.find(x=>x.id===pairs[q.id]);if(other)other.value=ynValue717(other.effect,v,other.value);if(other&&['double','half'].includes(q.id)){q.value=other.value=Math.max(1.01,v);}text.textContent=ynText717(q,mode==='reveal');});n.disabled=!q.enabled;d.append(n);}d.append(toggle);styleQuestionRow719(d,q,toggle);host.append(d);}host.append(btn('기본 질문 초기화',()=>{draft.built=ynDefaults717();render();}),el('h4','커스텀 질문'));for(const q of draft.custom.filter(q=>q.positive===tab)){const b=btn(q.enabled?'✓ 선택':'미선택',()=>{q.enabled=!q.enabled;render();});b.setAttribute('aria-pressed',String(q.enabled));const row=line(el('span',q.text),b,btn('편집',()=>edit(q)),btn('삭제',()=>{draft.custom=draft.custom.filter(x=>x.id!==q.id);render();}));styleQuestionRow719(row,q,b);host.append(row);}host.append(btn('+ 커스텀 질문 추가',()=>edit({id:'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2),text:'',positive:tab,effect:'none',value:10,enabled:true,game:'roulette',src:'',name:''})));};
+// 732: independent, media-capable shared YES or NO question library.
+const YN_LIBRARY_LIMIT732=200;
+function ynLibraryId732(){return 'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2);}
+function ynLibraryCopy732(q){return {...structuredClone(q),id:ynLibraryId732()};}
+function ynLibraryEqual732(a,b){const {id:ai,enabled:ae,...x}=a,{id:bi,enabled:be,...y}=b;return sameGames718(x,y);}
+function ynLibraryMerge732(base,added){const rows=base.slice();let count=0,duplicates=0,full=0;for(const q of added){if(rows.some(x=>ynLibraryEqual732(x,q))){duplicates++;continue;}if(rows.length>=YN_LIBRARY_LIMIT732){full++;continue;}rows.push(ynLibraryCopy732(q));count++;}return {rows,count,duplicates,full};}
+function ynLibraryMessage732(r,verb){return `${r.count}개 ${verb}${r.duplicates?` · 중복 ${r.duplicates}개 제외`:''}${r.full?` · 한도 초과 ${r.full}개 제외`:''}`;}
+let ynLibraryDb732=null;
+function ynLibraryOpen732(){if(!ynLibraryDb732)ynLibraryDb732=new Promise((resolve,reject)=>{const req=indexedDB.open('photoBreakthroughYnLibrary',1);req.onupgradeneeded=()=>req.result.createObjectStore('library');req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>{db.close();ynLibraryDb732=null;};resolve(db);};req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('blocked'));}).catch(e=>{ynLibraryDb732=null;throw e;});return ynLibraryDb732;}
+async function ynLibraryTransaction732(change){const db=await ynLibraryOpen732();return new Promise((resolve,reject)=>{const tx=db.transaction('library',change?'readwrite':'readonly'),store=tx.objectStore('library'),req=store.get('questions');let result;req.onsuccess=()=>{try{const current=ynNormalize717({custom:req.result}).custom;if(change){result=change(current);store.put(result.rows,'questions');}else result={rows:current};}catch(e){reject(e);tx.abort();}};tx.oncomplete=()=>resolve(result);tx.onerror=tx.onabort=()=>reject(tx.error||new Error('저장소 작업 실패'));});}
+function editYnQuestions717(value,onApply,mode){let draft=ynNormalize717(value),tab="all",editing=null,editingBaseline722=null,libraryView=false,libraryRows=[],libraryReady=false,libraryBusy=false,batch733=false;let drag733=null,suppressClick733=false;const pickedPreset=new Set(),pickedLibrary=new Set();const baseline722=ynNormalize717(value);const host=$('ynQuestionBody717'),modal=$('ynQuestionModal717');const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};const btn=(text,fn)=>{const b=el('button',text,'secondary');b.type='button';b.onclick=fn;return b;};const select=(options,value,change)=>{const s=el('select',null,'game-pool-final713');for(const [v,label] of options){const o=el('option',label);o.value=v;s.append(o);}s.value=value;s.onchange=()=>change(s.value);return s;};const input=(value,effect,change)=>{const e=effect==='divide'?['','','배',1.01,100]:ynEffects717().find(x=>x[0]===effect);const n=el('input',null,'game-pool-final713 yn-num717');n.type='number';n.min=e[3];n.max=e[4];n.step=['mult','divide'].includes(effect)?'.01':'1';n.value=value;n.oninput=()=>{if(n.value!=='')change(ynValue717(effect,n.value,value));};n.onchange=()=>{n.value=ynValue717(effect,n.value,value);change(Number(n.value));};return n;};const line=(...nodes)=>{const d=el('div',null,'yn-line717');d.append(...nodes);return d;};const label=(text)=>el('strong',text);const styleQuestionRow719=(row,q,toggle)=>{row.classList.add('yn-question-row717','game-pool-tile627','secondary');row.setAttribute('aria-pressed',String(q.enabled));row.dataset.selected718=String(q.enabled);toggle.classList.add('game-pool-state627','yn-toggle719');row.onclick=e=>{if(!e.target.closest('button,input,select,textarea,label,a'))toggle.click();};};const scopeTabs=()=>{const tabs=line(...[['현재 프리셋',false],['공용 질문 보관함',true]].map(([name,v])=>{const b=btn(name,()=>{if(libraryBusy)return;batch733=false;pickedPreset.clear();pickedLibrary.clear();libraryView=v;render();if(v)void loadLibrary();});b.setAttribute('aria-pressed',String(v===libraryView));return b;}));tabs.classList.add('yn-scope732');return tabs;};
+const lockLibrary=(locked)=>{libraryBusy=locked;host.querySelectorAll('button,input,select,textarea').forEach(n=>{if(locked){n.dataset.ynWasDisabled732=String(n.disabled);n.disabled=true;}else if(n.dataset.ynWasDisabled732!==undefined){n.disabled=n.dataset.ynWasDisabled732==='true';delete n.dataset.ynWasDisabled732;}});for(const id of ['ynQuestionApply717','ynQuestionCancel717','ynQuestionClose717'])$(id).disabled=locked;};
+const loadLibrary=async()=>{if(libraryBusy)return;lockLibrary(true);try{libraryRows=(await ynLibraryTransaction732()).rows;libraryReady=true;}catch(e){libraryReady=false;toast('공용 질문 보관함을 불러오지 못했습니다.');}finally{lockLibrary(false);if(libraryView&&!editing&&modal.classList.contains('show'))render();}};
+const mutateLibrary=async(change,message)=>{if(libraryBusy)return false;lockLibrary(true);try{const result=await ynLibraryTransaction732(change);libraryRows=result.rows;libraryReady=true;toast(typeof message==='function'?message(result):message);return true;}catch(e){toast(e?.message==='duplicate'?'동일한 질문이 이미 보관되어 있습니다.':e?.message==='full'?'보관함에는 최대 200개까지 저장할 수 있습니다.':'공용 질문 저장에 실패했습니다. 저장 공간을 확인해주세요.');return false;}finally{lockLibrary(false);}};
+const saveToLibrary=async(rows)=>{if(!rows.length)return;const ok=await mutateLibrary(current=>ynLibraryMerge732(current,rows),r=>ynLibraryMessage732(r,'보관'));if(ok&&modal.classList.contains('show')&&!editing){resetBatch733();render();}};
+const importToPreset=(rows)=>{const r=ynLibraryMerge732(draft.custom,rows);draft.custom=r.rows;toast(ynLibraryMessage732(r,'가져옴'));resetBatch733();render();};
+const icons733={check:'<path d="m5 12 4 4L19 6"/>',box:'<rect x="4" y="4" width="16" height="16" rx="3"/>',checked:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',save:'<path d="M6 20V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v15l-6-4z"/><path d="M12 7v5m-2.5-2.5h5"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/>',upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 17v3h16v-3"/>',edit:'<path d="m14 5 5 5M4 20l1-5L16 4a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L9 19z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/>',list:'<path d="m3 7 2 2 4-4m3 3h9M3 15l2 2 4-4m3 3h9"/>'};
+const icon733=(name,label,fn)=>{const b=btn('',fn);b.classList.add('yn-icon733');b.title=label;b.setAttribute('aria-label',label);b.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons733[name]}</svg>`;return b;};
+const kind733=q=>q.positive===null?'혼합':q.positive?'긍정':'부정';
+const kindLabel734=q=>{const n=el('small',kind733(q),'yn-kind734');n.dataset.kind734=q.positive===null?'mixed':q.positive?'positive':'negative';return n;};
+const activeSet733=()=>libraryView?pickedLibrary:pickedPreset;
+const matches734=q=>tab==="all"||q.positive===tab;
+const activeRows733=()=>libraryView?libraryRows:[...draft.built,...draft.custom].filter(matches734);
+const customSelected734=()=>selected733().filter(q=>draft.custom.includes(q));
+const resetBatch733=()=>{batch733=false;pickedPreset.clear();pickedLibrary.clear();drag733=null;suppressClick733=false;};
+const selected733=()=>activeRows733().filter(q=>activeSet733().has(q.id));
+const delete733=async(rows)=>{if(!rows.length||libraryBusy)return;const ids=new Set(rows.map(q=>q.id));if(libraryView){if(!await mutateLibrary(cur=>({rows:cur.filter(q=>!ids.has(q.id))}),'질문을 삭제했습니다.'))return;}else draft.custom=draft.custom.filter(q=>!ids.has(q.id));ids.forEach(id=>activeSet733().delete(id));render();};
+const footer733=()=>{if(!batch733)return;const cancel=$('ynQuestionCancel717'),apply=$('ynQuestionApply717'),rows=selected733(),custom=libraryView?rows:customSelected734(),all=activeRows733();cancel.textContent='선택 해제';cancel.onclick=()=>{resetBatch733();render();};apply.textContent=`${rows.length}개 ${libraryView?'가져오기':'사용'}`;apply.disabled=!rows.length||libraryBusy;apply.onclick=()=>{const current=selected733();if(!current.length)return;if(libraryView)importToPreset(current);else{current.forEach(q=>q.enabled=true);resetBatch733();render();}};const count=host.querySelector('.yn-count733');if(count)count.textContent=`${rows.length}개 선택됨`;const toggle=host.querySelector('.yn-all-toggle734');if(toggle){toggle.textContent=all.length&&rows.length===all.length?'전체 해제':'전체 선택';toggle.disabled=!all.length;}const del=host.querySelector('.yn-batch-delete733');if(del)del.disabled=!custom.length;const save=host.querySelector('.yn-batch-save734');if(save)save.disabled=!custom.length;const off=host.querySelector('.yn-batch-off734');if(off)off.disabled=!rows.length;};
+const mark733=(row,checked)=>{row.dataset.selected718=String(checked);row.setAttribute('aria-pressed',String(checked));const box=row.querySelector('.yn-check733');if(box)box.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons733[checked?'checked':'box']}</svg>`;};
+const selectRow733=(row,checked)=>{const id=row.dataset.ynId733;if(!id)return;const set=activeSet733();if(checked)set.add(id);else set.delete(id);mark733(row,checked);footer733();};
+const listHead733=(rows)=>{const count=el('span',batch733?`${selected733().length}개 선택됨`:`${rows.length}개 질문`,'yn-count733');const head=line(count);head.classList.add('yn-list-head733');if(batch733){const all=btn('전체 선택',()=>{const set=activeSet733(),clear=rows.length>0&&rows.every(q=>set.has(q.id));rows.forEach(q=>clear?set.delete(q.id):set.add(q.id));render();});all.classList.add('yn-all-toggle734');head.append(all);if(!libraryView){const off=btn('사용 해제',()=>{selected733().forEach(q=>q.enabled=false);resetBatch733();render();});off.classList.add('yn-batch-off734');head.append(off);if(rows.some(q=>draft.custom.includes(q))){const save=icon733('save','선택한 커스텀 질문 보관',()=>void saveToLibrary(customSelected734()));save.classList.add('yn-batch-save734');head.append(save);}}if(libraryView||rows.some(q=>draft.custom.includes(q))){const del=icon733('trash',libraryView?'선택 삭제':'선택한 커스텀 질문 삭제',()=>void delete733(libraryView?selected733():customSelected734()));del.classList.add('yn-batch-delete733','yn-delete733');head.append(del);}}else{if(!libraryView&&tab!==null){const all=btn(rows.length&&rows.every(q=>q.enabled)?'전체 해제':'전체 선택',()=>{const enable=!rows.every(q=>q.enabled);rows.forEach(q=>q.enabled=enable);render();});all.classList.add('yn-all-toggle734');all.disabled=!rows.length;head.append(all);}const b=btn('일괄 선택',()=>{batch733=true;render();});b.classList.add('yn-batch-enter733');b.disabled=!rows.length;head.append(b);}return head;};
+const customRow733=q=>{const row=line();row.classList.add('yn-question-row717','game-pool-tile627','secondary','yn-custom-row733');row.dataset.ynId733=q.id;const info=el('span',null,'yn-info733');info.append(el('strong',q.text),kindLabel734(q));if(batch733){const check=el('span',null,'yn-check733');row.append(check,info);mark733(row,activeSet733().has(q.id));row.tabIndex=0;row.setAttribute('role','button');row.onclick=e=>{if(libraryBusy||suppressClick733||e.target.closest('button'))return;selectRow733(row,!activeSet733().has(q.id));};row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();row.click();}};}else{if(!libraryView){const toggle=icon733(q.enabled?'checked':'box',q.enabled?'질문 사용 중 · 해제':'질문 사용하기',()=>{q.enabled=!q.enabled;render();});toggle.classList.add('yn-enabled733');row.append(toggle);mark733(row,q.enabled);}row.append(info,icon733(libraryView?'download':'save',libraryView?'현재 프리셋으로 가져오기':'공용 보관함에 저장',()=>libraryView?importToPreset([q]):void saveToLibrary([q])),icon733('edit','질문 편집',()=>edit(q)),icon733('trash','질문 삭제',()=>void delete733([q])));row.lastElementChild.classList.add('yn-delete733');row.onclick=e=>{if(libraryBusy||e.target.closest('button'))return;if(libraryView)edit(q);else{q.enabled=!q.enabled;render();}};}return row;};
+// Only drag in explicit batch mode. Vertical touch gestures still scroll; horizontal drag starts selection.
+host.onpointerdown=e=>{if(!batch733||libraryBusy||!e.isPrimary||e.button!==0||e.target.closest('button'))return;const row=e.target.closest('.yn-custom-row733');if(!row)return;drag733={id:e.pointerId,x:e.clientX,y:e.clientY,row,active:false,checked:!activeSet733().has(row.dataset.ynId733),touch:e.pointerType==='touch'};suppressClick733=false;};
+host.onpointermove=e=>{const d=drag733;if(!d||d.id!==e.pointerId||libraryBusy)return;const dx=Math.abs(e.clientX-d.x),dy=Math.abs(e.clientY-d.y);if(!d.active){if(d.touch&&dy>dx&&dy>8){drag733=null;return;}if(Math.max(dx,dy)<7)return;d.active=true;suppressClick733=true;selectRow733(d.row,d.checked);try{host.setPointerCapture(e.pointerId);}catch{}}const row=document.elementFromPoint(e.clientX,e.clientY)?.closest('.yn-custom-row733');if(row&&host.contains(row))selectRow733(row,d.checked);};
+const endDrag733=()=>{drag733=null;if(suppressClick733)setTimeout(()=>suppressClick733=false,250);};host.onpointerup=endDrag733;host.onpointercancel=endDrag733;host.onlostpointercapture=endDrag733;
+const newQuestion=()=>({id:ynLibraryId732(),text:'',positive:tab==='all'?true:tab,effect:'none',value:10,enabled:true,game:'roulette',src:'',name:''});
+const renderLibrary=()=>{if(!libraryReady){host.append(btn('보관함 불러오기',loadLibrary));return;}const rows=libraryRows;host.append(listHead733(rows));for(const q of rows)host.append(customRow733(q));if(!rows.length)host.append(el('small','보관된 질문이 없습니다.'));if(batch733){footer733();return;}host.append(btn('+ 공용 질문 추가',()=>edit(newQuestion())));
+const file=el('input');file.type='file';file.accept='.json,application/json';file.hidden=true;file.onchange=async()=>{const f=file.files?.[0];if(!f||libraryBusy)return;try{lockLibrary(true);let raw;try{raw=JSON.parse(await f.text());}finally{lockLibrary(false);}if(!modal.classList.contains('show')||!libraryView||editing)return;if(raw?.type!=='photoBreakthroughYnLibrary'||raw.version!==1||!Array.isArray(raw.questions))throw Error('format');const clean=ynNormalize717({custom:raw.questions}).custom;if(raw.questions.length&&!clean.length)throw Error('format');if(await mutateLibrary(cur=>ynLibraryMerge732(cur,clean),r=>ynLibraryMessage732(r,'불러옴')))render();}catch(e){toast('올바른 공용 질문 보관함 파일을 선택해주세요.');}};const tools=line(btn('보관함 내보내기',()=>{const blob=new Blob([JSON.stringify({type:'photoBreakthroughYnLibrary',version:1,questions:rows})],{type:'application/json'});const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='yes_no_question_library.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}),btn('보관함 불러오기',()=>file.click()));tools.classList.add('yn-library-tools732');host.append(file,tools,el('small',`${rows.length} / ${YN_LIBRARY_LIMIT732}개 · 가져온 질문은 적용 시 반영됩니다.`));};
+const builtRow734=q=>{const row=line();row.classList.add('yn-question-row717','game-pool-tile627','secondary','yn-custom-row733','yn-built-row734');row.dataset.ynId733=q.id;const info=el('span',null,'yn-info733'),text=el('strong',ynText717(q,mode==='reveal'));info.append(text,kindLabel734(q));if(batch733){const check=el('span',null,'yn-check733');row.append(check,info);mark733(row,activeSet733().has(q.id));row.tabIndex=0;row.setAttribute('role','button');row.onclick=e=>{if(libraryBusy||suppressClick733||e.target.closest('button'))return;selectRow733(row,!activeSet733().has(q.id));};row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();row.click();}};return row;}const toggle=icon733(q.enabled?'checked':'box',q.enabled?'질문 사용 중 · 해제':'질문 사용하기',()=>{q.enabled=!q.enabled;render();});toggle.classList.add('yn-enabled733');row.append(toggle,info);mark733(row,q.enabled);if(q.value!==undefined&&q.effect!=='fixed'){const n=input(q.value,q.effect,v=>{q.value=v;const pairs={forward1:'back1',forward2:'back2',forward3:'back3',back1:'forward1',back2:'forward2',back3:'forward3',double:'half',half:'double',plus10:'minus10',minus10:'plus10',ticketPlus1:'ticketMinus1',ticketPlus3:'ticketMinus3',ticketMinus1:'ticketPlus1',ticketMinus3:'ticketPlus3'};const other=draft.built.find(x=>x.id===pairs[q.id]);if(other)other.value=ynValue717(other.effect,v,other.value);if(other&&['double','half'].includes(q.id)){q.value=other.value=Math.max(1.01,v);}text.textContent=ynText717(q,mode==='reveal');if(other){const paired=Array.from(host.querySelectorAll('.yn-built-row734')).find(r=>r.dataset.ynId733===other.id);if(paired){const t=paired.querySelector('.yn-info733 strong'),n=paired.querySelector('input');if(t)t.textContent=ynText717(other,mode==='reveal');if(n)n.value=other.value;}}});n.disabled=!q.enabled;row.append(n);}row.onclick=e=>{if(libraryBusy||e.target.closest('button,input,select,textarea,label,a'))return;q.enabled=!q.enabled;render();};return row;};
+const renderBuilt734=rows=>{let prev='';for(const q of rows){const cat=q.effect==='forward'||q.effect==='back'?'단계 이동':['mult','divide','plus','minus','fixed'].includes(q.effect)?'성공 확률':q.effect.startsWith('ticket')?'강등 방어권':'행운의 휠';if(cat!==prev){host.append(el('h4',cat));prev=cat;}host.append(builtRow734(q));}};
+const render=()=>{editing=null;editingBaseline722=null;const scroll=host.scrollTop;host.replaceChildren();$('ynQuestionTitle717').textContent='YES or NO 질문 설정';$('ynQuestionApply717').textContent='적용';$('ynQuestionApply717').disabled=false;$('ynQuestionCancel717').textContent='취소';$('ynQuestionCancel717').onclick=()=>closeWindow('ynQuestionModal717');$('ynQuestionApply717').onclick=()=>{if(libraryBusy)return;onApply(ynNormalize717(draft));closeWindow('ynQuestionModal717');};host.append(scopeTabs());if(libraryView){renderLibrary();host.scrollTop=scroll;return;}const tabs=line(...['all',true,false,null].map(p=>{const all=[...draft.built,...draft.custom].filter(q=>p==='all'||q.positive===p);const b=btn(`${p==='all'?'전체':p===null?'혼합':p?'긍정':'부정'} (${all.filter(q=>q.enabled).length}/${all.length})`,()=>{resetBatch733();tab=p;host.scrollTop=0;render();});b.setAttribute('aria-pressed',String(p===tab));b.dataset.ynTab723=p==='all'?'all':p===null?'mixed':p?'positive':'negative';return b;}));tabs.classList.add('yn-tabs723');host.append(tabs);const visibleBuilt=draft.built.filter(matches734),visibleCustom=draft.custom.filter(matches734);host.append(listHead733([...visibleBuilt,...visibleCustom]));if(visibleBuilt.length){host.append(el('h4','기본 질문'));renderBuilt734(visibleBuilt);if(!batch733)host.append(btn('기본 질문 초기화',()=>{draft.built=ynDefaults717();render();}));}if(visibleCustom.length||!batch733){host.append(el('h4','커스텀 질문'));for(const q of visibleCustom)host.append(customRow733(q));}if(!batch733)host.append(btn('+ 커스텀 질문 추가',()=>edit(newQuestion())));footer733();host.scrollTop=scroll;};
 function edit(old){
- editing={...old,yes725:old.yes725?{...old.yes725}:undefined,no725:old.no725?{...old.no725}:undefined};
- editingBaseline722={...editing};const root=editing;
+ editing=structuredClone(old);
+ editingBaseline722=structuredClone(editing);const root=editing;
  const ensure=()=>{if(!root.yes725)root.yes725=ynBranch725({...root,positive:null});if(!root.no725)root.no725=ynBranch725({positive:null,effect:'none'});};
  if(root.positive===null)ensure();
  const draw=()=>{
  host.replaceChildren();$('ynQuestionTitle717').textContent='커스텀 질문 편집';$('ynQuestionCancel717').textContent='취소';$('ynQuestionApply717').textContent='저장';$('ynQuestionCancel717').onclick=render;
- $('ynQuestionApply717').onclick=()=>{if(!root.text.trim()){toast('질문을 입력해주세요.');return;}const rows=root.positive===null?[root.yes725,root.no725]:[root];if(rows.some(q=>['media','audio'].includes(q.effect)&&!q.src)){toast('미디어 파일을 등록해주세요.');return;}const clean=ynNormalize717({custom:[root]}).custom[0];if(!clean)return;draft.custom=draft.custom.filter(x=>x.id!==root.id);draft.custom.push(clean);tab=root.positive;render();};
+ $('ynQuestionApply717').onclick=async()=>{if(libraryBusy)return;if(!root.text.trim()){toast('질문을 입력해주세요.');return;}const rows=root.positive===null?[root.yes725,root.no725]:[root];if(rows.some(q=>['media','audio'].includes(q.effect)&&!q.src)){toast('미디어 파일을 등록해주세요.');return;}const clean=ynNormalize717({custom:[root]}).custom[0];if(!clean)return;if(libraryView){const ok=await mutateLibrary(cur=>{if(cur.some(x=>x.id!==clean.id&&ynLibraryEqual732(x,clean)))throw Error('duplicate');const index=cur.findIndex(x=>x.id===clean.id);if(index<0&&cur.length>=YN_LIBRARY_LIMIT732)throw Error('full');const rows=cur.slice();if(index<0)rows.push(clean);else rows[index]=clean;return {rows};},'공용 질문을 저장했습니다.');if(!ok)return;}else{if(draft.custom.length>=YN_LIBRARY_LIMIT732&&!draft.custom.some(x=>x.id===root.id)){toast('프리셋에는 최대 200개까지 등록할 수 있습니다.');return;}draft.custom=draft.custom.filter(x=>x.id!==root.id);draft.custom.push(clean);}if(!libraryView&&tab!=="all")tab=root.positive;render();};
  const t=el('textarea',null,'game-pool-final713 yn-question-text728');t.maxLength=300;t.rows=3;t.value=root.text;t.oninput=()=>root.text=t.value;
  host.append(label('질문 문구'),t,label('질문 분류'),select([['true','긍정'],['false','부정'],['null','혼합']],String(root.positive),v=>{const prev=root.positive;root.positive=v==='null'?null:v==='true';if(root.positive===null){ensure();}else if(prev===null){const {positive,resultText,...effect}=root.yes725;Object.assign(root,effect);}draw();}));
  const effectFields=(q,parent)=>{
@@ -14628,7 +14693,7 @@ function edit(old){
  else effectFields(root,host);
  };draw();
 }
-$('ynQuestionClose717').onclick=()=>editing?requestSaveClose722(()=>!sameGames718(editing,editingBaseline722),()=>$('ynQuestionApply717').click(),render):requestSaveClose722(()=>!sameGames718(ynNormalize717(draft),baseline722),()=>$('ynQuestionApply717').click(),()=>closeWindow('ynQuestionModal717'));modal.onclick=e=>{if(isBackdropClick528(e,modal))closeWindow('ynQuestionModal717');};render();openWindow('ynQuestionModal717');}
+$('ynQuestionClose717').onclick=()=>libraryBusy?undefined:batch733?(resetBatch733(),render()):editing?requestSaveClose722(()=>!sameGames718(editing,editingBaseline722),()=>$('ynQuestionApply717').click(),render):requestSaveClose722(()=>!sameGames718(ynNormalize717(draft),baseline722),()=>$('ynQuestionApply717').click(),()=>closeWindow('ynQuestionModal717'));modal.onclick=e=>{if(!libraryBusy&&isBackdropClick528(e,modal))$('ynQuestionClose717').click();};render();openWindow('ynQuestionModal717');}
 
 function initGamePoolDialog627(){
  const modal=$('gamePoolModal627'),host=$('gamePoolTiles627');
@@ -16900,7 +16965,7 @@ function bindClaw455(prob,pile,box){
     setGameBusy(true);joy.disabled=drop.disabled=true;skip.hidden=false;skip.disabled=false;
     const skipRow=skip.parentElement;skipRow.classList.add('claw-active457');
     skipRow.style.minHeight=skipRow.offsetHeight+'px';
-    const height=box.offsetHeight;if(height>0)box.style.height=height+'px';
+    // Keep the dialog naturally sized; the shared transition handles the skip row.
     attempts++;beginChallengeAttempt394(won);$('modaltext').textContent='인형을 뽑는 중입니다!';
     const clone=bear.cloneNode(true);clone.removeAttribute('data-bear');carry.append(clone);clone.style.visibility='hidden';
     let anim=0,done=false,phase=-1;
@@ -17490,7 +17555,7 @@ function applyWheel(prob){let wheel=$('wheel');if(!wheel)return;wheel.style.setP
     box.style.removeProperty('min-height');
   }else if(horseMode){
     fitHorseRaceLayout396();
-  }else if(!bonus452&&!clawMode){
+  }else if(!bonus452&&!clawMode&&!isSlot){
     requestAnimationFrame(()=>{
       if(!box.isConnected||!challengeModal.classList.contains('show'))return;
       if(desktopGameFitEnabled503(box))return;
@@ -21464,6 +21529,37 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
       const fit=()=>{
         if(!popup.isConnected)return;
         const rect=target?.getBoundingClientRect();
+        // Roulette uses its wheel only as the result anchor; text fits the dialog.
+        if(type==='roulette'&&box&&rect){
+          const boxRect=box.getBoundingClientRect(),zoom=Number(box.style.zoom)||1;
+          const x=(rect.left+rect.width/2-boxRect.left)/zoom-box.clientLeft;
+          const y=(rect.top+rect.height/2-boxRect.top)/zoom-box.clientTop;
+          popup.style.setProperty('--outcome-center-x',`${x}px`);
+          popup.style.setProperty('--outcome-center-y',`${y}px`);
+          const available=Math.max(1,2*Math.min(x,box.clientWidth-x)-18);
+          popup.style.setProperty('white-space','nowrap','important');
+          popup.style.setProperty('overflow-wrap','normal','important');
+          popup.style.setProperty('word-break','keep-all','important');
+          popup.style.setProperty('width','max-content','important');
+          popup.style.setProperty('max-width','none','important');
+          popup.style.removeProperty('font-size');
+          popup.style.removeProperty('transform');
+          let size=parseFloat(getComputedStyle(popup).fontSize)||36;
+          // offsetWidth is in local CSS pixels and ignores the result pop animation.
+          let measured=popup.offsetWidth;
+          if(measured>available){
+            size=Math.max(11,Math.floor(size*Math.max(1,available-12)/Math.max(1,measured-12)));
+            popup.style.setProperty('font-size',`${size}px`,'important');
+            while(popup.offsetWidth>available&&size>11){
+              size=Math.max(11,size-1);
+              popup.style.setProperty('font-size',`${size}px`,'important');
+            }
+          }
+          if(popup.offsetWidth>available){
+            popup.style.setProperty('transform',`translate(-50%,-50%) scaleX(${available/popup.offsetWidth})`,'important');
+          }
+          return;
+        }
         const available=Math.max(72,(rect?.width||box?.clientWidth||300)-18);
         popup.style.setProperty('white-space','nowrap','important');
         popup.style.setProperty('overflow-wrap','normal','important');
@@ -21483,6 +21579,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
         }
       };
       fit();requestAnimationFrame(fit);setTimeout(fit,60);
+      if(type==='roulette')setTimeout(fit,210); // Settle after the shared 180ms dialog resize.
       return popup;
     };
   }
@@ -23203,6 +23300,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
   };
   const hasRelevantThemeNode254=records=>records.some(record=>{
     const target=record.target instanceof Element?record.target:null;
+    if(target?.closest('.yesno-result730'))return false;
     if(target?.closest('.screen-success-fx,.challenge-outcome-popup,.slot-jackpot-coins,.slot-jackpot-flash,.slot-jackpot-text,.final-celebration'))return true;
     return Array.from(record.addedNodes||[]).some(node=>{
       if(node.nodeType!==1||node.closest?.('#photoPreviewStageCard294'))return false;
@@ -35967,6 +36065,15 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
 .final-particles714{position:fixed;inset:0;pointer-events:none;z-index:2147483647;overflow:hidden}.final-particle714{position:absolute;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;text-shadow:0 0 10px currentColor;animation:finalParticle714 var(--t) var(--d) ease-in forwards;opacity:0}.final-coin714{width:27px;height:27px;border-radius:50%;border:2px solid #fff5;color:#795c17!important;font-size:16px!important;text-shadow:none}@keyframes finalParticle714{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}8%{opacity:1}23%{transform:translate(calc(-50% + var(--dx)*.35),calc(-50% - 80px)) rotate(110deg);opacity:1}88%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot));opacity:0}}@media(prefers-reduced-motion:reduce){#challenge.yesno-main714::after,#modal .yesno-intro714{animation:none}.final-particle714{animation-duration:.45s}}
 </style>
 
+<style id="yn-library732-style">
+#ynQuestionModal717 .yn-scope732,#ynQuestionModal717 .yn-library-tools732{display:flex;flex-wrap:wrap;gap:6px}
+#ynQuestionModal717 .yn-scope732>button,#ynQuestionModal717 .yn-library-tools732>button{flex:1 1 auto;min-height:36px;white-space:nowrap}
+#ynQuestionModal717 .yn-library-row732{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#ynQuestionModal717 .yn-library-row732>span{flex:1 1 100px;min-width:0;overflow-wrap:anywhere}
+#ynQuestionModal717 .yn-library-row732>span>small{display:block;margin-top:3px;color:var(--muted)}
+#ynQuestionModal717 .yn-pick732{min-width:42px!important;min-height:32px;flex:0 0 auto}
+#ynQuestionModal717 button:disabled{opacity:.5;cursor:default}
+</style>
 <style id="yesno715-polish">
 #challenge:is(.yesno-sweep714,.yesno-main714){position:relative!important;overflow:hidden!important;isolation:isolate;clip-path:inset(0 round var(--button-radius,12px));box-shadow:inset 0 0 14px #f0abfc50!important;filter:none!important}
 #challenge:is(.yesno-sweep714,.yesno-main714)::after{z-index:1;pointer-events:none}
@@ -36105,6 +36212,65 @@ html[data-game-mode576] #gameStats:is(#gameStats) :is(.challenge-count394,.chall
 <style id="patch729-style">
 #modal .modalbox[data-game-type="yesno"] :is(.yesno-outcome714,.yesno-skip714)[hidden]{display:none!important;}
 #challenge.yesno-main714 .yesno-label729{position:relative;z-index:2;white-space:nowrap;color:#fff;}
+</style>
+
+<style id="game-dialog-motion730-style">
+@property --game-motion-width730 { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --game-motion-height730 { syntax: '<length>'; inherits: false; initial-value: 0px; }
+#modal#modal .modalbox.game-size-width730{width:var(--game-motion-width730)!important;}
+#modal#modal .modalbox.game-size-height730{height:var(--game-motion-height730)!important;}
+#modal .modalbox[data-game-type="slot"] .slot-skip-actions:has(>#slotSkip[hidden]){display:none!important;}
+#modal#modal .modalbox[data-game-type="yesno"] #yesNoOutcome714[hidden]{display:none!important;}
+#modal#modal .modalbox[data-game-type="yesno"] #yesNoOutcome714.yesno-result730{position:absolute!important;inset:auto!important;left:50%!important;top:50%!important;max-width:calc(100% - 30px)!important;width:max-content!important;min-height:0!important;margin:0!important;padding:6px!important;white-space:pre-line!important;overflow-wrap:anywhere!important;word-break:keep-all!important;text-wrap:balance!important;pointer-events:none!important;text-align:center!important;}
+#modal#modal .yesno-result730.success{color:#a6ffc9!important;-webkit-text-stroke:1.05px #087d48!important;text-shadow:0 0 9px #30f08b77,0 3px 12px #0009!important;}
+#modal#modal .yesno-result730.failure{color:#ffbdc7!important;-webkit-text-stroke:1.05px #a21d36!important;text-shadow:0 0 9px #ff405f77,0 3px 12px #0009!important;}
+#modal#modal .yesno-result730.neutral730{color:var(--text)!important;-webkit-text-stroke:1px var(--panel)!important;text-shadow:0 3px 12px #0008!important;}
+</style>
+<script id="game-dialog-motion730">
+(()=>{
+ const modal=document.getElementById('modal'),box=modal?.querySelector('.modalbox');
+ if(!box||typeof ResizeObserver!=='function'||!box.animate)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let active=null,last=null,type=null,open=false;
+ const measure=()=>({w:box.offsetWidth,h:box.offsetHeight,zoom:Number(box.style.zoom)||1});
+ const visible=()=>modal.classList.contains('show')&&!modal.classList.contains('outcome-closing');
+ const clear=()=>{const a=active;active=null;if(a){a.onfinish=a.oncancel=null;a.cancel();}box.classList.remove('game-size-width730','game-size-height730');};
+ const reset=()=>{clear();last=null;open=visible();type=box.dataset.gameType;};
+ function resize(){
+  if(!visible()){reset();return;}
+  const nextType=box.dataset.gameType;
+  if(!open||type!==nextType){reset();}
+  if(active)return; // Ignore the observer notifications generated by our own animation.
+  const next=measure();if(!next.w||!next.h)return;
+  const prev=last;last=next;
+  if(!prev||reduced.matches||Math.abs(prev.zoom-next.zoom)>.001)return;
+  const width=Math.abs(prev.w-next.w)>2,height=Math.abs(prev.h-next.h)>2;
+  if(!width&&!height)return;
+  const from={},to={};
+  if(width){from['--game-motion-width730']=prev.w+'px';to['--game-motion-width730']=next.w+'px';}
+  if(height){from['--game-motion-height730']=prev.h+'px';to['--game-motion-height730']=next.h+'px';}
+  try{
+   const a=box.animate([from,to],{duration:180,easing:'ease-out',fill:'both'});active=a;
+   box.classList.toggle('game-size-width730',width);box.classList.toggle('game-size-height730',height);
+   a.onfinish=()=>{if(active!==a)return;clear();resize();};
+   a.oncancel=()=>{if(active!==a)return;clear();last=null;};
+  }catch(e){clear();last=next;}
+ }
+ const geometry=new ResizeObserver(resize);geometry.observe(box,{box:'border-box'});
+ new MutationObserver(()=>{if(!visible()||!open||type!==box.dataset.gameType)reset();}).observe(modal,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(()=>{if(type!==box.dataset.gameType)reset();}).observe(box,{attributes:true,attributeFilter:['data-game-type']});
+ reduced.addEventListener?.('change',()=>{reset();resize();});
+})();
+</script>
+<style id="yn-list-stat-733">
+#ynQuestionModal717 .yn-custom-row733{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;padding:7px!important;min-height:58px!important;align-items:center!important;user-select:none;touch-action:pan-y}
+#ynQuestionModal717 .yn-custom-row733 .yn-info733{display:flex;flex-direction:column;flex:1 1 0!important;min-width:0;gap:3px;overflow-wrap:anywhere;text-align:left!important;pointer-events:none}
+#ynQuestionModal717 .yn-info733 strong{font-size:13px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}#ynQuestionModal717 .yn-info733 small{font-size:11px;color:var(--muted);font-weight:400}
+#ynQuestionModal717 .yn-icon733{flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:10px!important;touch-action:manipulation;box-sizing:border-box}
+#ynQuestionModal717 .yn-icon733 svg{pointer-events:none;flex:none}#ynQuestionModal717 .yn-enabled733{color:var(--text)!important}#ynQuestionModal717 .yn-custom-row733[aria-pressed=true] .yn-enabled733,#ynQuestionModal717 .yn-custom-row733[aria-pressed=true] .yn-check733{color:#47a987!important}#ynQuestionModal717 .yn-delete733{color:#d65b68!important}
+#ynQuestionModal717 .yn-check733{display:grid;place-items:center;flex:0 0 34px!important;width:34px;min-width:34px;pointer-events:none;color:var(--muted)}
+#ynQuestionModal717 .yn-list-head733{display:flex;flex-wrap:nowrap!important;align-items:center;gap:7px}#ynQuestionModal717 .yn-count733{flex:1;font-size:12px;color:var(--muted)}#ynQuestionModal717 .yn-batch-enter733{min-height:38px;padding:7px 12px!important}
+@media(max-width:420px){#ynQuestionModal717 .yn-custom-row733{gap:4px!important;padding:5px!important}#ynQuestionModal717 .yn-icon733{flex-basis:36px!important;min-width:36px!important;width:36px!important;height:42px!important}#ynQuestionModal717 .yn-info733 strong{font-size:12px}}
 </style>
 </body>
 </html>
