@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 710차</title>
-<meta name="application-version" content="710">
-<!-- 710차: 모드 전환 편집 설정 동기화 및 리스트 렌티큘러 아이콘. -->
+<title>사진 해금 게임 711차</title>
+<meta name="application-version" content="711">
+<!-- 711차: 렌티큘러 일괄 설정 적용 대상 선택 제거. -->
 <!-- 709차: 모드 전환 시 플레이 방식 즉시 동기화 및 공개 모드 진입 기본 실력형. -->
 <!-- 707차: 공개 모드에서 다음 단계 영상의 시작점을 맞춥니다. -->
 <!-- 699차: 투시 드래그 연속성 유지, 모바일 수납 스와이프 우선 감지. -->
@@ -9259,7 +9259,6 @@ window.addEventListener('keydown',event=>{
         <button type="button" id="lenticularEnabled688" class="option-switch534" role="switch" aria-label="렌티큘러 효과" aria-checked="false">OFF</button>
       </div>
       <div id="lenticularBatchControls690" class="lenticular-field688" hidden>
-        <label>적용 대상 <select id="lenticularBatchScope690" class="probability-batch-input352"><option value="all">전체 카드</option><option value="selected">선택한 카드</option></select></label>
         <label>다음 단계 사진 사용 <select id="lenticularBatchLink690" class="probability-batch-input352"><option value="">유지</option><option value="on" selected>일괄 적용</option><option value="off">일괄 해제</option></select></label>
         <label>전환 효과 <select id="lenticularBatchEffect690" class="probability-batch-input352"><option value="">유지</option><option value="fade" selected>페이드</option><option value="stripes">렌티큘러</option><option value="instant">즉시 전환</option></select></label>
         <label>기울기 방향 <select id="lenticularBatchAxis690" class="probability-batch-input352"><option value="">유지</option><option value="horizontal" selected>좌우</option><option value="vertical">상하</option></select></label>
@@ -34999,23 +34998,17 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
     for(const id of ['lenticularLinkRow690','lenticularPhotos688','lenticularPhotoActions688','lenticularManualRow690','lenticularEffectRow690','lenticularAxisRow690','lenticularPreview688'])$(id).hidden=batch;
   }
   const batchFields=['Link','Effect','Axis'].map(name=>$('lenticularBatch'+name+'690'));
-  const scope=$('lenticularBatchScope690');
-  const batchTargets=()=>{
-    const targets=scope.value==='all'?null:batchSelection;
-    return stages.filter((card,index)=>index<stages.length-1&&lenticularPhoto688(card.src)&&(!targets||targets.includes(card)));
-  };
+  const batchTargets=()=>stages.filter((card,index)=>index<stages.length-1&&lenticularPhoto688(card.src)&&batchSelection?.includes(card));
   function syncBatch(){
     const count=batchTargets().length;
-    $('lenticularBatchCount690').textContent=`적용 대상 ${count}장 · 마지막 단계 제외`;
+    $('lenticularBatchCount690').textContent=`선택한 카드 ${count}장 · 마지막 단계 제외`;
     $('lenticularApply688').disabled=!count||!batchFields.some(field=>field.value);
   }
-  scope.onchange=syncBatch;
   for(const field of batchFields)field.onchange=syncBatch;
   $('lenticularBatchOpen690').onclick=()=>{
     if(visibleWindow()!=='editmodal'||gameMode576==='reveal'||challengeActive394())return;
     batchSelection=Array.from(editSelection405);
-    scope.options[1].disabled=!batchSelection.length;
-    scope.value=batchSelection.length?'selected':'all';
+    if(!batchSelection.length){batchSelection=null;return;}
     ['on','fade','horizontal'].forEach((value,i)=>{batchFields[i].value=value;});
     showLenticularBatch690(true);syncBatch();openWindow('lenticularModal688');
   };
