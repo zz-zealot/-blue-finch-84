@@ -10,15 +10,16 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 762차</title>
-<meta name="application-version" content="762">
+<title>사진 해금 게임 763차</title>
+<meta name="application-version" content="763">
 <!-- 751차: 투시 영역 진입 시 다음 사진·영상 전체가 순간 노출되는 플래시 방지. 마스크 적용 후 레이어 공개. -->
 <!-- 752차: YES or NO 사진·영상 강제 표시의 동시 재생 음성 지원 및 표적 맞히기 중 카드 더블탭 실루엣 차단. -->
 <!-- 757차 · 렌티큘러 복귀 시 빛줄기의 각도를 유지하며 이동 방향 반전 -->
 <!-- 758차 · 클릭 이미지 전환과 렌티큘러 개별 ON/OFF, 잠금 실루엣의 전체 표시 여백 정렬. -->
 <!-- 760차 · 이미지 효과 설정창의 카드 이동/키보드/스와이프 탐색, 카드 순서 변경 시 이미지 효과 데이터 동반 이동, 클릭 전환 연속 입력·원본 미디어 숨김 안정화. -->
 <!-- 761차 · 영상 분할 클립만 백업 내보내기(원본 제외), YES or NO 효과 전용 질문에 선택형 사진·음성 연출 추가. -->
-<!-- 762차 · 이미지 효과 탐색 화살표 UI 정리, 기본/렌티큘러 이미지 교체, 백업 시 지정 영상 구간만 트리밍하여 원본 제외. -->
+<!-- 763차 · 영상 편집 미리보기 비율을 원본 영상 비율에 맞춰 자동 조정하고 사용 가능한 최대 크기로 표시. -->
+<!-- 763차 · 영상 편집 미리보기를 원본 영상 비율로 자동 최대 표시하고, 기본 미리보기 비율 변경은 게임 출력 비율을 변경하지 않도록 분리. -->
 <!-- 749차: 실력형 미니게임 전용 BGM·효과음 강화, 표적 위치 무작위화 및 오클릭 시간 페널티 0.25초. -->
 <!-- 713차: 등장 게임·이벤트 분류, 최종 게임 지정 및 공통 최종 성공 연출. -->
 <!-- 712차: 렌티큘러 일괄 설정 명칭 정리 및 일괄 해제 시 수동 효과도 비활성화. -->
@@ -1895,7 +1896,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 762차">
+<meta name="generator" content="사진 해금 게임 763차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -9665,7 +9666,7 @@ function original(n){if(!n)return '';if(n.nodeType===3){const r=texts.get(n);ret
 function text(n){const e=n.parentElement;if(blocked(e)||(!staticText.has(n)&&!e.closest(dynamic)))return;const r=texts.get(n),raw=r&&n.data===r.rendered?r.raw:n.data;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(e.tagName==='OPTION'&&!e.hasAttribute('value')&&translated!==raw)e.value=e.textContent; if(n.data!==translated)n.data=translated;if(translated!==raw||r)texts.set(n,{raw,rendered:translated});}
 function attribute(e,k){if(!e||!e.hasAttribute(k))return;const placeholder=k==='placeholder'&&e.matches('textarea,input')&&!e.closest('[data-l10n-user742],[data-l10n-user743]');if(!placeholder&&blocked(e))return;if(!(staticAttrs.get(e)?.has(k)||e.closest(dynamic)||placeholder))return;const v=e.getAttribute(k),map=attrs.get(e)||new Map(),r=map.get(k),raw=r&&v===r.rendered?r.raw:v;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(v!==translated)e.setAttribute(k,translated);if(translated!==raw||r){map.set(k,{raw,rendered:translated});attrs.set(e,map);}}
 function localize(root){if(!root)return;if(root.nodeType===3){text(root);return;}if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11)return;if(root.nodeType===1&&blocked(root))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())text(n);if(root.nodeType===1)for(const k of attributes)attribute(root,k);for(const e of root.querySelectorAll?.('[title],[aria-label],[placeholder],[alt],[label]')||[])for(const k of attributes)attribute(e,k);}
-function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 762차':title+' 762';}
+function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 763차':title+' 763';}
 function set(l){if(!languages.includes(l))return;lang=l;try{localStorage.setItem(key,lang);}catch{}sync();localize(document.body);try{window.dispatchEvent(new Event('resize'));}catch{}}
 window.uiText742=tr;window.uiOriginal742=original;window.uiLocalize742=localize;window.uiLanguage742=()=>lang;
 // At this point only source markup exists; capture its UI labels before game rendering starts.
@@ -36854,7 +36855,7 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
    </section>
    <section class="video-editor-panel700">
     <div class="video-editor-panel-head700"><strong>화면 크롭</strong><button id="videoCropReset702" type="button" class="pb442-action">초기화</button></div>
-    <label class="video-editor-control700"><span>화면 비율</span><select id="videoRatio702" class="probability-batch-input352"><option value="inherit">게임 비율</option><option value="original">원본 비율</option><option value="1">1:1</option><option value="1.3333333333333333">4:3</option><option value="1.7777777777777777">16:9</option><option value="0.5625">9:16</option></select></label>
+    <label class="video-editor-control700"><span>화면 비율</span><select id="videoRatio702" class="probability-batch-input352"><option value="preview">원본 영상 비율 (미리보기)</option><option value="inherit">게임 비율</option><option value="original">원본 비율로 저장</option><option value="1">1:1</option><option value="1.3333333333333333">4:3</option><option value="1.7777777777777777">16:9</option><option value="0.5625">9:16</option></select></label>
     <label class="video-editor-control700"><span>맞춤 방식</span><select id="videoEditorFit700" class="probability-batch-input352"><option value="inherit">게임 비율 설정 사용</option><option value="cover">카드 영역 채우기</option><option value="contain">원본 전체 표시</option></select></label>
     <label class="video-editor-control700"><span>확대 <output id="videoEditorZoomText700">100%</output></span><input id="videoEditorZoom700" class="option-slider534" type="range" min="100" max="300" step="1" value="100"></label>
     <label class="video-editor-control700"><span>좌우 위치 <output id="videoEditorXText700">50%</output></span><input id="videoEditorX700" class="option-slider534" type="range" min="0" max="100" step="1" value="50"></label>
@@ -37100,11 +37101,11 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
   else seekVideoEditor702(s,videoPreview700.currentTime+step);
  });
  function frameVideoCrop702(s){
-  const ratios={inherit:setRatio410?.w/setRatio410?.h||s.intrinsic||16/9,original:s.intrinsic||16/9};
-  const ratio=ratios[s.ratio]||Number(s.ratio);
-  const available=Math.max(1,frame702.parentElement.clientWidth-32);
+  const ratios={inherit:setRatio410?.w/setRatio410?.h||s.intrinsic||16/9,original:s.intrinsic||16/9,preview:s.intrinsic||16/9};
+  const ratio=ratios[s.ratio]||Number(s.ratio)||s.intrinsic||16/9;
+  const available=Math.max(1,frame702.parentElement.clientWidth-16);
   const viewportHeight=window.visualViewport?.height||window.innerHeight;
-  const height=Math.min(viewportHeight*(window.innerWidth<=450?.34:.39),340,available/ratio);
+  const height=Math.min(viewportHeight*(window.innerWidth<=450?.34:.42),380,available/ratio);
   frame702.style.height=height+'px';
   frame702.style.width=height*ratio+'px';
  }
@@ -37126,10 +37127,10 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
   if(!videoSession700?.duration)return;
   e.preventDefault();edge702('Zoom').value=clamp700(Number(edge702('Zoom').value)+(e.deltaY<0?5:-5),100,300);syncVideoCropPreview700();
  },{passive:false});
- $700('videoRatio702').onchange=e=>{const s=videoSession700;if(s){s.ratio=e.target.value;frameVideoCrop702(s);}};
+ $700('videoRatio702').onchange=e=>{const s=videoSession700;if(s){s.ratio=e.target.value;s.ratioTouched=true;frameVideoCrop702(s);}};
  $700('videoCropReset702').onclick=()=>{
   const s=videoSession700;if(!s)return;
-  s.ratio='inherit';$700('videoRatio702').value='inherit';
+  s.ratio='preview';s.ratioTouched=true;$700('videoRatio702').value='preview';
   edge702('Fit').value='inherit';edge702('Zoom').value='100';edge702('X').value=edge702('Y').value='50';
   frameVideoCrop702(s);syncVideoCropPreview700();
  };
@@ -37212,7 +37213,7 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
  function openVideoEditor700(stage,index,external=null){
   if(videoSession700||!stage||(!external&&!stages.includes(stage))||!isVideoSource(stage.src)||challengeActive394()||spinning||transitioning||(!external&&visibleWindow()!=='photoPreviewModal'))return;
   const source=String(stage.src),photoId=stage.photoId;
-  const s={stage,source,photoId,index,duration:0,splits:[],busy:true,abort:new AbortController(),previewEnd:null,ratio:stage.videoCrop700?.originalRatio702?'original':String(videoPresetRatio702(stage)||'inherit'),external,splitAllowed:!external&&!challengeRun394&&!revealRun579?.started};videoSession700=s;
+  const s={stage,source,photoId,index,duration:0,splits:[],busy:true,abort:new AbortController(),previewEnd:null,ratio:stage.videoCrop700?.originalRatio702?'original':String(videoPresetRatio702(stage)||'preview'),ratioTouched:false,external,splitAllowed:!external&&!challengeRun394&&!revealRun579?.started};videoSession700=s;
   const crop=videoCropState700(stage);$700('videoEditorFit700').value=crop.fit;$700('videoEditorZoom700').value=String(Math.round(crop.zoom*100));$700('videoEditorX700').value=String(crop.x);$700('videoEditorY700').value=String(crop.y);syncVideoCropPreview700();
   $700('videoEditorFrom700').value=String(Math.max(0,Number(stage.videoClipStart700)||0));$700('videoEditorTo700').value='0';$700('videoEditorDuration700').textContent='영상 정보를 읽는 중…';$700('videoEditorPlay700').textContent='▶ 재생';$700('videoEditorApply700').disabled=true;
   timeline702.style.removeProperty('--playhead');timeline702.setAttribute('aria-valuenow','0');edge702('Current').textContent='0:00.00';$700('videoMarkers702').replaceChildren();$700('videoTicks702').replaceChildren();$700('videoEditorSplitAt700').value='';$700('videoEditorSplitAdd700').disabled=!s.splitAllowed;$700('videoEditorSplitCurrent700').disabled=!s.splitAllowed;$700('videoEditorSplitList700').innerHTML=s.splitAllowed?'<small>분할 지점이 없습니다.</small>':'<small>진행 중에는 단계 분할을 사용할 수 없습니다.</small>';
@@ -37249,7 +37250,10 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
   const index=stages.indexOf(s.stage),from=Number($700('videoEditorFrom700').value),to=Number($700('videoEditorTo700').value);
   if(!(to>from+.02)){toast('영상 길이를 0.02초보다 길게 지정해주세요.');return;}
   const crop=readVideoCropControls700();
-  if(s.ratio!=='inherit'){crop.ratio=s.ratio==='original'?s.intrinsic:Number(s.ratio);crop.originalRatio702=s.ratio==='original';}
+  if(s.ratioTouched){
+   if(s.ratio==='inherit'||s.ratio==='preview'){delete crop.ratio;delete crop.originalRatio702;}
+   else{crop.ratio=s.ratio==='original'?s.intrinsic:Number(s.ratio);crop.originalRatio702=s.ratio==='original';}
+  }else if(s.ratio!=='inherit'&&s.ratio!=='preview'){crop.ratio=s.ratio==='original'?s.intrinsic:Number(s.ratio);crop.originalRatio702=s.ratio==='original';}
   if(s.external){s.stage.videoCrop700=crop;s.stage.videoClipStart700=from;s.stage.videoClipEnd700=to;const callback=s.external;closeVideoEditor700(false);callback(s.stage);return;}
    const points=[...new Set(s.splits.filter(x=>x>from+.02&&x<to-.02).map(x=>Math.round(x*100)/100))].sort((a,b)=>a-b);
   if(stages.length+points.length>1000){toast('영상 분할 후 단계 수는 1000개까지 지원합니다.');return;}
