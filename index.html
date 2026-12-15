@@ -10,14 +10,15 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 761차</title>
-<meta name="application-version" content="761">
+<title>사진 해금 게임 762차</title>
+<meta name="application-version" content="762">
 <!-- 751차: 투시 영역 진입 시 다음 사진·영상 전체가 순간 노출되는 플래시 방지. 마스크 적용 후 레이어 공개. -->
 <!-- 752차: YES or NO 사진·영상 강제 표시의 동시 재생 음성 지원 및 표적 맞히기 중 카드 더블탭 실루엣 차단. -->
 <!-- 757차 · 렌티큘러 복귀 시 빛줄기의 각도를 유지하며 이동 방향 반전 -->
 <!-- 758차 · 클릭 이미지 전환과 렌티큘러 개별 ON/OFF, 잠금 실루엣의 전체 표시 여백 정렬. -->
 <!-- 760차 · 이미지 효과 설정창의 카드 이동/키보드/스와이프 탐색, 카드 순서 변경 시 이미지 효과 데이터 동반 이동, 클릭 전환 연속 입력·원본 미디어 숨김 안정화. -->
 <!-- 761차 · 영상 분할 클립만 백업 내보내기(원본 제외), YES or NO 효과 전용 질문에 선택형 사진·음성 연출 추가. -->
+<!-- 762차 · 이미지 효과 탐색 화살표 UI 정리, 기본/렌티큘러 이미지 교체, 백업 시 지정 영상 구간만 트리밍하여 원본 제외. -->
 <!-- 749차: 실력형 미니게임 전용 BGM·효과음 강화, 표적 위치 무작위화 및 오클릭 시간 페널티 0.25초. -->
 <!-- 713차: 등장 게임·이벤트 분류, 최종 게임 지정 및 공통 최종 성공 연출. -->
 <!-- 712차: 렌티큘러 일괄 설정 명칭 정리 및 일괄 해제 시 수동 효과도 비활성화. -->
@@ -1894,7 +1895,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 761차">
+<meta name="generator" content="사진 해금 게임 762차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -9211,6 +9212,66 @@ html[data-ui-language742]:not([data-ui-language742="ko"]) .info-stat536>span,htm
 #infoModal .info-intro{font-size:14px;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:480px){#infoModal .info-step{grid-template-columns:36px minmax(0,1fr);gap:9px;padding:10px}#infoModal .info-visual{width:36px;height:36px}#infoModal .info-icon391{font-size:22px}}
 </style>
+
+<style id="image-effects-ui-and-swap-762">
+/* 762: Image-effect navigation controls use the game's common dark/light button palette. */
+#lenticularModal688 .photo-preview-header-left-actions>button.lenticular-stage-nav762{
+  appearance:none!important;-webkit-appearance:none!important;
+  display:flex!important;flex:0 0 36px!important;
+  width:36px!important;min-width:36px!important;max-width:36px!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  padding:0!important;margin:0!important;box-sizing:border-box!important;
+  align-items:center!important;justify-content:center!important;
+  border:1px solid #526582!important;border-radius:10px!important;
+  background:#283653!important;color:#eef3ff!important;
+  box-shadow:0 2px 7px #0004!important;
+  line-height:1!important;font-size:0!important;cursor:pointer!important;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease,opacity .16s ease!important;
+}
+#lenticularModal688 .photo-preview-header-left-actions>button.lenticular-stage-nav762 svg{
+  display:block!important;width:19px!important;height:19px!important;
+  stroke:currentColor!important;fill:none!important;pointer-events:none!important;
+}
+#lenticularModal688 .photo-preview-header-left-actions>button.lenticular-stage-nav762:not(:disabled):hover{
+  background:#3b4d70!important;border-color:#8298bd!important;transform:translateY(-1px);
+}
+#lenticularModal688 .photo-preview-header-left-actions>button.lenticular-stage-nav762:active:not(:disabled){
+  transform:scale(.96);
+}
+#lenticularModal688 .photo-preview-header-left-actions>button.lenticular-stage-nav762:disabled{
+  opacity:.32!important;cursor:not-allowed!important;box-shadow:none!important;
+}
+.light-mode #lenticularModal688 .photo-preview-header-left-actions>button.lenticular-stage-nav762{
+  background:#e5ebf4!important;color:#26354f!important;border:1px solid #cbd5e1!important;box-shadow:none!important;
+}
+.light-mode #lenticularModal688 .photo-preview-header-left-actions>button.lenticular-stage-nav762:not(:disabled):hover{
+  background:#d8e3f2!important;border-color:#aebfd5!important;
+}
+#lenticularModal688 .lenticular-swap-row762{
+  display:flex;justify-content:center;align-items:center;width:100%;margin:6px 0 2px;
+}
+#lenticularModal688 .lenticular-swap-button762{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:8px;
+  min-height:34px;padding:7px 14px!important;border-radius:10px!important;
+  background:#344765!important;color:#f5f7ff!important;border:1px solid #617796!important;
+  box-shadow:0 2px 6px #0003!important;font-size:12px!important;font-weight:800!important;
+}
+#lenticularModal688 .lenticular-swap-button762 svg{flex:0 0 auto;display:block;}
+#lenticularModal688 .lenticular-swap-button762:hover:not(:disabled){filter:brightness(1.12);}
+#lenticularModal688 .lenticular-swap-button762:disabled{opacity:.38!important;cursor:not-allowed!important;}
+#lenticularModal688 .lenticular-swap-button762[hidden]{display:none!important;}
+.light-mode #lenticularModal688 .lenticular-swap-button762{
+  background:#e5edf8!important;color:#27466d!important;border:1px solid #bfd0e5!important;box-shadow:none!important;
+}
+@media(max-width:600px){
+  #lenticularModal688 .photo-preview-header-left-actions>button.lenticular-stage-nav762{
+    flex-basis:34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;
+    height:34px!important;min-height:34px!important;max-height:34px!important;
+  }
+  #lenticularModal688 .lenticular-swap-button762{width:100%;max-width:100%;font-size:11px!important;}
+}
+</style>
+
 </head><body><script>document.body.classList.toggle("light-mode",document.documentElement.dataset.initialTheme395==="light");
 window.addEventListener('keydown',event=>{
   if(document.getElementById('presetSaveProgress750')?.open){if(event.key!=='Tab'){event.preventDefault();event.stopImmediatePropagation();}return;}
@@ -9354,8 +9415,8 @@ window.addEventListener('keydown',event=>{
   <div class="modalbox photo-preview-box">
     <div class="photo-preview-header">
       <div class="photo-preview-header-left-actions">
-        <button type="button" id="lenticularPrevStage760" aria-label="이전 사진" title="이전 사진 (A / ←)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button type="button" id="lenticularNextStage760" aria-label="다음 사진" title="다음 사진 (D / →)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" id="lenticularPrevStage760" class="lenticular-stage-nav762" aria-label="이전 사진" title="이전 사진 (A / ←)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" id="lenticularNextStage760" class="lenticular-stage-nav762" aria-label="다음 사진" title="다음 사진 (D / →)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
       <strong id="lenticularTitle688" class="common-modal-title392">이미지 효과 설정</strong>
       <div class="photo-preview-header-actions">
@@ -9415,6 +9476,12 @@ window.addEventListener('keydown',event=>{
             </div>
             <input id="lenticularUpload688" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/bmp,image/gif,video/*" hidden>
           </div>
+        </div>
+        <div class="lenticular-swap-row762" id="lenticularSwapRow762">
+          <button type="button" id="lenticularSwap762" class="pb442-action lenticular-swap-button762" aria-label="기본 사진과 렌티큘러 이미지 서로 교체" title="기본 사진과 렌티큘러 이미지 서로 교체">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l4 4-4 4"/><path d="M4 7h16"/><path d="M8 21l-4-4 4-4"/><path d="M20 17H4"/></svg>
+            <span>기본 사진과 서로 교체</span>
+          </button>
         </div>
         <div class="pb442-mode lenticular-photo-actions688" id="lenticularPhotoActions688" hidden>
           <button type="button" id="lenticularReplace688">교체</button>
@@ -9598,7 +9665,7 @@ function original(n){if(!n)return '';if(n.nodeType===3){const r=texts.get(n);ret
 function text(n){const e=n.parentElement;if(blocked(e)||(!staticText.has(n)&&!e.closest(dynamic)))return;const r=texts.get(n),raw=r&&n.data===r.rendered?r.raw:n.data;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(e.tagName==='OPTION'&&!e.hasAttribute('value')&&translated!==raw)e.value=e.textContent; if(n.data!==translated)n.data=translated;if(translated!==raw||r)texts.set(n,{raw,rendered:translated});}
 function attribute(e,k){if(!e||!e.hasAttribute(k))return;const placeholder=k==='placeholder'&&e.matches('textarea,input')&&!e.closest('[data-l10n-user742],[data-l10n-user743]');if(!placeholder&&blocked(e))return;if(!(staticAttrs.get(e)?.has(k)||e.closest(dynamic)||placeholder))return;const v=e.getAttribute(k),map=attrs.get(e)||new Map(),r=map.get(k),raw=r&&v===r.rendered?r.raw:v;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(v!==translated)e.setAttribute(k,translated);if(translated!==raw||r){map.set(k,{raw,rendered:translated});attrs.set(e,map);}}
 function localize(root){if(!root)return;if(root.nodeType===3){text(root);return;}if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11)return;if(root.nodeType===1&&blocked(root))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())text(n);if(root.nodeType===1)for(const k of attributes)attribute(root,k);for(const e of root.querySelectorAll?.('[title],[aria-label],[placeholder],[alt],[label]')||[])for(const k of attributes)attribute(e,k);}
-function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 761차':title+' 761';}
+function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 762차':title+' 762';}
 function set(l){if(!languages.includes(l))return;lang=l;try{localStorage.setItem(key,lang);}catch{}sync();localize(document.body);try{window.dispatchEvent(new Event('resize'));}catch{}}
 window.uiText742=tr;window.uiOriginal742=original;window.uiLocalize742=localize;window.uiLanguage742=()=>lang;
 // At this point only source markup exists; capture its UI labels before game rendering starts.
@@ -26220,11 +26287,11 @@ function fitDesktopPreview384(){
     });
     renderExportRows332();
   });
-  async function makeVideoClipForBackup761(stage,progressId520,label){
+  async function makeTrimmedVideoForBackup762(stage,progressId520,label){
     const source=stage?.src;
     const sourceBlob=source instanceof Blob?source:await challengeDataBlob467(String(source||''));
-    if(!(sourceBlob instanceof Blob)||!/^video\//i.test(String(sourceBlob.type||'')))throw new Error('분할된 영상 원본을 읽지 못했습니다.');
-    if(typeof MediaRecorder==='undefined')throw new Error('이 브라우저는 분할 영상 클립 내보내기를 지원하지 않습니다. 원본 영상을 포함하지 않고 백업을 중단했습니다.');
+    if(!(sourceBlob instanceof Blob)||!/^video\//i.test(String(sourceBlob.type||'')))throw new Error('트리밍할 영상 원본을 읽지 못했습니다.');
+    if(typeof MediaRecorder==='undefined')throw new Error('이 브라우저는 지정 구간 영상 클립 내보내기를 지원하지 않습니다. 원본 영상을 포함하지 않고 백업을 중단했습니다.');
     const objectUrl=URL.createObjectURL(sourceBlob),video=document.createElement('video');
     video.preload='auto';video.playsInline=true;video.controls=false;video.muted=false;video.volume=1;video.src=objectUrl;
     let audioContext=null,mediaSource=null,audioDestination=null,stream=null,recorder=null;
@@ -26238,7 +26305,7 @@ function fitDesktopPreview384(){
       const metadataReady=waitEvent(video,'loadedmetadata','error',20000);video.load();await metadataReady;
       const duration=Number(video.duration),start=Math.max(0,Math.min(duration-.02,Number(stage.videoClipStart700)||0));
       const requestedEnd=Number(stage.videoClipEnd700),end=requestedEnd>start?Math.min(duration,requestedEnd):duration;
-      if(!Number.isFinite(duration)||duration<=0||end<=start+.02)throw new Error('분할 영상의 시작·종료 구간이 올바르지 않습니다.');
+      if(!Number.isFinite(duration)||duration<=0||end<=start+.02)throw new Error('지정 구간 영상의 시작·종료 구간이 올바르지 않습니다.');
       await waitSeek(start);
       try{if(typeof video.requestVideoFrameCallback==='function')await new Promise(resolve=>video.requestVideoFrameCallback(()=>resolve()));}catch{}
       if(typeof video.captureStream!=='function'&&typeof video.mozCaptureStream!=='function')throw new Error('이 브라우저는 영상 클립 캡처를 지원하지 않습니다. 원본 영상을 포함하지 않고 백업을 중단했습니다.');
@@ -26261,7 +26328,7 @@ function fitDesktopPreview384(){
       try{recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:bitrate,audioBitsPerSecond:audioBitrate});}
       catch{recorder=new MediaRecorder(stream,{mimeType});}
       const chunks=[];recorder.ondataavailable=event=>{if(event.data?.size)chunks.push(event.data);};
-      const stopped=new Promise((resolve,reject)=>{recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||mimeType}));recorder.onerror=()=>reject(new Error('분할 영상 인코딩에 실패했습니다.'));});
+      const stopped=new Promise((resolve,reject)=>{recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||mimeType}));recorder.onerror=()=>reject(new Error('지정 구간 영상 인코딩에 실패했습니다.'));});
       recorder.start(250);
       const playback=new Promise((resolve,reject)=>{
         let settled=false;const timeout=setTimeout(()=>finish(new Error('영상 클립 인코딩 시간이 초과되었습니다.')),Math.max(15000,(end-start)*3500+12000));
@@ -26273,8 +26340,8 @@ function fitDesktopPreview384(){
       });
       await playback;if(recorder.state!=='inactive')recorder.stop();
       const clip=await stopped;
-      if(!(clip instanceof Blob)||clip.size<100)throw new Error('분할 영상 클립이 비어 있습니다.');
-      taskProgress520(progressId520,'분할 영상 정리 중',null,null,`${label} · ${(end-start).toFixed(2)}초 클립 생성 완료`);
+      if(!(clip instanceof Blob)||clip.size<100)throw new Error('지정 구간 영상이 비어 있습니다.');
+      taskProgress520(progressId520,'지정 구간 영상 정리 중',null,null,`${label} · ${(end-start).toFixed(2)}초 클립 생성 완료`);
       return clip;
     }finally{
       try{video.pause();}catch{}if(recorder&&recorder.state!=='inactive'){try{recorder.stop();}catch{}}
@@ -26284,23 +26351,44 @@ function fitDesktopPreview384(){
       video.removeAttribute('src');video.load();URL.revokeObjectURL(objectUrl);
     }
   }
-  async function materializeSplitVideosForBackup761(exportStages,progressId520,label){
-    const cache=new Map();let index=0;
-    for(const stage of exportStages){
-      const source=stage?.src,isVideo=typeof source==='string'?isVideoSource(source):source instanceof Blob&&/^video\//i.test(source.type||'');
-      const start=Math.max(0,Number(stage?.videoClipStart700)||0),end=Math.max(0,Number(stage?.videoClipEnd700)||0);
-      if(!isVideo||!(start>0||end>0))continue;
-      const key=(typeof source==='string'?source:`blob:${source.size}:${source.type}`)+'|'+start.toFixed(3)+'|'+end.toFixed(3);
-      let dataUrl=cache.get(key);
-      if(!dataUrl){
-        index++;taskProgress520(progressId520,'분할 영상 클립 생성 중',index,null,`${label||'설정'} · ${index}번째 분할 영상`);
-        const clip=await makeVideoClipForBackup761(stage,progressId520,`${label||'설정'} ${index}번째 영상`);
-        dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(new Error('분할 영상 데이터를 준비하지 못했습니다.'));reader.readAsDataURL(clip);});
-        cache.set(key,dataUrl);
+  async function materializeTrimmedVideosForBackup762(root,progressId520,label){
+    const cache=new Map(),visited=new WeakSet(),blobIds=new WeakMap();let blobSequence=0,count=0;
+    const sourceKey=source=>{
+      if(typeof source==='string')return 'url:'+source;
+      if(source instanceof Blob){if(!blobIds.has(source))blobIds.set(source,++blobSequence);return 'blob:'+blobIds.get(source);}
+      if(source?.__pbStoredImageBlob===1&&source.blob instanceof Blob){if(!blobIds.has(source.blob))blobIds.set(source.blob,++blobSequence);return 'blob:'+blobIds.get(source.blob);}
+      return null;
+    };
+    const readAsDataUrl=blob=>new Promise((resolve,reject)=>{
+      const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(new Error('잘린 영상 데이터를 준비하지 못했습니다.'));reader.readAsDataURL(blob);
+    });
+    async function visit(node){
+      if(!node||typeof node!=='object'||node instanceof Blob||visited.has(node))return;
+      visited.add(node);
+      const source=node.src;
+      const sourceBlob=source instanceof Blob?source:source?.__pbStoredImageBlob===1&&source.blob instanceof Blob?source.blob:null;
+      const isVideo=sourceBlob?/^video\//i.test(sourceBlob.type||''):typeof source==='string'&&isVideoSource(source);
+      const from=Math.max(0,Number(node.videoClipStart700)||0),to=Math.max(0,Number(node.videoClipEnd700)||0);
+      if(isVideo&&(from>0||to>0)){
+        const key=sourceKey(source)+'|'+from.toFixed(3)+'|'+to.toFixed(3);
+        let dataUrl=cache.get(key);
+        if(!dataUrl){
+          count++;taskProgress520(progressId520,'지정 구간 영상 자르기',count,null,`${label||'설정'} · ${count}개 영상 구간 처리 중`);
+          const clip=await makeTrimmedVideoForBackup762({src:sourceBlob||source,videoClipStart700:from,videoClipEnd700:to},progressId520,`${label||'설정'} ${count}번째 지정 구간`);
+          dataUrl=await readAsDataUrl(clip);cache.set(key,dataUrl);
+        }
+        // Only the selected in/out range is retained in the export copy.
+        // The original full-length source is no longer referenced by this media entry.
+        node.src=dataUrl;
+        delete node.videoClipStart700;delete node.videoClipEnd700;
       }
-      stage.src=dataUrl;delete stage.videoClipStart700;delete stage.videoClipEnd700;
+      for(const [key,value] of Object.entries(node)){
+        if(key==='src')continue;
+        if(value&&typeof value==='object')await visit(value);
+      }
     }
-    return index;
+    await visit(root);
+    return count;
   }
   const buildBackup433=async (ids,progressId520)=>{
     taskProgress520(progressId520,'설정 내보내기',null,null,'백업 준비 중');
@@ -26321,11 +26409,14 @@ function fitDesktopPreview384(){
       else record={gameMode576:normalizeGameMode576(item.gameMode576),revealSet577:normalizeRevealSet577(item.revealSet577),gameSelections627:normalizeGameSelections627(item.gameSelections627),id:item.id,name:item.name,savedAt:item.savedAt,setTitle403:item.setTitle403,setRatio410:item.setRatio410,probabilitySettings435:item.probabilitySettings435,stages:await packConfigImages(item.stages)};
       if(!record||!Array.isArray(record.stages))throw new Error(`'${item.name||'이름 없는 설정'}'의 사진 데이터를 찾지 못했습니다.`);
       const exportStages741=(await presetStages407(record.stages)).map(stage=>{if(normalizeGameMode576(record.gameMode576)==='strength'){delete stage.revealMode584;delete stage.revealCustom584;delete stage.revealAuto577;delete stage.revealProb579;delete stage.revealCover582;delete stage.revealColor582;}return stage;});
-      const splitVideoCount761=await materializeSplitVideosForBackup761(exportStages741,progressId520,item.name||record.name||'설정');
-      if(splitVideoCount761)taskProgress520(progressId520,'설정 내보내기',index,selected.length,`${item.name||record.name||'설정'} · 분할 영상 ${splitVideoCount761}개를 원본 없이 구성했습니다.`);
       const rawGames741=record.gameSelections627||{};
       const exportGames741=await prunePresetSources741(rawGames741,exportStages741,record.presetBgm442);
       const normalizedGames741=await unpackGames718({...exportGames741,sources718:[]});
+      const trimmedVideoCount762=await materializeTrimmedVideosForBackup762(
+        {stages:exportStages741,games:exportGames741,unpackedGames:normalizedGames741},
+        progressId520,item.name||record.name||'설정'
+      );
+      if(trimmedVideoCount762)taskProgress520(progressId520,'설정 내보내기',index,selected.length,`${item.name||record.name||'설정'} · 설정한 구간만 남기고 원본 영상의 나머지 부분을 제외했습니다.`);
       configs.push({
         gameMode576:normalizeGameMode576(record.gameMode576),
         gameSelections627:await toPortableBinary333({...normalizedGames741,sources718:exportGames741.sources718},mediaState),
@@ -26367,7 +26458,7 @@ function fitDesktopPreview384(){
       let fileStem=String(selected[0]?.name||'이름 없는 설정').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/g,'')||'이름 없는 설정';
       if(/^(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\.|$)/i.test(fileStem))fileStem='_'+fileStem;
       downloadBackup433(URL.createObjectURL(blob),`${fileStem}.pbbackup`);
-      toast('백업 파일 다운로드를 시작했습니다. 분할 영상은 원본 대신 클립으로 포함했습니다.');
+      toast('백업 파일 다운로드를 시작했습니다. 지정한 영상 구간만 포함하고 나머지는 제외했습니다.');
     }catch(error){console.error('설정 내보내기 실패',error);toast(error?.message||'백업 파일을 만들지 못했습니다.');}
     finally{endTaskProgress520(progressId520);configSingleExportBusy433=false;button.disabled=false;syncConfigSelection391();}
   };
@@ -26378,7 +26469,7 @@ function fitDesktopPreview384(){
       pendingExportUrl271=null;pendingExportName271='';
       downloadBackup433(url,name);
       closeExportModal271();
-      toast('백업 파일 다운로드를 시작했습니다. 분할 영상은 원본 대신 클립으로 포함했습니다.');
+      toast('백업 파일 다운로드를 시작했습니다. 지정한 영상 구간만 포함하고 나머지는 제외했습니다.');
       return;
     }
     if(button.disabled||exportProgress741||configSingleExportBusy433)return;
@@ -26404,13 +26495,13 @@ function fitDesktopPreview384(){
           await writable.close();
         }catch(error){try{await writable.abort?.(error);}catch{}throw error;}
         closeExportModal271();
-        toast(`${selected.length}개 설정을 백업했습니다. 분할 영상은 클립으로 저장했고 Base64 변환을 생략했습니다.`);
+        toast(`${selected.length}개 설정을 백업했습니다. 지정 구간 영상은 클립으로 저장했고 Base64 변환을 생략했습니다.`);
       }else{
         const blob=new Blob([...prefixParts,...mediaState.media.map(item=>item.blob)],{type:'application/octet-stream'});
         if(pendingExportUrl271)URL.revokeObjectURL(pendingExportUrl271);
         downloadBackup433(URL.createObjectURL(blob),fileName);
         closeExportModal271();
-        toast('백업 파일 다운로드를 시작했습니다. 분할 영상은 원본 대신 클립으로 포함했습니다.');
+        toast('백업 파일 다운로드를 시작했습니다. 지정한 영상 구간만 포함하고 나머지는 제외했습니다.');
       }
     }catch(error){
       console.error('설정 내보내기 실패',error);
@@ -36289,9 +36380,36 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
   const cloneEffectDraft760=draft=>({
     ...draft,
     photo:draft?.photo?{...draft.photo}:null,
-    clickPhoto758:draft?.clickPhoto758?{...draft.clickPhoto758}:null
+    clickPhoto758:draft?.clickPhoto758?{...draft.clickPhoto758}:null,
+    basePhoto762:draft?.basePhoto762?{
+      ...draft.basePhoto762,
+      composition411:draft.basePhoto762.composition411?{...draft.basePhoto762.composition411}:draft.basePhoto762.composition411,
+      videoCrop700:draft.basePhoto762.videoCrop700?{...draft.basePhoto762.videoCrop700}:draft.basePhoto762.videoCrop700
+    }:null
   });
   const draftChanged760=(card,draft)=>JSON.stringify(cloneEffectDraft760(draft))!==JSON.stringify(cloneEffectDraft760(lenticularSettings688(card)));
+  const clonePhotoMedia762=photo=>photo?{
+    ...photo,
+    composition411:photo.composition411?{...photo.composition411}:photo.composition411,
+    videoCrop700:photo.videoCrop700?{...photo.videoCrop700}:photo.videoCrop700
+  }:null;
+  function captureBasePhoto762(card){
+    return {
+      src:card?.src||'',
+      composition411:card?.composition411?{...card.composition411}:card?.composition411,
+      videoCrop700:card?.videoCrop700?{...card.videoCrop700}:card?.videoCrop700,
+      videoClipStart700:card?.videoClipStart700,
+      videoClipEnd700:card?.videoClipEnd700
+    };
+  }
+  function applyBasePhoto762(card,photo){
+    if(!card||!photo||typeof photo.src!=='string'||!photo.src)return;
+    card.src=photo.src;
+    for(const key of ['composition411','videoCrop700','videoClipStart700','videoClipEnd700']){
+      if(photo[key]===undefined||photo[key]===null)delete card[key];
+      else card[key]=((key==='composition411'||key==='videoCrop700')&&typeof photo[key]==='object')?{...photo[key]}:photo[key];
+    }
+  }
   const hasUnsavedDrafts760=()=>{
     if(batchSelection)return batchFields.some((f,i)=>f.value!==['on','fade','horizontal'][i]);
     if(session&&draftChanged760(session.card,session.draft))return true;
@@ -36400,6 +36518,11 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
     $('lenticularPrevStage760').title=`이전 사진 · ${index+1}/${stages.length} (A / ←)`;
     $('lenticularNextStage760').title=`다음 사진 · ${index+1}/${stages.length} (D / →)`;
 
+    // Base image slot: display the pending swapped image without mutating the live card before Apply.
+    const basePhoto=draft.basePhoto762||captureBasePhoto762(card);
+    const primary=thumb695('lenticularPrimary688',basePhoto.src,{...card,...basePhoto});
+    primary.hidden=!basePhoto.src;
+
     // Lenticular image slot.
     const following=draft.linkNext690&&!!next;
     const alternate=draftPhoto692(session),hasPhoto=!!alternate;
@@ -36412,6 +36535,8 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
     if(hasPhoto){thumbFrame.style.setProperty('--lenticular-ratio692',String(session.ratio));if(image.getAttribute('src')!==alternate.src)image.src=alternate.src;if(image.complete||image.readyState>=1)paintDraftCrop692();}else image.removeAttribute('src');
     unavailable.hidden=!following||hasPhoto;unavailable.textContent=unavailable.hidden?'':'다음 단계에 사진 또는 동영상을 등록하세요.';
     $('lenticularAdd688').hidden=following||hasPhoto;
+    const swapButton=$('lenticularSwap762');
+    if(swapButton){swapButton.hidden=following||!hasPhoto;swapButton.disabled=busy||!hasPhoto;swapButton.title=following?'다음 단계 사진 연결을 해제한 뒤 교체할 수 있습니다.':'기본 사진과 렌티큘러 이미지를 서로 교체합니다.';}
     const actions=$('lenticularPhotoActions688');actions.hidden=!hasPhoto;actions.toggleAttribute('data-linked692',following);
     for(const id of ['lenticularReplace688','lenticularEdit688','lenticularBackground693','lenticularDelete688'])$(id).hidden=following;
     $('lenticularManualRow690').hidden=following;
@@ -36517,6 +36642,16 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
   $('clickImageEnabled758').onclick=()=>{if(live()&&draftClickPhoto758(session)){session.draft.clickEnabled758=!session.draft.clickEnabled758;syncDraft();}};
   $('lenticularAdd688').onclick=$('lenticularReplace688').onclick=()=>upload.click();
   $('clickImageAdd758').onclick=$('clickImageReplace758').onclick=()=>clickUpload.click();
+  $('lenticularSwap762').onclick=()=>{
+    const q=session;
+    if(!q||!live()||q.busy||q.draft.linkNext690||!q.draft.photo)return;
+    const currentBase=q.draft.basePhoto762?clonePhotoMedia762(q.draft.basePhoto762):captureBasePhoto762(q.card);
+    const currentAlternate=clonePhotoMedia762(q.draft.photo);
+    if(!currentBase?.src||!currentAlternate?.src)return;
+    q.draft.basePhoto762=currentAlternate;
+    q.draft.photo=currentBase;
+    syncDraft();
+  };
   upload.onchange=async()=>{
     const file=upload.files[0],q=session;upload.value='';
     if(!file||!live()||q.busy||visibleWindow()!=='lenticularModal688')return;
@@ -36666,7 +36801,10 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
     const {card,draft}=session;
     pendingDrafts760.set(card,cloneEffectDraft760(draft));
     for(const [pendingCard,pendingDraft] of pendingDrafts760){
-      if(stages.includes(pendingCard))saveLenticularSettings690(pendingCard,pendingDraft);
+      if(stages.includes(pendingCard)){
+        if(pendingDraft.basePhoto762)applyBasePhoto762(pendingCard,pendingDraft.basePhoto762);
+        saveLenticularSettings690(pendingCard,pendingDraft);
+      }
     }
     pendingDrafts760.clear();
     window.resetClickTransitionView758?.($('photoPreviewStageCard294')?.querySelector(':scope > .photo-stack'));
@@ -37181,7 +37319,7 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
   const isVideo=!!stage&&isVideoSource(stage.src),label=editButton.querySelector('span');
   if(label){const desired=isVideo?'영상 편집':'사진 편집';if((window.uiOriginal742?.(label)||label.textContent)!==desired)label.textContent=desired;}
   editButton.disabled=challengeActive394()||(!isVideo&&!editSuitable404(stage))||window.__silhouetteRegenerationBusy335===true;
-  editButton.title=isVideo?'영상 크롭·길이·분할 편집':editSuitable404(stage)?'사진 편집':'정지 사진만 편집할 수 있습니다.';
+  editButton.title=isVideo?'영상 구간·크롭 편집':editSuitable404(stage)?'사진 편집':'정지 사진만 편집할 수 있습니다.';
   requestAnimationFrame(()=>window.measurePreviewTitle404?.());
  };
  if(typeof updatePreviewEdit404==='function')updatePreviewEdit404=updatePreviewLabel700;
