@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 745차</title>
-<meta name="application-version" content="745">
+<title>사진 해금 게임 746차</title>
+<meta name="application-version" content="746">
 <!-- 713차: 등장 게임·이벤트 분류, 최종 게임 지정 및 공통 최종 성공 연출. -->
 <!-- 712차: 렌티큘러 일괄 설정 명칭 정리 및 일괄 해제 시 수동 효과도 비활성화. -->
 <!-- 711차: 렌티큘러 일괄 설정 적용 대상 선택 제거. -->
@@ -9552,7 +9552,7 @@ function original(n){if(!n)return '';if(n.nodeType===3){const r=texts.get(n);ret
 function text(n){const e=n.parentElement;if(blocked(e)||(!staticText.has(n)&&!e.closest(dynamic)))return;const r=texts.get(n),raw=r&&n.data===r.rendered?r.raw:n.data;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(e.tagName==='OPTION'&&!e.hasAttribute('value')&&translated!==raw)e.value=e.textContent; if(n.data!==translated)n.data=translated;if(translated!==raw||r)texts.set(n,{raw,rendered:translated});}
 function attribute(e,k){if(!e||!e.hasAttribute(k))return;const placeholder=k==='placeholder'&&e.matches('textarea,input')&&!e.closest('[data-l10n-user742],[data-l10n-user743]');if(!placeholder&&blocked(e))return;if(!(staticAttrs.get(e)?.has(k)||e.closest(dynamic)||placeholder))return;const v=e.getAttribute(k),map=attrs.get(e)||new Map(),r=map.get(k),raw=r&&v===r.rendered?r.raw:v;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(v!==translated)e.setAttribute(k,translated);if(translated!==raw||r){map.set(k,{raw,rendered:translated});attrs.set(e,map);}}
 function localize(root){if(!root)return;if(root.nodeType===3){text(root);return;}if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11)return;if(root.nodeType===1&&blocked(root))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())text(n);if(root.nodeType===1)for(const k of attributes)attribute(root,k);for(const e of root.querySelectorAll?.('[title],[aria-label],[placeholder],[alt],[label]')||[])for(const k of attributes)attribute(e,k);}
-function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 745차':title+' 745';}
+function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 746차':title+' 746';}
 function set(l){if(!languages.includes(l))return;lang=l;try{localStorage.setItem(key,lang);}catch{}sync();localize(document.body);try{window.dispatchEvent(new Event('resize'));}catch{}}
 window.uiText742=tr;window.uiOriginal742=original;window.uiLocalize742=localize;window.uiLanguage742=()=>lang;
 // At this point only source markup exists; capture its UI labels before game rendering starts.
@@ -36575,6 +36575,31 @@ html[data-game-mode576] #gameStats:is(#gameStats) :is(.challenge-count394,.chall
 </style>
 <style id="source-library-741">
 #sourceBody718 .source-scope741{flex-wrap:nowrap}#sourceBody718 .source-scope741 button{min-height:40px;font-weight:800;flex:1 1 0;min-width:0;white-space:normal}#sourceBody718 .source-summary741{justify-content:space-between}#sourceBody718 .source-summary741 small{flex:1;color:var(--muted)}#sourceBody718 .source-summary741 button{flex:0 0 auto;min-height:36px}#sourceBody718 .source-row718 button{min-height:36px;border-radius:9px}#sourceBody718 .source-row718[data-selected741=true]{border-color:#70d6b0;background:#28725c33}#sourceBody718 .source-icon741{width:38px;min-width:38px;font-size:17px!important}#sourceBody718 .source-action741{width:36px;min-width:36px;height:36px;display:inline-grid;place-items:center;padding:0!important;flex:0 0 auto}#sourceBody718 .source-delete741{color:#ef8792} .light-mode #sourceBody718 .source-delete741{color:#a52c3e}#sourceModal718 .modal-actions button[hidden]{display:none!important}
+</style>
+
+<style id="game-pool-mobile-746">
+/* Constrain the grid itself, not merely the visible scroll area. */
+@media(max-width:768px){
+ #gamePoolModal627{overflow-x:hidden!important;overscroll-behavior-x:none;}
+ #gamePoolModal627 .photo-preview-box{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow-x:hidden!important;}
+ #gamePoolModal627 .game-pool-body627{width:100%;max-width:100%;min-width:0;box-sizing:border-box;grid-template-columns:minmax(0,1fr);overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom;}
+ #gamePoolModal627 .game-pool-body627>*{min-width:0;max-width:100%;box-sizing:border-box;}
+ #gamePoolTiles627{width:100%;min-width:0;max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr));}
+ #gamePoolTiles627>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;}
+ #gamePoolTiles627 .game-pool-tile627{width:100%;min-width:0!important;grid-template-columns:auto minmax(0,1fr) auto;white-space:normal!important;gap:4px;}
+ #gamePoolTiles627 .game-pool-label713,#gamePoolTiles627 .game-pool-label713>*,#gamePoolTiles627 .game-pool-heading713,#gamePoolTiles627 .game-pool-help713,#gamePoolModal627 .game-pool-body627>p{min-width:0;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere;}
+ #gamePoolTiles627 .game-pool-state627{white-space:normal!important;overflow-wrap:anywhere;max-width:5em;text-align:right;}
+ #gamePoolTiles627 .event-chance-row714>label{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere;}
+ #gamePoolTiles627 .event-chance-row714>input.game-pool-final713{flex:0 0 64px!important;width:64px!important;max-width:64px!important;}
+ #gamePoolTiles627 .yn-question-open717{white-space:normal!important;overflow-wrap:anywhere;}
+ #gamePoolModal627 .reveal-line577{min-width:0;max-width:100%;flex-wrap:wrap;}
+ #gamePoolCount627{min-width:0;white-space:normal!important;overflow-wrap:anywhere;}
+ #gamePoolAll627{white-space:normal!important;max-width:100%;}
+}
+@media(max-width:400px){
+ #gamePoolTiles627 .game-pool-tile627{grid-template-columns:auto minmax(0,1fr);}
+ #gamePoolTiles627 .game-pool-state627{grid-column:2;justify-self:start;max-width:100%;text-align:left;}
+}
 </style>
 </body>
 </html>
