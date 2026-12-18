@@ -10,14 +10,20 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 790차</title>
-<meta name="application-version" content="790">
+<title>사진 해금 게임 796차</title>
+<meta name="application-version" content="796">
 <!-- 751차: 투시 영역 진입 시 다음 사진·영상 전체가 순간 노출되는 플래시 방지. 마스크 적용 후 레이어 공개. -->
 <!-- 752차: YES or NO 사진·영상 강제 표시의 동시 재생 음성 지원 및 표적 맞히기 중 카드 더블탭 실루엣 차단. -->
 <!-- 757차 · 렌티큘러 복귀 시 빛줄기의 각도를 유지하며 이동 방향 반전 -->
 <!-- 758차 · 클릭 이미지 전환과 렌티큘러 개별 ON/OFF, 잠금 실루엣의 전체 표시 여백 정렬. -->
 <!-- 760차 · 이미지 효과 설정창의 카드 이동/키보드/스와이프 탐색, 카드 순서 변경 시 이미지 효과 데이터 동반 이동, 클릭 전환 연속 입력·원본 미디어 숨김 안정화. -->
 <!-- 761차 · 영상 분할 클립만 백업 내보내기(원본 제외), YES or NO 효과 전용 질문에 선택형 사진·음성 연출 추가. -->
+<!-- 793차 · 독립 가상 플레이 기록, 분기 조건 시뮬레이터 및 잠금 사유 역산. -->
+<!-- 794차 · 조건 시뮬레이터를 선택형 분기 왼쪽으로 이동하고 선택형 분기 버튼 테두리 통일. -->
+<!-- 795차 · 선택형 분기 버튼의 외곽선 대비를 강화해 인접 버튼과 동일하게 명확히 표시. -->
+<!-- 796차 · 선택형 분기 버튼의 실제 DOM 래퍼 기준으로 테두리 적용, 모든 모달 바깥 닫기를 시작·종료 위치 모두 바깥일 때만 허용. -->
+<!-- 792차 · 결과창 위치 및 최대 높이 수정, A~F 다중 분기. -->
+<!-- 791차 · 분기 결과, 엔딩 이름, 도감 지도, 결과창 최대 높이. -->
 <!-- 790차 · 선택지별 조건, 숨김/잠금, 누적 공식 진행 기록 및 자동 분기 건너뛰기. -->
 <!-- 789차 · 분기 기반 강등 시작 및 체크포인트 계산, 선택 경로 유지, 분기별 실패 보정 설정. -->
 <!-- 788차 · 분기 도감 제목과 수집 현황 줄 분리. -->
@@ -1923,7 +1929,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 790차">
+<meta name="generator" content="사진 해금 게임 796차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -8747,32 +8753,77 @@ body.light-mode .difficulty-criteria-row528>b{filter:brightness(.65)}
 @media(max-width:360px){#challengeModeModal418>.modalbox{padding:10px!important}.difficulty-criteria-row528{padding-inline:2px;font-size:11px}.difficulty-criteria-row528>b{font-size:12px}}
 </style><script id="528-backdrop-pointer-origin">
 const {isBackdropClick528,isDirectClick528}=(()=>{
+  // A backdrop close is valid only when BOTH pointerdown and pointerup
+  // land on the backdrop itself. A drag that starts or ends in the window
+  // content must never be interpreted as an outside click.
   let gesture=null;
-  const valid=new WeakSet();
+  const valid=new WeakMap();
   document.addEventListener('pointerdown',event=>{
-    if(!event.isPrimary||event.button!==0)return;
-    gesture={id:event.pointerId,start:event.target,end:null};
+    if(!event.isPrimary||event.button!==0){gesture=null;return;}
+    gesture={
+      id:event.pointerId,
+      startTarget:event.target,
+      startX:event.clientX,
+      startY:event.clientY,
+      endTarget:null,
+      endX:null,
+      endY:null,
+      ended:false
+    };
   },true);
   document.addEventListener('pointerup',event=>{
     if(!gesture||gesture.id!==event.pointerId)return;
-    gesture.end=document.elementFromPoint(event.clientX,event.clientY);
+    gesture.endTarget=document.elementFromPoint(event.clientX,event.clientY);
+    gesture.endX=event.clientX;
+    gesture.endY=event.clientY;
+    gesture.ended=true;
   },true);
-  document.addEventListener('pointercancel',event=>{if(gesture?.id===event.pointerId)gesture=null;},true);
+  document.addEventListener('pointercancel',event=>{
+    if(gesture?.id===event.pointerId)gesture=null;
+  },true);
   window.addEventListener('blur',()=>{gesture=null;});
   document.addEventListener('click',event=>{
-    if(gesture&&event.target===gesture.start&&event.target===gesture.end)valid.add(event);
+    const g=gesture;
     gesture=null;
+    if(!g?.ended||event.target!==g.startTarget||event.target!==g.endTarget)return;
+    // For native dialogs the dialog's own rectangle is the window boundary.
+    if(event.target instanceof HTMLDialogElement){
+      const r=event.target.getBoundingClientRect();
+      const startOutside=g.startX<r.left||g.startX>=r.right||g.startY<r.top||g.startY>=r.bottom;
+      const endOutside=g.endX<r.left||g.endX>=r.right||g.endY<r.top||g.endY>=r.bottom;
+      if(startOutside&&endOutside)valid.set(event,event.target);
+      return;
+    }
+    // Custom overlays receive the event on the overlay only when the hit-test
+    // at both endpoints is outside all interactive window content.
+    valid.set(event,event.target);
   },true);
-  return {isBackdropClick528:(event,root)=>event.target===root&&valid.has(event),isDirectClick528:(event,root)=>event.target===root&&valid.has(event)};
+  return {
+    isBackdropClick528:(event,root)=>event.target===root&&valid.get(event)===root,
+    isDirectClick528:(event,root)=>event.target===root&&valid.get(event)===root
+  };
 })();
 function bindNativeBackdrop785(dialog,close){
   let pointer=null;
-  const outside=e=>{const r=dialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>=r.right||e.clientY<r.top||e.clientY>=r.bottom;};
-  dialog.addEventListener('pointerdown',e=>{pointer=e.isPrimary&&e.button===0&&e.target===dialog&&outside(e)?{id:e.pointerId,x:e.clientX,y:e.clientY,up:false}:null;});
-  dialog.addEventListener('pointerup',e=>{if(!pointer||pointer.id!==e.pointerId)return;if(e.target!==dialog||!outside(e)||Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>12){pointer=null;return;}pointer.up=true;});
+  const outside=e=>{
+    const r=dialog.getBoundingClientRect();
+    return e.clientX<r.left||e.clientX>=r.right||e.clientY<r.top||e.clientY>=r.bottom;
+  };
+  dialog.addEventListener('pointerdown',e=>{
+    pointer=e.isPrimary&&e.button===0&&e.target===dialog&&outside(e)
+      ?{id:e.pointerId,startX:e.clientX,startY:e.clientY,up:false}:null;
+  });
+  dialog.addEventListener('pointerup',e=>{
+    if(!pointer||pointer.id!==e.pointerId)return;
+    pointer.up=e.target===dialog&&outside(e);
+  });
   dialog.addEventListener('pointercancel',()=>{pointer=null;});
   dialog.addEventListener('close',()=>{pointer=null;});
-  dialog.addEventListener('click',e=>{const valid=pointer?.up&&e.target===dialog&&outside(e)&&dialog.open;pointer=null;if(valid){e.preventDefault();e.stopPropagation();close();}});
+  dialog.addEventListener('click',e=>{
+    const valid=pointer?.up&&e.target===dialog&&outside(e)&&dialog.open;
+    pointer=null;
+    if(valid){e.preventDefault();e.stopPropagation();close();}
+  });
 }
 </script><style>
 :root{--checkpoint532:#5bc98c}body.light-mode{--checkpoint532:#157b43}
@@ -9384,7 +9435,7 @@ window.addEventListener('keydown',event=>{
 <div class="modal photo-preview-modal" id="branchModal778" role="dialog" aria-modal="true" aria-labelledby="branchTitle778">
  <div class="modalbox photo-preview-box">
   <div class="photo-preview-header"><div class="photo-preview-header-left-actions"></div><strong class="common-modal-title392" id="branchTitle778">분기 설정</strong><div class="photo-preview-header-actions"><button type="button" id="branchClose778" aria-label="닫기" title="닫기"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
-  <p id="branchAnchor778"></p><p id="branchStatus778">두 경로에 사진을 등록하면 플레이에서 분기가 활성화됩니다.</p>
+  <p id="branchAnchor778"></p><p id="branchStatus778">모든 선택지에 사진을 등록하면 플레이에서 분기가 활성화됩니다.</p>
   <div id="branchBody778" class="branch-body778"></div>
   <div class="branch-footer778"><button id="branchDelete778" class="secondary" type="button" hidden>분기 삭제</button><button id="branchCancel778" class="secondary" type="button">취소</button><button id="branchSave778" class="primary" type="button">저장</button></div>
  </div>
@@ -9434,6 +9485,7 @@ window.addEventListener('keydown',event=>{
 <div class="modal" id="gradeCatalog384" role="dialog" aria-modal="true" aria-labelledby="gradeCatalogTitle384">
   <div class="modalbox grade-catalog-box384">
     <div class="grade-catalog-header384"><h2 id="gradeCatalogTitle384">도감</h2><div class="grade-catalog-actions387"><span id="gradeCatalogProgress384"></span><button type="button" id="shareCatalogOpen403" class="share-icon403" aria-label="도감 공유" title="도감 공유"></button></div></div>
+    <div id="branchCatalogTabs791" class="branch-tabs791" hidden><button type="button" aria-selected="true" data-map791="photos">사진 도감</button><button type="button" aria-selected="false" data-map791="map">분기 지도</button></div><div id="branchMap791" hidden></div>
     <div id="gradeCatalogList384" aria-label="전체 등급"></div>
     <button type="button" id="gradeCatalogClose384" aria-label="도감 닫기">닫기</button>
   </div>
@@ -9650,6 +9702,8 @@ Object.assign(dictionary,{"분기": ["Branch", "分岐", "分支"], "자동 확�
 Object.assign(dictionary,{"전체 접기": ["Collapse all", "すべて折りたたむ", "全部折叠"], "전체 펼치기": ["Expand all", "すべて展開", "全部展开"], "이동 위치 선택": ["Choose move destination", "移動先を選択", "选择移动位置"], "일반 경로 · 맨 뒤": ["Main path · end", "通常ルート・末尾", "普通路线 · 末尾"], "일반 경로 위치 지정": ["Choose main path position", "通常ルートの位置指定", "指定普通路线位置"]});
 Object.assign(dictionary,{"엔딩": ["Ending", "エンディング", "结局"], "엔딩 달성": ["Ending completed", "エンディング達成", "结局达成"], "도달 불가": ["Unreachable", "到達不可", "无法到达"], "일반 사진": ["Main photos", "通常の写真", "普通照片"], "분기 사진": ["Branch photos", "分岐の写真", "分支照片"], "완료 경로": ["Completed paths", "完了ルート", "完成路线"], "발견한 엔딩": ["Endings discovered", "発見したエンディング", "已发现结局"]});
 Object.assign(dictionary,{"해금 조건": ["Unlock conditions", "解放条件", "解锁条件"], "조건 충족 방식": ["Condition matching", "条件の一致方法", "条件匹配方式"], "모두 충족": ["All conditions", "すべて満たす", "全部满足"], "하나 이상 충족": ["Any condition", "いずれかを満たす", "至少满足一项"], "조건 미충족 시": ["When locked", "条件未達成時", "未满足时"], "잠금 표시": ["Show locked", "ロック表示", "显示锁定"], "숨김": ["Hide", "非表示", "隐藏"], "조건 공개": ["Show requirements", "条件を表示", "显示条件"], "비공개": ["Private", "非公開", "不公开"], "＋ 조건 추가": ["＋ Add condition", "＋ 条件追加", "＋ 添加条件"], "경로 선택": ["Select route", "ルート選択", "选择路径"], "등록되지 않은 경로": ["Missing route", "未登録ルート", "未登记路径"], "플레이 시간 (분)": ["Play time (min)", "プレイ時間（分）", "游玩时间（分钟）"], "이전 분기 선택": ["Previous branch choice", "以前の分岐選択", "先前分支选择"], "경로 완료": ["Route completed", "ルート完了", "路径完成"], "클리어 횟수": ["Clear count", "クリア回数", "通关次数"], "연속 성공 횟수": ["Consecutive wins", "連続成功回数", "连续成功次数"]});
+Object.assign(dictionary,{"엔딩 이름": ["Ending name", "エンディング名", "结局名称"], "조건 충족": ["Requirements met", "条件達成", "条件达成"], "사진 도감": ["Photo collection", "写真図鑑", "照片图鉴"], "분기 지도": ["Route map", "分岐マップ", "分支地图"], "선택한 경로": ["Selected route", "選択した経路", "所选路径"], "새로 해금한 사진": ["New photos unlocked", "新規解放写真", "新解锁照片"], "발견한 엔딩": ["Endings discovered", "発見したエンディング", "已发现结局"], "첫 엔딩 발견!": ["New ending discovered!", "新エンディング発見！", "首次发现结局！"], "엔딩 달성!": ["Ending reached!", "エンディング達成！", "达成结局！"], "도감 열기": ["Open collection", "図鑑を開く", "打开图鉴"], "선택한 경로로 도전을 완료했습니다.": ["Completed the selected route.", "選択した経路をクリアしました。", "已完成所选路径。"], "선택됨": ["Selected", "選択済み", "已选择"], "합류": ["Rejoin", "合流", "汇合"], "경로 완료": ["Route completed", "経路完了", "路径完成"], "선택 사항": ["Optional", "任意", "可选"]});
+Object.assign(dictionary,{"＋ 선택지 추가": ["＋ Add choice", "＋ 選択肢を追加", "＋ 添加选项"], "이 선택지와 등록된 경로 사진을 삭제할까요?": ["Delete this choice and its path photos?", "この選択肢と経路写真を削除しますか？", "删除此选项及路径照片？"], "모든 선택지에 사진을 등록하면 플레이에서 분기가 활성화됩니다.": ["Add photos to every choice to activate this branch.", "すべての選択肢に写真を登録すると分岐が有効になります。", "为所有选项添加照片后启用分支。"], "선택지 C": ["Choice C", "選択肢 C", "选项 C"], "선택지 D": ["Choice D", "選択肢 D", "选项 D"], "선택지 E": ["Choice E", "選択肢 E", "选项 E"], "선택지 F": ["Choice F", "選択肢 F", "选项 F"]});
 Object.assign(dictionary,{"분기 확률 설정": ["Branch probability", "分岐確率設定", "分支概率设置"], "시작 확률": ["Start probability", "開始確率", "起始概率"], "종료 확률": ["End probability", "終了確率", "结束概率"], "일괄 적용": ["Apply to all", "一括適用", "批量应用"]});
 Object.assign(dictionary,{"성공 확률 (%)":["Success probability (%)","成功確率 (%)","成功概率 (%)"]});
 Object.assign(dictionary,{"선택형 분기": ["Branching choices", "選択分岐", "选择分支"], "분기 편집 · 플레이 연동 예정": ["Branch editor · gameplay integration planned", "分岐編集・プレイ連携予定", "分支编辑 · 玩法联动待实现"], "＋ 분기 추가": ["＋ Add branch", "＋ 分岐を追加", "＋ 添加分支"], "분기 설정": ["Branch settings", "分岐設定", "分支设置"], "선택지 A": ["Choice A", "選択肢 A", "选项 A"], "선택지 B": ["Choice B", "選択肢 B", "选项 B"], "기존 경로에 다시 합류": ["Rejoin main path", "元の経路に合流", "重新汇合主路径"], "각각 다른 엔딩으로 종료": ["Separate endings", "別々のエンディング", "各自独立结局"], "선택 음성": ["Choice audio", "選択音声", "选项音频"], "선택 미리보기": ["Choice preview", "選択プレビュー", "选项预览"], "선택지 문구": ["Choice text", "選択肢の文言", "选项文字"], "경로 사진": ["Path photos", "経路の写真", "路径照片"], "분기 종료 방식": ["Branch ending", "分岐終了方式", "分支结束方式"], "성공 후 분기": ["Branch after success", "成功後に分岐", "成功后分支"], "어느 쪽을 선택하시겠습니까?": ["Which will you choose?", "どちらを選びますか？", "你会选择哪一个？"], "편집 전용 · 현재 플레이에는 적용되지 않습니다.": ["Editor only · not active in gameplay yet.", "編集専用・現在のプレイには適用されません。", "仅编辑 · 暂未应用于游戏。"], "분기 삭제": ["Delete branch", "分岐を削除", "删除分支"], "분기와 등록된 경로 사진을 모두 삭제할까요?": ["Delete this branch and all its path photos?", "分岐と登録済みの経路写真をすべて削除しますか？", "删除此分支和全部路径照片吗？"], "등록한 미디어를 제거할까요?": ["Remove the registered media?", "登録したメディアを削除しますか？", "移除已登记媒体吗？"], "미디어 불러오기를 취소할까요?": ["Cancel media loading?", "メディアの読み込みをキャンセルしますか？", "取消媒体加载吗？"], "일부 파일을 불러오지 못했습니다.": ["Some files could not be loaded.", "一部のファイルを読み込めませんでした。", "部分文件无法加载。"], "미디어를 불러오는 중…": ["Loading media…", "メディアを読み込み中…", "正在加载媒体…"], "＋ 등록": ["＋ Add", "＋ 登録", "＋ 添加"], "＋ 사진 추가": ["＋ Add photos", "＋ 写真を追加", "＋ 添加照片"], "선택한 사진에 연결된 분기도 함께 삭제할까요?": ["Also delete branches attached to the selected photos?", "選択した写真に接続された分岐も削除しますか？", "同时删除与所选照片连接的分支吗？"], "위로 이동": ["Move up", "上へ移動", "上移"], "아래로 이동": ["Move down", "下へ移動", "下移"]});
@@ -9766,7 +9820,7 @@ function original(n){if(!n)return '';if(n.nodeType===3){const r=texts.get(n);ret
 function text(n){const e=n.parentElement;if(blocked(e)||(!staticText.has(n)&&!e.closest(dynamic)))return;const r=texts.get(n),raw=r&&n.data===r.rendered?r.raw:n.data;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(e.tagName==='OPTION'&&!e.hasAttribute('value')&&translated!==raw)e.value=e.textContent; if(n.data!==translated)n.data=translated;if(translated!==raw||r)texts.set(n,{raw,rendered:translated});}
 function attribute(e,k){if(!e||!e.hasAttribute(k))return;const placeholder=k==='placeholder'&&e.matches('textarea,input')&&!e.closest('[data-l10n-user742],[data-l10n-user743]');if(!placeholder&&blocked(e)&&!['title','aria-label'].includes(k))return;if(!(staticAttrs.get(e)?.has(k)||e.closest(dynamic)||placeholder))return;const v=e.getAttribute(k),map=attrs.get(e)||new Map(),r=map.get(k),raw=r&&v===r.rendered?r.raw:v;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(v!==translated)e.setAttribute(k,translated);if(translated!==raw||r){map.set(k,{raw,rendered:translated});attrs.set(e,map);}}
 function localize(root){if(!root)return;if(root.nodeType===3){text(root);return;}if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11)return;if(root.nodeType===1&&blocked(root)){for(const k of ['title','aria-label'])attribute(root,k);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())text(n);if(root.nodeType===1)for(const k of attributes)attribute(root,k);for(const e of root.querySelectorAll?.('[title],[aria-label],[placeholder],[alt],[label]')||[])for(const k of attributes)attribute(e,k);}
-function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 790차':title+' 790';const appTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(appTitle)appTitle.content=title;const patternToken=document.getElementById('captionPattern517');if(patternToken&&/^\{(?:문구|Caption|文言|文案)\}$/.test(patternToken.value))patternToken.value='{'+d('문구')+'}';}
+function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 796차':title+' 796';const appTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(appTitle)appTitle.content=title;const patternToken=document.getElementById('captionPattern517');if(patternToken&&/^\{(?:문구|Caption|文言|文案)\}$/.test(patternToken.value))patternToken.value='{'+d('문구')+'}';}
 function set(l){if(!languages.includes(l))return;lang=l;try{localStorage.setItem(key,lang);}catch{}sync();localize(document.body);try{window.dispatchEvent(new Event('resize'));}catch{}}
 window.uiText742=tr;window.uiOriginal742=original;window.uiLocalize742=localize;window.uiLanguage742=()=>lang;
 // At this point only source markup exists; capture its UI labels before game rendering starts.
@@ -10795,7 +10849,7 @@ function startChallengeRecord465(){
   if(challengeRun394||challengeResult394)return false;
   if(!challengeGeneral394&&!canStartChallenge394()&&!firstUnlockAnimating476)return false;
   challengeRun394={id:crypto.randomUUID?.()||String(Date.now())+'-'+Math.random(),presetId539:loadedPresetId539,presetName539:readConfigs().find(c=>String(c.id)===loadedPresetId539)?.name||loadedPresetName440||setTitle403,startConditions539:resultConditions539(),
-    startedAt:challengeClockStart468(),elapsedMs:0,difficulty:gameDifficulty,analysis527:analysisSnapshot527(),freeMode465:challengeGeneral394,total:stages.length,branchChoices779:window.branchDecisions779?.()||[],
+    startedAt:challengeClockStart468(),elapsedMs:0,difficulty:gameDifficulty,analysis527:analysisSnapshot527(),freeMode465:challengeGeneral394,total:stages.length,branchChoices779:window.branchDecisions779?.()||[],branchBaseline791:window.branchBaseline791?.(),
     trials:0,wins:0,losses:0,demotions:0,ticketsUsed:0,detail524:{stages:{},games:{},covered:0,streak:0,bestWin:0,bestLoss:0},pending:null,setTitle403,setRatio410,probabilitySettings435:{...probabilitySettings435}};
   syncChallengeControls394();updateChallengeClock394();
   return true;
@@ -10803,7 +10857,7 @@ function startChallengeRecord465(){
 function completeChallengeRecord465(celebrating){
   const run=challengeRun394;if(!run)return;
   if(run.freeMode465){run.total=stages.length;run.setTitle403=setTitle403;}
-  const {recovery636,...result}=run;
+  const {recovery636,branchBaseline791,branchStats791,...result}=run;result.branchResult791=window.captureBranchResult791?.(run);
   challengeResult394=Object.freeze({...result,presetId539:run.presetId539??null,presetName539:run.presetName539||run.setTitle403||'',resultSaveId539:crypto.randomUUID?.()||String(Date.now())+'-'+Math.random(),finishedAt539:Date.now(),endConditions539:resultConditions539(),analysis527:run.analysis527?.key===analysisKey527()&&analysisSnapshot527().mean!=null?analysisSnapshot527():run.analysis527,elapsedMs:challengeTime394(run),startedAt:null,finalStage:current+1});
   challengeRun394=null;challengeCelebrating394=celebrating;window.recordOfficial790?.();
   if(run.freeMode465)try{localStorage.removeItem(FREE_RUN_KEY466);}catch{}
@@ -10850,6 +10904,7 @@ function recordOutcome524(run,won,down670=false,silent670=false){
  if(p.game524!=='lucky'&&!silent670&&playStyle679()==='normal')run.yesNoCandidate714=attempts;
  const d=run.detail524||(run.detail524={stages:{},games:{},covered:0,streak:0,bestWin:0,bestLoss:0});
  if(!p.game524){d.streak=0;d.downStreak670=0;return;} // older pending records lack reliable game identity
+ window.recordBranchStage791?.(run,p,won);
  const game=Object.hasOwn(RESULT_GAMES524,p.game524)?p.game524:'other';
  for(const [map,key] of [[d.stages,String(p.stage+1)],[d.games,game]]){const row=map[key]||(map[key]={n:0,w:0});row.n++;row.w+=Number(won);}
  const previous670=Number(d.streak)||0;
@@ -10932,7 +10987,7 @@ function renderChallengeResult539(result,archived=false){if(result.gameMode576==
   ]);
   renderResultDifficulty527(result);$('challengeResultDifficulty394').textContent=result.freeMode465?'자유 모드':'도전 모드';
   $('challengeResultStage394').textContent='최종 도달 단계: '+result.finalStage+' / '+result.total;
-  renderResult524(result);setResultTab524(0);configureResultArchive539(result,archived);openWindow('challengeResultModal394');
+  renderResult524(result);window.renderBranchResult791?.(result,archived);setResultTab524(0);configureResultArchive539(result,archived);openWindow('challengeResultModal394');
 }
 // 539: opt-in result archive. Stats only, no photo/audio duplication. Independent of live challenge state.
 const RESULT_ARCHIVE_KEY539='photoBreakthrough.resultArchive539';
@@ -10975,7 +11030,7 @@ function chooseArchivePreset540(r,callback){
 }
 function resultId539(r){return String(r.resultSaveId539||[r.id,r.trials,r.total,r.finalStage,r.elapsedMs].join(':'));}
 function archiveResultSnapshot539(r){
-  const keys=['id','resultSaveId539','presetId539','presetName539','finishedAt539','startConditions539','endConditions539','elapsedMs','difficulty','analysis527','freeMode465','total','trials','wins','losses','demotions','ticketsUsed','detail524','setTitle403','probabilitySettings435','finalStage','configChanged527','gameMode576','segments586','restores','skips','singleSkips586','stageSkips586','totalSegments587','draws590','play590','prob590','drawStages590','drawSegments590','rewardSegments588','wheelDraws588','wheelUps588','wheelSkips588','plinkoExtra588'];
+  const keys=['id','resultSaveId539','presetId539','presetName539','finishedAt539','startConditions539','endConditions539','elapsedMs','difficulty','analysis527','freeMode465','total','trials','wins','losses','demotions','ticketsUsed','detail524','setTitle403','probabilitySettings435','finalStage','configChanged527','gameMode576','segments586','restores','skips','singleSkips586','stageSkips586','totalSegments587','draws590','play590','prob590','drawStages590','drawSegments590','rewardSegments588','wheelDraws588','wheelUps588','wheelSkips588','plinkoExtra588','branchResult791'];
   const out={};for(const k of keys)if(r[k]!==undefined)out[k]=r[k];return JSON.parse(JSON.stringify(out));
 }
 function archivedResult539(r){return archiveSafeRead539().some(x=>x.id===resultId539(r));}
@@ -11071,16 +11126,16 @@ function setResultTab524(i){
 function renderResult524(result){
  const d=result.detail524,covered=d?.covered||0,missing=Math.max(0,result.wins+result.losses-covered);
  const note=$('resultCoverage524');note.hidden=!missing;note.textContent=missing?`이전 버전 기록 ${missing}회는 상세 집계에 포함되지 않습니다.`:'';
- const rows=Object.entries(d?.stages||{}).map(([s,r])=>({s:Number(s),...r}));
+ const rows=window.branchResultRows791?.(result)||Object.entries(d?.stages||{}).map(([s,r])=>({s:Number(s),...r}));
  const top=[...rows].sort((a,b)=>b.n-a.n||a.s-b.s)[0];
- $('resultTop524').replaceChildren(resultNode524('small','가장 많은 도전이 필요했던 단계'),resultNode524('strong',top?`${top.s}단계 · ${top.n.toLocaleString()}회`:'기록 없음','challenge-gold394'));
+ $('resultTop524').replaceChildren(resultNode524('small','가장 많은 도전이 필요했던 단계'),resultNode524('strong',top?`${top.label||top.s}단계 · ${top.n.toLocaleString()}회`:'기록 없음','challenge-gold394'));
  const sort=$('resultSort524');sort.value=resultSort524;sort.onchange=()=>{resultSort524=sort.value;renderResult524(result);};
  rows.sort((a,b)=>resultSort524==='count'?b.n-a.n||a.s-b.s:resultSort524==='rate'?resultRate524(b)-resultRate524(a)||a.s-b.s:a.s-b.s);
  const list=$('resultStageList524');list.replaceChildren();
  const header=resultNode524('div',undefined,'result-row524 result-head524');for(const t of ['단계','도전','성공','실패','성공률'])header.append(resultNode524('span',t));list.append(header);
- for(const r of rows){const row=resultNode524('div',undefined,'result-row524 result-data524');for(const [v,c] of [[r.s,''],[r.n,''],[r.w,'good394'],[r.n-r.w,'bad394'],[resultRate524(r).toFixed(1)+'%','']])row.append(resultNode524('span',String(v),c));list.append(row);}
+ for(const r of rows){const row=resultNode524('div',undefined,'result-row524 result-data524');for(const [v,c] of [[r.label||r.s,''],[r.n,''],[r.w,'good394'],[r.n-r.w,'bad394'],[resultRate524(r).toFixed(1)+'%','']])row.append(resultNode524('span',String(v),c));list.append(row);}
  if(!rows.length)list.append(resultNode524('p',result.gameMode576==='reveal'?'집계된 공개 도전이 없습니다.':'집계된 강화 도전이 없습니다.','result-note524'));
- if(result.gameMode576==='reveal'){const segments=Object.entries(result.segments586||{}).map(([k,r])=>({k,...r}));if(segments.length){const section=resultNode524('h3','구간별 상세 기록','result-section524');list.append(section);for(const r of segments.sort((a,b)=>{const [as,ap]=a.k.split(':').map(Number),[bs,bp]=b.k.split(':').map(Number);return as-bs||ap-bp;})){const row=resultNode524('div',undefined,'result-row524 result-data524');const [stage,part]=r.k.split(':');for(const [v,c] of [[stage+'-'+part,''],[r.n,''],[r.w,'good394'],[r.n-r.w,'bad394'],[resultRate524(r).toFixed(1)+'%','']])row.append(resultNode524('span',String(v),c));list.append(row);}}}
+ if(result.gameMode576==='reveal'){const segments=window.branchResultSegments791?.(result)||Object.entries(result.segments586||{}).map(([k,r])=>({k,...r}));if(segments.length){const section=resultNode524('h3','구간별 상세 기록','result-section524');list.append(section);for(const r of segments.sort((a,b)=>{const [as,ap]=a.k.split(':').map(Number),[bs,bp]=b.k.split(':').map(Number);return as-bs||ap-bp;})){const row=resultNode524('div',undefined,'result-row524 result-data524');const [stage,part]=r.k.split(':');for(const [v,c] of [[r.label||stage+'-'+part,''],[r.n,''],[r.w,'good394'],[r.n-r.w,'bad394'],[resultRate524(r).toFixed(1)+'%','']])row.append(resultNode524('span',String(v),c));list.append(row);}}}
 
  const games=$('resultGameList524');games.replaceChildren();
  const streakSummary670=resultNode524('div',undefined,'result-game524 result-data524');streakSummary670.append(resultNode524('strong','최장 연속 도전 기록'),resultNode524('p',`성공 ${d?.bestWin??0}회 · 실패 ${d?.bestLoss??0}회 · ${result.gameMode576==='reveal'?'복구':'강등'} ${d?.bestDown670==null?'—':d.bestDown670+'회'}`,'result-note524'));games.append(streakSummary670);
@@ -11090,7 +11145,7 @@ function renderResult524(result){
   stats.append(resultNode524('span',`도전 ${r.n}회`),resultNode524('span',`성공 ${r.w}회`,'good394'),resultNode524('span',`실패 ${r.n-r.w}회`,'bad394'));
   const bar=resultNode524('div',undefined,'result-bar524'),fill=resultNode524('div');fill.style.width=resultRate524(r)+'%';bar.append(fill);card.append(head,stats,bar);games.append(card);
  }
- if(result.gameMode576==='reveal'&&result.play590==='rps'){const draws=result.draws590||0;const summary=resultNode524('div',undefined,'result-game524 result-data524');summary.append(resultNode524('strong','메인 가위바위보 · 무승부'),resultNode524('p',draws+'회','result-note524'));games.append(summary);const ds=Object.entries(result.drawSegments590||{});if(ds.length){list.append(resultNode524('h3','구간별 무승부 기록','result-section524'));for(const [k,n] of ds){const [stage,part]=k.split(':');const row=resultNode524('div',undefined,'result-row524 result-data524');for(const v of [stage+'-'+part,n,'—','—','무승부'])row.append(resultNode524('span',String(v)));list.append(row);}}}if(!games.children.length)games.append(resultNode524('p','집계된 미니게임이 없습니다.','result-note524'));
+ if(result.gameMode576==='reveal'&&result.play590==='rps'){const draws=result.draws590||0;const summary=resultNode524('div',undefined,'result-game524 result-data524');summary.append(resultNode524('strong','메인 가위바위보 · 무승부'),resultNode524('p',draws+'회','result-note524'));games.append(summary);const ds=Object.entries(result.drawSegments590||{});if(ds.length){list.append(resultNode524('h3','구간별 무승부 기록','result-section524'));for(const [k,n] of ds){const [stage,part]=k.split(':');const row=resultNode524('div',undefined,'result-row524 result-data524');for(const v of [(result.branchResult791?.stageLabels?.[Number(stage)-1]||stage)+'-'+part,n,'—','—','무승부'])row.append(resultNode524('span',String(v)));list.append(row);}}}if(!games.children.length)games.append(resultNode524('p','집계된 미니게임이 없습니다.','result-note524'));
 }
 function finishChallengeCelebration394(result,show=true){
   if(result!==challengeResult394||!challengeCelebrating394)return;
@@ -13481,7 +13536,7 @@ function playFinalFanfare607(sequence545=null){
     tone(1318.51,.48,'triangle',.030);
   },790);
 }
-function celebrateFinal(sequence545=null,onFinish=null){const layer=document.createElement('div');layer.className='final-celebration';layer.innerHTML='<div class="fireworks"></div><div class="final-message"><div class="final-emoji">🏆✨🎉</div><h1>최종 목표 달성!</h1><p>모든 단계를 돌파했습니다!</p><div class="final-sub">축하합니다!</div></div>';document.body.append(layer);playFinalFanfare607(sequence545);const fw=layer.querySelector('.fireworks');const finalFxColors253=(tierFxPalette(10).theme.colors||['#ffe16a']);layer.style.setProperty('--final-primary',tierFxPalette(10).theme.primary);layer.style.setProperty('--final-glow',tierFxPalette(10).theme.glow);for(let burst=0;burst<5;burst++){setTimeout(()=>{if(!layer.isConnected)return;let cx=Math.random()*100,cy=10+Math.random()*75;for(let i=0;i<26;i++){let dot=document.createElement('i');dot.style.left=cx+'%';dot.style.top=cy+'%';dot.style.color=finalFxColors253[i%finalFxColors253.length];dot.style.setProperty('--dx',(Math.random()*240-120)+'px');dot.style.setProperty('--dy',(Math.random()*240-120)+'px');dot.style.animationDelay=(Math.random()*.15)+'s';fw.append(dot);}setTimeout(()=>fw.innerHTML='',1800);},burst*150);}const result=challengeResult394;let completed=false,timer;const finish=(show=true)=>{if(completed)return;completed=true;clearTimeout(timer);layer.remove();if(onFinish){if(show)onFinish();}else finishChallengeCelebration394(result,show);};timer=setTimeout(finish,2050);sequence545?.onSkip(finish);}
+function celebrateFinal(sequence545=null,onFinish=null){const layer=document.createElement('div');layer.className='final-celebration';layer.innerHTML='<div class="fireworks"></div><div class="final-message"><div class="final-emoji">🏆✨🎉</div><h1>최종 목표 달성!</h1><p>모든 단계를 돌파했습니다!</p><div class="final-sub">축하합니다!</div></div>';window.branchCelebration791?.(layer);document.body.append(layer);playFinalFanfare607(sequence545);const fw=layer.querySelector('.fireworks');const finalFxColors253=(tierFxPalette(10).theme.colors||['#ffe16a']);layer.style.setProperty('--final-primary',tierFxPalette(10).theme.primary);layer.style.setProperty('--final-glow',tierFxPalette(10).theme.glow);for(let burst=0;burst<5;burst++){setTimeout(()=>{if(!layer.isConnected)return;let cx=Math.random()*100,cy=10+Math.random()*75;for(let i=0;i<26;i++){let dot=document.createElement('i');dot.style.left=cx+'%';dot.style.top=cy+'%';dot.style.color=finalFxColors253[i%finalFxColors253.length];dot.style.setProperty('--dx',(Math.random()*240-120)+'px');dot.style.setProperty('--dy',(Math.random()*240-120)+'px');dot.style.animationDelay=(Math.random()*.15)+'s';fw.append(dot);}setTimeout(()=>fw.innerHTML='',1800);},burst*150);}const result=challengeResult394;let completed=false,timer;const finish=(show=true)=>{if(completed)return;completed=true;clearTimeout(timer);layer.remove();if(onFinish){if(show)onFinish();}else finishChallengeCelebration394(result,show);};timer=setTimeout(finish,2050);sequence545?.onSkip(finish);}
 
 let photoPreviewCurrentIndex=-1;
 let previewVideoPrepareToken228=0;
@@ -14535,7 +14590,7 @@ const assessment=classify527(result),idx=ratingIndex533(assessment),mean=result.
 finally{if(quickJob533===job)quickJob533=null;}
 if(!best){quickRevealNote587='현재 구간 수 및 확률 순서로 목표 난이도에 도달할 수 없습니다.';refreshRevealQuick587();return;}const r=revealState579();if(r.started&&!challengeGeneral394&&!confirm('도전 중 난이도를 변경하면 자유 모드로 전환됩니다. 계속할까요?'))return;if(r.started){setFreeModePreference394(true);r.free586=true;}quickRevealUndo587={owner:stages,values:targets.map(s=>[s,s.revealProb579?.slice()])};targets.forEach((s,j)=>s.revealProb579=best.arr[j]);const key=revealAnalysis586().key;quickRevealUndo587.key=key;quickRevealBase587={owner:stages,key,base};quickRevealNote587=levels[i][1]+' 난이도로 성공 확률을 조정했습니다.';saveData();renderEdit();draw();toast(quickRevealNote587);}
 function undoRevealQuick587(){if(fairRps590())return undoFairQuick590();const u=quickRevealUndo587;if(!u||u.owner!==stages||u.key!==revealAnalysis586().key||spinning||transitioning)return;for(const [s,v] of u.values){if(v)s.revealProb579=v;else delete s.revealProb579;}quickRevealUndo587=null;quickRevealBase587=null;quickRevealNote587='변경 전 확률을 복원했습니다.';saveData();renderEdit();draw();toast(quickRevealNote587);}
-function renderRevealArchived587(r,archived){const a=r.analysis527||{},d=r.detail524||{},modal=$('challengeResultModal394');modal.dataset.revealResult586='1';$('challengeResultTitle394').textContent='도전 완료!';$('challengeResultTitle394').nextElementSibling.textContent='모든 단계를 돌파했습니다.';$('resultSetTitle403').textContent=normalizeSetTitle403(r.setTitle403);$('resultSetTitle403').hidden=!$('resultSetTitle403').textContent;$('challengeFinalTime394').textContent=formatChallengeTime394(r.elapsedMs);$('resultDifficulty527').textContent=r.configChanged527?'구성 변경':a.label||'미분석';$('resultDifficulty527').style.color=r.configChanged527?'var(--muted)':a.color||'var(--muted)';$('resultEstimate527').textContent=r.configChanged527?'도전 중 성공 확률 또는 복구 규칙 변경':revealEstimateText586(a);fillChallengeGrid394('challengeResultStats394',[['총 도전 횟수',r.trials+'회'],[r.play590==='rps'?'승리 횟수':'성공 횟수',r.wins+'회','good394'],[r.play590==='rps'?'패배 횟수':'실패 횟수',r.losses+'회','bad394'],[r.play590==='rps'?'실제 승리율':'실제 성공률',r.trials?(100*r.wins/r.trials).toFixed(2)+'%':'—'],...(r.play590==='rps'?[['무승부 횟수',(r.draws590||0)+'회']]:[]),['복구 횟수',(r.restores||0)+'회'],['스킵한 구간',(r.skips||0)+'구간'],['일반 스킵',(r.singleSkips586||0)+'회'],['단계 스킵',(r.stageSkips586||0)+'회'],['보상 추가 공개',(r.rewardSegments588||0)+'구간'],['행운의 휠',(r.wheelDraws588||0)+'회'],['확률 UP',(r.wheelUps588||0)+'회'],['휠 구간 스킵',(r.wheelSkips588||0)+'구간'],['보너스 게임 추가 공개',(r.plinkoExtra588||0)+'구간'],['최장 연속 성공',(d.bestWin||0)+'회','good394'],['최장 연속 실패',(d.bestLoss||0)+'회','bad394'],['최장 연속 복구',d.bestDown670!=null?d.bestDown670+'회':r.trials?'—':'0회']]);$('challengeResultStage394').textContent=`최종 도달 단계: ${r.finalStage} / ${r.total} · 전체 ${r.totalSegments587||0}구간`;$('challengeResultDifficulty394').textContent=r.freeMode465?'자유 모드':'도전 모드';renderResult524(r);setResultTab524(0);configureResultArchive539(r,archived);openWindow('challengeResultModal394');}
+function renderRevealArchived587(r,archived){const a=r.analysis527||{},d=r.detail524||{},modal=$('challengeResultModal394');modal.dataset.revealResult586='1';$('challengeResultTitle394').textContent='도전 완료!';$('challengeResultTitle394').nextElementSibling.textContent='모든 단계를 돌파했습니다.';$('resultSetTitle403').textContent=normalizeSetTitle403(r.setTitle403);$('resultSetTitle403').hidden=!$('resultSetTitle403').textContent;$('challengeFinalTime394').textContent=formatChallengeTime394(r.elapsedMs);$('resultDifficulty527').textContent=r.configChanged527?'구성 변경':a.label||'미분석';$('resultDifficulty527').style.color=r.configChanged527?'var(--muted)':a.color||'var(--muted)';$('resultEstimate527').textContent=r.configChanged527?'도전 중 성공 확률 또는 복구 규칙 변경':revealEstimateText586(a);fillChallengeGrid394('challengeResultStats394',[['총 도전 횟수',r.trials+'회'],[r.play590==='rps'?'승리 횟수':'성공 횟수',r.wins+'회','good394'],[r.play590==='rps'?'패배 횟수':'실패 횟수',r.losses+'회','bad394'],[r.play590==='rps'?'실제 승리율':'실제 성공률',r.trials?(100*r.wins/r.trials).toFixed(2)+'%':'—'],...(r.play590==='rps'?[['무승부 횟수',(r.draws590||0)+'회']]:[]),['복구 횟수',(r.restores||0)+'회'],['스킵한 구간',(r.skips||0)+'구간'],['일반 스킵',(r.singleSkips586||0)+'회'],['단계 스킵',(r.stageSkips586||0)+'회'],['보상 추가 공개',(r.rewardSegments588||0)+'구간'],['행운의 휠',(r.wheelDraws588||0)+'회'],['확률 UP',(r.wheelUps588||0)+'회'],['휠 구간 스킵',(r.wheelSkips588||0)+'구간'],['보너스 게임 추가 공개',(r.plinkoExtra588||0)+'구간'],['최장 연속 성공',(d.bestWin||0)+'회','good394'],['최장 연속 실패',(d.bestLoss||0)+'회','bad394'],['최장 연속 복구',d.bestDown670!=null?d.bestDown670+'회':r.trials?'—':'0회']]);$('challengeResultStage394').textContent=`최종 도달 단계: ${r.finalStage} / ${r.total} · 전체 ${r.totalSegments587||0}구간`;$('challengeResultDifficulty394').textContent=r.freeMode465?'자유 모드':'도전 모드';renderResult524(r);window.renderBranchResult791?.(r,archived);setResultTab524(0);configureResultArchive539(r,archived);openWindow('challengeResultModal394');}
 function revealUnlockedCount587(){const r=revealState579();return Math.min(revealPhotos579().length,r.target+revealOffset582()+(revealStageComplete583(r)?1:0));}
 async function shareRevealCatalog587(items,job){const files=[],per=12,w=960,cellW=440,cellH=270;for(let k=0;k<items.length;k+=per){job.check();job.update('도감 이미지 생성 중',k,items.length);const page=items.slice(k,k+per),c=document.createElement('canvas');c.width=w;c.height=94+Math.ceil(page.length/2)*(cellH+52)+25;const ctx=c.getContext('2d');ctx.fillStyle='#101827';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#fff';ctx.font='bold 32px sans-serif';ctx.textAlign='center';ctx.fillText((normalizeSetTitle403(setTitle403)||'도감')+' · 공개 모드',w/2,50);ctx.font='20px sans-serif';for(let i=0;i<page.length;i++){job.check();const {stage,index,locked}=page[i],x=30+(i%2)*470,y=85+Math.floor(i/2)*(cellH+52);ctx.fillStyle='#000';ctx.fillRect(x,y,cellW,cellH);if(locked){ctx.fillStyle='#fff';ctx.fillText('🔒',x+cellW/2,y+cellH/2-22);ctx.fillText(window.uiText742?.('잠긴 단계')||'잠긴 단계',x+cellW/2,y+cellH/2+12);}else{let src=safeStageMediaUrl290(stage.src);if(isVideoSource(src)){const p=await getVideoPosterDataUrl228(src);src=typeof p==='string'?p:p?.dataUrl||p?.poster;}if(src){const im=new Image();im.src=src;try{await im.decode();const scale=Math.min(cellW/im.naturalWidth,cellH/im.naturalHeight),iw=im.naturalWidth*scale,ih=im.naturalHeight*scale;ctx.drawImage(im,x+(cellW-iw)/2,y+(cellH-ih)/2,iw,ih);}catch{}}}ctx.fillStyle='#fff';ctx.fillText(`${index+1}단계`,x+cellW/2,y+cellH+30);}const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('공유 이미지 생성 실패')),'image/png'));files.push(new File([blob],`photo-reveal-catalog-${k/per+1}.png`,{type:'image/png'}));}return files;}
 
@@ -14821,7 +14876,7 @@ function revealNavigate579(delta){if(spinning||transitioning||visibleWindow())re
 function bindRevealReplay588(frame){let press=null,timer=0;const clear=()=>{clearTimeout(timer);timer=0;press=null;};frame.addEventListener('pointerdown',e=>{if(peekAllowed588()||!e.isPrimary||e.button!==0||transitioning||spinning||visibleWindow())return;const r=revealState579(),photos=revealPhotos579(),index=revealBrowse579??r.target+revealOffset582(),part=revealBrowse579===null?r.part:revealBrowsePart588;if(!photos[index]||index<revealOffset582()||!(part>0))return;press={id:e.pointerId,x:e.clientX,y:e.clientY};timer=setTimeout(()=>{if(!press||transitioning||spinning||visibleWindow()||!frame.isConnected)return;frame.__heldReplay588=true;clear();void replayUnlocked588(photos[index],part);},520);},true);frame.addEventListener('pointermove',e=>{if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>12)clear();},true);for(const event of ['pointercancel','pointerleave'])frame.addEventListener(event,clear,true);frame.addEventListener('pointerup',()=>{clear();if(frame.__heldReplay588)setTimeout(()=>{frame.__heldReplay588=false;},450);},true);frame.addEventListener('contextmenu',e=>e.preventDefault());}
 async function replayUnlocked588(stage,part){if(transitioning||spinning||visibleWindow()||!stage||part<1)return;const r=revealState579(),index=revealPhotos579().indexOf(stage),live=r.target+revealOffset582();if(index>live||(index===live&&part>r.part))return;transitioning=true;setTransitionLock(true);let sequence,feedback,clearText;try{revealReplayDisplay588=revealDisplayFor588(stage,part-1,true);drawReveal579();sequence=beginSuccessSequence545();const change=await revealFade579(part-1,part,sequence);const full=part===revealCount579(stage);if(sequence.skipped){sequence.close();sequence=beginSuccessSequence545();}feedback=revealSuccessFeedback581(change,revealProbs579(stage)[part-1]??100,stages.indexOf(stage),full,true);sequence.onSkip(feedback);if(full){clearText=revealClearText583(stage,stage===revealPhotos579().at(-1));sequence.onSkip(clearText);}await sequence.wait(full?1050:780);}finally{feedback?.();clearText?.();sequence?.close();revealReplayDisplay588=null;transitioning=false;setTransitionLock(false);draw();}}
 
-function revealStart586(r){if(!r.started){window.scheduleEditDraft404?.(true);r.started=Date.now();r.analysis586=revealAnalysis586();r.play590=revealSet577.play590||'normal';r.prob590=revealSet577.prob590||'custom';r.free586=!!challengeGeneral394;}}
+function revealStart586(r){if(!r.started){window.scheduleEditDraft404?.(true);r.started=Date.now();r.analysis586=revealAnalysis586();r.play590=revealSet577.play590||'normal';r.prob590=revealSet577.prob590||'custom';r.free586=!!challengeGeneral394;r.branchBaseline791=window.branchBaseline791?.();}}
 function revealRecord586(r,won,down670=false,silent670=false){const p=revealPending579;if(!p)return;r.pending=p;recordOutcome524(r,won,down670,silent670);r.pending=null;const key=String(p.stage+1)+':'+p.segment;const row=(r.segments586||={})[key]||((r.segments586||={})[key]={n:0,w:0});row.n++;row.w+=Number(won);}
 function revealBegin579(won,gameOverride=null,advanceCount452=1){const r=revealState579();if(revealPending579)return;pendingReaction670=null;clearReactionVisual670();revealStart586(r);const stage=revealTargets579()[r.target];revealPending579={won:!!won,stage:stages.indexOf(stage),segment:r.part+1,advanceCount452,game524:gameOverride||$('modal')?.querySelector('.modalbox')?.dataset.gameType||'other',restore:!won&&r.part>0&&(skillIds748().includes(gameOverride)||(revealSet577.restore&&Math.random()*100<(ynRiskRoll717()??revealSet577.chance))),fullReset684:!won&&skillIds748().includes(gameOverride)};delete r.bonus588;delete r.yesNoProb714;ynConsume717(r);saveRevealProgress636();paintRevealStats579();}
 function revealHighlightMask580(groups,a,b){const c=document.createElement('canvas');const n=Math.round(Math.sqrt(groups.length));c.width=c.height=n;const ctx=c.getContext('2d'),d=ctx.createImageData(n,n);const inside=i=>i>=0&&i<groups.length&&groups[i]>a&&groups[i]<=b;for(let i=0;i<groups.length;i++){if(!inside(i))continue;const x=i%n,y=Math.floor(i/n),edge=(x>0&&!inside(i-1))||(x<n-1&&!inside(i+1))||(y>0&&!inside(i-n))||(y<n-1&&!inside(i+n));d.data[4*i]=edge?255:219;d.data[4*i+1]=edge?246:205;d.data[4*i+2]=255;d.data[4*i+3]=edge?205:80;}ctx.putImageData(d,0,0);return c.toDataURL();}
@@ -14911,7 +14966,7 @@ function renderRevealDifficulty579(){ensurePeekControls588();ensureContinuous592
 // 606차: 공개 모드 최종 공개 시 축하 팬페어 효과음 추가. 공개 모드 최종 공개 시 강화 모드와 동일한 축하 연출 후 결과 창을 자동 표시한다.
 // 607차: 최종 축하 팬페어를 강화 모드에도 적용하고, 마지막 단계 스킵 시에도 축하 연출 후 결과 창을 표시한다.
 // 608차: 투시 도구의 화면 전체 입력, 모바일 다중 터치, 다음 영상의 동기화된 투시 오디오 설정을 개선한다.
-function showRevealResult586(r){if(!r.finished)return;window.recordOfficial790?.();const a=r.analysis586||revealAnalysis586(),now=revealAnalysis586(),changed=a.key!==now.key;const conditions=a=>{try{const [probs,restore,play590,prob590,draw590]=JSON.parse(a.key);return {probs,restore:restore>0,chance:restore*100,play590,prob590,draw590};}catch{return null;}};r.resultSaveId539 ||= 'reveal-'+r.started+'-'+r.finished;const result={gameMode576:'reveal',resultSaveId539:r.resultSaveId539,presetId539:loadedPresetId539,presetName539:loadedPresetName440,setTitle403,finishedAt539:r.finished,elapsedMs:Math.max(0,r.finished-r.started-(r.pausedMs583||0)),analysis527:a,configChanged527:changed,freeMode465:r.free586||challengeGeneral394,total:revealPhotos579().length,finalStage:revealPhotos579().length,totalSegments587:revealDoneCount579(r),trials:r.wins+r.losses+(r.draws590||0),wins:r.wins,losses:r.losses,draws590:r.draws590||0,drawStages590:r.drawStages590||{},drawSegments590:r.drawSegments590||{},play590:r.play590||revealSet577.play590||'normal',prob590:r.prob590||revealSet577.prob590||'custom',restores:r.restores,skips:r.skips,singleSkips586:r.singleSkips586||0,stageSkips586:r.stageSkips586||0,rewardSegments588:r.rewardSegments588||0,wheelDraws588:r.wheelDraws588||0,wheelUps588:r.wheelUps588||0,wheelSkips588:r.wheelSkips588||0,plinkoExtra588:r.plinkoExtra588||0,detail524:r.detail524||{stages:{},games:{},covered:0,bestWin:0,bestLoss:0},segments586:r.segments586||{},startConditions539:conditions(a),endConditions539:conditions(now)};renderRevealArchived587(result,false);}
+function showRevealResult586(r){if(!r.finished)return;window.recordOfficial790?.();const a=r.analysis586||revealAnalysis586(),now=revealAnalysis586(),changed=a.key!==now.key;const conditions=a=>{try{const [probs,restore,play590,prob590,draw590]=JSON.parse(a.key);return {probs,restore:restore>0,chance:restore*100,play590,prob590,draw590};}catch{return null;}};r.resultSaveId539 ||= 'reveal-'+r.started+'-'+r.finished;const result={gameMode576:'reveal',branchResult791:r.branchResult791||=window.captureBranchResult791?.(r),resultSaveId539:r.resultSaveId539,presetId539:loadedPresetId539,presetName539:loadedPresetName440,setTitle403,finishedAt539:r.finished,elapsedMs:Math.max(0,r.finished-r.started-(r.pausedMs583||0)),analysis527:a,configChanged527:changed,freeMode465:r.free586||challengeGeneral394,total:revealPhotos579().length,finalStage:revealPhotos579().length,totalSegments587:revealDoneCount579(r),trials:r.wins+r.losses+(r.draws590||0),wins:r.wins,losses:r.losses,draws590:r.draws590||0,drawStages590:r.drawStages590||{},drawSegments590:r.drawSegments590||{},play590:r.play590||revealSet577.play590||'normal',prob590:r.prob590||revealSet577.prob590||'custom',restores:r.restores,skips:r.skips,singleSkips586:r.singleSkips586||0,stageSkips586:r.stageSkips586||0,rewardSegments588:r.rewardSegments588||0,wheelDraws588:r.wheelDraws588||0,wheelUps588:r.wheelUps588||0,wheelSkips588:r.wheelSkips588||0,plinkoExtra588:r.plinkoExtra588||0,detail524:r.detail524||{stages:{},games:{},covered:0,bestWin:0,bestLoss:0},segments586:r.segments586||{},startConditions539:conditions(a),endConditions539:conditions(now)};renderRevealArchived587(result,false);}
 
 
 // 590: inline rock-paper-scissors shares the existing reveal state and media.
@@ -23013,7 +23068,7 @@ try{draw();prepareMissingSilhouettes()}catch(err){console.error('초기 화면 �
   const header=document.querySelector('header');
   const stats=document.getElementById('gameStats');
   
-  const modals=['editmodal','configmodal','gradeCatalog384'].map(id=>document.getElementById(id)).filter(Boolean);
+  const modals=['editmodal','configmodal','gradeCatalog384','challengeResultModal394'].map(id=>document.getElementById(id)).filter(Boolean);
   let raf=0;
   const px=n=>`${Math.max(0,Math.round(n*10)/10)}px`;
   function measure(){
@@ -25625,6 +25680,7 @@ function catalogThumbnail439(stage,source){
 }
 const gradeCatalogPending389=new Set();
 function clearGradeCatalog384(){
+  window.resetBranchMap791?.();
   $('branchCatalogPreview787')?.close?.();$('branchCatalogPreview787')?.remove();$('gradeCatalogList384')?.classList.remove('branch-catalog787');$('gradeCatalog384')?.classList.remove('branch-catalog-header788');
   gradeCatalogGeneration384++;
   gradeCatalogObserver384?.disconnect();gradeCatalogObserver384=null;
@@ -30785,6 +30841,7 @@ $('gradeCatalog384').onclick=event=>{if(isBackdropClick528(event,$('gradeCatalog
       </div>
       <p id="resultCoverage524" class="result-note524" hidden></p>
       <div id="resultSummary524" class="result-pane524" role="tabpanel">
+      <section id="branchResult791" hidden></section>
       <div class="difficulty-hero527"><small>도전 난이도</small><strong id="resultDifficulty527">미분석</strong><small id="resultEstimate527"></small></div><div class="challenge-final-time394"><span>최종 도전 시간</span><strong id="challengeFinalTime394" class="challenge-gold394"></strong></div>
       <div class="challenge-grid394" id="challengeResultStats394"></div>
       <p id="challengeResultStage394"></p>
@@ -38676,6 +38733,7 @@ function rates(base,anchor,meta,path,config=settings(),reveal=typeof gameMode576
 }
 window.branchPathEnd787=(meta,path,last=false)=>last||((path?.end==='end'||path?.end==='join')?path.end==='end':meta?.end==='end')?'end':'join';
 window.branchProbabilityMode782=mode;window.branchRates782=rates;
+window.branchPathKey792=(a,p)=>a.photoId+'-'+p.id+(p.key792?'@'+p.key792:'');
 function segmentRates(base,anchor,meta,path,config=settings(),set=typeof revealSet577!=='undefined'?revealSet577:{probMode:'continuous'}){
  const cards=path.cards||[],count=c=>typeof revealCount579==='function'?Math.max(1,revealCount579(c)):1;
  const a=num(config.start,90),b=num(config.end,10),i=base.indexOf(anchor),join=window.branchPathEnd787(meta,path,i===base.length-1)==='join';
@@ -38727,7 +38785,7 @@ function state(){
  const reveal=gameMode576==='reveal',r=reveal?revealRun579:challengeRun394||challengeResult394,record=read();
  const pending=reveal?revealPending579:r?.pending,rawStreak=Number(r?.detail524?.streak)||0;
  let ms=0;if(reveal&&r?.started)ms=Math.max(0,(r.finished||Date.now())-r.started-(r.pausedMs583||0)-(r.viewStarted583&&!r.finished?Date.now()-r.viewStarted583:0));else if(r)ms=typeof challengeTime394==='function'?challengeTime394(r):r.elapsedMs||0;
- return {trials:reveal?(r?.wins||0)+(r?.losses||0)+(r?.draws590||0)+(pending?1:0):r?.trials||0,losses:r?.losses||0,demotions:reveal?r?.restores||0:r?.demotions||0,streak:Math.max(0,pending?.won?Math.max(0,rawStreak)+1:rawStreak),time:ms/60000,choice:(window.branchDecisions779?.()||[]).filter(x=>x.side==='A'||x.side==='B').map(x=>x.anchor+'-'+x.side),path:record.paths,ending:record.endings,clears:record.clears};
+ return {trials:reveal?(r?.wins||0)+(r?.losses||0)+(r?.draws590||0)+(pending?1:0):r?.trials||0,losses:r?.losses||0,demotions:reveal?r?.restores||0:r?.demotions||0,streak:Math.max(0,pending?.won?Math.max(0,rawStreak)+1:rawStreak),time:ms/60000,choice:(window.branchDecisions779?.()||[]).filter(x=>/^[A-F]$/.test(x.side)).map(x=>x.anchor+'-'+x.side+(x.key792?'@'+x.key792:'')),path:record.paths,ending:record.endings,clears:record.clears};
 }
 window.branchConditionState790=state;
 window.branchPathAllowed790=(p,data)=>free()||passes(p.condition790,data||state());
@@ -38748,7 +38806,7 @@ window.recordOfficial790=()=>{
 // Editor: author stable references by photo identity, not display number.
 function refs(type,anchor){
  const base=baseNow(),at=base.indexOf(anchor),out=[];
- for(let i=0;i<base.length;i++){const a=base[i];if(type==='choice'&&i>=at)continue;for(const p of a.branch778?.paths||[]){if(type==='ending'&&window.branchPathEnd787?.(a.branch778,p,i===base.length-1)!=='end')continue;out.push([a.photoId+'-'+p.id,(i+1)+'-'+p.id+(p.label?' · '+p.label:'')]);}}
+ for(let i=0;i<base.length;i++){const a=base[i];if(type==='choice'&&i>=at)continue;for(const p of a.branch778?.paths||[]){if(type==='ending'&&window.branchPathEnd787?.(a.branch778,p,i===base.length-1)!=='end')continue;out.push([window.branchPathKey792?.(a,p)||a.photoId+'-'+p.id,(i+1)+'-'+p.id+(p.label?' · '+p.label:'')]);}}
  return out;
 }
 function describe(r){if(REF.has(r.type)){const v=refs(r.type==='choice'?'path':r.type,null).find(x=>x[0]===r.ref);return tr(TYPES[r.type])+' · '+(v?.[1]||tr('등록되지 않은 경로'));}return tr(TYPES[r.type])+' '+({le:'≤',ge:'≥',eq:'='}[r.op])+' '+r.value;}
@@ -38792,15 +38850,18 @@ const openRows=new WeakMap(),limit=100;
 const icon='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 7v10m0-4c7 0 12-1 12-5"/></svg>';
 function clone781(value){return typeof structuredClone==='function'?structuredClone(value):JSON.parse(JSON.stringify(value));}
 function branchData778(raw){
- const paths=['A','B'].map((id,i)=>{
-  const p=raw?.paths?.[i]||{};
-  return {id,...(p.condition790?{condition790:window.branchCondition790?.(p.condition790)||p.condition790}:{}),end:window.branchPathEnd787(raw,p),label:typeof p.label==='string'?p.label.slice(0,120):'',preview:validMedia(p.preview)?{...p.preview}:null,audio:validAudio(p.audio)?{...p.audio}:null,cards:Array.isArray(p.cards)?p.cards.filter(validMedia).slice(0,limit).map(c=>clone781(c)):[]};
+ const authored=Array.isArray(raw?.paths)?raw.paths:[],seen=new Set();
+ const source=authored.filter(p=>p&&/^[A-F]$/.test(p.id)&&!seen.has(p.id)&&seen.add(p.id)).slice(0,6);
+ for(const id of 'ABCDEF')if(source.length<2&&!seen.has(id)){source.push({id});seen.add(id);}
+ const paths=source.sort((a,b)=>a.id.localeCompare(b.id)).map(p=>{
+  const id=p.id;
+  return {id,...(typeof p.key792==='string'&&p.key792?{key792:p.key792.slice(0,100)}:{}),...(typeof p.endingName791==='string'&&p.endingName791.trim()?{endingName791:p.endingName791.trim().slice(0,120)}:{}),...(p.condition790?{condition790:window.branchCondition790?.(p.condition790)||p.condition790}:{}),end:window.branchPathEnd787(raw,p),label:typeof p.label==='string'?p.label.slice(0,120):'',preview:validMedia(p.preview)?{...p.preview}:null,audio:validAudio(p.audio)?{...p.audio}:null,cards:Array.isArray(p.cards)?p.cards.filter(validMedia).slice(0,limit).map(c=>clone781(c)):[]};
  });
  return {version:1,probMode782:window.branchProbabilityMode782?.(raw)||'auto',question:typeof raw?.question==='string'?raw.question.slice(0,300):'',end:raw?.end==='end'?'end':'join',paths};
 }
 function validMedia(x){return !!x&&hasRealPhoto(x);}
 function validAudio(x){return !!x&&typeof x.src==='string'&&/^data:audio\/[a-z0-9.+-]+(?:;[^,]*)?,/i.test(x.src);}
-function label(p){return String(p.label||'').trim()||tr(p.id==='A'?'선택지 A':'선택지 B');}
+function label(p){return String(p.label||'').trim()||tr('선택지 '+p.id);}
 function markUser(el,text){el.textContent=text;el.setAttribute('data-l10n-user742','');return el;}
 function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;}
 function btn(text,fn,cls='probability-batch-apply352'){const b=el('button',cls,text);b.type='button';b.onclick=e=>{e.stopPropagation();fn(e);};return b;}
@@ -38918,6 +38979,7 @@ window.renderBranchRows778=()=>{
     p.cards.forEach((c,i)=>cards.append(makeRow783(stage,data,p,c,i,rates[i],cards,number)));lane.append(cards);
     const add=btn('＋ 사진 추가',()=>selectFiles783(stage,p.id),'branch-add-inline783');add.disabled=p.cards.length>=limit;lane.append(add);details.append(lane);
    }
+   if(data.paths.length<6){const addPath=btn('＋ 선택지 추가',()=>open(stage,null,true),'branch-add-inline783 branch-add-option792');details.append(addPath);}
    details.append(el('div','branch-join778',data.paths.map(p=>p.id+' · '+tr(window.branchPathEnd787(data,p,index===stages.length-1)==='end'?'엔딩':'기존 경로에 다시 합류')).join(' / ')));host.append(details);
   }
   row.append(host);window.uiLocalize742?.(host);
@@ -38929,11 +38991,17 @@ function open(stage,focusPath=null,add=false){
  if(visibleWindow()!=='editmodal'||challengeActive394()||!stages.includes(stage))return;
  session={stage,draft:branchData778(stage[key]),dirty:false,busy:false,focusPath};
  if(stages.indexOf(stage)===stages.length-1)for(const p of session.draft.paths)p.end='end';
- openWindow('branchModal778');paint();
+ openWindow('branchModal778');if(add)appendPath792();else paint();
  if(focusPath){body.querySelector('[data-path="'+focusPath+'"]')?.scrollIntoView({block:'nearest'});}
 }
 function live(q=session){return q&&session===q&&stages.includes(q.stage)&&!challengeActive394()&&visibleWindow()==='branchModal778';}
 function touch(){if(session)session.dirty=true;}
+function appendPath792(){
+ const q=session;if(!live(q)||q.busy||q.draft.paths.length>=6)return;
+ const id=[...'ABCDEF'].find(id=>!q.draft.paths.some(p=>p.id===id));if(!id)return;
+ q.draft.paths.push({id,key792:createPhotoIdentity(),end:stages.indexOf(q.stage)===stages.length-1?'end':'join',label:'',preview:null,audio:null,cards:[]});
+ q.draft.paths.sort((a,b)=>a.id.localeCompare(b.id));q.draft.end=q.draft.paths.every(p=>p.end==='end')?'end':'join';touch();paint();body.querySelector('[data-path="'+id+'"]')?.scrollIntoView({block:'nearest'});
+}
 function finishScoped781(){
  const t=scope781;if(!t)return;
  const edited=stages.filter(validMedia).slice(0,limit);
@@ -39022,15 +39090,18 @@ function paint(){
  rateHeader.append(modes);ratePanel.append(rateHeader);body.append(ratePanel);
  for(const p of d.paths){
   const lane=el('section','branch-lane778 branch-form-lane778');lane.dataset.path=p.id;
-  const title=el('h3','',p.id==='A'?'선택지 A':'선택지 B');lane.append(title,field('선택지 문구',p.label,v=>p.label=v,{placeholder:p.id==='A'?'선택지 A':'선택지 B'}));
+  const head=el('div','branch-option-head792'),title=el('h3','',tr('선택지 '+p.id));head.append(title);
+  if(d.paths.length>2){const del=btn('삭제',()=>{if(!confirm(tr('이 선택지와 등록된 경로 사진을 삭제할까요?')))return;d.paths=d.paths.filter(x=>x!==p);d.end=d.paths.every(x=>x.end==='end')?'end':'join';touch();paint();},'secondary branch-option-remove792');head.append(del);}
+  lane.append(head,field('선택지 문구',p.label,v=>p.label=v,{placeholder:'선택지 '+p.id}));
   lane.append(optionalMedia(p,'preview'),optionalMedia(p,'audio'));
   lane.append(el('strong','','분기 종료 방식'));
   const group=el('div','branch-ending778');
   for(const [v,t] of [['join','기존 경로에 다시 합류'],['end','엔딩']]){const b=btn(t,()=>{p.end=v;d.end=d.paths.every(x=>x.end==='end')?'end':'join';touch();paint();});b.dataset.ending=v;b.setAttribute('aria-pressed',String(p.end===v));b.disabled=v==='join'&&stageIndex===stages.length-1;group.append(b);}
-  lane.append(group);const condition=window.branchConditionEditor790?.(p,q.stage,touch);if(condition)lane.append(condition);body.append(lane);
+  lane.append(group);if(window.branchPathEnd787(q.draft,p)==='end')lane.append(field('엔딩 이름',p.endingName791||'',v=>p.endingName791=v,{placeholder:'선택 사항'}));const condition=window.branchConditionEditor790?.(p,q.stage,touch);if(condition)lane.append(condition);body.append(lane);
  }
+ const addPath=btn('＋ 선택지 추가',appendPath792,'branch-add-inline783 branch-add-option792');addPath.disabled=d.paths.length>=6;body.append(addPath);
  $('branchDelete778').hidden=!q.stage[key];$('branchSave778').disabled=q.busy; $('branchDelete778').disabled=q.busy;
- if(q.busy){body.querySelectorAll('button,input,select').forEach(e=>e.disabled=true);$('branchStatus778').textContent='미디어를 불러오는 중…';}else $('branchStatus778').textContent='두 경로에 사진을 등록하면 플레이에서 분기가 활성화됩니다.';
+ if(q.busy){body.querySelectorAll('button,input,select').forEach(e=>e.disabled=true);$('branchStatus778').textContent='미디어를 불러오는 중…';}else $('branchStatus778').textContent='모든 선택지에 사진을 등록하면 플레이에서 분기가 활성화됩니다.';
  window.uiLocalize742?.(modal);
 }
 function discard(){session=null;body.replaceChildren();closeWindow('branchModal778');}
@@ -39104,30 +39175,31 @@ const KEY='photoBreakthrough.branchRoute779',modal=$('branchPlay779'),choicesEl=
 let original=null,decisions=[],pending=null,voice=null,earlyDeparture=null,edit782=null;
 const tr=x=>window.uiText742?.(x)||x;
 function rawRoute(base,list){
- const selected=new Map((Array.isArray(list)?list:[]).map(q=>[q?.anchor,q?.side]));
+ const selected=new Map((Array.isArray(list)?list:[]).map(q=>[q?.anchor,q]));
  const result=[];
  for(const anchor of base){
   result.push(anchor);
-  const meta=anchor.branch778,side=selected.get(anchor.photoId);
-  if(!['A','B'].includes(side)||!Array.isArray(meta?.paths))continue;
+  const meta=anchor.branch778,decision=selected.get(anchor.photoId),side=decision?.side;
+  if(!/^[A-F]$/.test(side)||!Array.isArray(meta?.paths))continue;
   const path=meta.paths.find(p=>p.id===side);
-  if(!Array.isArray(path?.cards)||!path.cards.length)continue;
+  if(!matches792(decision,path)||!Array.isArray(path?.cards)||!path.cards.length)continue;
   const values=window.branchRates782?.(base,anchor,meta,path)||path.cards.map(c=>Number.isFinite(Number(c.prob))?Math.max(0,Math.min(100,Number(c.prob))):50);
   path.cards.forEach((card,i)=>{const c={...card,prob:values[i],name:'',branchRate782:window.branchProbabilityMode782?.(meta)||'manual'};if(c.branchRate782==='auto')delete c.revealProb579;result.push(c);});
   if((window.branchPathEnd787?.(meta,path)||meta.end)==='end')break;
  }
  return result;
 }
-function signature(base){return JSON.stringify(base.map(s=>[s.photoId,s.branch778?.end,s.branch778?.paths?.map(p=>[p.id,p.end,p.cards?.map(c=>c.photoId)])]));}
-function ready(anchor){return !!anchor&&Array.isArray(anchor.branch778?.paths)&&['A','B'].every(id=>anchor.branch778.paths.some(p=>p.id===id&&Array.isArray(p.cards)&&p.cards.length&&p.cards.every(hasRealPhoto)));}
+function signature(base){return JSON.stringify(base.map(s=>[s.photoId,s.branch778?.end,s.branch778?.paths?.map(p=>[p.id,p.end,p.cards?.map(c=>c.photoId),...(p.key792?[p.key792]:[])])]));}
+function ready(anchor){const paths=anchor?.branch778?.paths;return Array.isArray(paths)&&paths.length>=2&&paths.length<=6&&new Set(paths.map(p=>p.id)).size===paths.length&&paths.every(p=>/^[A-F]$/.test(p.id)&&Array.isArray(p.cards)&&p.cards.length&&p.cards.every(hasRealPhoto));}
+const matches792=(d,p)=>!!p&&(p.key792||'')===(d?.key792||'');
 function needsChoice(anchor){return ready(anchor)&&!decisions.some(d=>d.anchor===anchor.photoId);}
 function longestRoute789(base,list=[],count=()=>1){
- const selected=new Map((list||[]).map(d=>[d.anchor,d.side]));let tail=0;
+ const selected=new Map((list||[]).map(d=>[d.anchor,d]));let tail=0;
  for(let i=base.length-1;i>=0;i--){
   const a=base[i],weight=count(a);
   if(!ready(a)){tail+=weight;continue;}
-  const paths=a.branch778.paths.filter(p=>['A','B'].includes(p.id));
-  const decision=selected.get(a.photoId),picked=paths.find(p=>p.id===decision);
+  const paths=a.branch778.paths;
+  const chosen=selected.get(a.photoId),decision=chosen?.side,picked=paths.find(p=>p.id===decision&&matches792(chosen,p));
   const remaining=p=>p.cards.reduce((sum,c)=>sum+count(c),0)+((window.branchPathEnd787?.(a.branch778,p,i===base.length-1)||(i===base.length-1?'end':a.branch778.end))==='end'?0:tail);
   tail=weight+(decision==='skip'?tail:picked?remaining(picked):Math.max(...paths.map(remaining),...(paths.every(p=>window.branchHasCondition790?.(p))?[tail]:[])));
  }
@@ -39145,7 +39217,7 @@ function restore(base,list){
  original=null;decisions=[];earlyDeparture=null;
  if(!Array.isArray(list)||!list.length)return base;
  const good=[];
- for(const d of list){if(!d||!['A','B','skip'].includes(d.side)||good.some(q=>q.anchor===d.anchor))continue;const anchor=base.find(s=>s.photoId===d.anchor),path=anchor?.branch778?.paths?.find(p=>p.id===d.side);if(d.side==='skip'?ready(anchor):path?.cards?.length&&path.cards.every(hasRealPhoto))good.push({anchor:d.anchor,side:d.side});}
+ for(const d of list){if(!d||!(d.side==='skip'||/^[A-F]$/.test(d.side))||good.some(q=>q.anchor===d.anchor))continue;const anchor=base.find(s=>s.photoId===d.anchor),path=anchor?.branch778?.paths?.find(p=>p.id===d.side);if(ready(anchor)&&(d.side==='skip'||matches792(d,path)&&path.cards.length&&path.cards.every(hasRealPhoto)))good.push({anchor:d.anchor,side:d.side,...(path?.key792?{key792:path.key792}:{})});}
  if(!good.length)return base;
  original=base;decisions=good;return rawRoute(base,good);
 }
@@ -39156,11 +39228,11 @@ function commit(anchor,side){
  if(!original)original=stages.slice();
  const baseIndex=original.findIndex(s=>s.photoId===anchor.photoId);if(baseIndex<0)return false;
  const prior=decisions.find(d=>d.anchor===anchor.photoId);
- if(!prior||prior.side!==side){
+ if(!prior||prior.side!==side||!matches792(prior,p)&&side!=='skip'){
   // Rebuild from the authored route, never splice into a previously expanded route.
   const before=stages,prevById=new Map(before.map(s=>[s.photoId,s]));
   decisions=decisions.filter(d=>original.findIndex(s=>s.photoId===d.anchor)<baseIndex);
-  decisions.push({anchor:anchor.photoId,side});
+  decisions.push({anchor:anchor.photoId,side,...(p?.key792?{key792:p.key792}:{})});
   stages=rawRoute(original,decisions).map(s=>{const prior=prevById.get(s.photoId);if(prior&&s.branchRate782){prior.prob=s.prob;prior.branchRate782=s.branchRate782;if(s.branchRate782==='auto')delete prior.revealProb579;}return prior||s;});
   // Keep only unlocked progress shared by old and new routes.
   if(gameMode576==='strength'&&prior){
@@ -39190,14 +39262,15 @@ function choose(anchor){
  $('branchPlayQuestion779').textContent=meta.question||tr('어느 쪽을 선택하시겠습니까?');
  choicesEl.replaceChildren();
  let resolve;const promise=new Promise(r=>resolve=r);pending={promise,resolve,anchor};
- for(const side of ['A','B']){
-  const p=meta.paths.find(q=>q.id===side),available=allowed(p),rule=window.branchCondition790?.(p.condition790);
+ for(const p of meta.paths){
+  const side=p.id,available=allowed(p),rule=window.branchCondition790?.(p.condition790);
   if(!available&&rule?.visibility==='hidden')continue;
   const button=document.createElement('button');button.type='button';button.className='branch-play-choice779';button.dataset.path=side;button.disabled=!available;
   if(!available)button.classList.add('branch-locked790');
   const preview=available?safeStageMediaUrl290(p.preview?.src):'';
   if(preview){const v=document.createElement(isVideoSource(preview)?'video':'img');v.src=preview;v.alt='';if(v.tagName==='VIDEO'){v.muted=true;v.playsInline=true;v.loop=true;v.autoplay=true;v.preload='metadata';}button.append(v);}
-  const label=document.createElement('span');label.textContent=p.label||tr(side==='A'?'선택지 A':'선택지 B');label.setAttribute('data-l10n-user742','');button.append(label);
+  const label=document.createElement('span');label.textContent=p.label||tr('선택지 '+side);label.setAttribute('data-l10n-user742','');button.append(label);
+  if(available&&rule?.rules?.length&&!window.branchFree790?.()){button.classList.add('branch-condition-met791');const achieved=document.createElement('small');achieved.textContent='✓ '+tr('조건 충족');button.append(achieved);}
   if(!available){const locked=document.createElement('small');locked.textContent='🔒 '+(rule?.show?window.branchConditionDescription790?.(p)||tr('잠김'):tr('잠김'));button.append(locked);}
   button.onclick=()=>{if(!available||pending?.anchor!==anchor)return;const done=pending;let ok=false;try{ok=commit(anchor,side);}catch(err){console.error('Branch selection',err);}finally{pending=null;choicesEl.replaceChildren();closeWindow('branchPlay779',{force:true});done.resolve(ok);}};
   choicesEl.append(button);
@@ -39210,7 +39283,7 @@ window.branchCanChoose779=ready;
 window.branchNeedsChoice780=needsChoice;
 window.branchEarlyChoose780=async anchor=>{const ok=await choose(anchor);if(ok)earlyDeparture=anchor.photoId;return ok;};
 window.branchDepart780=anchor=>{if(earlyDeparture===anchor?.photoId){earlyDeparture=null;return Promise.resolve(true);}return choose(anchor);};
-window.branchPackedPending780=(base,list)=>{const route=rawRoute(base,list),anchor=route[route.length-1];return !!anchor&&['A','B'].every(id=>anchor.branch778?.paths?.some(p=>p.id===id&&p.cards?.length))&&!(list||[]).some(d=>d.anchor===anchor.photoId);};
+window.branchPackedPending780=(base,list)=>{const route=rawRoute(base,list),anchor=route[route.length-1];const paths=anchor?.branch778?.paths;return Array.isArray(paths)&&paths.length>=2&&paths.length<=6&&new Set(paths.map(p=>p.id)).size===paths.length&&paths.every(p=>/^[A-F]$/.test(p.id)&&Array.isArray(p.cards)&&p.cards.length)&&!(list||[]).some(d=>d.anchor===anchor.photoId&&(d.side==='skip'||paths.some(p=>p.id===d.side&&matches792(d,p))));};
 window.branchDecisions779=()=>decisions.map(d=>({...d}));
 window.branchChoicePending779=()=>!!pending;
 window.branchSource779=()=>window.branchEditorMain781?.()||(edit782?stages:original||stages);
@@ -39232,7 +39305,7 @@ window.beginBranchEdit782=()=>{
 };
 window.finishBranchEdit782=()=>{
  const q=edit782;if(!q)return;if(window.branchEditorActive781?.())window.finishBranchEditor781?.();const base=stages.slice();edit782=null;
- decisions=decisions.filter(d=>{const anchor=base.find(a=>a.photoId===d.anchor);return ready(anchor)&&(d.side==='skip'||anchor.branch778.paths.some(p=>p.id===d.side));});
+ decisions=decisions.filter(d=>{const anchor=base.find(a=>a.photoId===d.anchor);return ready(anchor)&&(d.side==='skip'||anchor.branch778.paths.some(p=>p.id===d.side&&matches792(d,p)));});
  // Only choices reachable from the newly edited main route survive.
  const reachable=new Set(rawRoute(base,decisions).map(s=>s.photoId));decisions=decisions.filter(d=>reachable.has(d.anchor));
  original=decisions.length?base:null;stages=decisions.length?rawRoute(base,decisions):base;
@@ -39313,10 +39386,10 @@ html[data-game-mode576="reveal"] #editmodal #editlist .branch-list-row783 .edit-
 <script id="branch-catalog-787">
 (()=>{
 const END=(a,p,last=false)=>window.branchPathEnd787(a.branch778,p,last);
-function valid(a){return ['A','B'].every(id=>a.branch778?.paths?.some(p=>p.id===id&&p.cards?.length&&p.cards.every(hasRealPhoto)));}
+function valid(a){const paths=a?.branch778?.paths;return Array.isArray(paths)&&paths.length>=2&&paths.length<=6&&new Set(paths.map(p=>p.id)).size===paths.length&&paths.every(p=>/^[A-F]$/.test(p.id)&&Array.isArray(p.cards)&&p.cards.length&&p.cards.every(hasRealPhoto));}
 function graph(base){
  const entries=[],groups=[];for(let i=0;i<base.length;i++){const a=base[i];if(hasRealPhoto(a))entries.push({card:a,code:String(i+1),anchor:null});
- if(!valid(a))continue;const paths=a.branch778.paths.map(p=>({path:p,end:END(a,p,i===base.length-1),cards:p.cards.map((card,j)=>({card,code:(i+1)+'-'+p.id+'-'+(j+1),anchor:a})),key:a.photoId+'-'+p.id}));groups.push({anchor:a,code:String(i+1),paths});for(const p of paths)entries.push(...p.cards);if(paths.every(p=>p.end==='end')&&!paths.every(p=>window.branchHasCondition790?.(p.path)))break;
+ if(!valid(a))continue;const paths=a.branch778.paths.map(p=>({path:p,end:END(a,p,i===base.length-1),cards:p.cards.map((card,j)=>({card,code:(i+1)+'-'+p.id+'-'+(j+1),anchor:a})),key:window.branchPathKey792?.(a,p)||a.photoId+'-'+p.id}));groups.push({anchor:a,code:String(i+1),paths});for(const p of paths)entries.push(...p.cards);if(paths.every(p=>p.end==='end')&&!paths.every(p=>window.branchHasCondition790?.(p.path)))break;
  }return {entries,groups};
 }
 window.branchGraph787=graph;
@@ -39346,6 +39419,7 @@ function record(){
  if(finished&&last?.photoId===routeLast?.photoId)for(const g0 of g.groups)for(const p of g0.paths)if(p.end==='end'&&p.cards.at(-1)?.card.photoId===last.photoId)endings.add(p.key);
  if(before!==photos.size+endings.size)try{localStorage.setItem(r.key,JSON.stringify({photos:[...photos],endings:[...endings]}));}catch{}
 }
+window.branchCatalogData791=()=>read(window.branchSource779?.()||stages).data;
 window.recordBranchCatalog787=()=>{record();window.recordOfficial790?.();};
 window.migrateBranchCatalog787=id=>{if(loadedPresetId539)return;window.migrateBranchOfficial790?.(id);const base=window.branchSource779?.()||stages;const r=read(base);try{if(r.data.photos.length||r.data.endings.length)localStorage.setItem('photoBreakthrough.branchCatalog787.preset:'+id,JSON.stringify(r.data));}catch{}};
 function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
@@ -39380,7 +39454,7 @@ window.openBranchCatalog787=()=>{
   [tr('발견한 엔딩'),terminal.filter(x=>ends.has(x.key)).length,terminal.length]
  ];
  $('gradeCatalogProgress384').replaceChildren(...summary.map(([label,n,total])=>node('span','branch-catalog-stat788',label+' '+n+'/'+total)));
- openWindow('gradeCatalog384');list.scrollTop=0;window.uiLocalize742?.($('gradeCatalog384'));return true;
+ window.setupBranchMap791?.(g,seen,ends,e=>view(unlocked,unlocked.indexOf(e)));openWindow('gradeCatalog384');list.scrollTop=0;window.uiLocalize742?.($('gradeCatalog384'));return true;
 };
 const real=draw;draw=window.draw=function(...args){const result=real.apply(this,args);record();window.recordOfficial790?.();return result;};
 })();
@@ -39435,6 +39509,233 @@ html[data-theme="light"] #branchModal778 .branch-condition-input790{color-scheme
 #branchPlay779 .branch-locked790{cursor:not-allowed;opacity:.65;filter:saturate(.45);box-shadow:none;}
 #branchPlay779 .branch-locked790 small{display:block;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.4;color:var(--muted);}
 @media(max-width:420px){#branchModal778 .branch-condition-rule790{grid-template-columns:minmax(80px,1fr) minmax(36px,.5fr) minmax(48px,.7fr) auto;gap:3px;}}
+</style>
+<style id="branch-result-style791">
+#challengeResultModal394.modal.show{position:fixed!important;inset:0!important;box-sizing:border-box!important;height:var(--ui-viewport-height,100dvh)!important;max-height:var(--ui-viewport-height,100dvh)!important;padding:var(--admin-modal-top-gap,calc(var(--header-height,58px) + 8px)) var(--photo-admin-side-gap,12px) var(--admin-modal-bottom-gap,8px)!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+#challengeResultModal394>.modalbox{box-sizing:border-box!important;margin:0!important;flex:0 1 auto;align-self:center!important;height:100%!important;max-height:min(100%,var(--admin-modal-max-height,85dvh))!important;min-height:0!important;overflow:hidden!important;display:flex;flex-direction:column}
+#challengeResultModal394 .challenge-dialog-content394{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden}
+#challengeResultModal394 .challenge-dialog-content394>:not(.result-pane524){flex-shrink:0}
+#challengeResultModal394 .result-pane524{height:auto!important;max-height:none!important;min-height:0!important;flex:1 1 0;overflow:auto}
+#challengeResultModal394 .modal-actions{flex-shrink:0}
+#challengeResultModal394 .result-row524{grid-template-columns:minmax(64px,1.2fr) repeat(4,minmax(0,1fr))}
+#branchResult791{margin:0 0 12px;display:grid;gap:6px;text-align:left;padding:12px;background:var(--panel2);border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere}
+#branchResult791[hidden],#branchMap791[hidden],#branchCatalogTabs791[hidden],#gradeCatalogList384[hidden]{display:none!important}
+#branchResult791 .branch-result-line791{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px}
+#branchResult791 .branch-result-line791 strong{text-align:right;color:var(--text);min-width:0}
+#branchResult791 .branch-ending-name791{color:#e9b94c;text-align:center;font-size:18px;font-weight:750}
+#branchResult791 button,.branch-tabs791 button{background:var(--panel2);color:var(--text);border:1px solid var(--border,#8895b54a);border-radius:8px;padding:8px 10px;font:inherit;cursor:pointer}
+#branchResult791 button{font-size:12px;width:100%}
+#challengeResultModal394.branch-result791[data-reveal-result586="1"] #saveResult539,#challengeResultModal394.branch-result791[data-reveal-result586="1"] #shareResult403{display:inline-flex!important}
+#branchPlay779 .branch-condition-met791 small{display:block;color:#69cda0;font-size:12px;font-weight:700;margin-top:5px}
+#branchCatalogTabs791{display:flex;gap:6px;margin:0 0 8px;flex:none}
+#branchCatalogTabs791 button{flex:1;font-size:13px}
+#branchCatalogTabs791 button[aria-selected="true"]{background:var(--accent,#6a55a8);color:white;border-color:transparent}
+#branchMap791{flex:1 1 auto;min-height:0;overflow:auto;padding:9px 4px 18px;display:flex;flex-direction:column;align-items:center;gap:0}
+#branchMap791 .map-node791{background:var(--panel2);border:1px solid var(--border,#8895b54a);color:var(--text);border-radius:8px;padding:9px;min-width:0;width:min(100%,180px);font-size:13px;overflow-wrap:anywhere;cursor:pointer}
+#branchMap791 .map-node791:disabled{opacity:.64;cursor:default}
+#branchMap791 .map-node791[data-seen="true"]{border-color:#4eac8a;color:var(--text)}
+#branchMap791 .map-node791[data-current="true"]{box-shadow:inset 0 0 0 1px #72bcff}
+#branchMap791 .map-arrow791{height:19px;width:1px;background:var(--border,#8895b56b);flex:none}
+#branchMap791 .map-split791{display:flex;gap:10px;width:min(100%,620px);position:relative;justify-content:center;margin:0;flex:none}
+#branchMap791 .map-lane791{flex:1;min-width:0;display:flex;align-items:center;flex-direction:column;padding:9px 5px;background:var(--panel2);border:1px solid var(--border,#8895b54a);border-radius:10px;gap:0;overflow-wrap:anywhere}
+#branchMap791 .map-lane791[data-side="A"]{border-color:#4885ad80}
+#branchMap791 .map-lane791[data-side="B"]{border-color:#b1609880}
+#branchMap791 .map-lane791[data-selected="true"]{box-shadow:inset 0 0 0 1px #72bcff}
+#branchMap791 .map-lane791 strong{text-align:center;font-size:13px;margin-bottom:6px}
+#branchMap791 .map-status791{font-size:11px;color:var(--muted);text-align:center;margin:5px 0}
+#gradeCatalog384.branch-map-active791 #shareCatalogOpen403{display:none!important}
+@media(max-height:500px){#challengeResultModal394 .challenge-dialog-content394{display:block;overflow:auto}#challengeResultModal394 .result-pane524{overflow:visible;flex:none}}
+</style>
+<script id="branch-result-791">
+(()=>{
+const tr=t=>window.uiText742?.(t)||t;
+const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
+const graph=()=>window.branchGraph787(window.branchSource779?.()||stages);
+const choices=()=>window.branchDecisions779?.()||[];
+const label=(g,c)=>g.entries.find(e=>e.card.photoId===c?.photoId)?.code;
+const name=(g,p)=>String(p.path.endingName791||p.path.label||g.code+'-'+p.path.id);
+const terminal=(g)=>{const last=stages.at(-1);for(const group of g.groups)for(const p of group.paths)if(p.end==='end'&&p.cards.at(-1)?.card.photoId===last?.photoId&&choices().some(x=>x.anchor===group.anchor.photoId&&x.side===p.path.id))return {key:p.key,code:group.code+'-'+p.path.id,name:name(group,p)};return null;};
+window.branchBaseline791=()=>{const r=window.branchCatalogData791?.()||{};return {photos:[...(r.photos||[])],endings:[...(r.endings||[])]};};
+window.recordBranchStage791=(run,p,won)=>{
+ const c=stages[p.stage];if(!c?.photoId||!(window.branchSource779?.()||stages).some(a=>a.branch778))return;
+ // Stable identity matters because the same route index can refer to different photos.
+ const g=graph(),code=label(g,c)||String(p.stage+1),order=g.entries.findIndex(e=>e.card.photoId===c.photoId);
+ const map=run.branchStats791||={};const key='photo:'+c.photoId;
+ const row=map[key]||={label:code,s:order<0?p.stage+1:order+1,n:0,w:0,segments:{}};
+ row.n++;row.w+=Number(won);
+ if(p.segment!=null){const k=String(p.segment),part=row.segments[k]||={n:0,w:0};part.n++;part.w+=Number(won);}
+};
+window.captureBranchResult791=run=>{
+ const g=graph(),decisions=choices(),selected=[];
+ for(const d of decisions){const a=g.groups.find(x=>x.anchor.photoId===d.anchor),p=a?.paths.find(x=>x.path.id===d.side);if(p)selected.push({code:a.code+'-'+p.path.id,label:p.path.label||tr('선택지 '+p.path.id)});}
+ if(!selected.length)return undefined;
+ const end=terminal(g),base=run.branchBaseline791;
+ const photos=gameMode576==='reveal'?revealPhotos579():stages.slice(0,Math.max(highestReached,current)+1).filter(hasRealPhoto);
+ const ids=new Set(photos.map(c=>c.photoId));
+ const rows=Object.values(run.branchStats791||{}).map(r=>({...r,segments:{...r.segments}}));
+ const reliable=rows.reduce((n,r)=>n+r.n,0)===(run.detail524?.covered||0);
+ return {selected,ending:end?{...end,first:base?!base.endings.includes(end.key):false}:null,newPhotos:base?[...ids].filter(id=>!base.photos.includes(id)).length:null,stageLabels:stages.map((c,i)=>label(g,c)||String(i+1)),rows:reliable?rows:null};
+};
+window.branchResultRows791=r=>{
+ const b=r.branchResult791;if(!b)return null;
+ if(b.rows)return b.rows;
+ return Object.entries(r.detail524?.stages||{}).map(([s,v])=>({s:Number(s),label:b.stageLabels?.[Number(s)-1]||s,...v}));
+};
+window.branchResultSegments791=r=>{
+ const b=r.branchResult791;if(!b)return null;
+ if(b.rows){const list=b.rows.flatMap(x=>Object.entries(x.segments||{}).map(([p,v])=>({k:x.s+':'+p,label:x.label+'-'+p,...v})));if(list.reduce((n,x)=>n+x.n,0)===Object.values(r.segments586||{}).reduce((n,x)=>n+x.n,0))return list;}
+ return Object.entries(r.segments586||{}).map(([k,v])=>{const [s,p]=k.split(':');return {k,label:(b.stageLabels?.[Number(s)-1]||s)+'-'+p,...v};});
+};
+window.renderBranchResult791=(r,archived)=>{
+ const box=$('branchResult791'),modal=$('challengeResultModal394'),b=r.branchResult791;
+ box.replaceChildren();box.hidden=!b?.selected?.length;modal.classList.toggle('branch-result791',!box.hidden);if(box.hidden)return;
+ const line=(key,value)=>{const row=node('div','branch-result-line791');row.append(node('span','',tr(key)),node('strong','',value));box.append(row);};
+ if(b.ending){$('challengeResultTitle394').textContent=tr(b.ending.first?'첫 엔딩 발견!':'엔딩 달성!');$('challengeResultTitle394').nextElementSibling.textContent=tr('선택한 경로로 도전을 완료했습니다.');const ending=node('div','branch-ending-name791',b.ending.name);ending.setAttribute('data-l10n-user742','');box.append(ending);}
+ line('선택한 경로',b.selected.map(x=>x.code+' · '+x.label).join(' → '));
+ if(b.newPhotos!=null)line('새로 해금한 사진',String(b.newPhotos));
+ if(b.ending)line('발견한 엔딩',b.ending.code);
+ if(!archived||r.presetId539!=null&&String(r.presetId539)===String(loadedPresetId539)){
+  const button=node('button','secondary',tr('도감 열기'));button.type='button';button.setAttribute('data-share-exclude403','');button.onclick=()=>{openGradeCatalog384();window.selectBranchMap791?.('map');};box.append(button);
+ }
+};
+window.branchCelebration791=layer=>{const end=terminal(graph());if(!end)return;const b=challengeResult394?.branchResult791||revealRun579?.branchResult791;const base=revealRun579?.branchBaseline791||challengeRun394?.branchBaseline791;const first=b?.ending?.first??(base?!base.endings.includes(end.key):false);layer.querySelector('h1').textContent=tr(first?'첫 엔딩 발견!':'엔딩 달성!');layer.querySelector('p').textContent=end.name;layer.querySelector('.final-sub').textContent=tr('선택한 경로로 도전을 완료했습니다.');};
+window.resetBranchMap791=()=>{const tabs=$('branchCatalogTabs791'),map=$('branchMap791'),list=$('gradeCatalogList384');if(!tabs||!map||!list)return;tabs.hidden=true;map.hidden=true;map.replaceChildren();list.hidden=false;$('gradeCatalog384')?.classList.remove('branch-map-active791');};
+window.selectBranchMap791=mode=>{const tabs=$('branchCatalogTabs791'),map=$('branchMap791'),list=$('gradeCatalogList384');if(!tabs||tabs.hidden)return;const active=mode==='map';map.hidden=!active;list.hidden=active;$('gradeCatalog384').classList.toggle('branch-map-active791',active);tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.map791===mode)));};
+window.setupBranchMap791=(g,seen,ends,preview)=>{
+ const tabs=$('branchCatalogTabs791'),map=$('branchMap791');if(!tabs||!map||!g.groups.length)return;
+ tabs.hidden=false;map.replaceChildren();const selected=choices(),active=gameMode576==='reveal'?revealTargets579()[revealRun579?.target]:stages[current];
+ const arrow=parent=>parent.append(node('div','map-arrow791'));
+ const card=(parent,e)=>{const ok=seen.has(e.card.photoId),b=node('button','map-node791',e.code+' · '+tr(ok?'해금':'잠김'));b.type='button';b.disabled=!ok;b.dataset.seen=String(ok);if(ok&&e.card.photoId===active?.photoId)b.dataset.current='true';if(ok)b.onclick=()=>preview(e);parent.append(b);};
+ for(const e of g.entries.filter(x=>!x.anchor)){
+  if(map.children.length)arrow(map);card(map,e);
+  const a=g.groups.find(x=>x.anchor===e.card);if(!a)continue;arrow(map);
+  const split=node('div','map-split791');let joins=false;
+  for(const p of a.paths){const lane=node('section','map-lane791'),chosen=selected.some(x=>x.anchor===a.anchor.photoId&&x.side===p.path.id);lane.dataset.side=p.path.id;lane.dataset.selected=String(chosen);lane.append(node('strong','',a.code+'-'+p.path.id+' · '+(p.path.label||tr('선택지 '+p.path.id))));if(chosen)lane.append(node('small','map-status791',tr('선택됨')));if(p.cards.every(c=>seen.has(c.card.photoId)))lane.append(node('small','map-status791',tr('경로 완료')));
+   for(const c of p.cards){arrow(lane);card(lane,c);}
+   if(p.end==='end'){lane.append(node('div','map-status791',ends.has(p.key)?tr('엔딩 달성')+' · '+name(a,p):tr('엔딩')));}else{joins=true;lane.append(node('div','map-status791',tr('합류')));}
+   split.append(lane);
+  }
+  map.append(split);if(joins){arrow(map);map.append(node('div','map-status791',tr('기존 경로에 다시 합류')));}
+ }
+ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>window.selectBranchMap791(b.dataset.map791));window.selectBranchMap791('photos');
+};
+})();
+</script>
+
+<style id="multi-branch-style792">
+/* Full viewport overlay (not header-offset plus full viewport height). The same insets as the editor remain inside it. */
+#challengeResultModal394.modal.show{display:flex!important;inset:0!important;inset-block:0!important;inset-inline:0!important;transform:none!important}
+#challengeResultModal394>.modalbox{max-height:min(100%,var(--admin-modal-max-height,85dvh))!important;flex:0 1 auto!important;min-height:0!important}
+#challengeResultModal394 .modal-actions{flex:0 0 auto!important;position:relative;min-height:0}
+#challengeResultModal394 .challenge-dialog-content394{flex:1 1 0!important;min-height:0!important}
+#challengeResultModal394 .result-pane524{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important}
+@media(max-height:500px){#challengeResultModal394 .challenge-dialog-content394{display:block!important;overflow-y:auto!important}#challengeResultModal394 .result-pane524{overflow:visible!important;flex:none!important}}
+/* Four grid tracks permit two equally wide choices and an exactly centered final odd card. */
+#branchPlay779 .branch-play-choices779{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-content:start!important;grid-auto-rows:1fr;gap:10px!important;overflow-y:auto!important;min-height:0!important}
+#branchPlay779 .branch-play-choice779{grid-column:span 2;min-width:0!important;width:100%!important;height:100%!important}
+#branchPlay779 .branch-play-choice779:last-child:nth-child(odd){grid-column:2 / span 2}
+#branchPlay779 .branch-play-choice779 :is(img,video){height:clamp(80px,32dvh,220px)!important}
+#branchPlay779 .branch-play-choices779:has(>button:nth-child(3)) .branch-play-choice779 :is(img,video){height:clamp(56px,17dvh,132px)!important}
+#branchPlay779 .branch-play-choice779[data-path=C]{border-color:#62c49a!important;background:linear-gradient(145deg,#265c4b,#193f35)!important}
+#branchPlay779 .branch-play-choice779[data-path=D]{border-color:#dfb46c!important;background:linear-gradient(145deg,#795b30,#4e3c24)!important}
+#branchPlay779 .branch-play-choice779[data-path=E]{border-color:#ad91ee!important;background:linear-gradient(145deg,#56447d,#352b54)!important}
+#branchPlay779 .branch-play-choice779[data-path=F]{border-color:#6ac8d5!important;background:linear-gradient(145deg,#2c606b,#21434e)!important}
+.branch-lane778[data-path=C]{--branch-color778:#62c49a}
+.branch-lane778[data-path=D]{--branch-color778:#dfb46c}
+.branch-lane778[data-path=E]{--branch-color778:#ad91ee}
+.branch-lane778[data-path=F]{--branch-color778:#6ac8d5}
+.branch-catalog-lane787[data-path=C]{--route787:#62c49a}
+.branch-catalog-lane787[data-path=D]{--route787:#dfb46c}
+.branch-catalog-lane787[data-path=E]{--route787:#ad91ee}
+.branch-catalog-lane787[data-path=F]{--route787:#6ac8d5}
+#branchMap791 .map-split791{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#branchMap791 .map-lane791{grid-column:span 2;box-sizing:border-box;min-width:0}
+#branchMap791 .map-lane791:last-child:nth-child(odd){grid-column:2 / span 2}
+#branchMap791 .map-lane791[data-side=C]{border-color:#62c49a99}
+#branchMap791 .map-lane791[data-side=D]{border-color:#dfb46c99}
+#branchMap791 .map-lane791[data-side=E]{border-color:#ad91ee99}
+#branchMap791 .map-lane791[data-side=F]{border-color:#6ac8d599}
+#branchModal778 .branch-option-head792{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#branchModal778 .branch-option-remove792{color:var(--muted)!important;border:1px solid var(--line)!important;border-radius:8px!important;background:var(--panel2)!important;font-size:12px!important;padding:5px 10px!important}
+#branchModal778 .branch-add-option792,.branch-details778>.branch-add-option792{appearance:none!important;background:var(--panel2)!important;color:var(--text)!important;border:1px dashed var(--line,#8895b54a)!important;border-radius:8px!important;width:100%;min-height:34px;font:inherit;font-size:12px!important}
+#branchModal778 .branch-add-option792:disabled{opacity:.4;cursor:not-allowed}
+</style>
+
+<script id="branch-condition-simulator-793">
+(()=>{
+'use strict';
+const tr=t=>window.uiText742?.(t)||t, $=id=>document.getElementById(id);
+const base=()=>window.branchSource779?.()||(typeof stages!=='undefined'?stages:[]);
+const graph=()=>window.branchGraph787?.(base())||{groups:[],entries:[]};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const numeric=[['trials','도전 횟수'],['losses','실패 횟수'],['demotions','강등 횟수'],['streak','연속 성공 횟수'],['time','플레이 시간(분)'],['clears','클리어 횟수']];
+let dialog=null,formState=null,last=null;
+const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+const btn=(txt,fn,cls='secondary')=>{const b=node('button',cls,txt);b.type='button';b.onclick=fn;return b;};
+function makeDialog(){
+ if(dialog)return dialog;dialog=node('dialog','branch-simulator793');dialog.id='branchSimulator793';
+ const shell=node('div','branch-sim-shell793'),head=node('div','branch-sim-head793'),title=node('strong','',tr('조건 시뮬레이터')),close=btn('×',()=>dialog.close(),'branch-sim-close793');
+ head.append(title,close);const content=node('div','branch-sim-content793');const foot=node('div','branch-sim-foot793');
+ foot.append(btn('초기화',reset,'secondary'),btn('시뮬레이션 실행',run,'primary'));shell.append(head,content,foot);dialog.append(shell);document.body.append(dialog);
+ bindNativeBackdrop785(dialog,()=>dialog.close());dialog.addEventListener('close',()=>{content.replaceChildren();last=null;});return dialog;
+}
+function initState(){const g=graph();return {stats:{trials:0,losses:0,demotions:0,streak:0,time:0,clears:0},choices:{},groups:g.groups};}
+function open(){const d=makeDialog();formState=initState();paint();if(!d.open)d.showModal();}
+function reset(){formState=initState();paint();}
+function field(label,key){const wrap=node('label','branch-sim-field793'),cap=node('span','',tr(label)),input=node('input','');input.type='number';input.min='0';input.step='1';input.value=String(formState.stats[key]||0);input.dataset.stat=key;input.addEventListener('input',()=>{const v=Number(input.value);formState.stats[key]=Number.isFinite(v)?Math.max(0,Math.floor(v)):0;input.classList.toggle('invalid793',input.value!==''&&(!Number.isFinite(v)||v<0));});wrap.append(cap,input);return wrap;}
+function refLabel(ref,g){for(const group of g.groups||[])for(const p of group.paths||[]){const key=p.key||'';const token=key||group.anchor?.photoId+'-'+p.path.id;if(token===ref)return group.code+'단계 '+p.path.id+' · '+(p.path.label||'선택지 '+p.path.id);}return '등록되지 않은 선택 경로';}
+function paint(){const d=makeDialog(),content=d.querySelector('.branch-sim-content793');content.replaceChildren();const g=graph();formState.groups=g.groups||[];
+ const stats=node('section','branch-sim-section793');stats.append(node('h3','','가상 플레이 기록'));const grid=node('div','branch-sim-grid793');for(const [key,label] of numeric)grid.append(field(label,key));stats.append(grid);
+ const warning=node('p','branch-sim-warning793','기록은 모두 가상 입력값이며 실제 플레이 데이터에는 저장되지 않습니다.');stats.append(warning);const validate=node('p','branch-sim-validation793');const check=()=>{const s=formState.stats,issues=[];if(s.losses>s.trials)issues.push('실패 횟수가 도전 횟수보다 많습니다.');if(s.demotions>s.losses)issues.push('강등 횟수가 실패 횟수보다 많습니다.');if(s.streak>Math.max(0,s.trials-s.losses))issues.push('연속 성공 횟수가 성공 가능한 횟수를 초과합니다.');if(s.clears>s.trials)issues.push('클리어 횟수가 도전 횟수보다 많습니다.');validate.textContent=issues.length?'⚠ '+issues.join(' '):'기록 간 기본 모순 없음';validate.classList.toggle('has-issue793',issues.length>0);};grid.addEventListener('input',check);check();stats.append(validate);content.append(stats);
+ const choices=node('section','branch-sim-section793');choices.append(node('h3','','이전 분기 선택 기록'));if(!g.groups.length)choices.append(node('p','branch-sim-muted793','등록된 분기가 없습니다.'));
+ for(const group of g.groups||[]){const row=node('label','branch-sim-choice793'),name=node('span','',group.code+'단계');const select=node('select','');const blank=node('option','','선택하지 않음');blank.value='';select.append(blank);for(const p of group.paths||[]){const op=node('option','',p.path.id+' · '+(p.path.label||'선택지 '+p.path.id));op.value=p.path.id;select.append(op);}select.value=formState.choices[group.anchor.photoId]||'';select.addEventListener('change',()=>{if(select.value)formState.choices[group.anchor.photoId]=select.value;else delete formState.choices[group.anchor.photoId];paintResultsOnly();});row.append(name,select);choices.append(row);}
+ content.append(choices);const results=node('section','branch-sim-results793');results.id='branchSimResults793';content.append(results);if(last)renderResults(results,last,g);
+}
+function stateFor(groupIndex,g){const choices=[],paths=[],endings=[];for(let i=0;i<groupIndex;i++){const gr=g.groups[i],side=formState.choices[gr.anchor.photoId];if(!side)continue;const p=gr.paths.find(x=>x.path.id===side);const current={...formState.stats,choice:choices,path:paths,ending:endings,clears:formState.stats.clears};if(p&&pass(p.path,current)){choices.push(p.key||gr.anchor.photoId+'-'+side);if(p.key)paths.push(p.key);if(p.end==='end'&&p.key)endings.push(p.key);}}return {...formState.stats,choice:choices,path:paths,ending:endings,clears:formState.stats.clears};}
+function pass(path,state){return window.branchConditionPass790?.(path.condition790,state)!==false;}
+function evaluate(g){const outcomes=[],accessible=new Set(),endings=new Set(),selectedPath=[];let blocked=false;
+ for(let i=0;i<g.groups.length;i++){const group=g.groups[i],state=stateFor(i,g),chosen=formState.choices[group.anchor.photoId]||'';const options=[];for(const p of group.paths){const ok=pass(p.path,state),rule=window.branchCondition790?.(p.path.condition790),hidden=!ok&&rule?.visibility==='hidden';options.push({group,p,ok,hidden,chosen:chosen===p.path.id,why:!ok?reverse(p.path.condition790,state,g):[]});if(ok){accessible.add(group.code+'-'+p.path.id);if(p.end==='end')endings.add(p.path.endingName791||'엔딩 '+group.code+'-'+p.path.id);}}
+  const chosenResult=chosen?options.find(x=>x.p.path.id===chosen):null;outcomes.push({group,options,chosen,chosenResult});if(chosenResult?.ok){selectedPath.push(group.code+'-'+chosen);}else if(chosen){blocked=true;}
+  // An unselected earlier split means later choice references are intentionally not assumed.
+ }
+ const total=outcomes.reduce((n,x)=>n+x.options.length,0),unlocked=outcomes.reduce((n,x)=>n+x.options.filter(p=>p.ok).length,0);return {outcomes,accessible,endings,selectedPath,blocked,total,unlocked,locked:total-unlocked};}
+function reverse(raw,state,g){const c=window.branchCondition790?.(raw)||{mode:'all',rules:[]};const missing=[];for(const r of c.rules||[]){let ok=false,desc='';if(['choice','path','ending'].includes(r.type)){ok=!!r.ref&&(state[r.type]||[]).includes(r.ref);desc=r.type==='choice'?'이전 분기 선택: '+refLabel(r.ref,g):r.type==='path'?'경로 완료: '+refLabel(r.ref,g):'엔딩 달성: '+refLabel(r.ref,g);}else{const cur=Number(state[r.type])||0,v=Number(r.value)||0;ok=r.op==='le'?cur<=v:r.op==='eq'?cur===v:cur>=v;const label=(numeric.find(x=>x[0]===r.type)||[r.type,r.type])[1];desc=label+': 현재 '+cur+' → '+(r.op==='le'?'≤ ':r.op==='eq'?'= ':'≥ ')+v+' 필요';}missing.push({ok,desc});}
+ const bad=missing.filter(x=>!x.ok);if(c.mode==='any'&&bad.length!==missing.length)return [];if(c.mode==='any')return [bad.map(x=>x.desc).join(' 또는 ')+' 중 하나 충족'];return bad.map(x=>x.desc);}
+function renderResults(root,result,g){root.replaceChildren();root.append(node('h3','','시뮬레이션 결과'));const summary=node('div','branch-sim-summary793');for(const [label,value] of [['해금 가능한 선택지',result.unlocked],['잠긴 선택지',result.locked],['접근 가능한 엔딩',result.endings.size],['선택한 가상 경로',result.selectedPath.length]]){const card=node('div','branch-sim-stat793');card.append(node('span','',label),node('strong','',String(value)));summary.append(card);}root.append(summary);const map=node('div','branch-sim-map793');map.append(node('strong','','가상 경로 지도'));const route=node('div','branch-sim-route793');for(const item of result.outcomes){const selected=item.chosenResult?.ok,chip=node('span','branch-sim-route-chip793 '+(selected?'is-selected793':item.options.some(x=>x.ok)?'is-available793':'is-blocked793'),item.group.code+'단계 '+(selected?item.chosen:item.options.filter(x=>x.ok).map(x=>x.p.path.id).join('/')||'잠김'));route.append(chip);}map.append(route);root.append(map);
+ if(result.blocked)root.append(node('p','branch-sim-warning793','선택한 가상 경로 중 조건을 충족하지 못한 선택지가 있습니다. 해당 선택을 바꾸거나 조건을 조정하세요.'));
+ const table=node('div','branch-sim-table793');for(const item of result.outcomes){const section=node('section','branch-sim-group793');section.append(node('strong','',item.group.code+'단계 분기'));for(const o of item.options){const line=node('div','branch-sim-option793 '+(o.ok?'is-open793':o.hidden?'is-hidden793':'is-locked793'));const label=node('div','branch-sim-option-label793',(o.p.path.id+' · '+(o.p.path.label||'선택지 '+o.p.path.id))+(o.chosen?' · 가상 선택':''));const status=node('b','',o.ok?'해금':o.hidden?'숨김':'잠금');line.append(label,status);if(!o.ok&&o.why.length){const why=node('small','', '부족한 조건: '+o.why.join(' / '));line.append(why);}else if(o.ok&&o.p.end==='end')line.append(node('small','', '도달 가능한 엔딩'));section.append(line);}table.append(section);}root.append(table);
+ if(result.endings.size){const e=node('p','branch-sim-endings793','접근 가능한 엔딩: '+[...result.endings].join(', '));root.append(e);}else root.append(node('p','branch-sim-muted793','현재 선택한 가상 기록으로 확인된 엔딩이 없습니다.'));
+}
+function paintResultsOnly(){const root=$('branchSimResults793');if(!root)return;const g=graph();renderResults(root,evaluate(g),g);}
+function run(){const g=graph();last=evaluate(g);const root=$('branchSimResults793');if(root)renderResults(root,last,g);}
+// Insert a separate action beside the existing branch-management controls.
+const host=$('editSortUndo516')?.parentElement||document.querySelector('#editmodal .edit-toolbar');if(host&&!$('branchSimulatorOpen793')){const b=btn('⚗ 조건 시뮬레이터',open,'probability-batch-apply352 branch-sim-launch793');b.id='branchSimulatorOpen793';b.title=tr('가상 플레이 기록으로 분기 해금 조건 테스트');const branchToggle=host.querySelector('.branch-toggle-wrap778');if(branchToggle)host.insertBefore(b,branchToggle);else host.append(b);}
+const style=node('style');style.textContent=`
+.branch-simulator793{width:min(720px,calc(100vw - 20px));max-width:720px;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 20px 70px #0008;overflow:hidden}
+.branch-simulator793::backdrop{background:#050914b8;backdrop-filter:blur(3px)}.branch-sim-shell793{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);min-height:0}.branch-sim-head793,.branch-sim-foot793{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex:0 0 auto}.branch-sim-head793 strong{font-size:16px}.branch-sim-close793{width:36px;height:36px;border-radius:10px;background:var(--panel2);color:var(--text);border:1px solid var(--line);font-size:22px}.branch-sim-content793{padding:12px;overflow:auto;min-height:0;display:flex;flex-direction:column;gap:12px}.branch-sim-section793{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:11px;min-width:0}.branch-sim-section793 h3,.branch-sim-results793 h3{font-size:14px;margin:0 0 9px}.branch-sim-grid793{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.branch-sim-field793,.branch-sim-choice793{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;color:var(--muted)}.branch-sim-field793 input,.branch-sim-choice793 select{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);padding:8px;font:inherit}.branch-sim-field793 input.invalid793{border-color:#e05b67}.branch-sim-choice793{display:grid;grid-template-columns:85px minmax(0,1fr);align-items:center;margin:6px 0}.branch-sim-warning793{font-size:12px;color:#d9a84f;margin:9px 0 0}.branch-sim-validation793{font-size:11px;color:#63c99b;margin:5px 0 0}.branch-sim-validation793.has-issue793{color:#e2a34d}.branch-sim-muted793{font-size:12px;color:var(--muted)}.branch-sim-summary793{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 0}.branch-sim-stat793{border:1px solid var(--line);border-radius:9px;padding:9px 6px;background:var(--panel2);text-align:center;min-width:0}.branch-sim-stat793 span,.branch-sim-stat793 strong{display:block}.branch-sim-stat793 span{font-size:10px;color:var(--muted)}.branch-sim-stat793 strong{font-size:19px;margin-top:4px}.branch-sim-map793{border:1px solid var(--line);border-radius:10px;padding:9px;margin:8px 0;background:var(--panel2)}.branch-sim-map793>strong{font-size:12px}.branch-sim-route793{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.branch-sim-route-chip793{font-size:11px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}.branch-sim-route-chip793.is-selected793{border-color:#55c994;color:#55c994;background:#1d8b5b18}.branch-sim-route-chip793.is-available793{border-color:#6f9de0;color:#83b3f4}.branch-sim-route-chip793.is-blocked793{opacity:.65}.branch-sim-table793{display:grid;gap:8px}.branch-sim-group793{border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--panel2)}.branch-sim-group793>strong{display:block;font-size:13px;margin-bottom:6px}.branch-sim-option793{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding:7px;border-radius:7px;font-size:12px;margin-top:4px}.branch-sim-option793 small{grid-column:1/-1;color:var(--muted);line-height:1.4}.branch-sim-option793.is-open793{background:#1d8b5b18}.branch-sim-option793.is-open793 b{color:#55c994}.branch-sim-option793.is-locked793{background:#d35a6412}.branch-sim-option793.is-hidden793{background:#7b849012;opacity:.72}.branch-sim-option793.is-hidden793 b{color:var(--muted)}.branch-sim-option793.is-locked793 b{color:#e17b83}.branch-sim-foot793{border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end}.branch-sim-launch793{margin-left:6px;white-space:nowrap}
+@media(max-width:520px){.branch-sim-grid793{grid-template-columns:repeat(2,minmax(0,1fr))}.branch-sim-summary793{grid-template-columns:repeat(2,minmax(0,1fr))}.branch-sim-choice793{grid-template-columns:72px minmax(0,1fr)}.branch-sim-head793,.branch-sim-foot793{padding:10px}.branch-sim-content793{padding:9px}}
+`;
+style.textContent += `\n#editmodal .branch-toggle-wrap778 > button.branch-toggle778{border:1px solid #91a4c4!important;outline:1px solid rgba(190,205,230,.24)!important;outline-offset:-2px!important;background:#283450!important;color:#eef2ff!important;box-shadow:none!important;}.light-mode #editmodal .branch-toggle-wrap778 > button.branch-toggle778{border:1px solid #aab8cc!important;outline:1px solid rgba(75,95,125,.16)!important;background:#e5ebf4!important;color:#18213a!important;}\n`;
+document.head.append(style);
+})();
+</script>
+
+<style id="branch-toggle-outline-796">
+/* 796차: 실제 버튼 DOM을 직접 지정해 분기 버튼 외곽선을 공통 툴바 수준으로 고정한다. */
+#editmodal .branch-toggle-wrap778 > button.branch-toggle778{
+  border:1px solid #91a4c4!important;
+  outline:1px solid rgba(190,205,230,.24)!important;
+  outline-offset:-2px!important;
+  background:#283450!important;
+  color:#eef2ff!important;
+  box-shadow:none!important;
+}
+.light-mode #editmodal .branch-toggle-wrap778 > button.branch-toggle778{
+  border:1px solid #aab8cc!important;
+  outline:1px solid rgba(75,95,125,.16)!important;
+  background:#e5ebf4!important;
+  color:#18213a!important;
+}
 </style>
 </body>
 </html>
