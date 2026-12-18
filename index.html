@@ -10,14 +10,15 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 764차</title>
-<meta name="application-version" content="764">
+<title>사진 해금 게임 765차</title>
+<meta name="application-version" content="765">
 <!-- 751차: 투시 영역 진입 시 다음 사진·영상 전체가 순간 노출되는 플래시 방지. 마스크 적용 후 레이어 공개. -->
 <!-- 752차: YES or NO 사진·영상 강제 표시의 동시 재생 음성 지원 및 표적 맞히기 중 카드 더블탭 실루엣 차단. -->
 <!-- 757차 · 렌티큘러 복귀 시 빛줄기의 각도를 유지하며 이동 방향 반전 -->
 <!-- 758차 · 클릭 이미지 전환과 렌티큘러 개별 ON/OFF, 잠금 실루엣의 전체 표시 여백 정렬. -->
 <!-- 760차 · 이미지 효과 설정창의 카드 이동/키보드/스와이프 탐색, 카드 순서 변경 시 이미지 효과 데이터 동반 이동, 클릭 전환 연속 입력·원본 미디어 숨김 안정화. -->
 <!-- 761차 · 영상 분할 클립만 백업 내보내기(원본 제외), YES or NO 효과 전용 질문에 선택형 사진·음성 연출 추가. -->
+<!-- 765차 · 영상 구간 내보내기 무한 대기, MIME 오류, 원본 중복 포함 수정. -->
 <!-- 764차 · 영어·일본어·중국어 UI에서 누락된 문구와 접근성 속성까지 전수 현지화하고 사용자 작성 콘텐츠는 원문 유지. -->
 <!-- 763차 · 영상 편집 미리보기 비율을 원본 영상 비율에 맞춰 자동 조정하고 사용 가능한 최대 크기로 표시. -->
 <!-- 763차 · 영상 편집 미리보기를 원본 영상 비율로 자동 최대 표시하고, 기본 미리보기 비율 변경은 게임 출력 비율을 변경하지 않도록 분리. -->
@@ -1897,7 +1898,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 764차">
+<meta name="generator" content="사진 해금 게임 765차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -9593,6 +9594,7 @@ Object.assign(dictionary,{"프리셋":["Preset","プリセット","预设"]});
 Object.assign(dictionary,{"전체 진행 구간의 50% 이후부터 강등 위험 발생":["Downgrade risk begins after 50% of the total progression.","全進行区間の50%を過ぎると降格リスクが発生します。","完成总进度的 50% 后开始出现降级风险。"],"실패 3회마다 1장 지급 · Max 5 tickets":["1 ticket awarded every 3 failures · Maximum 5 tickets","失敗3回ごとに1枚付与 · 最大5枚","每失败 3 次发放 1 张 · 最多持有 5 张"],"설정된 체크포인트 없음":["No checkpoints configured","チェックポイントは設定されていません","未设置检查点"],"적용 단계 · None":["Applied stages · None","適用段階 · なし","应用阶段 · 无"],"사진을 추가하면 적용 범위를 선택할 수 있습니다.":["Add photos to choose where the settings apply.","写真を追加すると、設定の適用範囲を選択できます。","添加照片后，即可选择设置的应用范围。"],"2연속부터 도전 결과에 맞춰 문구를 표시합니다.":["Displays a caption based on the challenge result from a streak of 2 onward.","2連続以上から、チャレンジ結果に応じてテキストを表示します。","连续达到 2 次及以上时，将根据挑战结果显示文案。"],"등록된 특별 반응 없음":["No special reactions registered","特別なリアクションは登録されていません","尚未注册特殊反应"],"1 stage · 현재 적용된 성공 확률 기준":["1 stage · Based on the currently applied success rate","1段階 · 現在適用されている成功確率を基準","1 个阶段 · 按当前应用的成功概率计算"],"목표 시간 (도전당 5초): 25분 0초":["Target time (5 seconds per attempt): 25 min 0 sec","目標時間（1回5秒）：25分0秒","目标时间（每次挑战 5 秒）：25 分 0 秒"],"현재 단계 수에 맞춰 곡선을 계산합니다.":["The curve is calculated to match the current number of stages.","現在の段階数に合わせて曲線を計算します。","根据当前阶段数计算曲线。"],"직접 그래프를 편집하려면 사용자 지정을 선택하세요.":["Select Custom to edit the graph directly.","グラフを直接編集するには「カスタム」を選択してください。","如需直接编辑图表，请选择“自定义”。"],"전체 구간에서 일정하게 확률 변화":["Change the probability evenly across the entire range","全区間で確率を均等に変化","在整个区间内均匀调整概率"],"확률 변경 미리보기":["Probability change preview","確率変更のプレビュー","概率变化预览"],"현재 확률":["Current probability","現在の確率","当前概率"],"설계 확률":["Planned probability","設計上の確率","设计概率"],"저장된 비교 기준이 없습니다.":["No saved comparison baseline.","保存された比較基準はありません。","没有已保存的比较基准。"],"난이도 분석 탭에서 분석 결과를 저장하세요.":["Save an analysis result in the Difficulty Analysis tab.","「難易度分析」タブで分析結果を保存してください。","请在“难度分析”标签页中保存分析结果。"],"체크포인트 위치":["Checkpoint position","チェックポイントの位置","检查点位置"],"단계별 성공 확률 곡선":["Stage-by-stage success probability curve","段階別成功確率曲線","各阶段成功概率曲线"]});
 
 Object.assign(dictionary,{"적용 단계":["Applied stages","適用段階","应用阶段"],"없음":["None","なし","无"],"현재 적용된 성공 확률 기준":["Based on the currently applied success rate","現在適用されている成功確率を基準","按当前应用的成功概率计算"]});
+Object.assign(dictionary,{"지정 구간 영상 자르기": ["Trimming selected video range", "指定範囲の動画を切り出し中", "正在裁剪指定视频区间"], "지정 구간 영상 정리 중": ["Finalizing video clip", "動画クリップを処理中", "正在整理视频片段"], "트리밍할 영상 원본을 읽지 못했습니다.": ["Could not read the source video.", "元の動画を読み込めませんでした。", "无法读取原始视频。"], "이 브라우저는 지정 구간 영상 클립 내보내기를 지원하지 않습니다.": ["This browser cannot export video clips.", "このブラウザーは動画クリップの書き出しに対応していません。", "此浏览器不支持导出视频片段。"], "영상 데이터를 읽지 못했습니다.": ["Could not read video data.", "動画データを読み込めませんでした。", "无法读取视频数据。"], "영상 처리 시간이 초과되었습니다.": ["Video processing timed out.", "動画の処理がタイムアウトしました。", "视频处理超时。"], "지정 구간 영상의 시작·종료 구간이 올바르지 않습니다.": ["Invalid video trim range.", "動画の指定範囲が無効です。", "视频裁剪区间无效。"], "이 브라우저는 영상 클립 캡처를 지원하지 않습니다.": ["This browser does not support video capture.", "このブラウザーは動画のキャプチャに対応していません。", "此浏览器不支持视频捕获。"], "영상 프레임을 캡처하지 못했습니다.": ["Could not capture video frames.", "動画フレームを取得できませんでした。", "无法捕获视频画面。"], "지원하는 영상 백업 형식을 찾지 못했습니다.": ["No supported video backup format found.", "対応する動画バックアップ形式が見つかりません。", "找不到支持的视频备份格式。"], "지정 구간 영상 인코딩에 실패했습니다.": ["Video clip encoding failed.", "動画クリップのエンコードに失敗しました。", "视频片段编码失败。"], "영상 클립 재생 중 오류가 발생했습니다.": ["Video clip playback failed.", "動画クリップの再生中にエラーが発生しました。", "视频片段播放失败。"], "영상 클립 인코딩 시간이 초과되었습니다.": ["Video clip encoding timed out.", "動画クリップのエンコードがタイムアウトしました。", "视频片段编码超时。"], "영상 클립을 재생할 수 없습니다.": ["Could not play video clip.", "動画クリップを再生できません。", "无法播放视频片段。"], "지정 구간 영상이 비어 있습니다.": ["The video clip is empty.", "動画クリップが空です。", "视频片段为空。"]});
 let lang='ko';try{const saved=localStorage.getItem(key);if(languages.includes(saved))lang=saved;}catch{}
 const index={en:0,ja:1,zh:2};const staticText=new WeakSet(),staticAttrs=new WeakMap(),texts=new WeakMap(),attrs=new WeakMap();
 const skip='script,style,noscript,textarea,svg,canvas,code,pre,[contenteditable=true],[data-l10n-user742],.stage-caption,.caption-text-227,.caption-fill-360,.caption-outline-360,.source-info718 strong,.yn-custom-row733:not(.yn-built-row734) .yn-info733 strong,.bgm-stage-identity672 small,.config-name-text328,.item-name271,.audio-name-line666,#historyName539,.history-preset539,.caption-preview-row517,.special-dialogue442,.reaction-overlay670,[data-l10n-user743],#archiveLinkSelect540 option:not([value=""]),#yesNoQuestion714,.yn-custom-row733:not(.yn-built-row734) .yn-info733,.source-info718,.user-authored-text,[data-user-content]';
@@ -9705,7 +9707,7 @@ function original(n){if(!n)return '';if(n.nodeType===3){const r=texts.get(n);ret
 function text(n){const e=n.parentElement;if(blocked(e)||(!staticText.has(n)&&!e.closest(dynamic)))return;const r=texts.get(n),raw=r&&n.data===r.rendered?r.raw:n.data;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(e.tagName==='OPTION'&&!e.hasAttribute('value')&&translated!==raw)e.value=e.textContent; if(n.data!==translated)n.data=translated;if(translated!==raw||r)texts.set(n,{raw,rendered:translated});}
 function attribute(e,k){if(!e||!e.hasAttribute(k))return;const placeholder=k==='placeholder'&&e.matches('textarea,input')&&!e.closest('[data-l10n-user742],[data-l10n-user743]');if(!placeholder&&blocked(e)&&!['title','aria-label'].includes(k))return;if(!(staticAttrs.get(e)?.has(k)||e.closest(dynamic)||placeholder))return;const v=e.getAttribute(k),map=attrs.get(e)||new Map(),r=map.get(k),raw=r&&v===r.rendered?r.raw:v;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(v!==translated)e.setAttribute(k,translated);if(translated!==raw||r){map.set(k,{raw,rendered:translated});attrs.set(e,map);}}
 function localize(root){if(!root)return;if(root.nodeType===3){text(root);return;}if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11)return;if(root.nodeType===1&&blocked(root)){for(const k of ['title','aria-label'])attribute(root,k);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())text(n);if(root.nodeType===1)for(const k of attributes)attribute(root,k);for(const e of root.querySelectorAll?.('[title],[aria-label],[placeholder],[alt],[label]')||[])for(const k of attributes)attribute(e,k);}
-function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 764차':title+' 764';const appTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(appTitle)appTitle.content=title;const patternToken=document.getElementById('captionPattern517');if(patternToken&&/^\{(?:문구|Caption|文言|文案)\}$/.test(patternToken.value))patternToken.value='{'+d('문구')+'}';}
+function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 765차':title+' 765';const appTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(appTitle)appTitle.content=title;const patternToken=document.getElementById('captionPattern517');if(patternToken&&/^\{(?:문구|Caption|文言|文案)\}$/.test(patternToken.value))patternToken.value='{'+d('문구')+'}';}
 function set(l){if(!languages.includes(l))return;lang=l;try{localStorage.setItem(key,lang);}catch{}sync();localize(document.body);try{window.dispatchEvent(new Event('resize'));}catch{}}
 window.uiText742=tr;window.uiOriginal742=original;window.uiLocalize742=localize;window.uiLanguage742=()=>lang;
 // At this point only source markup exists; capture its UI labels before game rendering starts.
@@ -26327,107 +26329,113 @@ function fitDesktopPreview384(){
     });
     renderExportRows332();
   });
+  // 765: never wait for a frame callback on a paused/offscreen video. Record only the selected range.
   async function makeTrimmedVideoForBackup762(stage,progressId520,label){
     const source=stage?.src;
     const sourceBlob=source instanceof Blob?source:await challengeDataBlob467(String(source||''));
     if(!(sourceBlob instanceof Blob)||!/^video\//i.test(String(sourceBlob.type||'')))throw new Error('트리밍할 영상 원본을 읽지 못했습니다.');
-    if(typeof MediaRecorder==='undefined')throw new Error('이 브라우저는 지정 구간 영상 클립 내보내기를 지원하지 않습니다. 원본 영상을 포함하지 않고 백업을 중단했습니다.');
+    if(typeof MediaRecorder==='undefined')throw new Error('이 브라우저는 지정 구간 영상 클립 내보내기를 지원하지 않습니다.');
     const objectUrl=URL.createObjectURL(sourceBlob),video=document.createElement('video');
-    video.preload='auto';video.playsInline=true;video.controls=false;video.muted=false;video.volume=1;video.src=objectUrl;
-    let audioContext=null,mediaSource=null,audioDestination=null,stream=null,recorder=null;
-    const waitEvent=(target,success,failure,timeout=12000)=>new Promise((resolve,reject)=>{
-      let timer=0;const clean=()=>{clearTimeout(timer);target.removeEventListener(success,ok);if(failure)target.removeEventListener(failure,bad);};
-      const ok=()=>{clean();resolve();},bad=()=>{clean();reject(new Error('영상 데이터를 읽지 못했습니다.'));};
-      target.addEventListener(success,ok,{once:true});if(failure)target.addEventListener(failure,bad,{once:true});timer=setTimeout(()=>{clean();reject(new Error('영상 처리 시간이 초과되었습니다.'));},timeout);
+    video.preload='auto';video.playsInline=true;video.muted=true;video.volume=1;
+    video.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;';
+    document.body.append(video);
+    let stream=null,recorder=null;
+    const tr=message=>window.uiText742?.(message)||message;
+    const waitEvent=(target,event,timeout,action,ready)=>new Promise((resolve,reject)=>{
+      let timer;const cleanup=()=>{clearTimeout(timer);target.removeEventListener(event,ok);target.removeEventListener('error',bad);};
+      const ok=()=>{cleanup();resolve();},bad=()=>{cleanup();reject(new Error(tr('영상 데이터를 읽지 못했습니다.')));};
+      target.addEventListener(event,ok);target.addEventListener('error',bad);
+      timer=setTimeout(()=>{cleanup();reject(new Error(tr('영상 처리 시간이 초과되었습니다.')));},timeout);
+      try{action?.();if(ready?.())ok();}catch(e){cleanup();reject(e);}
     });
-    const waitSeek=async time=>{if(Math.abs(video.currentTime-time)<.015)return;const p=waitEvent(video,'seeked','error',10000);video.currentTime=time;await p;};
+    const bounded=(promise,ms,message)=>{let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(tr(message))),ms);})]).finally(()=>clearTimeout(timer));};
     try{
-      const metadataReady=waitEvent(video,'loadedmetadata','error',20000);video.load();await metadataReady;
+      await waitEvent(video,'loadedmetadata',20000,()=>{video.src=objectUrl;video.load();},()=>video.readyState>=1);
       const duration=Number(video.duration),start=Math.max(0,Math.min(duration-.02,Number(stage.videoClipStart700)||0));
       const requestedEnd=Number(stage.videoClipEnd700),end=requestedEnd>start?Math.min(duration,requestedEnd):duration;
-      if(!Number.isFinite(duration)||duration<=0||end<=start+.02)throw new Error('지정 구간 영상의 시작·종료 구간이 올바르지 않습니다.');
-      await waitSeek(start);
-      try{if(typeof video.requestVideoFrameCallback==='function')await new Promise(resolve=>video.requestVideoFrameCallback(()=>resolve()));}catch{}
-      if(typeof video.captureStream!=='function'&&typeof video.mozCaptureStream!=='function')throw new Error('이 브라우저는 영상 클립 캡처를 지원하지 않습니다. 원본 영상을 포함하지 않고 백업을 중단했습니다.');
-      stream=(video.captureStream||video.mozCaptureStream).call(video);
-      if(!stream.getVideoTracks().length)throw new Error('영상 프레임을 캡처하지 못했습니다.');
-      // Route the embedded audio into the recording stream without playing it through the speakers.
-      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-      if(AudioContextClass){
-        try{
-          audioContext=new AudioContextClass();mediaSource=audioContext.createMediaElementSource(video);audioDestination=audioContext.createMediaStreamDestination();
-          mediaSource.connect(audioDestination);for(const track of stream.getAudioTracks()){stream.removeTrack(track);track.stop();}
-          for(const track of audioDestination.stream.getAudioTracks())stream.addTrack(track);
-          await audioContext.resume();
-        }catch(error){if(audioContext){try{await audioContext.close();}catch{}audioContext=null;}throw new Error('영상의 내장 음성을 안전하게 분리하지 못했습니다. 원본을 누락한 백업을 만들지 않도록 내보내기를 중단했습니다.');}
-      }
-      const mimeCandidates=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'];
-      const mimeType=mimeCandidates.find(type=>MediaRecorder.isTypeSupported?.(type))||'';
-      if(!mimeType)throw new Error('지원하는 영상 백업 형식을 찾지 못했습니다.');
+      if(!Number.isFinite(duration)||duration<=0||end<=start+.02)throw new Error(tr('지정 구간 영상의 시작·종료 구간이 올바르지 않습니다.'));
+      if(Math.abs(video.currentTime-start)>.005)await waitEvent(video,'seeked',15000,()=>{video.currentTime=start;},()=>!video.seeking&&Math.abs(video.currentTime-start)<.005);
+      if(video.readyState<2)await waitEvent(video,'loadeddata',15000,null,()=>video.readyState>=2);
+      const capture=video.captureStream||video.mozCaptureStream;
+      if(!capture)throw new Error(tr('이 브라우저는 영상 클립 캡처를 지원하지 않습니다.'));
+      stream=capture.call(video);
+      if(!stream.getVideoTracks().length)throw new Error(tr('영상 프레임을 캡처하지 못했습니다.'));
+      // Native capture keeps embedded audio even though speaker playback is muted.
+      const mimeCandidates=['video/mp4','video/webm;codecs=vp8,opus','video/webm;codecs=vp9,opus','video/webm'];
+      let mimeType='';
+      if(!mimeCandidates.some(type=>MediaRecorder.isTypeSupported?.(type)))throw new Error(tr('지원하는 영상 백업 형식을 찾지 못했습니다.'));
       const sourceAverageBps=Math.max(1,sourceBlob.size*8/duration),bitrate=Math.max(250000,Math.min(5000000,Math.round(sourceAverageBps*.68))),audioBitrate=Math.max(48000,Math.min(128000,Math.round(sourceAverageBps*.08)));
-      try{recorder=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:bitrate,audioBitsPerSecond:audioBitrate});}
-      catch{recorder=new MediaRecorder(stream,{mimeType});}
+      for(const type of mimeCandidates){
+        if(!MediaRecorder.isTypeSupported?.(type))continue;
+        try{recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:bitrate,audioBitsPerSecond:audioBitrate});mimeType=type;break;}catch{}
+        try{recorder=new MediaRecorder(stream,{mimeType:type});mimeType=type;break;}catch{}
+      }
+      if(!recorder)throw new Error(tr('지원하는 영상 백업 형식을 찾지 못했습니다.'));
       const chunks=[];recorder.ondataavailable=event=>{if(event.data?.size)chunks.push(event.data);};
-      const stopped=new Promise((resolve,reject)=>{recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||mimeType}));recorder.onerror=()=>reject(new Error('지정 구간 영상 인코딩에 실패했습니다.'));});
+      // Strip codec parameters: portable backup validation accepts only base media MIME types.
+      const stopped=new Promise((resolve,reject)=>{
+        recorder.onstop=()=>resolve(new Blob(chunks,{type:(recorder.mimeType||mimeType).split(';')[0].trim().toLowerCase()}));
+        recorder.onerror=()=>reject(new Error(tr('지정 구간 영상 인코딩에 실패했습니다.')));
+      });stopped.catch(()=>{});
       recorder.start(250);
+      let stopPlayback;
       const playback=new Promise((resolve,reject)=>{
-        let settled=false;const timeout=setTimeout(()=>finish(new Error('영상 클립 인코딩 시간이 초과되었습니다.')),Math.max(15000,(end-start)*3500+12000));
-        const finish=error=>{if(settled)return;settled=true;clearTimeout(timeout);video.removeEventListener('timeupdate',check);video.removeEventListener('ended',done);video.removeEventListener('error',bad);error?reject(error):resolve();};
-        const check=()=>{if(video.currentTime>=end-.025){try{video.pause();}catch{}finish();}};
-        const done=()=>finish();const bad=()=>finish(new Error('영상 클립 재생 중 오류가 발생했습니다.'));
-        video.addEventListener('timeupdate',check);video.addEventListener('ended',done,{once:true});video.addEventListener('error',bad,{once:true});
-        video.play().then(()=>{if(video.currentTime>=end-.025)check();}).catch(()=>finish(new Error('영상 클립을 재생할 수 없습니다.')));
+        let settled=false,timer=0,tick=0,lastPaint=0;
+        const finish=error=>{if(settled)return;settled=true;clearTimeout(timer);clearInterval(tick);video.removeEventListener('timeupdate',check);video.removeEventListener('ended',done);video.removeEventListener('error',bad);error?reject(error):resolve();};
+        stopPlayback=()=>finish();
+        const check=()=>{
+          if(video.currentTime>=end-.015){finish();return;}
+          const now=performance.now();
+          if(now-lastPaint>=250){lastPaint=now;taskProgress520(progressId520,tr('지정 구간 영상 자르기'),Math.max(0,video.currentTime-start),end-start,label+' · '+Math.max(0,video.currentTime-start).toFixed(1)+' / '+(end-start).toFixed(1)+' s');}
+        };
+        const done=()=>finish();const bad=()=>finish(new Error(tr('영상 클립 재생 중 오류가 발생했습니다.')));
+        video.addEventListener('timeupdate',check);video.addEventListener('ended',done);video.addEventListener('error',bad);
+        timer=setTimeout(()=>finish(new Error(tr('영상 클립 인코딩 시간이 초과되었습니다.'))),Math.max(15000,(end-start)*2500+10000));
+        tick=setInterval(check,20);
+        Promise.resolve(video.play()).then(check).catch(()=>finish(new Error(tr('영상 클립을 재생할 수 없습니다.'))));
       });
-      await playback;if(recorder.state!=='inactive')recorder.stop();
-      const clip=await stopped;
-      if(!(clip instanceof Blob)||clip.size<100)throw new Error('지정 구간 영상이 비어 있습니다.');
-      taskProgress520(progressId520,'지정 구간 영상 정리 중',null,null,`${label} · ${(end-start).toFixed(2)}초 클립 생성 완료`);
+      try{await Promise.race([playback,stopped.then(()=>{if(!video.ended&&video.currentTime<end-.05)throw new Error(tr('지정 구간 영상 인코딩에 실패했습니다.'));})]);}finally{stopPlayback?.();}
+      if(recorder.state!=='inactive')recorder.stop();video.pause();
+      const clip=await bounded(stopped,15000,'영상 처리 시간이 초과되었습니다.');
+      if(!(clip instanceof Blob)||clip.size<100)throw new Error(tr('지정 구간 영상이 비어 있습니다.'));
+      taskProgress520(progressId520,tr('지정 구간 영상 정리 중'),null,null,label+' · '+(end-start).toFixed(2)+' s');
       return clip;
     }finally{
       try{video.pause();}catch{}if(recorder&&recorder.state!=='inactive'){try{recorder.stop();}catch{}}
       for(const track of stream?.getTracks?.()||[])try{track.stop();}catch{}
-      for(const track of audioDestination?.stream?.getTracks?.()||[])try{track.stop();}catch{}
-      if(audioContext)try{await audioContext.close();}catch{}
-      video.removeAttribute('src');video.load();URL.revokeObjectURL(objectUrl);
+      video.removeAttribute('src');video.load();video.remove();URL.revokeObjectURL(objectUrl);
     }
   }
-  async function materializeTrimmedVideosForBackup762(root,progressId520,label){
-    const cache=new Map(),visited=new WeakSet(),blobIds=new WeakMap();let blobSequence=0,count=0;
-    const sourceKey=source=>{
-      if(typeof source==='string')return 'url:'+source;
-      if(source instanceof Blob){if(!blobIds.has(source))blobIds.set(source,++blobSequence);return 'blob:'+blobIds.get(source);}
-      if(source?.__pbStoredImageBlob===1&&source.blob instanceof Blob){if(!blobIds.has(source.blob))blobIds.set(source.blob,++blobSequence);return 'blob:'+blobIds.get(source.blob);}
+  async function materializeTrimmedVideosForBackup762(root,progressId520,label,catalog=[]){
+    const cache=new Map(),visited=new WeakSet(),decoded=new Map();let count=0;
+    const sourceBlob=async source=>{
+      if(source instanceof Blob)return source;
+      if(source?.__pbStoredImageBlob===1&&source.blob instanceof Blob)return source.blob;
+      if(typeof source==='string'&&isVideoSource(source)){if(!decoded.has(source))decoded.set(source,challengeDataBlob467(source));return decoded.get(source);}
       return null;
     };
-    const readAsDataUrl=blob=>new Promise((resolve,reject)=>{
-      const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(new Error('잘린 영상 데이터를 준비하지 못했습니다.'));reader.readAsDataURL(blob);
-    });
-    async function visit(node){
+    async function visit(node,catalogOnly=false){
       if(!node||typeof node!=='object'||node instanceof Blob||visited.has(node))return;
       visited.add(node);
-      const source=node.src;
-      const sourceBlob=source instanceof Blob?source:source?.__pbStoredImageBlob===1&&source.blob instanceof Blob?source.blob:null;
-      const isVideo=sourceBlob?/^video\//i.test(sourceBlob.type||''):typeof source==='string'&&isVideoSource(source);
       const from=Math.max(0,Number(node.videoClipStart700)||0),to=Math.max(0,Number(node.videoClipEnd700)||0);
-      if(isVideo&&(from>0||to>0)){
-        const key=sourceKey(source)+'|'+from.toFixed(3)+'|'+to.toFixed(3);
-        let dataUrl=cache.get(key);
-        if(!dataUrl){
-          count++;taskProgress520(progressId520,'지정 구간 영상 자르기',count,null,`${label||'설정'} · ${count}개 영상 구간 처리 중`);
-          const clip=await makeTrimmedVideoForBackup762({src:sourceBlob||source,videoClipStart700:from,videoClipEnd700:to},progressId520,`${label||'설정'} ${count}번째 지정 구간`);
-          dataUrl=await readAsDataUrl(clip);cache.set(key,dataUrl);
+      if(from>0||to>0){
+        const original=await sourceBlob(node.src);
+        if(original&&/^video\//i.test(original.type)){
+          const key=original.type+'|'+original.size+'|'+from+'|'+to;
+          const candidates=cache.get(key)||[];let entry;
+          for(const candidate of candidates){if(original===candidate.original||await exactMediaBytesEqual331(original,candidate.original)){entry=candidate;break;}}
+          if(!entry&&!catalogOnly){
+            count++;taskProgress520(progressId520,window.uiText742?.('지정 구간 영상 자르기')||'지정 구간 영상 자르기',null,null,label+' · '+count);
+            const clip=await makeTrimmedVideoForBackup762({src:original,videoClipStart700:from,videoClipEnd700:to},progressId520,label+' · '+count);
+            entry={original,clip};candidates.push(entry);cache.set(key,candidates);
+          }
+          if(entry){node.src=entry.clip;delete node.videoClipStart700;delete node.videoClipEnd700;}
         }
-        // Only the selected in/out range is retained in the export copy.
-        // The original full-length source is no longer referenced by this media entry.
-        node.src=dataUrl;
-        delete node.videoClipStart700;delete node.videoClipEnd700;
       }
-      for(const [key,value] of Object.entries(node)){
-        if(key==='src')continue;
-        if(value&&typeof value==='object')await visit(value);
-      }
+      for(const [key,value] of Object.entries(node))if(key!=='src'&&value&&typeof value==='object')await visit(value,catalogOnly);
     }
     await visit(root);
+    for(const row of catalog)await visit(row,true);
     return count;
   }
   const buildBackup433=async (ids,progressId520)=>{
@@ -26450,12 +26458,14 @@ function fitDesktopPreview384(){
       if(!record||!Array.isArray(record.stages))throw new Error(`'${item.name||'이름 없는 설정'}'의 사진 데이터를 찾지 못했습니다.`);
       const exportStages741=(await presetStages407(record.stages)).map(stage=>{if(normalizeGameMode576(record.gameMode576)==='strength'){delete stage.revealMode584;delete stage.revealCustom584;delete stage.revealAuto577;delete stage.revealProb579;delete stage.revealCover582;delete stage.revealColor582;}return stage;});
       const rawGames741=record.gameSelections627||{};
-      const exportGames741=await prunePresetSources741(rawGames741,exportStages741,record.presetBgm442);
+      let exportGames741=await prunePresetSources741(rawGames741,exportStages741,record.presetBgm442);
       const normalizedGames741=await unpackGames718({...exportGames741,sources718:[]});
       const trimmedVideoCount762=await materializeTrimmedVideosForBackup762(
-        {stages:exportStages741,games:exportGames741,unpackedGames:normalizedGames741},
-        progressId520,item.name||record.name||'설정'
+        {stages:exportStages741,unpackedGames:normalizedGames741},
+        progressId520,item.name||record.name||'설정',exportGames741.sources718||[]
       );
+      // Drop catalog copies of the full original when only its trimmed clip is used.
+      if(trimmedVideoCount762)exportGames741=await prunePresetSources741({...normalizedGames741,sources718:exportGames741.sources718},exportStages741,record.presetBgm442);
       if(trimmedVideoCount762)taskProgress520(progressId520,'설정 내보내기',index,selected.length,`${item.name||record.name||'설정'} · 설정한 구간만 남기고 원본 영상의 나머지 부분을 제외했습니다.`);
       configs.push({
         gameMode576:normalizeGameMode576(record.gameMode576),
