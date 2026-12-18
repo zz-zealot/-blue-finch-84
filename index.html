@@ -10,14 +10,17 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 774차</title>
-<meta name="application-version" content="774">
+<title>사진 해금 게임 777차</title>
+<meta name="application-version" content="777">
 <!-- 751차: 투시 영역 진입 시 다음 사진·영상 전체가 순간 노출되는 플래시 방지. 마스크 적용 후 레이어 공개. -->
 <!-- 752차: YES or NO 사진·영상 강제 표시의 동시 재생 음성 지원 및 표적 맞히기 중 카드 더블탭 실루엣 차단. -->
 <!-- 757차 · 렌티큘러 복귀 시 빛줄기의 각도를 유지하며 이동 방향 반전 -->
 <!-- 758차 · 클릭 이미지 전환과 렌티큘러 개별 ON/OFF, 잠금 실루엣의 전체 표시 여백 정렬. -->
 <!-- 760차 · 이미지 효과 설정창의 카드 이동/키보드/스와이프 탐색, 카드 순서 변경 시 이미지 효과 데이터 동반 이동, 클릭 전환 연속 입력·원본 미디어 숨김 안정화. -->
 <!-- 761차 · 영상 분할 클립만 백업 내보내기(원본 제외), YES or NO 효과 전용 질문에 선택형 사진·음성 연출 추가. -->
+<!-- 777차 · 표적 추적 중앙 시작 버튼 및 시작 터치 연속 추적. -->
+<!-- 776차 · 클릭 빛쓸기 중 양쪽 사진을 동일 경계로 잘라 겹침 방지. -->
+<!-- 775차 · 클릭 전환 종료 시 기본 사진·3D 레이어·렌티큘러 잔상 즉시 정리. -->
 <!-- 774차 · 회피 난이도 상향, 순간 반응 중앙 시작, 공개 모드 연속 구간 실력형 게임 무작위 선택. -->
 <!-- 773차 · 장애물 회피 난이도 상향 및 고대비 플레이어·장애물 시인성 강화. -->
 <!-- 772차 · 장애물 회피 난이도 강화, 전용 전투풍 음악, 중앙 시작 위치와 드래그 연동. -->
@@ -1907,7 +1910,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 774차">
+<meta name="generator" content="사진 해금 게임 777차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -9722,7 +9725,7 @@ function original(n){if(!n)return '';if(n.nodeType===3){const r=texts.get(n);ret
 function text(n){const e=n.parentElement;if(blocked(e)||(!staticText.has(n)&&!e.closest(dynamic)))return;const r=texts.get(n),raw=r&&n.data===r.rendered?r.raw:n.data;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(e.tagName==='OPTION'&&!e.hasAttribute('value')&&translated!==raw)e.value=e.textContent; if(n.data!==translated)n.data=translated;if(translated!==raw||r)texts.set(n,{raw,rendered:translated});}
 function attribute(e,k){if(!e||!e.hasAttribute(k))return;const placeholder=k==='placeholder'&&e.matches('textarea,input')&&!e.closest('[data-l10n-user742],[data-l10n-user743]');if(!placeholder&&blocked(e)&&!['title','aria-label'].includes(k))return;if(!(staticAttrs.get(e)?.has(k)||e.closest(dynamic)||placeholder))return;const v=e.getAttribute(k),map=attrs.get(e)||new Map(),r=map.get(k),raw=r&&v===r.rendered?r.raw:v;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(v!==translated)e.setAttribute(k,translated);if(translated!==raw||r){map.set(k,{raw,rendered:translated});attrs.set(e,map);}}
 function localize(root){if(!root)return;if(root.nodeType===3){text(root);return;}if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11)return;if(root.nodeType===1&&blocked(root)){for(const k of ['title','aria-label'])attribute(root,k);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())text(n);if(root.nodeType===1)for(const k of attributes)attribute(root,k);for(const e of root.querySelectorAll?.('[title],[aria-label],[placeholder],[alt],[label]')||[])for(const k of attributes)attribute(e,k);}
-function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 774차':title+' 774';const appTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(appTitle)appTitle.content=title;const patternToken=document.getElementById('captionPattern517');if(patternToken&&/^\{(?:문구|Caption|文言|文案)\}$/.test(patternToken.value))patternToken.value='{'+d('문구')+'}';}
+function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 777차':title+' 777';const appTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(appTitle)appTitle.content=title;const patternToken=document.getElementById('captionPattern517');if(patternToken&&/^\{(?:문구|Caption|文言|文案)\}$/.test(patternToken.value))patternToken.value='{'+d('문구')+'}';}
 function set(l){if(!languages.includes(l))return;lang=l;try{localStorage.setItem(key,lang);}catch{}sync();localize(document.body);try{window.dispatchEvent(new Event('resize'));}catch{}}
 window.uiText742=tr;window.uiOriginal742=original;window.uiLocalize742=localize;window.uiLanguage742=()=>lang;
 // At this point only source markup exists; capture its UI labels before game rendering starts.
@@ -18128,15 +18131,17 @@ function startTracking766(reveal){
  if(!frame||!actions||visibleWindow()||transitioning||actions.querySelector('.timing-actions679'))return false;
  const run=reveal?revealState579():null,targetIndex=run?.target,oldSrc=stages[current]?.src;
  const probability=Math.max(0,Math.min(100,Number(effectiveProbability466())||0)),b=trackingBalance766(probability);
- const layer=document.createElement('div');layer.className='target-overlay748 tracking-overlay766';
- layer.innerHTML='<div class="target-hud748"><strong>표적 추적</strong><span class="target-count748">0%</span><span class="target-time748">'+(b.ms/1000).toFixed(1)+'s</span><div class="target-clock748 tracking-progress767" role="progressbar" aria-label="추적 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="transform:scaleX(0)"></i></div></div><div class="target-board748 tracking-board766"><div class="target-dot748 tracking-dot766" aria-hidden="true"><i></i><b></b></div><div class="tracking-pointer766" hidden></div></div><div class="target-status748" role="status">움직이는 표적을 마우스 또는 손가락으로 따라가세요</div>';
+ const layer=document.createElement('div');layer.className='target-overlay748 tracking-overlay766';layer.dataset.phase766='ready';
+ layer.innerHTML='<div class="target-hud748"><strong>표적 추적</strong><span class="target-count748">0%</span><span class="target-time748">'+(b.ms/1000).toFixed(1)+'s</span><div class="target-clock748 tracking-progress767" role="progressbar" aria-label="추적 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="transform:scaleX(0)"></i></div></div><div class="target-board748 tracking-board766"><div class="target-dot748 tracking-dot766" aria-hidden="true" hidden><i></i><b></b></div><div class="tracking-pointer766" hidden></div></div><div class="target-status748" role="status">중앙의 파란 원을 눌러 시작하세요</div>';
  const board=layer.querySelector('.target-board748'),dot=layer.querySelector('.tracking-dot766'),cursor=layer.querySelector('.tracking-pointer766'),status=layer.querySelector('.target-status748'),clock=layer.querySelector('.target-clock748 i'),time=layer.querySelector('.target-time748'),count=layer.querySelector('.target-count748');
  dot.style.setProperty('--ts',String(b.size));
- const controls=document.createElement('div');controls.className='rps-actions590 timing-actions679 target-actions748';
+ const controls=document.createElement('div');controls.className='rps-actions590 timing-actions679 target-actions748 dodge-actions772';
  controls.innerHTML='<button type="button" class="secondary">취소</button><button type="button" class="primary">시작</button>';
  const [cancel,start]=controls.children;
+ start.classList.add('dodge-start772','tracking-start777');board.append(start);
  let finished=false,closed=false,continued=false,raf=0,started=null,last=null,tracked=0,pointer=null,touchId=null,inside=false,lastStep=0,lastShown='',lastTime='',lastStatus='';
- const phase={x:Math.random()*Math.PI*2,y:Math.random()*Math.PI*2};
+ // Start the moving target exactly under the central start control, with a random initial direction.
+ const phase={x:Math.random()<.5?0:Math.PI,y:Math.random()<.5?0:Math.PI};
  let pos=trackingPosition766(0,b,phase);
  function drawDot(){dot.style.left=(pos.x*100).toFixed(3)+'%';dot.style.top=(pos.y*100).toFixed(3)+'%';}
  drawDot();
@@ -18149,17 +18154,18 @@ function startTracking766(reveal){
  }
  function pointerClear(){pointer=null;cursor.hidden=true;}
  function pointerDown(e){
-  if(finished||closed||e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;
+  if(started===null||finished||closed||e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;
   e.preventDefault();e.stopPropagation();
   if(e.pointerType!=='mouse'){if(touchId!==null&&touchId!==e.pointerId)return;touchId=e.pointerId;try{board.setPointerCapture(e.pointerId);}catch{}}
   pointerAt(e);
  }
  function pointerMove(e){
-  if(finished||closed||e.isPrimary===false)return;
+  if(started===null||finished||closed||e.isPrimary===false)return;
   if(e.pointerType!=='mouse'&&touchId!==e.pointerId)return;
   e.preventDefault();e.stopPropagation();pointerAt(e);
  }
  function pointerUp(e){
+  if(started===null)return;
   if(e.pointerId===touchId){touchId=null;try{if(board.hasPointerCapture(e.pointerId))board.releasePointerCapture(e.pointerId);}catch{}pointerClear();}
   else if(e.pointerType==='mouse')pointerAt(e);
  }
@@ -18207,11 +18213,20 @@ function startTracking766(reveal){
   if(remaining<=0){void settle(false);return;}
   raf=requestAnimationFrame(tick);
  }
- function begin(){if(started!==null||closed||finished)return;started=performance.now();last=0;start.disabled=true;statusSet('표적 안에 머물러 게이지를 채우세요');startMiniMusic459('skillTarget749');skillSound749('start');raf=requestAnimationFrame(tick);}
+ function begin(e){
+  if(started!==null||closed||finished)return;
+  if(e?.type==='pointerdown'&&(e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0)))return;
+  e?.preventDefault?.();e?.stopPropagation?.();
+  started=performance.now();last=0;layer.dataset.phase766='play';
+  // Capture the initiating finger immediately; no separate tap or re-touch is required.
+  if(e?.type==='pointerdown')pointerDown(e);
+  start.disabled=true;start.hidden=true;dot.hidden=false;drawDot();
+  statusSet('표적 안에 머물러 게이지를 채우세요');startMiniMusic459('skillTarget749');skillSound749('start');raf=requestAnimationFrame(tick);
+ }
  for(const [name,fn] of [['pointerdown',pointerDown],['pointermove',pointerMove],['pointerup',pointerUp],['pointerleave',pointerLeave],['pointercancel',pointerCancel],['lostpointercapture',pointerCancel]])board.addEventListener(name,fn);
  board.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();});board.addEventListener('dblclick',e=>{e.preventDefault();e.stopPropagation();});
  pushPhotoGameHistory679();setGameBusy(true,{preserveSuccess:true});frame.append(layer);actions.classList.add('rps-active590');actions.append(controls);
- cancel.onclick=cancelRound;start.onclick=begin;window.cancelPhotoGame679=cancelRound;window.addEventListener('keydown',key,true);document.addEventListener('visibilitychange',visibility);start.focus({preventScroll:true});return true;
+ cancel.onclick=cancelRound;start.addEventListener('pointerdown',begin);start.onclick=begin;window.cancelPhotoGame679=cancelRound;window.addEventListener('keydown',key,true);document.addEventListener('visibilitychange',visibility);start.focus({preventScroll:true});return true;
 }
 
 
@@ -35886,20 +35901,56 @@ function clearLenticularBase695(base){
  base.classList.remove('lenticular-base688');
  for(const key of ['--lenticular-mask688','--lenticular-opacity688','--lenticular-angle688'])base.style.removeProperty(key);
 }
+// 775: commit the selected face independently of the next tilt frame.
+function clickLens775(card,media,stack){
+ const lens=active&&active.card===card&&active.media===media?active.lenticular:null;
+ return lens||(retained695?.view?.stack===stack&&retained695.media===media?retained695.view:null);
+}
+// 776: the same sweep boundary clips BOTH faces, not only the incoming one.
+function paintClickBoundary776(view,angle,edge){
+ const cut=Math.max(0,Math.min(100,edge));
+ const oldMask=cut<=0?'none':cut>=100?'linear-gradient(transparent,transparent)':`linear-gradient(${angle}deg,transparent ${cut}%,black ${cut}%)`;
+ const newMask=cut<=0?'linear-gradient(transparent,transparent)':cut>=100?'none':`linear-gradient(${angle}deg,black ${cut}%,transparent ${cut}%)`;
+ view.stack.style.setProperty('--click-source-mask776',oldMask);
+ view.layer.style.maskImage=newMask;
+}
+function setClickFace775(view,selected,sweeping=false){
+ const {stack,media,layer}=view;
+ const hideSource=selected&&!sweeping;
+ stack.classList.toggle('click-face-active775',hideSource);
+ stack.classList.toggle('click-face-sweeping776',sweeping);
+ media.classList.toggle('click-source776',sweeping);
+ if(sweeping)paintClickBoundary776(view,90,selected?100:0);
+ else stack.style.removeProperty('--click-source-mask776');
+ media.classList.toggle('click-transition-source-hidden758',hideSource);
+ layer.classList.toggle('click-face-inactive775',!selected&&!sweeping);
+ if(!sweeping){
+  clearLenticularBase695(media);clearLenticularBase695(layer);
+  const depth=stack.querySelector(':scope > .tilt-depth648');
+  if(depth){clearLenticularBase695(depth);if(hideSource)depth.classList.remove('tilt-depth-on648');}
+  if(hideSource)media.classList.remove('tilt-media648');
+  layer.style.maskImage='none';layer.style.opacity=selected?'1':'0';
+ }
+}
+function suspendClickLens775(lens){
+ if(!lens)return;
+ clearLenticularBase695(lens.base);lens.base=null;lens.progress=-1;
+ lens.suspendedForClick758=true;lens.layer.style.maskImage='none';lens.layer.style.opacity='0';
+}
 function discardClickTransitionView758(stack){
  const view=stack?.__clickTransitionView758;
  if(!view)return;
  view.cancelSweep755?.();
- view.media?.classList.remove('click-transition-source-hidden758');
+ setClickFace775(view,false);
  resetLenticularLayer688(view);
  if(stack.__clickTransitionView758===view)delete stack.__clickTransitionView758;
  const owner=active?.stack===stack?active:null;
- const lens=owner?.lenticular||(retained695?.view?.stack===stack?retained695.view:null);
+ const lens=clickLens775(owner?.card||retained695?.card,view.media,stack);
  if(lens){
-  clearLenticularBase695(lens.base);lens.base=null;
+  suspendClickLens775(lens);lens.suspendedForClick758=false;
   rebindLenticularBaseVideo695(lens,lens.media?.matches('video')?lens.media:lens.media?.querySelector('video'));
-  if(owner){owner.lenticular.suspendedForClick758=false;owner.lenticular.layer.style.opacity='0';queue();}
-  else paintLenticular688(lens,lens.media,0,0,1);
+  paintLenticular688(lens,lens.media,0,0,1);
+  if(owner)queue();
  }
 }
 function sameClickTransitionView758(view,media,settings){
@@ -35915,10 +35966,11 @@ function clickTransitionView758(card,media,stack,settings){
   view.layer.classList.add('click-transition-layer758');
   view.sweptSide755=false;
   stack.__clickTransitionView758=view;
+  setClickFace775(view,false);
  }
  // The click layer must sit below the lenticular layer so the latter reveals
  // its own independently selected image over whichever click face is current.
- const lens=active?.card===card&&active.media===media?active.lenticular:null;
+ const lens=clickLens775(card,media,stack);
  if(lens?.layer?.isConnected&&lens.layer.parentElement===stack&&view.layer.nextSibling!==lens.layer)stack.insertBefore(view.layer,lens.layer);
  return view;
 }
@@ -35937,10 +35989,19 @@ window.sweepLenticular755=stack=>{
  let frame=0,sheen=null,stopSheen=null;
  const valid=()=>view.layer.isConnected&&clickSweepAllowed758(card)&&tiltParts688(card).stage===stage&&tiltParts688(card).media===media;
  const resumeTilt=()=>{
-  if(active?.card===card&&active.media===media&&active.lenticular){
-   active.lenticular.suspendedForClick758=false;
-   queue();
-  }
+  const lens=clickLens775(card,media,stack);
+  if(!lens||!lens.layer?.isConnected)return;
+  suspendClickLens775(lens);
+  lens.suspendedForClick758=false;
+  const selected=view.sweptSide755;
+  const currentBase=selected?view.layer:media;
+  const currentVideo=selected?(view.video?view.image:null):(media.matches('video')?media:media.querySelector('video'));
+  rebindLenticularBaseVideo695(lens,currentVideo);
+  // Clear the previously tilted face now, without waiting for mouse/sensor input.
+  paintLenticular688(lens,currentBase,0,0,1);
+  view.audioDelegated758=true;
+  syncLenticularAudio695(lens);
+  if(active?.card===card&&active.media===media)queue();
  };
  const stop=()=>{
   cancelAnimationFrame(frame);
@@ -35950,6 +36011,9 @@ window.sweepLenticular755=stack=>{
   sheen?.removeEventListener('animationend',onSweepEnd);
   stopSheen?.();
   view.layer.style.maskImage='none';
+  stack.classList.remove('click-face-sweeping776');
+  media.classList.remove('click-source776');
+  stack.style.removeProperty('--click-source-mask776');
  };
  const clearSweepBase=()=>{clearLenticularBase695(view.base);view.base=null;};
  const finish=()=>{
@@ -35958,18 +36022,17 @@ window.sweepLenticular755=stack=>{
   view.sweptSide755=next;
   view.holdSweepTilt755=true;
   view.progress=next?1:0;
-  if(next)media.classList.add('click-transition-source-hidden758');
-  else media.classList.remove('click-transition-source-hidden758');
-  view.layer.style.opacity=next?'1':'0';
+  setClickFace775(view,next);
+  view.audioDelegated758=false;
   syncLenticularAudio695(view);
   resumeTilt();
  };
  const fail=()=>{
   stop();
   clearSweepBase();
-  media.classList.toggle('click-transition-source-hidden758',!!view.sweptSide755);
   view.progress=view.sweptSide755?1:0;
-  view.layer.style.opacity=view.sweptSide755?'1':'0';
+  setClickFace775(view,!!view.sweptSide755);
+  view.audioDelegated758=false;
   syncLenticularAudio695(view);
   resumeTilt();
  };
@@ -35978,7 +36041,8 @@ window.sweepLenticular755=stack=>{
  }
  function begin(){
   if(!valid()){fail();return;}
-  if(!next)media.classList.remove('click-transition-source-hidden758');
+  suspendClickLens775(clickLens775(card,media,stack));
+  setClickFace775(view,!!view.sweptSide755,true);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
   if(view.video&&!view.baseVideo)playLenticular695(view.image);
   sheen=stack.querySelector(':scope > .photo-sheen');
@@ -35998,7 +36062,9 @@ window.sweepLenticular755=stack=>{
    const y=sheen.offsetTop+sheen.offsetHeight/2-layer.offsetTop-layer.offsetHeight/2;
    const edge=50+100*(x-slope*y)/Math.max(1,layer.offsetWidth+Math.abs(slope)*layer.offsetHeight);
    const angle=90-Math.atan(slope)*180/Math.PI;
-   layer.style.maskImage=`linear-gradient(${angle}deg,black ${edge-3}%,transparent ${edge+3}%)`;
+   // A transparent or smaller incoming photo must not reveal the old one behind it.
+   // Once the light crosses a pixel, only the selected face may occupy that pixel.
+   paintClickBoundary776(view,angle,edge);
    view.progress=clamp(edge/100,0,1);
    syncLenticularAudio695(view);
    frame=requestAnimationFrame(tick);
@@ -36006,11 +36072,6 @@ window.sweepLenticular755=stack=>{
   // Temporarily suspend the tilt overlay while the independent click sweep runs.
   view.audioDelegated758=false;
   syncLenticularAudio695(view);
-  if(active?.card===card&&active.lenticular){
-   active.lenticular.suspendedForClick758=true;
-   clearLenticularBase695(active.lenticular.base);active.lenticular.base=null;
-   active.lenticular.layer.style.opacity='0';
-  }
   tick();
  }
  view.cancelSweep755=stop;
@@ -36028,7 +36089,8 @@ function disposeLayers(a,keepMotion=false){
  const clickView=a.stack?.__clickTransitionView758;
  if(keepMotion&&a.lenticular===retained695?.view){
   const base=clickView?.sweptSide755&&clickView.layer?.isConnected?clickView.layer:a.media;
-  paintLenticular688(a.lenticular,base,0,0,1);
+  if(clickView?.cancelSweep755)suspendClickLens775(a.lenticular);
+  else paintLenticular688(a.lenticular,base,0,0,1);
  }
  else if(a.lenticular===retained695?.view)discardRetained695();else resetLenticularLayer688(a.lenticular);
  if(!keepMotion&&clickView){clickView.audioDelegated758=false;syncLenticularAudio695(clickView);}
@@ -36274,7 +36336,7 @@ function paint(){raf=0;const a=active;if(!a)return;
  a.card.classList.toggle('tilt-active648',moving);a.card.style.setProperty('--tilt-x648',a.x.toFixed(3)+'deg');a.card.style.setProperty('--tilt-y648',a.y.toFixed(3)+'deg');
  a.shine.style.setProperty('--shine-x648',clamp(50-a.y*4.8,0,100)+'%');a.shine.style.setProperty('--shine-y648',clamp(50+a.x*4.8,0,100)+'%');a.shine.style.setProperty('--holo-angle648',((132+a.y*7-a.x*3)).toFixed(2)+'deg');a.shine.style.opacity=String(clamp(Math.pow(mag,.65)*(.30+.037*a.tier)*(0.55+prefs.strength/100),0,.82)*.65);a.shine.style.setProperty('--holo-grain650',String(.05+.018*a.tier));
  if(a.depth){
-  const use=moving&&a.media.isConnected&&!a.media.hidden;
+  const use=moving&&a.media.isConnected&&!a.media.hidden&&!a.stack.classList.contains('click-face-active775');
   a.depth.classList.toggle('tilt-depth-on648',use);a.media.classList.toggle('tilt-media648',use);
   paintPhotoDepth693(a,a.x,a.y,a.tier);
  }
@@ -36283,10 +36345,7 @@ function paint(){raf=0;const a=active;if(!a)return;
   const angle=Math.abs(a.lenticularSettings.axis==='vertical'?a.x:a.y);
   const clickView=a.stack.__clickTransitionView758;
   const clickBusy=!!clickView?.cancelSweep755;
-  if(clickBusy&&a.lenticular){
-   clearLenticularBase695(a.lenticular.base);a.lenticular.base=null;
-   a.lenticular.suspendedForClick758=true;a.lenticular.layer.style.opacity='0';
-  }
+  if(clickBusy&&a.lenticular)suspendClickLens775(a.lenticular);
   if(!clickBusy&&!a.lenticular&&(sameMotion695(a.card,a.media,a.lenticularSettings)||angle>max*.035||(isVideoSource(a.stage?.src)&&isVideoSource(a.lenticularSettings.photo.src)))){
    const reusable=a.card.matches(preview)?(previewTiltImage689??=new Image()):null;
    const motion=isMotionMediaSource(a.stage?.src)||isMotionMediaSource(a.lenticularSettings.photo.src);
@@ -36931,7 +36990,29 @@ html[data-tilt-pointer648="true"] :is(.lenticular-catalog688,.lenticular-reveal6
 #lenticularModal688 .image-effects-body758{touch-action:pan-y pinch-zoom;}
 #lenticularModal688 #lenticularPrevStage760:disabled,
 #lenticularModal688 #lenticularNextStage760:disabled{opacity:.32!important;cursor:not-allowed!important;}
-.click-transition-source-hidden758{visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+/* 775: the source photo, decoded poster and 3D duplicate are one face.
+   Keep their layout intact so the click layer remains aligned during cropping/resizing. */
+.click-transition-source-hidden758,
+html :is(#path,#photoPreviewModal) .click-face-active775 > :is(.click-transition-source-hidden758,.tilt-depth648,.video-poster-placeholder228),
+html :is(#path,#photoPreviewModal) .click-transition-layer758.click-face-inactive775{
+ visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
+html.photo-full592[data-game-mode576="strength"] #path .stage > .photo-stack:not(.locked-silhouette,.empty-photo) > .click-transition-layer758.click-face-inactive775{
+ visibility:hidden!important;opacity:0!important;
+}
+/* Mirror the incoming mask on every representation of the original face.
+   No opacity transition may keep an outgoing face on screen. */
+html :is(#path,#photoPreviewModal) .click-face-sweeping776 > :is(.click-source776,.tilt-depth648,.video-poster-placeholder228){
+ mask-image:var(--click-source-mask776)!important;
+ mask-size:100% 100%!important;mask-position:center!important;mask-repeat:no-repeat!important;
+ transition:none!important;
+}
+html :is(#path,#photoPreviewModal) :is(.click-face-sweeping776,.click-face-active775) > .click-transition-layer758,
+html :is(#path,#photoPreviewModal) .click-face-active775 > :is(.click-transition-source-hidden758,.tilt-depth648,.video-poster-placeholder228),
+html :is(#path,#photoPreviewModal) .click-transition-layer758.click-face-inactive775{
+ transition:none!important;
+}
+
 </style>
 <script id="lenticularUI688">
 (()=>{
@@ -38302,6 +38383,7 @@ html[data-game-mode576] #gameStats:is(#gameStats) :is(.challenge-count394,.chall
 #path .tracking-dot766.tracking-hit766 b{background:#e0ffed}
 #path .tracking-pointer766{position:absolute;z-index:2;width:12px;height:12px;border:1.5px solid white;border-radius:50%;box-shadow:0 0 3px 1px #0e1a26;transform:translate(-50%,-50%);pointer-events:none;}
 #path .tracking-pointer766[hidden]{display:none!important;}
+#path .tracking-dot766[hidden]{display:none!important;}
 #path .tracking-overlay766[data-result="win"] .tracking-dot766{border-color:#9bffd0!important;background:#26cc7477!important;}
 #path .tracking-overlay766[data-result="lose"] .tracking-dot766{border-color:#ff8a98!important;background:#e7465777!important;}
 </style>
