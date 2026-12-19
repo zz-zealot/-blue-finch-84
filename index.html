@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 801차</title>
-<meta name="application-version" content="801">
+<title>사진 해금 게임 802차</title>
+<meta name="application-version" content="802">
 <!-- 751차: 투시 영역 진입 시 다음 사진·영상 전체가 순간 노출되는 플래시 방지. 마스크 적용 후 레이어 공개. -->
 <!-- 752차: YES or NO 사진·영상 강제 표시의 동시 재생 음성 지원 및 표적 맞히기 중 카드 더블탭 실루엣 차단. -->
 <!-- 757차 · 렌티큘러 복귀 시 빛줄기의 각도를 유지하며 이동 방향 반전 -->
@@ -1934,7 +1934,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none!import
 </style>
 
 <!-- 314차: preview card intrinsic-fit, first-paint stabilization, immediate source refresh. Media hold menu retained unchanged. -->
-<meta name="generator" content="사진 해금 게임 801차">
+<meta name="generator" content="사진 해금 게임 802차">
 <!-- 604차: 모바일 투시 터치 안정화, 앵커 고정 핀치 줌, 스마트폰 보조 손가락 셔터, 안경 초점 탭 유지. -->
 
 <style id="328-preset-library-styles">
@@ -9825,7 +9825,7 @@ function original(n){if(!n)return '';if(n.nodeType===3){const r=texts.get(n);ret
 function text(n){const e=n.parentElement;if(blocked(e)||(!staticText.has(n)&&!e.closest(dynamic)))return;const r=texts.get(n),raw=r&&n.data===r.rendered?r.raw:n.data;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(e.tagName==='OPTION'&&!e.hasAttribute('value')&&translated!==raw)e.value=e.textContent; if(n.data!==translated)n.data=translated;if(translated!==raw||r)texts.set(n,{raw,rendered:translated});}
 function attribute(e,k){if(!e||!e.hasAttribute(k))return;const placeholder=k==='placeholder'&&e.matches('textarea,input')&&!e.closest('[data-l10n-user742],[data-l10n-user743]');if(!placeholder&&blocked(e)&&!['title','aria-label'].includes(k))return;if(!(staticAttrs.get(e)?.has(k)||e.closest(dynamic)||placeholder))return;const v=e.getAttribute(k),map=attrs.get(e)||new Map(),r=map.get(k),raw=r&&v===r.rendered?r.raw:v;if(!/[가-힣]/.test(raw))return;const translated=tr(raw);if(v!==translated)e.setAttribute(k,translated);if(translated!==raw||r){map.set(k,{raw,rendered:translated});attrs.set(e,map);}}
 function localize(root){if(!root)return;if(root.nodeType===3){text(root);return;}if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11)return;if(root.nodeType===1&&blocked(root)){for(const k of ['title','aria-label'])attribute(root,k);return;}const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())text(n);if(root.nodeType===1)for(const k of attributes)attribute(root,k);for(const e of root.querySelectorAll?.('[title],[aria-label],[placeholder],[alt],[label]')||[])for(const k of attributes)attribute(e,k);}
-function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 801차':title+' 801';const appTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(appTitle)appTitle.content=title;const patternToken=document.getElementById('captionPattern517');if(patternToken&&/^\{(?:문구|Caption|文言|文案)\}$/.test(patternToken.value))patternToken.value='{'+d('문구')+'}';}
+function sync(){document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.documentElement.dataset.uiLanguage742=lang;const select=document.getElementById('uiLanguage742');if(select)select.value=lang;const title=d('사진 해금 게임');document.title=lang==='ko'?title+' 802차':title+' 802';const appTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(appTitle)appTitle.content=title;const patternToken=document.getElementById('captionPattern517');if(patternToken&&/^\{(?:문구|Caption|文言|文案)\}$/.test(patternToken.value))patternToken.value='{'+d('문구')+'}';}
 function set(l){if(!languages.includes(l))return;lang=l;try{localStorage.setItem(key,lang);}catch{}sync();localize(document.body);try{window.dispatchEvent(new Event('resize'));}catch{}}
 window.uiText742=tr;window.uiOriginal742=original;window.uiLocalize742=localize;window.uiLanguage742=()=>lang;
 // At this point only source markup exists; capture its UI labels before game rendering starts.
@@ -39774,6 +39774,21 @@ dialog.branch-simulator793 .branch-sim-head793 .branch-sim-close793{display:inli
  #editmodal #editSortBar516 .branch-tools-popover799[hidden]{display:none!important}
  #editmodal #editSortBar516 .branch-tools-popover799 button{width:100%!important;min-width:0!important;white-space:normal!important;font-size:11px!important;padding:6px 4px!important}
  #editmodal #editSortBar516 .edit-sort-actions516{margin-left:auto!important;flex:0 0 auto!important}
+}
+</style>
+<style id="branch-toolbar-mobile-802">
+@media(max-width:767px){
+#editmodal #editSortBar516:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important;min-width:0!important;gap:6px!important;box-sizing:border-box!important;overflow:visible!important;}
+#editmodal #editSortBar516 #editSortCount516{width:100%!important;text-align:center!important;min-width:0!important;}
+#editmodal #editSortBar516 .edit-sort-actions516{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;gap:5px!important;justify-content:stretch!important;align-items:center!important;}
+#editmodal #editSortBar516 .branch-toggle-wrap778:not([hidden]){display:contents!important;}
+#editmodal #editSortBar516 .branch-toggle-wrap778[hidden]{display:none!important;}
+#editmodal #editSortBar516 .branch-toggle-wrap778>.branch-toggle778{grid-column:1;grid-row:1;justify-self:start;max-width:100%!important;min-width:0!important;white-space:normal!important;}
+#editmodal #editSortBar516 #editSortUndo516{grid-column:2;grid-row:1;}
+#editmodal #editSortBar516 #editSortAll516{grid-column:3;grid-row:1;}
+#editmodal #editSortBar516 .branch-tools-popover799:not([hidden]){grid-column:1/-1;grid-row:2;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;min-width:0!important;gap:5px!important;}
+#editmodal #editSortBar516 .branch-tools-popover799[hidden]{display:none!important;}
+#editmodal #editSortBar516 .branch-tools-popover799 button{width:100%!important;min-width:0!important;max-width:100%!important;white-space:normal!important;box-sizing:border-box!important;}
 }
 </style>
 </body>
