@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 890차</title>
+<title>사진 해금 게임 893차</title>
 <script>
 /* Internal window navigation is independent of the browser's previous page.
    One same-document guard entry protects the main screen; the existing modal
@@ -47,7 +47,10 @@ function pushGameHistory816(state){gameHistory816.push(state);}
 function replaceGameHistory816(state){gameHistory816.replace(state);}
 function popGameHistory816(){gameHistory816.pop();}
 </script>
-<meta name="application-version" content="890">
+<meta name="application-version" content="893">
+<!-- 893차 · 타이밍 게이지 하단 취소 버튼을 기존 미니게임 공통 전체 너비 버튼 배치로 통일. -->
+<!-- 891차 · 표적 맞히기 시작 버튼 중앙 배치·난이도 소폭 완화·표적 색상 개선, 타이밍 게이지 사진 전체 터치 판정. -->
+<!-- 892차 · 표적 맞히기와 순서 기억 시작 버튼을 기존 미니게임 공통 파란 원형 버튼 디자인으로 통일하고 하단 취소 버튼을 전체 너비로 확장. -->
 <!-- 751차: 투시 영역 진입 시 다음 사진·영상 전체가 순간 노출되는 플래시 방지. 마스크 적용 후 레이어 공개. -->
 <!-- 752차: YES or NO 사진·영상 강제 표시의 동시 재생 음성 지원 및 표적 맞히기 중 카드 더블탭 실루엣 차단. -->
 <!-- 757차 · 렌티큘러 복귀 시 빛줄기의 각도를 유지하며 이동 방향 반전 -->
@@ -9491,6 +9494,24 @@ html[data-ui-language742]:not([data-ui-language742="ko"]) .info-stat536>span,htm
 @media(prefers-reduced-motion:reduce){#packRise820 .pack-back820{animation:none}}
 </style>
 <style id="arcade-cursor-hide-885">#packCoinGame807 .pack-coin-field807[data-playing885="true"] #packCoinCanvas807{cursor:none!important}#packCoinGame807 .pack-coin-field807[data-playing885="true"]{cursor:none!important}</style>
+<style id="skill-target-timing-891">
+/* 891: the target game starts from a centered in-photo control. */
+#path .target-board748{position:relative;}
+#path .memory-start-center891,#path .target-start-center891{left:50%!important;top:50%!important;z-index:5!important;}
+#path .memory-board768 .memory-start-center891:disabled,#path .target-board748 .target-start-center891:disabled{display:none!important;}
+#gameActions>.target-actions748.dodge-actions772{grid-template-columns:minmax(0,1fr)!important;}
+#gameActions>.target-actions748.dodge-actions772>button{width:100%!important;min-height:44px!important;}
+/* 891: timing gauge accepts input across the entire photo overlay. */
+#path .timing-overlay679{inset:0!important;top:0!important;left:0!important;transform:none!important;width:100%!important;height:100%!important;box-sizing:border-box!important;display:grid!important;grid-template-rows:auto 1fr auto!important;align-content:stretch!important;justify-items:center!important;padding:clamp(8px,2%,16px)!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important;}
+#path .timing-overlay679>*{pointer-events:none!important;}
+#path .timing-overlay679 .timing-heading679,#path .timing-overlay679 .timing-status679{justify-self:stretch;text-align:center;}
+#path .timing-overlay679 .timing-track679{align-self:center;width:min(88%,460px);height:25px;pointer-events:none!important;}
+/* Semi-transparent red bullseye styling, without changing the stationary target behavior. */
+#path .target-dot748{border-color:#ff9ba5!important;background:rgba(205,48,67,.52)!important;box-shadow:0 0 0 2px #4a1722,0 0 12px rgba(255,76,96,.48),inset 0 0 9px rgba(255,170,180,.45)!important;}
+#path .target-dot748 i{border-color:#ffd5d9!important;width:72%!important;height:72%!important;}
+#path .target-dot748 b{width:20%!important;height:20%!important;background:#fff0f1!important;box-shadow:0 0 5px rgba(255,220,225,.85);}
+#path .target-dot748:disabled:not([data-hit]){opacity:.68!important;}
+</style>
 </head><body><script>document.body.classList.toggle("light-mode",document.documentElement.dataset.initialTheme395==="light");
 window.addEventListener('keydown',event=>{
   if(document.getElementById('presetSaveProgress750')?.open){if(event.key!=='Tab'){event.preventDefault();event.stopImmediatePropagation();}return;}
@@ -18470,9 +18491,9 @@ function startTiming679(reveal){
  track.style.setProperty('--timing-width',targetWidth+'%');
 
  const controls=document.createElement('div');
- controls.className='rps-actions590 timing-actions679';
- controls.innerHTML='<button type="button" class="secondary">취소</button><button type="button" class="primary">멈추기</button>';
- const [cancel,stop]=controls.children;
+ controls.className='rps-actions590 timing-actions679 dodge-actions772';
+ controls.innerHTML='<button type="button" class="secondary">취소</button>';
+ const [cancel]=controls.children;
  let finished=false,closed=false,raf=0,startedAt=null,position=0;
  let lastLeg=0,continued=false;
  const renderPosition=()=>{marker.style.transform=`translate3d(${position}%,0,0)`;};
@@ -18507,7 +18528,7 @@ function startTiming679(reveal){
   layer.dataset.result=won?'win':'lose';
   status.textContent=won?'성공!':'실패!';
   track.style.setProperty('--timing-hit684',position+'%');
-  cancel.disabled=stop.disabled=true;
+  cancel.disabled=true;
   try{
    lowerMiniMusic459();skillSound749('press');skillSound749(won?'win':'lose');
    attempts++;
@@ -18534,7 +18555,7 @@ function startTiming679(reveal){
  }
  function key(event){
   if(event.key!=='Escape'&&event.code!=='Space')return;
-  if(event.code==='Space'&&event.target===cancel)return;
+  if(event.code==='Space'&&(event.target===cancel||event.target.closest?.('button,input,textarea,select')))return;
   event.preventDefault();
   event.stopImmediatePropagation();
   if(event.repeat)return;
@@ -18565,19 +18586,18 @@ function startTiming679(reveal){
  actions.classList.add('rps-active590');
  actions.append(controls);
  cancel.onclick=cancelRound;
- // Pointer-down avoids touch click delay; keyboard activation retains the normal click path.
- const press=e=>{if(e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();void stopRound();};
- stop.onpointerdown=track.onpointerdown=press;
- stop.onclick=track.onclick=()=>void stopRound();
+ // Tap/click anywhere in the photo frame to judge the moving marker.
+ layer.addEventListener('pointerdown',e=>{if(e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();e.stopPropagation();void stopRound();},{passive:false});
  window.cancelPhotoGame679=cancelRound;
  window.addEventListener('keydown',key,true);
- stop.focus({preventScroll:true});
+ status.textContent='사진 영역을 눌러 판정하세요';
+ startedAt=performance.now();
  startMiniMusic459('skillTiming749');skillSound749('start');
  raf=requestAnimationFrame(tick);
  return true;
 }
 function targetBalance748(p){
- const rows=[[0,9,2500,0.48],[1,9,2800,0.48],[10,8,3300,0.56],[30,6,3800,0.68],[50,5,4200,0.78],[70,4,4800,0.88],[90,3,5500,0.98],[100,2,6500,1]];
+ const rows=[[0,8,3100,0.58],[1,8,3400,0.58],[10,7,3900,0.66],[30,6,4500,0.76],[50,5,5100,0.88],[70,4,5700,0.98],[90,3,6500,1.08],[100,2,7400,1.16]];
  p=Math.max(0,Math.min(100,Number(p)||0));let i=rows.findIndex(r=>r[0]>=p);if(i<=0)i=1;const a=rows[i-1],b=rows[i],f=(p-a[0])/(b[0]-a[0]);return {count:Math.round(a[1]+(b[1]-a[1])*f),ms:Math.round(a[2]+(b[2]-a[2])*f),size:a[3]+(b[3]-a[3])*f};
 }
 function startTarget748(reveal){
@@ -18589,8 +18609,8 @@ function startTarget748(reveal){
  const layer=document.createElement('div');layer.className='target-overlay748';
  layer.innerHTML='<div class="target-hud748"><strong>표적 맞히기</strong><span class="target-count748">0 / '+b.count+'</span><span class="target-time748">'+(b.ms/1000).toFixed(1)+'s</span><div class="target-clock748"><i></i></div></div><div class="target-board748"></div><div class="target-status748" role="status">시작 준비</div>';
  const board=layer.querySelector('.target-board748'),status=layer.querySelector('.target-status748'),clock=layer.querySelector('.target-clock748 i'),time=layer.querySelector('.target-time748'),count=layer.querySelector('.target-count748');
- const controls=document.createElement('div');controls.className='rps-actions590 timing-actions679 target-actions748';controls.innerHTML='<button type="button" class="secondary">취소</button><button type="button" class="primary">시작</button>';
- const [cancel,start]=controls.children;let finished=false,closed=false,raf=0,deadline=null,hits=0,continued=false,missFlashTimer=0;
+ const controls=document.createElement('div');controls.className='rps-actions590 timing-actions679 target-actions748 dodge-actions772';controls.innerHTML='<button type="button" class="secondary">취소</button><button type="button" class="primary">시작</button>';
+ const [cancel,start]=controls.children;start.classList.add('dodge-start772','target-start-center891');let finished=false,closed=false,raf=0,deadline=null,hits=0,continued=false,missFlashTimer=0;
  const coords=Array.from({length:9},(_,i)=>[i%3,Math.floor(i/3)]);
  for(let i=coords.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[coords[i],coords[j]]=[coords[j],coords[i]];}
  const targetPositions=coords.slice(0,b.count).map(([x,y])=>({x:x+(Math.random()-.5)*.12,y:y+(Math.random()-.5)*.12}));
@@ -18613,7 +18633,7 @@ function startTarget748(reveal){
  function hit(n,e){if(e){e.preventDefault();e.stopPropagation();}if(deadline===null||closed||finished||n.dataset.hit==='true')return;if(performance.now()>deadline){void settle(false);return;}n.dataset.hit='true';n.disabled=true;hits++;count.textContent=`${hits} / ${b.count}`;status.textContent=window.uiText742?.('명중!')||'명중!';skillSound749('hit',hits);if(hits===b.count)void settle(probability>0);}
  for(let i=0;i<b.count;i++){const n=document.createElement('button'),p=targetPositions[i];n.type='button';n.className='target-dot748';n.style.setProperty('--tx',String(p.x));n.style.setProperty('--ty',String(p.y));n.style.setProperty('--ts',String(b.size));n.setAttribute('aria-label','표적 '+(i+1));n.disabled=true;n.innerHTML='<i></i><b></b>';n.onpointerdown=e=>{if(e.isPrimary!==false&&(e.pointerType!=='mouse'||e.button===0))hit(n,e);};n.onclick=e=>hit(n,e);board.append(n);nodes.push(n);}
  layer.addEventListener('pointerdown',miss);
- pushPhotoGameHistory679();setGameBusy(true,{preserveSuccess:true});frame.append(layer);actions.classList.add('rps-active590');actions.append(controls);cancel.onclick=cancelRound;start.onclick=begin;window.cancelPhotoGame679=cancelRound;window.addEventListener('keydown',key,true);document.addEventListener('visibilitychange',visibility);start.focus({preventScroll:true});return true;
+ board.append(start);pushPhotoGameHistory679();setGameBusy(true,{preserveSuccess:true});frame.append(layer);actions.classList.add('rps-active590');actions.append(controls);cancel.onclick=cancelRound;start.onclick=begin;window.cancelPhotoGame679=cancelRound;window.addEventListener('keydown',key,true);document.addEventListener('visibilitychange',visibility);start.focus({preventScroll:true});return true;
 }
 
 // 766: skill-based target tracking, sharing the existing photo overlay, SFX and outcome lifecycle.
@@ -18755,9 +18775,9 @@ function startMemory768(reveal){
  const layer=document.createElement('div');layer.className='target-overlay748 memory-overlay768';layer.dataset.phase768='ready';
  layer.innerHTML='<div class="target-hud748"><strong>순서 기억</strong><span class="target-count748">0 / '+b.count+'</span><span class="target-time748">—</span><div class="target-clock748 tracking-progress767" role="progressbar" aria-label="기억 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="transform:scaleX(0)"></i></div></div><div class="target-board748 memory-board768"></div><div class="target-status748" role="status">시작 준비</div>';
  const board=layer.querySelector('.target-board748'),status=layer.querySelector('.target-status748'),clock=layer.querySelector('.target-clock748 i'),time=layer.querySelector('.target-time748'),count=layer.querySelector('.target-count748');
- const controls=document.createElement('div');controls.className='rps-actions590 timing-actions679 target-actions748';
+ const controls=document.createElement('div');controls.className='rps-actions590 timing-actions679 target-actions748 dodge-actions772';
  controls.innerHTML='<button type="button" class="secondary">취소</button><button type="button" class="primary">시작</button>';
- const [cancel,start]=controls.children,nodes=[];
+ const [cancel,start]=controls.children,nodes=[];start.classList.add('dodge-start772','memory-start-center891');
  let phase='ready',finished=false,closed=false,continued=false,raf=0,showTimer=0,deadline=0,index=0,lastTime='';
  function close(){
   if(closed)return;closed=true;clearTimeout(showTimer);cancelAnimationFrame(raf);
@@ -18833,7 +18853,7 @@ function startMemory768(reveal){
  }
  board.addEventListener('pointerdown',e=>e.stopPropagation());board.addEventListener('pointerup',e=>e.stopPropagation());
  board.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();});board.addEventListener('dblclick',e=>e.stopPropagation());
- pushPhotoGameHistory679();setGameBusy(true,{preserveSuccess:true});frame.append(layer);actions.classList.add('rps-active590');actions.append(controls);
+ board.append(start);pushPhotoGameHistory679();setGameBusy(true,{preserveSuccess:true});frame.append(layer);actions.classList.add('rps-active590');actions.append(controls);
  cancel.onclick=cancelRound;start.onclick=begin;window.cancelPhotoGame679=cancelRound;window.addEventListener('keydown',key,true);document.addEventListener('visibilitychange',visibility);start.focus({preventScroll:true});return true;
 }
 
