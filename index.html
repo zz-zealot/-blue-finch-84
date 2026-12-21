@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 893차</title>
+<title>사진 해금 게임 894차</title>
 <script>
 /* Internal window navigation is independent of the browser's previous page.
    One same-document guard entry protects the main screen; the existing modal
@@ -47,7 +47,8 @@ function pushGameHistory816(state){gameHistory816.push(state);}
 function replaceGameHistory816(state){gameHistory816.replace(state);}
 function popGameHistory816(){gameHistory816.pop();}
 </script>
-<meta name="application-version" content="893">
+<meta name="application-version" content="894">
+<!-- 894차 · 순서 기억의 표적 수 소폭 감소, 표적 점멸 시간과 입력 제한 시간 20% 증가. 그 외 미니게임과 성공 확률 체계 유지. -->
 <!-- 893차 · 타이밍 게이지 하단 취소 버튼을 기존 미니게임 공통 전체 너비 버튼 배치로 통일. -->
 <!-- 891차 · 표적 맞히기 시작 버튼 중앙 배치·난이도 소폭 완화·표적 색상 개선, 타이밍 게이지 사진 전체 터치 판정. -->
 <!-- 892차 · 표적 맞히기와 순서 기억 시작 버튼을 기존 미니게임 공통 파란 원형 버튼 디자인으로 통일하고 하단 취소 버튼을 전체 너비로 확장. -->
@@ -18757,9 +18758,9 @@ function startTracking766(reveal){
 // 768: sequence memory. The preview and input phases are separate, with no input timer during the preview.
 function memoryBalance768(probability){
  const p=Math.max(0,Math.min(100,Number(probability)||0))/100;
- // 769: scale memory load up to all nine positions at the hardest configured odds.
- const count=p<.1?9:p<.2?8:p<.3?7:p<.4?6:p<.5?5:p<.7?4:3;
- return {count,flash:Math.round(620+200*p),gap:Math.round(190+50*p),ms:Math.round(7500+1500*p)};
+ // 894: slightly reduce the sequence length and give more time to memorize and respond.
+ const count=p<.1?8:p<.2?7:p<.3?6:p<.4?5:p<.5?4:p<.7?3:2;
+ return {count,flash:Math.round((620+200*p)*1.2),gap:Math.round(190+50*p),ms:Math.round((7500+1500*p)*1.2)};
 }
 function memorySequence768(count,random=Math.random){
  const positions=Array.from({length:9},(_,i)=>i);
