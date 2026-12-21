@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 895차</title>
+<title>사진 해금 게임 897차</title>
 <script>
 /* Internal window navigation is independent of the browser's previous page.
    One same-document guard entry protects the main screen; the existing modal
@@ -47,7 +47,9 @@ function pushGameHistory816(state){gameHistory816.push(state);}
 function replaceGameHistory816(state){gameHistory816.replace(state);}
 function popGameHistory816(){gameHistory816.pop();}
 </script>
-<meta name="application-version" content="895">
+<meta name="application-version" content="897">
+<!-- 897차 · 똥 피하기 장애물 생성 주기마다 일반 똥 1개 추가. 분열 똥과 분열 조각을 청색 계열로 구분. 그 외 게임·보상·속도 설정 유지. -->
+<!-- 896차 · 똥 피하기 보상에 기본 코인 단위의 제곱근 기반 체감 증가 공식 적용(기본 2코인일 때 4코인). 무한 점프 일반 코인 획득 수량 1→2로 상향. 나머지 게임 보상 및 고도 돌파 보상 유지. -->
 <!-- 895차 · 구형 프리셋의 렌티큘러 설정에서 선택적 enabled839 값이 없을 때도 정상적으로 불러오도록 호환성 수정. -->
 <!-- 894차 · 순서 기억의 표적 수 소폭 감소, 표적 점멸 시간과 입력 제한 시간 20% 증가. 그 외 미니게임과 성공 확률 체계 유지. -->
 <!-- 893차 · 타이밍 게이지 하단 취소 버튼을 기존 미니게임 공통 전체 너비 버튼 배치로 통일. -->
@@ -44290,7 +44292,7 @@ function powerPick832(list,random){return list[Math.min(list.length-1,Math.floor
 function moveArcade832(r,dt,axis,speed,half){if(axis){r.target=null;r.x+=axis*speed*dt;}else if(r.target!==null)r.x=r.target;r.x=Math.max(half,Math.min(cw807-half,r.x));}
 function drawPower832(c,id,x,y){const d=arcadePowers832[id];if(!d)return;c.save();c.fillStyle='#172137';c.strokeStyle=d.color;c.lineWidth=2;c.beginPath();if(c.roundRect)c.roundRect(x-18,y-11,36,22,8);else c.rect(x-18,y-11,36,22);c.fill();c.stroke();c.fillStyle=d.color;c.font='bold 11px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(d.short,x,y+.5);c.restore();}
 function segmentContact832(x1,y1,x2,y2,x,y,r){const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/l)):0;return Math.hypot(x1+t*dx-x,y1+t*dy-y)<=r;}
-const DODGE_FALL_MAX885=760,DODGE_COIN_VALUE885=3;
+const DODGE_FALL_MAX885=760,DODGE_COIN_VALUE885=1;
 function newCoinRound807(){return {...powerState832(),x:180,target:null,items:[],obstacleIn:.6,coinIn:.25,powerIn:7,flash:0};}
 function cleanArcadeStats838(raw){const x=raw&&typeof raw==='object'?raw:{};return {plays:count816(x.plays),coins:count816(x.coins),ms:count816(x.ms),recent:Array.isArray(x.recent)?x.recent.slice(-10).filter(v=>v&&typeof v==='object').map(v=>({coins:count816(v.coins),ms:count816(v.ms)})):[]};}
 function addArcadeStats838(raw,coins,ms){const a=cleanArcadeStats838(raw);return {plays:addCount816(a.plays,1),coins:addCount816(a.coins,coins),ms:addCount816(a.ms,ms),recent:[...a.recent,{coins,ms}].slice(-10)};}
@@ -44343,7 +44345,7 @@ function coinStep807(r,dt,random=Math.random,axis=0){
  arcadeTick832(r,dt);r.flash=Math.max(0,r.flash-dt);moveArcade832(r,dt,axis,340,18);
  const fall=Math.min(DODGE_FALL_MAX885,160+r.elapsed*6.5),slow=powerActive832(r,'slow')?.58:1;
  r.obstacleIn-=dt;r.coinIn-=dt;r.powerIn-=dt;
- if(r.obstacleIn<=0){dodgeSpawn832(r,'obstacle',random);r.obstacleIn=Math.max(.38,.93-r.elapsed*.009)+random()*.18;}
+ if(r.obstacleIn<=0){dodgeSpawn832(r,'obstacle',random,{x:48+random()*92,force:true});dodgeSpawn832(r,'obstacle',random,{x:220+random()*92,force:true});r.obstacleIn=Math.max(.38,.93-r.elapsed*.009)+random()*.18;}
  if(r.coinIn<=0){dodgeSpawn832(r,'coin',random);r.coinIn=.28+random()*.16;}
  if(r.powerIn<=0){if(dodgeSpawn832(r,'power',random,{power:powerPick832(dodgePowers832,random)}))r.powerIn=8+random()*5;else r.powerIn=.3;}
  if(powerActive832(r,'bonus')){r.bonusSpawn832-=dt;if(r.bonusSpawn832<=0){for(let i=0;i<3;i++)dodgeSpawn832(r,'coin',random,{x:30+i*100+random()*30,force:true});r.bonusSpawn832=.75;}}
@@ -44353,7 +44355,7 @@ function coinStep807(r,dt,random=Math.random,axis=0){
   const obstacle=o.kind==='obstacle';o.y+=Math.min(920,fall*(o.speed||1))*(obstacle?slow:1)*dt;
   if(obstacle&&o.variant==='wobble')o.x=Math.max(o.r,Math.min(cw807-o.r,o.baseX+Math.sin(o.age*4+o.phase)*40));
   if(obstacle&&o.vx){o.x+=o.vx*dt;if(o.x<o.r||o.x>cw807-o.r){o.vx*=-1;o.x=Math.max(o.r,Math.min(cw807-o.r,o.x));}}
-  if(obstacle&&o.variant==='split'&&o.y>=190){o.picked=true;for(const dir of [-1,1])children.push({kind:'obstacle',variant:'small',x:Math.max(11,Math.min(cw807-11,o.x+dir*10)),y:o.y,r:11,speed:1.22,vx:dir*70,age:0});sound809('dodge-split832');}
+  if(obstacle&&o.variant==='split'&&o.y>=190){o.picked=true;for(const dir of [-1,1])children.push({kind:'obstacle',variant:'splitChild',x:Math.max(11,Math.min(cw807-11,o.x+dir*10)),y:o.y,r:11,speed:1.22,vx:dir*70,age:0});sound809('dodge-split832');}
   if(o.kind==='coin'&&powerActive832(r,'magnet')){const dx=r.x-o.x,dy=playerY807-o.y,dist=Math.hypot(dx,dy);if(dist<112&&dist>0){const step=Math.min(dist,380*dt);o.x+=dx/dist*step;o.y+=dy/dist*step;}}
  }
  r.items.push(...children);
@@ -44364,7 +44366,7 @@ function coinStep807(r,dt,random=Math.random,axis=0){
  let hit=false;for(const o of r.items)if(o.kind==='obstacle'&&contact(o)){o.picked=true;if(powerActive832(r,'invincible'))continue;if(powerConsume832(r,'shield'))continue;hit=true;}
  r.items=r.items.filter(o=>!o.picked&&o.y<ch807+35);return hit;
 }
-function drawPoop831(c,x,y,scale=1){c.save();c.translate(x,y);c.scale(scale,scale);const light=arcadeLight834();c.fillStyle=light?'#81431f':'#b37d51';c.strokeStyle=light?'#4b2614':'#704624';c.lineWidth=1.7;for(const [dx,dy,w,h] of [[0,9,17,7],[-1,1,13,7],[2,-6,9,6]]){c.beginPath();c.ellipse(dx,dy,w,h,0,0,Math.PI*2);c.fill();c.stroke();}c.beginPath();c.moveTo(-5,-8);c.quadraticCurveTo(7,-12,4,-19);c.quadraticCurveTo(16,-10,8,-5);c.closePath();c.fill();c.stroke();c.restore();}
+function drawPoop831(c,x,y,scale=1,variant='normal'){c.save();c.translate(x,y);c.scale(scale,scale);const light=arcadeLight834(),split=variant==='split'||variant==='splitChild';c.fillStyle=split?(light?'#4d78b8':'#76b8f2'):(light?'#81431f':'#b37d51');c.strokeStyle=split?(light?'#294d80':'#b8e0ff'):(light?'#4b2614':'#704624');c.lineWidth=1.7;for(const [dx,dy,w,h] of [[0,9,17,7],[-1,1,13,7],[2,-6,9,6]]){c.beginPath();c.ellipse(dx,dy,w,h,0,0,Math.PI*2);c.fill();c.stroke();}c.beginPath();c.moveTo(-5,-8);c.quadraticCurveTo(7,-12,4,-19);c.quadraticCurveTo(16,-10,8,-5);c.closePath();c.fill();c.stroke();c.restore();}
 function drawCoin807(r,c=coinCtx807){
  if(!c)return;c.setTransform(2,0,0,2,0,0);
  const light=arcadeLight834();c.fillStyle=light?'#f7f9fc':'#151e2e';c.fillRect(0,0,cw807,ch807);
@@ -44372,7 +44374,7 @@ function drawCoin807(r,c=coinCtx807){
  c.fillStyle=light?'#0000000c':'#ffffff18';c.fillRect(0,playerY807+20,cw807,2);
  for(const o of r?.items||[]){
   if(o.kind==='coin'){c.save();c.translate(o.x,o.y);c.fillStyle='#80551c';c.beginPath();c.ellipse(2,2,12,13,0,0,Math.PI*2);c.fill();const gold=c.createLinearGradient(-12,-12,12,12);gold.addColorStop(0,'#fff0a6');gold.addColorStop(.5,'#edba4a');gold.addColorStop(1,'#c2862b');c.fillStyle=gold;c.beginPath();c.arc(0,0,12,0,Math.PI*2);c.fill();c.strokeStyle='#fff0a6';c.lineWidth=1.4;c.beginPath();c.arc(0,0,9,0,Math.PI*2);c.stroke();c.fillStyle='#9a6424';c.font='bold 12px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('C',0,1);c.restore();}
-  else if(o.kind==='power')drawPower832(c,o.power,o.x,o.y);else drawPoop831(c,o.x,o.y,(o.r||17)/17);
+  else if(o.kind==='power')drawPower832(c,o.power,o.x,o.y);else drawPoop831(c,o.x,o.y,(o.r||17)/17,o.variant);
  }
  const x=r?.x??180;c.save();c.translate(x,playerY807);if(r&&(powerActive832(r,'shield')||powerActive832(r,'invincible'))){c.fillStyle=powerActive832(r,'invincible')?'#f2c43828':'#48a7f92a';c.strokeStyle=powerActive832(r,'invincible')?'#e9ae36':'#4d9ee5';c.lineWidth=2;c.beginPath();c.arc(0,-3,28,0,Math.PI*2);c.fill();c.stroke();}c.strokeStyle=c.fillStyle=light?'#171717':'#edf2ff';c.lineWidth=3;c.lineCap='round';const moving=r&&Math.abs((r.lastX809??x)-x)>.1;const swing=moving?Math.sin(r.elapsed*22)*9:0;if(r)r.lastX809=x;c.beginPath();c.arc(0,-19,6,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(0,-12);c.lineTo(0,4);c.moveTo(-9-swing,-1);c.lineTo(0,-9);c.lineTo(9+swing,-1);c.moveTo(-8+swing,17);c.lineTo(0,4);c.lineTo(8-swing,17);c.stroke();c.restore();
 }
@@ -44498,7 +44500,7 @@ function stepJump833(r,dt,random=Math.random,axis=0){
  r.height=Math.max(r.height,Math.floor(416-r.y));r.camera=Math.min(r.camera,r.y-174);fillJump833(r,random);
  const layer=jumpLayer834(r.height);if(layer>r.layer){r.layer=layer;r.layerNotice=r.elapsed+2.4;r.hazardIn=Math.max(r.hazardIn,1.6);r.musicBeat831=0;sound809('jump-layer834');awardArcade830(r,layer+1);}
  if(powerActive832(r,'bonus')){r.bonusSpawn832-=dt;if(r.bonusSpawn832<=0){r.pickups.push({kind:'coin',x:Math.max(15,Math.min(345,r.x+(random()-.5)*100)),y:r.y-45});r.bonusSpawn832=.65;}}
- for(const o of r.pickups){if(o.kind==='coin'&&powerActive832(r,'magnet')){const dx=r.x-o.x,dy=r.y-o.y,d=Math.hypot(dx,dy);if(d<112&&d>0){const v=Math.min(d,380*dt);o.x+=dx/d*v;o.y+=dy/d*v;}}if(segmentContact832(r.x,oldY,r.x,r.y,o.x,o.y,o.kind==='coin'?23:28)){o.picked=true;if(o.kind==='power')activatePower832(r,o.power);else awardArcade830(r,1);}}
+ for(const o of r.pickups){if(o.kind==='coin'&&powerActive832(r,'magnet')){const dx=r.x-o.x,dy=r.y-o.y,d=Math.hypot(dx,dy);if(d<112&&d>0){const v=Math.min(d,380*dt);o.x+=dx/d*v;o.y+=dy/d*v;}}if(segmentContact832(r.x,oldY,r.x,r.y,o.x,o.y,o.kind==='coin'?23:28)){o.picked=true;if(o.kind==='power')activatePower832(r,o.power);else awardArcade830(r,2);}}
  r.pickups=r.pickups.filter(o=>!o.picked&&o.y-r.camera<ch807+80);r.platforms=r.platforms.filter(p=>p.y-r.camera<ch807+75);
  r.hazardIn-=dt;if(r.hazardIn<=0){if(r.hazards.length<Math.min(4,1+r.layer))jumpHazard834(r,random);r.hazardIn=Math.max(1.1,3.3-r.layer*.36-r.height*.00013)+random()*.65;}
  for(const o of r.hazards){if(o.wait>0){o.wait-=dt;continue;}const px=o.x,py=o.y;o.age+=dt;o.x+=o.vx*dt;o.y+=o.vy*dt;if(['bird','flock','satellite','debris'].includes(o.kind))o.y+=Math.sin(o.age*5)*17*dt;
@@ -44704,7 +44706,7 @@ const arcadeGames830=[
 let arcadeSelected830=arcadeGames830[0].id;
 const arcadeGame830=()=>arcadeGames830.find(g=>g.id===arcadeSelected830);
 const arcadeActive830=()=>['running','paused'].includes(coinRound807?.phase);
-function awardArcade830(r,count=1,position=null){const gameBoost={dodge:1.65,snake:1.55,jump:1.45,shooter:1.45,blocks:1.35}[r.gameId]??1;const award=Math.min(Number.MAX_SAFE_INTEGER,Math.floor(Math.max(0,count)*gameBoost)*r.coinValue*(powerActive832(r,'double')?2:1));r.earned=addCount816(r.earned,award);if(award){const p=position||rewardPosition838(r);fxBurst838(r,p.x,p.y,'#f6ce6e',r.board?3:8,award>=5,'+'+award.toLocaleString());}sound809('coin');if(award)persistArcadeSession885(r);}
+function awardArcade830(r,count=1,position=null){const gameBoost={snake:1.55,jump:1.45,shooter:1.45,blocks:1.35}[r.gameId]??1;const baseCoin=Math.max(1,Number(r.coinValue)||1);const baseAward=r.gameId==='dodge'?Math.floor(Math.max(0,count)*2*Math.sqrt(2*baseCoin)):Math.floor(Math.max(0,count)*gameBoost)*baseCoin;const award=Math.min(Number.MAX_SAFE_INTEGER,baseAward*(powerActive832(r,'double')?2:1));r.earned=addCount816(r.earned,award);if(award){const p=position||rewardPosition838(r);fxBurst838(r,p.x,p.y,'#f6ce6e',r.board?3:8,award>=5,'+'+award.toLocaleString());}sound809('coin');if(award)persistArcadeSession885(r);}
 const arcadePreviewCache838=new Map();
 function arcadePreview830(g){
  const canvas=element('canvas','arcade-art830');canvas.width=240;canvas.height=144;canvas.setAttribute('aria-hidden','true');const c=canvas.getContext('2d');if(!c)return canvas;
