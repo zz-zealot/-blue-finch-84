@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 897차</title>
+<title>사진 해금 게임 900차</title>
 <script>
 /* Internal window navigation is independent of the browser's previous page.
    One same-document guard entry protects the main screen; the existing modal
@@ -47,7 +47,10 @@ function pushGameHistory816(state){gameHistory816.push(state);}
 function replaceGameHistory816(state){gameHistory816.replace(state);}
 function popGameHistory816(){gameHistory816.pop();}
 </script>
-<meta name="application-version" content="897">
+<meta name="application-version" content="900">
+<!-- 900차 · 게임 시작 전 안내 문구에 해당 게임의 코인 1개당 실제 지급량(게임별 배율·반올림 포함)을 표시. 무한 점프 구간 돌파 기준을 0/1500/3300/5500/8000/11000으로 확대. -->
+<!-- 899차 · 아케이드 시작 전/일시정지 시 커서 표시, 실제 플레이 중에만 숨김. 코인 획득 팝업은 배율·보너스 적용 후 실제 지급량을 더 선명하게 표시하고 HUD 명칭 명확화. -->
+<!-- 898차 · 스네이크 자석 활성화 중 주변 코인이 뱀 머리 방향으로 부드럽게 이동하고 가까워지면 자동 획득되도록 개선. -->
 <!-- 897차 · 똥 피하기 장애물 생성 주기마다 일반 똥 1개 추가. 분열 똥과 분열 조각을 청색 계열로 구분. 그 외 게임·보상·속도 설정 유지. -->
 <!-- 896차 · 똥 피하기 보상에 기본 코인 단위의 제곱근 기반 체감 증가 공식 적용(기본 2코인일 때 4코인). 무한 점프 일반 코인 획득 수량 1→2로 상향. 나머지 게임 보상 및 고도 돌파 보상 유지. -->
 <!-- 895차 · 구형 프리셋의 렌티큘러 설정에서 선택적 enabled839 값이 없을 때도 정상적으로 불러오도록 호환성 수정. -->
@@ -9602,7 +9605,7 @@ window.addEventListener('keydown',event=>{
 <div class="arcade-stat-foot838"><span>전체 평균 효율</span><strong id="arcadeStatAvg838"></strong></div><small class="arcade-stat-note838">839차부터 집계 · 기존 최고 기록과 별개</small>
 <button class="secondary" id="arcadeStatsReset838" type="button">통계 초기화</button></div>
 <div id="arcadePlay830" class="arcade-play830" hidden>
-<div class="arcade-hud833"><div class="pack-coin-stats807"><div><span>획득 코인</span><strong id="packRunCoins807">0</strong></div><div><span id="arcadeMetric830">생존 시간</span><strong id="packRunTime807">0.0초</strong></div></div>
+<div class="arcade-hud833"><div class="pack-coin-stats807"><div><span>실제 획득 코인</span><strong id="packRunCoins807">0</strong></div><div><span id="arcadeMetric830">생존 시간</span><strong id="packRunTime807">0.0초</strong></div></div>
 <div class="arcade-effects832" id="arcadeEffects832" aria-label="활성 아이템 효과"></div></div><div class="arcade-field-wrap833" id="arcadeFieldWrap833"><div class="pack-coin-field807"><canvas id="packCoinCanvas807" width="720" height="960" aria-label="아케이드 플레이 영역"></canvas><div id="snakePad835" aria-hidden="true" hidden><i data-dir="up">⌃</i><i data-dir="right">›</i><i data-dir="down">⌄</i><i data-dir="left">‹</i><span id="snakeKnob836"></span></div><div id="packCoinOverlay807" class="pack-coin-overlay807"><strong id="packCoinTitle807">똥 피하기</strong><p id="packCoinNote807"></p><button id="packCoinStart807" class="primary" type="button">시작</button></div></div></div>
 <div id="arcadeTouch833" class="arcade-touch833" role="group" aria-label="좌우 터치 조작 영역"><span aria-hidden="true">‹</span><span class="arcade-touch-center833">좌우 드래그</span><span aria-hidden="true">›</span><i id="arcadeTouchMarker833" aria-hidden="true"></i></div>
 <div class="pack-coin-guide807" id="arcadeGuide830"></div>
@@ -44464,11 +44467,11 @@ function arcadeLight834(){return !!document.documentElement?.classList.contains(
 const jumpGravity833=1000,jumpLaunch833=520,jumpRadius833=12,jumpPowerList833=['jumpboost','magnet','double','shield'];
 const jumpLayers834=[
  {name:'대류권',at:0,km:0,sky:['#287ccb','#c1e4fa'],hazard:'bird',music:[392,494,587,494,440,523,659,523]},
- {name:'성층권',at:950,km:12,sky:['#163775','#76a9dc'],hazard:'balloon',music:[440,554,659,554,494,587,740,587]},
- {name:'중간권',at:1950,km:50,sky:['#111936','#354988'],hazard:'meteor',music:[330,440,523,659,587,523,440,392]},
- {name:'열권',at:3050,km:85,sky:['#070f28','#214b57'],hazard:'satellite',music:[349,466,622,698,622,523,466,392]},
- {name:'외기권',at:4250,km:600,sky:['#050819','#1e2143'],hazard:'rock',music:[330,392,494,659,587,494,392,440]},
- {name:'심우주',at:5600,km:1000,sky:['#09051b','#362050'],hazard:'comet',music:[294,440,587,784,698,587,440,349]}
+ {name:'성층권',at:1500,km:12,sky:['#163775','#76a9dc'],hazard:'balloon',music:[440,554,659,554,494,587,740,587]},
+ {name:'중간권',at:3300,km:50,sky:['#111936','#354988'],hazard:'meteor',music:[330,440,523,659,587,523,440,392]},
+ {name:'열권',at:5500,km:85,sky:['#070f28','#214b57'],hazard:'satellite',music:[349,466,622,698,622,523,466,392]},
+ {name:'외기권',at:8000,km:600,sky:['#050819','#1e2143'],hazard:'rock',music:[330,392,494,659,587,494,392,440]},
+ {name:'심우주',at:11000,km:1000,sky:['#09051b','#362050'],hazard:'comet',music:[294,440,587,784,698,587,440,349]}
 ];
 function jumpLayer834(h){let i=0;while(i+1<jumpLayers834.length&&h>=jumpLayers834[i+1].at)i++;return i;}
 function jumpAltitude834(h){h=Math.max(0,h||0);const i=jumpLayer834(h),a=jumpLayers834[i],b=jumpLayers834[i+1];return Math.round((b?a.km+(b.km-a.km)*(h-a.at)/(b.at-a.at):a.km+(h-a.at)*.32)*1000);}
@@ -44518,7 +44521,7 @@ function drawArcadeCoin834(c,x,y){c.fillStyle='#edbf52';c.beginPath();c.arc(x,y,
 function fxBurst838(r,x,y,color='#f6ce6e',count=8,ring=false,text=''){if(!Number.isFinite(x)||!Number.isFinite(y))return;const f=r.fx838??=([]);const t=r.elapsed||0;
  for(let i=0;i<count;i++){const a=i/count*Math.PI*2+t*7;f.push({x,y,vx:Math.cos(a)*(36+i%4*17),vy:Math.sin(a)*(36+i%4*17),t,life:.42+i%3*.08,color});}
  if(ring)f.push({x,y,t,life:.45,color,ring:true});if(text)f.push({x,y,t,life:.8,color,text});if(f.length>140)f.splice(0,f.length-140);}
-function drawArcadeFx838(c,r){if(!r?.fx838?.length)return;const t=r.elapsed||0;r.fx838=r.fx838.filter(p=>t-p.t<p.life);c.save();c.setTransform(2,0,0,2,0,0);for(const p of r.fx838){const age=Math.max(0,t-p.t),u=age/p.life;c.globalAlpha=1-u;c.fillStyle=c.strokeStyle=p.color;if(p.ring){c.lineWidth=2*(1-u)+.5;c.beginPath();c.arc(p.x,p.y,5+age*94,0,6.28);c.stroke();}else if(p.text){c.font='bold 13px system-ui';c.textAlign='center';c.textBaseline='middle';c.strokeStyle='#111827';c.lineWidth=3;c.strokeText(p.text,Math.max(30,Math.min(330,p.x)),Math.max(12,p.y-12-age*35));c.fillText(p.text,Math.max(30,Math.min(330,p.x)),Math.max(12,p.y-12-age*35));}else{const x=p.x+p.vx*age,y=p.y+p.vy*age+age*age*30;c.fillRect(x,y,1.5+2*(1-u),1.5+2*(1-u));}}c.restore();}
+function drawArcadeFx838(c,r){if(!r?.fx838?.length)return;const t=r.elapsed||0;r.fx838=r.fx838.filter(p=>t-p.t<p.life);c.save();c.setTransform(2,0,0,2,0,0);for(const p of r.fx838){const age=Math.max(0,t-p.t),u=age/p.life;c.globalAlpha=1-u;c.fillStyle=c.strokeStyle=p.color;if(p.ring){c.lineWidth=2*(1-u)+.5;c.beginPath();c.arc(p.x,p.y,5+age*94,0,6.28);c.stroke();}else if(p.text){c.font='bold 16px system-ui';c.textAlign='center';c.textBaseline='middle';c.strokeStyle='#111827';c.lineWidth=3.5;c.strokeText(p.text,Math.max(30,Math.min(330,p.x)),Math.max(12,p.y-12-age*35));c.fillText(p.text,Math.max(30,Math.min(330,p.x)),Math.max(12,p.y-12-age*35));}else{const x=p.x+p.vx*age,y=p.y+p.vy*age+age*age*30;c.fillRect(x,y,1.5+2*(1-u),1.5+2*(1-u));}}c.restore();}
 function rewardPosition838(r){if(r.body?.length)return {x:r.body[0].x*snakeCell835+10,y:r.body[0].y*snakeCell835+10};if(r.board)return {x:180,y:342};return {x:r.x??180,y:r.gameId==='jump'?r.y-r.camera:r.gameId==='brick'?brickPaddleY831:r.y??playerY807};}
 let snakeFrame838=null,snakePaintRound838=null,snakePaintKey838="";
 function renderArcadeFrame838(g,r){const field=$p('packCoinCanvas807')?.parentElement;if(field)field.dataset.playing885=String(r?.phase==='running');if(!coinCtx807)return;if(g.id==='snake'){
@@ -44631,12 +44634,14 @@ function snakeMove835(r,random){if(r.turns.length)r.dir=r.turns.shift();const [d
  if(next.x<0||next.x>=snakeCols835||next.y<0||next.y>=snakeRows835){if(!wrap)return true;next.x=(next.x+snakeCols835)%snakeCols835;next.y=(next.y+snakeRows835)%snakeRows835;sound809('snake-wrap835');}
  const grow=snakeEqual835(next,r.food),occupied=r.body.slice(0,grow?r.body.length:-1);if(!inv&&occupied.some(p=>snakeEqual835(p,next)))return true;
  r.body.unshift(next);if(!grow)r.body.pop();else{r.eaten++;const previousTier=snakeGrowthTier837(r.maxLength);r.maxLength=Math.max(r.maxLength,r.body.length);const bonus=(snakeGrowthTier837(r.maxLength)-previousTier)*snakeReward837.growthBonus;r.food=null;r.growthFx838=r.elapsed;awardArcade830(r,snakeReward837.food+bonus);sound809('snake-food835');if(bonus)sound809('arcade-record834');}
- for(const o of r.pickups){if(o.dead)continue;const magnet=o.kind==='coin'&&powerActive832(r,'magnet')&&Math.abs(o.x-next.x)+Math.abs(o.y-next.y)<=3;if(snakeEqual835(o,next)||magnet){o.dead=true;if(o.kind==='coin')awardArcade830(r,snakeReward837.coin);else activatePower832(r,o.power);}}
+ for(const o of r.pickups){if(o.dead)continue;const magnetCatch=o.kind==='coin'&&powerActive832(r,'magnet')&&Math.hypot(o.x-next.x,o.y-next.y)<=.8;if(snakeEqual835(o,next)||magnetCatch){o.dead=true;if(o.kind==='coin')awardArcade830(r,snakeReward837.coin);else activatePower832(r,o.power);}}
  r.pickups=r.pickups.filter(o=>!o.dead);if(grow&&!snakeSpawn835(r,'food',random)){r.pickups=[];if(!snakeSpawn835(r,'food',random)){r.won=true;return true;}}return false;}
 function stepSnake835(r,dt,random=Math.random){arcadeTick832(r,dt);r.pickups=r.pickups.filter(o=>o.expires>r.elapsed);r.coinIn-=dt;r.powerIn-=dt;
  if(r.coinIn<=0){if(r.pickups.filter(o=>o.kind==='coin').length<snakeCoinLimit837(r))snakeSpawn835(r,'coin',random);r.coinIn=snakeCoinInterval837(r,random);}
  if(r.powerIn<=0){if(!r.pickups.some(o=>o.kind==='power'))snakeSpawn835(r,'power',random);r.powerIn=9+random()*5;}
  if(powerActive832(r,'bonus')){r.bonusSpawn832-=dt;if(r.bonusSpawn832<=0){if(r.pickups.length<12)snakeSpawn835(r,'coin',random);r.bonusSpawn832=.8;}}
+ // 898: coins smoothly travel toward the snake head while the magnet is active.
+ if(powerActive832(r,'magnet')){const head=r.body[0],radius=7,pullSpeed=7.5;for(const o of r.pickups){if(o.dead||o.kind!=='coin')continue;const dx=head.x-o.x,dy=head.y-o.y,dist=Math.hypot(dx,dy);if(dist>0&&dist<=radius){const step=Math.min(dist,pullSpeed*dt);o.x+=dx/dist*step;o.y+=dy/dist*step;}}}
  const interval=Math.max(SNAKE_MIN_INTERVAL885,.23-r.eaten*.004-r.elapsed*.00055)/1.3*(powerActive832(r,'slow')?1.65:1);r.tick+=dt;
  while(r.tick>=interval){r.tick-=interval;if(snakeMove835(r,random))return true;}return false;
 }
@@ -44729,7 +44734,8 @@ function renderArcade830(){
  $p('arcadeLaunch830').disabled=coinBusy807||!g.create;$p('arcadeLaunch830').textContent=g.name+(record.resume888?' 이어하기':' 시작');
 }
 function showArcadeMenu830(){if(arcadeActive830()||coinBusy807||progressBusy816)return;$p('arcadeStats838').hidden=true;$p('arcadeStatsOpen838').hidden=false;$p('arcadeBack830').disabled=false;coinRound807=null;setArcadeFull833(false);$p('arcadeFull833').hidden=true;$p('arcadeTitle830').textContent='아케이드';$p('arcadeBack830').hidden=true;$p('arcadePlay830').hidden=true;$p('arcadeMenu830').hidden=false;coinModal807.querySelector('.pack-coin-box807').dataset.view='menu';renderArcade830();}
-function showArcadeGame830(){if(!coinRound807)restoreArcadeSession885();const g=coinRound807?.game||arcadeGame830();if(!g.create||coinBusy807)return;$p('arcadeStats838').hidden=true;$p('arcadeStatsOpen838').hidden=true;if(!coinRound807)$p('arcadeFull833').hidden=false;else $p('arcadeFull833').hidden=false;$p('arcadeMenu830').hidden=true;$p('arcadePlay830').hidden=false;$p('arcadeBack830').hidden=false;$p('arcadeTitle830').textContent=g.name;setArcadeControl835(g);$p('arcadeGuide830').textContent=g.guide;$p('arcadeMetric830').textContent=g.metric||'플레이 시간';coinModal807.querySelector('.pack-coin-box807').dataset.view='play';requestAnimationFrame(resizeArcade833);coinStats807(null);renderArcadeFrame838(g,null);if(coinRound807?.phase==='paused'){coinStats807(coinRound807);renderArcadeFrame838(g,coinRound807);coinOverlay807('이어하기','저장된 진행 상황과 획득 코인을 이어서 플레이합니다.','계속하기');}else coinOverlay807(g.name,g.note+' · 코인 1개당 +'+economy808(state).reward,'시작');syncArcadeActions830();}
+function arcadeCoinPreview830(gameId,base){const value=Math.max(1,Number(base)||1);if(gameId==='dodge')return Math.floor(2*Math.sqrt(2*value));const boost={snake:1.55,jump:1.45,shooter:1.45,blocks:1.35}[gameId]??1;return Math.floor(boost)*value;}
+function showArcadeGame830(){if(!coinRound807)restoreArcadeSession885();const g=coinRound807?.game||arcadeGame830();if(!g.create||coinBusy807)return;$p('arcadeStats838').hidden=true;$p('arcadeStatsOpen838').hidden=true;if(!coinRound807)$p('arcadeFull833').hidden=false;else $p('arcadeFull833').hidden=false;$p('arcadeMenu830').hidden=true;$p('arcadePlay830').hidden=false;$p('arcadeBack830').hidden=false;$p('arcadeTitle830').textContent=g.name;setArcadeControl835(g);$p('arcadeGuide830').textContent=g.guide;$p('arcadeMetric830').textContent=g.metric||'플레이 시간';coinModal807.querySelector('.pack-coin-box807').dataset.view='play';requestAnimationFrame(resizeArcade833);coinStats807(null);renderArcadeFrame838(g,null);if(coinRound807?.phase==='paused'){coinStats807(coinRound807);renderArcadeFrame838(g,coinRound807);coinOverlay807('이어하기','저장된 진행 상황과 획득 코인을 이어서 플레이합니다.','계속하기');}else{const actualCoin=arcadeCoinPreview830(g.id,economy808(state).reward);coinOverlay807(g.name,g.note+' · 코인 1개 획득 시 +'+actualCoin.toLocaleString('ko-KR')+' 코인','시작');}syncArcadeActions830();}
 const arcadeStatsMetrics838={eff:'분당 코인',coins:'누적 코인',ms:'플레이 시간',plays:'횟수'};
 let arcadeStatsRecent838=false,arcadeStatsMetric838='eff';
 function arcadeEff838(a){return a.ms>0?a.coins*60000/a.ms:0;}
@@ -45365,7 +45371,7 @@ html[data-initial-layout395="pending"]::after{content:"불러오는 중…";posi
 @media(max-height:430px){.arcade-touch833{height:30px}}
 
 #packCoinGame807 [hidden]{display:none!important}
-#arcadePlay830 .pack-coin-field807,#arcadePlay830 .arcade-field-wrap833,#arcadePlay830 #packCoinCanvas807{cursor:none!important;touch-action:none}
+#arcadePlay830 .pack-coin-field807,#arcadePlay830 .arcade-field-wrap833,#arcadePlay830 #packCoinCanvas807{cursor:auto!important;touch-action:none}#arcadePlay830 .pack-coin-field807[data-playing885="true"],#arcadePlay830 .pack-coin-field807[data-playing885="true"] #packCoinCanvas807{cursor:none!important}
 #arcadePlay830 .pack-coin-guide807{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px;height:16px;min-height:16px;margin:0}
 #arcadePlay830[data-control835=free] .arcade-touch833,#arcadePlay830[data-control835=dpad] .arcade-touch833{display:none!important}
 #snakePad835{position:absolute;z-index:3;width:clamp(64px,27%,116px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #dce6f088;background:#25364a99;box-shadow:0 3px 13px #0005,inset 0 0 18px #0003;pointer-events:none;color:#edf5ff;user-select:none}
