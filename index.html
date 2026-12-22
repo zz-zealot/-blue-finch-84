@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="사진 해금 게임"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <link rel="apple-touch-icon" href="./icons/icon-192-v2.png"/>
-<title>사진 해금 게임 953차</title>
+<title>사진 해금 게임 957차</title>
 <script>
 /* Internal window navigation is independent of the browser's previous page.
    One same-document guard entry protects the main screen; the existing modal
@@ -47,8 +47,8 @@ function pushGameHistory816(state){gameHistory816.push(state);}
 function replaceGameHistory816(state){gameHistory816.replace(state);}
 function popGameHistory816(){gameHistory816.pop();}
 </script>
-<meta name="application-version" content="953">
-<meta name="update-note" content="948차: 카드팩 편집 상단의 packReset804 버튼을 그대로 복제해 게임 이미지 편집창 좌측 상단에 배치하고 GIF 이미지의 화면 내 애니메이션 디코딩 유지.">
+<meta name="application-version" content="957">
+<meta name="update-note" content="955차: 공통 내보내기·불러오기 유형 선택 및 취소 버튼 전체 너비">
 <!-- 923차 · 단일 생명 구조를 고려해 일반 피격 연출은 중복 추가하지 않음. 장애물/적 충돌을 보호막 또는 무적으로 막은 순간에만 파란 방어 파동·황금 무적 파동과 짧은 BLOCK/GUARD 표시. 기존 보호 판정·무적·보호막 소모 규칙 유지. -->
 <!-- 922차 · 아케이드 라운드가 충돌/실패로 종료되는 순간 짧은 화면 흔들림과 붉은 충격 플래시 추가. 게임 판정·체력·무적/보호막·보상·난이도 변경 없음. -->
 <!-- 921차 · 코인/생존 시간/활성 효과 HUD를 반응형 게임 플레이 영역과 동일한 폭으로 중앙 정렬. 세 영역을 한 줄 3열 카드로 통일하고 작은 화면 글자 잘림 방지. 코인 비행 목적지 조정은 HUD 정렬 확인 후 진행. -->
@@ -27331,7 +27331,7 @@ function fitDesktopPreview384(){
 
 
 <!-- 271차: 세이브 백업 선택/가져오기 및 강등 방어권 관리 -->
-<input id="configImportFile271" type="file" accept=".pbbackup,.json,application/octet-stream,application/json,text/plain" hidden>
+<input id="configImportFile271" type="file" accept=".pbbackup,.pbprogress,.json,application/octet-stream,application/json,text/plain" hidden>
 <div class="modal" id="configExportModal271" role="dialog" aria-modal="true" aria-labelledby="configExportTitle271">
   <div class="modalbox config-export-box271">
     <div class="config-export-scroll345">
@@ -27700,8 +27700,12 @@ function fitDesktopPreview384(){
     return stagesData;
   };
   // Decode sequentially and reject prototype-pollution keys before creating storage objects.
+  let importHash957=false;
+  function countPortable957(value){if(!value||typeof value!=='object'||value.__pbBackupBinaryMedia333===1||value.__pbStoredImageBlob===1||value.__pbBackupBlob271===1)return 1;return 1+Object.values(value).reduce((n,v)=>n+countPortable957(v),0);}
+  async function importDecodeTree957(value,media,label){const total=countPortable957(value);const state={nodes:0,binaryMedia333:media,progress957:{total,label,last:0}};taskProgress520('backup-import',label,0,total,'데이터 항목 처리 중');await progressPaint520();const result=await fromPortable271(value,0,state);taskProgress520('backup-import',label,total,total,'데이터 항목 처리 완료');await progressPaint520();return result;}
   const fromPortable271=async(value,depth=0,state={nodes:0,binaryMedia333:null})=>{
     if(depth>24||++state.nodes>60000)throw new Error('백업 데이터의 구조가 너무 복잡합니다.');
+    if(state.progress957&&performance.now()-state.progress957.last>=60){const p=state.progress957;p.last=performance.now();taskProgress520('backup-import',p.label,Math.max(0,state.nodes-1),p.total,`${state.nodes-1} / ${p.total}개 항목`);await progressPaint520();checkImport956();}
     if(value&&typeof value==='object'&&!Array.isArray(value)&&value.__pbBackupBinaryMedia333===1){
       const keys=Object.keys(value).sort();
       if(keys.join('|')!=='__pbBackupBinaryMedia333|index'||!Number.isInteger(value.index)||value.index<0||!Array.isArray(state.binaryMedia333))
@@ -28010,7 +28014,50 @@ function fitDesktopPreview384(){
     return count;
   }
   async function unpackDeck818(value,binaryMedia333){if(value==null)return null;validateBackupTree291(value);const packed=await fromPortable271(value,0,{nodes:0,binaryMedia333});if(!Array.isArray(packed.cards)||packed.cards.length>1000)throw Error('카드팩 데이터 형식이 올바르지 않습니다.');const convert=async(v,raw=false)=>{if(v?.__pbStoredImageBlob===1&&v.blob instanceof Blob)return raw?v.blob:blobToDataImage(v.blob);if(Array.isArray(v)){const out=[];for(const x of v)out.push(await convert(x));return out;}if(v&&typeof v==='object'){const out={};for(const [k,x] of Object.entries(v))out[k]=await convert(x,k==='media'||k==='cover806'||k==='original');return out;}return v;};const deck=await convert(packed);if([deck,...(Array.isArray(deck.packs825)?deck.packs825:[])].some(pack=>!Array.isArray(pack.cards)||pack.cards.length>1000||pack.cards.some(c=>!(c.media instanceof Blob)||!/^image\/(?!svg)|^video\//i.test(c.media.type)||c.media.size>200*1024*1024||!c.media.size)||pack.cover806&&(!(pack.cover806 instanceof Blob)||!/^image\/(?!svg)/i.test(pack.cover806.type))||pack.design850?.layers?.some(l=>l.type==='image'&&[l.media,...(l.original?[l.original]:[])].some(b=>!(b instanceof Blob)||!/^image\/(?!svg)/i.test(b.type)||!b.size||b.size>200*1024*1024))))throw Error('카드팩 미디어가 올바르지 않습니다.');return deck;}
-  const buildBackup433=async (ids,progressId520)=>{
+
+  // 954: reuse the existing mode-selection dialog and preset backup pipeline.
+  function chooseExport954(importing=false,hasGame=true,hasProgress=true){return new Promise(resolve=>{
+    const d=document.createElement('dialog');d.className='mode-dialog859';
+    const h=document.createElement('h2');h.textContent=importing?'불러오기 유형 선택':'내보내기 유형 선택';
+    const p=document.createElement('p');p.textContent=importing?'불러올 데이터의 범위를 선택하세요.':'저장할 데이터의 범위를 선택하세요.';
+    const box=document.createElement('div');box.className='mode-pick859';
+    const actions=document.createElement('div');actions.className='mode-actions859';
+    const cancel=document.createElement('button');cancel.type='button';cancel.textContent='취소';actions.style.gridTemplateColumns='minmax(0,1fr)';cancel.style.width='100%';actions.append(cancel);
+    let done=false;const finish=v=>{if(done)return;done=true;d.close();d.remove();resolve(v);};
+    for(const [v,title,desc] of [['game','게임 데이터','사진, 영상, 음원 및 게임 설정'],['progress','진행 기록','진행 단계, 통계, 보유 카드 및 코인'],['both','게임 데이터 + 진행 기록','게임 설정과 진행 상황을 함께 저장']]){
+      const row=document.createElement('label');row.style.cursor='pointer';row.style.alignItems='center';
+      const text=document.createElement('span');const strong=document.createElement('strong');strong.textContent=title;const small=document.createElement('small');small.textContent=importing&&v==='both'?'게임 설정과 진행 상황을 함께 복원':desc;small.style.display='block';small.style.opacity='.72';small.style.marginTop='5px';text.append(strong,small);row.append(text);const enabled=v==='game'?hasGame:v==='progress'?hasProgress:hasGame&&hasProgress;row.tabIndex=enabled?0:-1;row.setAttribute('role','button');row.setAttribute('aria-disabled',String(!enabled));if(!enabled){row.style.opacity='.4';row.style.cursor='not-allowed';}row.onclick=()=>{if(enabled)finish(v);};row.onkeydown=e=>{if(enabled&&(e.key==='Enter'||e.key===' ')){e.preventDefault();finish(v);}};box.append(row);
+    }
+    cancel.onclick=()=>finish(null);d.addEventListener('cancel',e=>{e.preventDefault();finish(null);});d.append(h,p,box,actions);document.body.append(d);d.showModal();
+  });}
+  const progressPrefixes954=['photoBreakthrough.modeProgress818.','photoBreakthrough.branchOfficial790.','photoBreakthrough.branchCatalog787.','photoBreakthrough.packPlayTime818.'];
+  function progressKeys954(id){const base='preset:'+id;return Object.keys(localStorage).filter(k=>progressPrefixes954.some(p=>k===p+base||k.startsWith(p+base+'.')||k.startsWith(p+base+'::')));}
+  function packRecord954(id,write=false,value=null){return new Promise((resolve,reject)=>{const r=indexedDB.open('photoBreakthroughPack804',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('settings'))r.result.createObjectStore('settings');};r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,tx=db.transaction('settings',write?'readwrite':'readonly'),store=tx.objectStore('settings'),key='progress818:preset:'+id,q=write?(value==null?store.delete(key):store.put(value,key)):store.get(key);tx.oncomplete=()=>{db.close();resolve(write?true:q.result??null);};tx.onabort=tx.onerror=()=>{db.close();reject(tx.error||Error('카드팩 기록 저장 오류'));};};});}
+  async function identity954(id){const r=await configDBRequest('readonly','get',String(id));if(!r)return null;const modes={};for(const m of ['strength','reveal']){if(modeList859(r).includes(m)){const v=recordForMode859(r,m);modes[m]=(v.stages||[]).map(x=>String(x.photoId||''));}}if(r.packDeck818)modes.pack=[r.packDeck818,...(r.packDeck818.packs825||[])].map(d=>[String(d.packId825||'first'),(d.cards||[]).map(c=>String(c.id||''))]);return JSON.stringify(modes);}
+  async function collectProgress954(ids){saveMode818();window.packEditor804?.clock818?.();await ensureArchive540();const out=[];for(const id of ids){const meta=readConfigs271().find(x=>String(x.id)===String(id));if(!meta)throw Error('프리셋을 찾을 수 없습니다.');const local={};for(const k of progressKeys954(id))local[k]=localStorage.getItem(k);out.push({id:String(id),name:meta.name,identity:await identity954(id),local,pack:await packRecord954(id),archive:archiveSafeRead539().filter(r=>String(r.presetId)===String(id))});}return {format:'photo-breakthrough-progress954',version:1,exportedAt:new Date().toISOString(),records:out};}
+  function downloadProgress954(data,name){downloadBackup433(URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),name);}
+  function validateProgress954(data){if(data?.format!=='photo-breakthrough-progress954'||data.version!==1||!Array.isArray(data.records)||data.records.length>100||!data.records.length)throw Error('진행 기록 파일 형식이 올바르지 않습니다.');for(const r of data.records){if(typeof r.id!=='string'||typeof r.identity!=='string'||!r.local||typeof r.local!=='object'||!Array.isArray(r.archive))throw Error('진행 기록이 손상되었습니다.');for(const [k,v] of Object.entries(r.local)){const base='preset:'+r.id;if(!progressPrefixes954.some(p=>k===p+base||k.startsWith(p+base+'.')||k.startsWith(p+base+'::'))||typeof v!=='string')throw Error('허용되지 않는 기록 항목입니다.');JSON.parse(v);}}return data;}
+  const pendingKey956='photoBreakthrough.pendingProgress956';
+  function pendingRead956(){try{return JSON.parse(localStorage.getItem(pendingKey956)||'[]');}catch{return [];}}
+  async function restoreProgress954(data,mapping=null,automatic=false){
+    validateProgress954(data);const list=readConfigs271(),pairs=[],missing=[];
+    for(const r of data.records){const id=String(mapping?.get(r.id)||r.id);if(!list.some(c=>String(c.id)===id)||await identity954(id)!==r.identity){missing.push(r);continue;}if(String(loadedPresetId539)===id)throw Error('현재 플레이 중인 프리셋은 다른 프리셋으로 전환한 뒤 복원하세요.');pairs.push([r,id]);}
+    endTaskProgress520('backup-import');
+    let pending=pendingRead956();const oldPending=localStorage.getItem(pendingKey956);
+    if(missing.length&&!automatic){const answer=await showInputDialog({kind:'challenge-preset',title:'일치하는 프리셋 없음',description:missing.map(r=>r.name||r.id).join(', ')+'\n일치하는 프리셋을 나중에 불러올 때까지 기록을 보관할까요?',confirmText:'기록 보관',cancelText:'취소',value:'yes'});if(answer===null)return false;for(const r of missing){pending=pending.filter(x=>x.id!==r.id||x.identity!==r.identity);pending.push(r);}}
+    if(pairs.length&&!mapping&&!automatic){const answer=await showInputDialog({kind:'challenge-preset',title:'진행 기록 복원',description:pairs.map(([r])=>r.name||r.id).join(', ')+'\n기존 진행 기록을 교체합니다.',confirmText:'복원하기',cancelText:'취소',value:'yes'});if(answer===null)return false;}
+    const backup=pairs.length?await collectProgress954(pairs.map(x=>x[1])):{records:[]};
+    taskProgress520('backup-import','진행 기록 복원 중',null,null,'기록 저장 준비 중');await progressPaint520();checkImport956();importCommit956=true;
+    try{let done=0;for(const [r,id] of pairs){for(const k of progressKeys954(id)){localStorage.removeItem(k);volatileModes861.delete(k);}for(const [k,v] of Object.entries(r.local)){const prefix=progressPrefixes954.find(p=>k.startsWith(p+'preset:'+r.id));const target=prefix+'preset:'+id+k.slice((prefix+'preset:'+r.id).length);localStorage.setItem(target,v);volatileModes861.delete(target);}await packRecord954(id,true,r.pack??null);pending=pending.filter(x=>x.id!==r.id||x.identity!==r.identity);taskProgress520('backup-import','진행 기록 복원 중',++done,pairs.length+1,`${done} / ${pairs.length}개 프리셋 기록 처리 완료`);await progressPaint520();}
+    if(pairs.length)await archiveUpdate540(old=>[...old.filter(x=>!pairs.some(([,id])=>String(x.presetId)===id)),...pairs.flatMap(([r,id])=>r.archive.map(x=>({...x,presetId:id})))]);
+    localStorage.setItem(pendingKey956,JSON.stringify(pending));taskProgress520('backup-import','진행 기록 복원 완료',1,1);await progressPaint520();}
+    catch(error){for(const r of backup.records){for(const k of progressKeys954(r.id)){localStorage.removeItem(k);volatileModes861.delete(k);}for(const [k,v] of Object.entries(r.local)){localStorage.setItem(k,v);volatileModes861.delete(k);}await packRecord954(r.id,true,r.pack??null);}if(backup.records.length)await archiveUpdate540(old=>[...old.filter(x=>!backup.records.some(r=>String(x.presetId)===r.id)),...backup.records.flatMap(r=>r.archive)]);if(oldPending===null)localStorage.removeItem(pendingKey956);else localStorage.setItem(pendingKey956,oldPending);throw error;}
+    finally{importCommit956=false;endTaskProgress520('backup-import');}
+    toast(`${pairs.length}개 프리셋 진행 기록 복원 완료${missing.length?' · '+missing.length+'개 보관':''}`);return true;
+  }
+  async function restorePending956(){const records=[];for(const r of pendingRead956()){if(String(loadedPresetId539)!==r.id&&await identity954(r.id)===r.identity)records.push(r);}if(records.length)await restoreProgress954({format:'photo-breakthrough-progress954',version:1,records},null,true);}
+
+  const buildBackup433=async (ids,progressId520,kind954="game")=>{
     taskProgress520(progressId520,'설정 내보내기',null,null,'백업 준비 중');
     if(typeof migrateLegacyConfigs==='function'){
       const migrated=await migrateLegacyConfigs();
@@ -28048,6 +28095,7 @@ function fitDesktopPreview384(){
       let portablePack818=null;
       if(record.packDeck818){const deck=structuredClone(record.packDeck818);for(const pack of [deck,...(deck.packs825||[])]){for(const c of pack.cards){c.src=c.media;delete c.media;}await materializeTrimmedVideosForBackup762(pack,progressId520,item.name||'카드팩',pack.sources817||[]);for(const c of pack.cards){c.media=c.src;delete c.src;}}portablePack818=await toPortableBinary333(deck,mediaState);}
       configs.push({
+        progressSource954:String(item.id),
         modes859:requested859,modeConfigs859:extra859,
         ...(portablePack818?{packDeck818:portablePack818,packMode818:!!record.packMode818}:{}),
         gameMode576:normalizeGameMode576(record.gameMode576),
@@ -28067,7 +28115,7 @@ function fitDesktopPreview384(){
       });
     }
     taskProgress520(progressId520,'백업 파일 구성 중',null,null,'원본 미디어와 설정을 정리하고 있습니다.');
-    const manifest={format:'photo-breakthrough-binary-backup',schemaVersion:1,exportedAt:new Date().toISOString(),settings,media:mediaState.media.map(item=>({size:item.size,mimeType:item.mimeType})),configs};
+    const manifest={format:'photo-breakthrough-binary-backup',schemaVersion:1,exportedAt:new Date().toISOString(),settings,...(kind954==='both'?{progress954:await collectProgress954(ids)}:{}),media:mediaState.media.map(item=>({size:item.size,mimeType:item.mimeType})),configs};
     const manifestBytes=new TextEncoder().encode(JSON.stringify(manifest));
     const prefixParts=makeBackupBinaryPrefix333(manifestBytes);
     const totalBytes=prefixParts.reduce((sum,part)=>sum+part.byteLength,0)+mediaState.media.reduce((sum,item)=>sum+item.size,0);
@@ -28082,10 +28130,11 @@ function fitDesktopPreview384(){
   };
   window.exportSingleConfig433=async(id,button)=>{
     if(configSingleExportBusy433||configLoadBusy391||exportProgress741)return;
+    const kind954=await chooseExport954();if(!kind954)return;if(kind954==='progress'){try{downloadProgress954(await collectProgress954([id]),'진행기록_'+fileStamp271()+'.pbprogress');}catch(e){toast(e.message);}return;}
     const progressId520=Symbol('export');configSingleExportBusy433=true;button.disabled=true;syncConfigSelection391();
     try{
       if(!startExportProgress741(progressId520))return;await progressPaint520();
-      const {selected,mediaState,prefixParts}=await buildBackup433([id],progressId520);
+      const {selected,mediaState,prefixParts}=await buildBackup433([id],progressId520,kind954);
       const blob=new Blob([...prefixParts,...mediaState.media.map(item=>item.blob)],{type:'application/octet-stream'});
       let fileStem=String(selected[0]?.name||'이름 없는 설정').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/g,'')||'이름 없는 설정';
       if(/^(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\.|$)/i.test(fileStem))fileStem='_'+fileStem;
@@ -28109,6 +28158,7 @@ function fitDesktopPreview384(){
     const allIds=new Set(exportConfigs332.map(item=>String(item.id??'')));
     const ids=Array.from(exportSelectedIds332).filter(id=>allIds.has(id));
     if(!ids.length){toast('내보낼 설정을 하나 이상 선택해주세요.');return;}
+    const kind954=await chooseExport954();if(!kind954)return;if(kind954==='progress'){try{downloadProgress954(await collectProgress954(ids),'진행기록_'+fileStamp271()+'.pbprogress');closeExportModal271();}catch(e){toast(e.message);}return;}
     button.disabled=true;button.textContent='백업 파일을 준비하는 중…';
     const fileName=`사진강화_백업_${fileStamp271()}.pbbackup`;
     let saveHandle=null;const progressId520=Symbol('export');
@@ -28119,7 +28169,7 @@ function fitDesktopPreview384(){
         catch(error){if(error?.name==='AbortError'){toast('백업 파일 저장을 취소했습니다.');return;}console.warn('저장 위치 선택 창을 열지 못해 일반 다운로드 방식으로 전환합니다.',error);saveHandle=null;}
       }
       if(!startExportProgress741(progressId520))return;await progressPaint520();
-      const {selected,mediaState,prefixParts}=await buildBackup433(ids,progressId520);
+      const {selected,mediaState,prefixParts}=await buildBackup433(ids,progressId520,kind954);
       if(saveHandle&&typeof saveHandle.createWritable==='function'){
         const writable=await saveHandle.createWritable();
         try{
@@ -28296,7 +28346,7 @@ function fitDesktopPreview384(){
         const chunkHashes=[];
         for(let offset=0;offset<blob.size;offset+=PRESET_HASH_CHUNK334){
           const bytes=await blob.slice(offset,Math.min(blob.size,offset+PRESET_HASH_CHUNK334)).arrayBuffer();
-          chunkHashes.push(hexBytes334(await crypto.subtle.digest('SHA-256',bytes)));
+          chunkHashes.push(hexBytes334(await crypto.subtle.digest('SHA-256',bytes)));if(importHash957){taskProgress520('backup-import','미디어 검증 중',Math.min(blob.size,offset+bytes.byteLength),blob.size,'현재 미디어 · '+formatStorageBytes(Math.min(blob.size,offset+bytes.byteLength))+' / '+formatStorageBytes(blob.size));await progressPaint520();}
         }
         return await digestText334(`blob|${mime}|${blob.size}|${chunkHashes.join('|')}`);
       }catch(error){console.warn('미디어 SHA-256 지문 생성 실패, 대체 해시를 사용합니다.',error);}
@@ -28305,7 +28355,7 @@ function fitDesktopPreview384(){
     state.update(new TextEncoder().encode(`blob|${mime}|${blob.size}|`));
     for(let offset=0;offset<blob.size;offset+=PRESET_HASH_CHUNK334){
       const bytes=await blob.slice(offset,Math.min(blob.size,offset+PRESET_HASH_CHUNK334)).arrayBuffer();
-      state.update(new Uint8Array(bytes));
+      state.update(new Uint8Array(bytes));if(importHash957){taskProgress520('backup-import','미디어 검증 중',Math.min(blob.size,offset+bytes.byteLength),blob.size,'현재 미디어 · '+formatStorageBytes(Math.min(blob.size,offset+bytes.byteLength))+' / '+formatStorageBytes(blob.size));await progressPaint520();}
     }
     return 'fast128:'+state.finish();
   };
@@ -28382,7 +28432,7 @@ function fitDesktopPreview384(){
   const commitImportedPresetMetadata334=(oldMetadata,newMetadata)=>localStorage.setItem(CONFIG_KEY,JSON.stringify([...oldMetadata,...newMetadata]));
 
   const importBinaryBackup333=async (packageData,applyNow=false,discard875=false)=>{
-    const {manifest,binaryMedia333}=packageData;
+    const {manifest,binaryMedia333}=packageData;const mapping954=new Map();if(manifest.progress954){validateProgress954(manifest.progress954);applyNow=false;}
     if(typeof migrateLegacyConfigs==='function'){
       const migrated=await migrateLegacyConfigs();
       if(!migrated&&readConfigs271().some(item=>Array.isArray(item?.stages)))throw new Error('현재 저장 데이터를 안전하게 준비하지 못했습니다. 기존 데이터는 변경하지 않았습니다.');
@@ -28397,40 +28447,41 @@ function fitDesktopPreview384(){
     let decision394;
     try{
       for(let index=0;index<manifest.configs.length;index++){
-        taskProgress520('backup-import','설정 불러오기',null,null,`${index+1} / ${manifest.configs.length}번째 설정 처리 중`);await progressPaint520();
+        taskProgress520('backup-import','설정 확인 중',null,null,`${index+1} / ${manifest.configs.length}번째 설정 처리 중`);await progressPaint520();
         const entry=manifest.configs[index];
         if(!entry||typeof entry!=='object'||Array.isArray(entry)||!Array.isArray(entry.stages))throw new Error(`백업의 ${index+1}번째 설정 데이터가 올바르지 않습니다.`);
         if(entry.name!==undefined&&(typeof entry.name!=='string'||entry.name.length>120))throw new Error(`${index+1}번째 설정 이름이 너무 길거나 올바르지 않습니다.`);
         if(entry.savedAt!==undefined&&(typeof entry.savedAt!=='string'||entry.savedAt.length>100))throw new Error(`${index+1}번째 설정의 저장 날짜가 올바르지 않습니다.`);
         validatePortableStages291(entry.stages,binaryMedia333);
-        const importedStages=await fromPortable271(entry.stages,0,{nodes:0,binaryMedia333});
+        const importedStages=await importDecodeTree957(entry.stages,binaryMedia333,`사진 및 단계 처리 중 (${index+1}/${manifest.configs.length})`);
         if(!Array.isArray(importedStages)||importedStages.length<1)throw new Error(`'${entry.name||index+1}' 설정에 단계 데이터가 없습니다.`);
         const stagesData=stripPersonalStageColorLibraries294(importedStages).map(compactPhotoRecipe483);
-        const id=makeId271(),name=String(entry.name||`가져온 설정 ${index+1}`).slice(0,120),savedAt=String(entry.savedAt||new Date().toLocaleString());
+        const sourceId956=typeof entry.progressSource954==='string'&&/^[a-zA-Z0-9_-]{1,160}$/.test(entry.progressSource954)?entry.progressSource954:null;const id=sourceId956&&!oldMetadata.some(x=>String(x.id)===sourceId956)&&!insertedIds.includes(sourceId956)?sourceId956:makeId271(),name=String(entry.name||`가져온 설정 ${index+1}`).slice(0,120),savedAt=String(entry.savedAt||new Date().toLocaleString());
         const globalTierTheme294=entry.globalTierTheme294==null?null:sanitizeGlobalTierTheme294(entry.globalTierTheme294);
         if(entry.globalTierTheme294!=null&&!globalTierTheme294)throw new Error(`'${entry.name||index+1}' 설정의 등급 테마 데이터가 올바르지 않습니다.`);
         const setTitle403=normalizeSetTitle403(entry.setTitle403);
         const setRatio410=normalizeSetRatio410(entry.setRatio410);
         const probabilitySettings435=normalizeProbabilitySettings435(entry.probabilitySettings435);
-        const packedBgm442=await importPresetBgm442(entry.presetBgm442,binaryMedia333,fromPortable271,portableMediaMime291);
+        taskProgress520('backup-import','음원 및 카드 데이터 처리 중',null,null);await progressPaint520();const packedBgm442=await importPresetBgm442(entry.presetBgm442,binaryMedia333,fromPortable271,portableMediaMime291);
         const importedGames717=await unpackGames718(await fromPortable271(entry.gameSelections627,0,{nodes:0,binaryMedia333:typeof binaryMedia333!=='undefined'?binaryMedia333:null}));
         const packDeck818=await unpackDeck818(entry.packDeck818,typeof binaryMedia333!=='undefined'?binaryMedia333:null),packMode818=!!(packDeck818&&entry.packMode818);
         const modes859=modeList859(entry),requested859=modes859;
-        const extras859={};for(const k of ['strength','reveal']){const alt=entry.modeConfigs859?.[k];if(!requested859.includes(k)||!alt)continue;validatePortableStages291(alt.stages,binaryMedia333);validateBackupTree291(alt);const decoded=await fromPortable271(alt,0,{nodes:0,binaryMedia333});extras859[k]={...legacyData859(decoded),globalTierTheme294:sanitizeGlobalTierTheme294(decoded.globalTierTheme294),setTitle403:normalizeSetTitle403(decoded.setTitle403),setRatio410:normalizeSetRatio410(decoded.setRatio410),probabilitySettings435:normalizeProbabilitySettings435(decoded.probabilitySettings435),revealSet577:normalizeRevealSet577(decoded.revealSet577)};}
-        taskProgress520("backup-import","미디어 및 중복 검사 중",null,null,`${index+1} / ${manifest.configs.length}번째 설정`);await progressPaint520();
-        let contentHash334=await createPresetFingerprint334(stagesData,globalTierTheme294,setTitle403,setRatio410,probabilitySettings435,packedBgm442,entry.gameMode576,entry.revealSet577,importedGames717,packDeck818,packMode818);if(entry.modes859)contentHash334=await digestText334(contentHash334+await canonicalPresetValue334({modes:requested859,extras:extras859}));
+        const extras859={};for(const k of ['strength','reveal']){const alt=entry.modeConfigs859?.[k];if(!requested859.includes(k)||!alt)continue;validatePortableStages291(alt.stages,binaryMedia333);validateBackupTree291(alt);const decoded=await importDecodeTree957(alt,binaryMedia333,`${k==='strength'?'강화':'공개'} 모드 데이터 처리 중`);extras859[k]={...legacyData859(decoded),globalTierTheme294:sanitizeGlobalTierTheme294(decoded.globalTierTheme294),setTitle403:normalizeSetTitle403(decoded.setTitle403),setRatio410:normalizeSetRatio410(decoded.setRatio410),probabilitySettings435:normalizeProbabilitySettings435(decoded.probabilitySettings435),revealSet577:normalizeRevealSet577(decoded.revealSet577)};}
+        taskProgress520('backup-import','미디어 및 중복 검사 중',null,null,`${index+1} / ${manifest.configs.length}번째 설정`);await progressPaint520();
+        let contentHash334;importHash957=true;try{contentHash334=await createPresetFingerprint334(stagesData,globalTierTheme294,setTitle403,setRatio410,probabilitySettings435,packedBgm442,entry.gameMode576,entry.revealSet577,importedGames717,packDeck818,packMode818);if(entry.modes859)contentHash334=await digestText334(contentHash334+await canonicalPresetValue334({modes:requested859,extras:extras859}));}finally{importHash957=false;}
         if(applyNow||challengeActive394())candidates394.push({name,id:idsByHash394.get(contentHash334)||id});
+        if(entry.progressSource954)mapping954.set(String(entry.progressSource954),idsByHash394.get(contentHash334)||id);
         if(knownPresetHashes334.has(contentHash334)){duplicatePresetCount334++;continue;}
         knownPresetHashes334.add(contentHash334);idsByHash394.set(contentHash334,id);
         let record={gameMode576:normalizeGameMode576(entry.gameMode576),revealSet577:normalizeRevealSet577(entry.revealSet577),gameSelections627:importedGames717,id,name,savedAt,setTitle403,setRatio410,probabilitySettings435,presetBgm442:packedBgm442,stages:stagesData,globalTierTheme294,...(packDeck818?{packDeck818,packMode818}:{})};
         record.modes859=modes859;record.modeConfigs859=extras859;record=recordForMode859(record,requested859.includes(packMode818?'pack':record.gameMode576)?(packMode818?'pack':record.gameMode576):requested859[0]);record.modes859=requested859;if(!requested859.includes('pack')){delete record.packDeck818;record.packMode818=false;}for(const k of Object.keys(record.modeConfigs859))if(!requested859.includes(k))delete record.modeConfigs859[k];if(!requested859.includes(record.gameMode576)){record.stages=[createEmptyStage(0)];record.gameSelections627={};record.presetBgm442=null;record.setTitle403='';record.setRatio410=null;record.globalTierTheme294=null;record.probabilitySettings435=null;}
-        record.gameSelections627=await packConfigImages(await prunePresetSources741(record.gameSelections627,record.stages,record.presetBgm442),null,true);
+        taskProgress520('backup-import','저장 데이터 준비 중',null,null);await progressPaint520();record.gameSelections627=await packConfigImages(await prunePresetSources741(record.gameSelections627,record.stages,record.presetBgm442),null,true);
         const recordBytes332=Number(window.estimateStoredValueSize332?.(record))||0;
         incomingStoredBytes332+=recordBytes332;
         if(freeStorageBytes332!==null&&Math.ceil(incomingStoredBytes332*1.12+2*1024*1024)>freeStorageBytes332)
           throw new Error(`브라우저 저장 공간이 부족해 가져오기를 중단했습니다. 필요한 예상 공간은 ${formatStorageBytes(Math.ceil(incomingStoredBytes332*1.12))}, 남은 공간은 ${formatStorageBytes(freeStorageBytes332)}입니다. 기존 저장 설정은 유지됩니다.`);
         taskProgress520('backup-import','저장 중',null,null,`${index+1} / ${manifest.configs.length}번째 설정`);await progressPaint520();
-        await configDBRequest('readwrite','put',record);insertedIds.push(id);
+        checkImport956();await configDBRequest('readwrite','put',record);insertedIds.push(id);checkImport956();
         newMetadata.push({gameMode576:record.gameMode576,modes859:record.modes859,id,name,savedAt,savedAtMs:Date.now(),packMode818:record.packMode818,stageCount:record.packMode818?(record.packDeck818.cards.length+(record.packDeck818.packs825||[]).reduce((n,d)=>n+d.cards.length,0)):record.stages.length,revealTotal577:countRevealTotal577(record.stages,record.revealSet577),storageVersion:2,hidden:entry.hidden===true,favorite:false,lastUsedAt:0,contentHash334,difficulty533:storedRating533(stagesData,probabilitySettings435,entry.difficulty533)});
       }
       if(!manifest.configs.length)throw new Error('백업 파일에 저장 설정이 없습니다.');
@@ -28442,10 +28493,10 @@ function fitDesktopPreview384(){
       }
       taskProgress520('backup-import','설정 적용 중',null,null,'저장 설정을 마무리하고 있습니다.');
       const selected394=decision394.apply;
-      let selectedRecord394=selected394?await configDBRequest('readonly','get',selected394.id):null;if(selectedRecord394&&modeList859(selectedRecord394).length>1){const initial859=await selectModes859(modeList859(selectedRecord394),'시작 모드 선택',false);if(!initial859)throw Error('불러오기를 취소했습니다.');selectedRecord394=recordForMode859(selectedRecord394,initial859[0]);}
+      let selectedRecord394=selected394?await configDBRequest('readonly','get',selected394.id):null;if(selectedRecord394&&modeList859(selectedRecord394).length>1){endTaskProgress520('backup-import');const initial859=await selectModes859(modeList859(selectedRecord394),'시작 모드 선택',false);if(!initial859)throw Error('불러오기를 취소했습니다.');selectedRecord394=recordForMode859(selectedRecord394,initial859[0]);}
       if(selected394&&!Array.isArray(selectedRecord394?.stages))throw new Error('선택한 프리셋을 읽지 못했습니다.');
       const restored394=selectedRecord394?await unpackConfigImages(selectedRecord394.stages):null;
-      commitImportedPresetMetadata334(oldMetadata,newMetadata);
+      checkImport956();importCommit956=true;commitImportedPresetMetadata334(oldMetadata,newMetadata);
       if(selected394)await applyPreset394(restored394,selectedRecord394.globalTierTheme294,{approved:true,discard875,loadedSetTitle:selectedRecord394.setTitle403,loadedSetRatio:selectedRecord394.setRatio410,loadedProbability:selectedRecord394.probabilitySettings435,loadedPresetName:selected394.name,loadedPresetId539:String(selected394.id),loadedBgm442:await unpackConfigImages(selectedRecord394.presetBgm442),loadedMode576:selectedRecord394.gameMode576,loadedReveal577:selectedRecord394.revealSet577,loadedGameSelections627:selectedRecord394.gameSelections627,loadedPack818:selectedRecord394.packDeck818,loadedPackMode818:selectedRecord394.packMode818,loadedModes859:selectedRecord394});
     }catch(error){
       for(const id of insertedIds)await configDBRequest('readwrite','delete',id).catch(()=>{});
@@ -28454,17 +28505,20 @@ function fitDesktopPreview384(){
     }
     if(!applyNow&&!selectedFromImport440(decision394)&&typeof renderConfigs==='function')await renderConfigs();
     await updateStorageInfo?.();
-    toast(newMetadata.length?`${newMetadata.length}개 설정을 원본 품질 그대로 가져왔습니다.${duplicatePresetCount334?` 중복 프리셋 ${duplicatePresetCount334}개는 건너뛰었습니다.`:''}`:`이미 등록된 중복 프리셋 ${duplicatePresetCount334}개를 모두 건너뛰었습니다. 새로 추가된 설정은 없습니다.`);
+    importCommit956=false;endTaskProgress520('backup-import');if(manifest.progress954){try{await restoreProgress954(manifest.progress954,mapping954);}catch(e){toast("게임 데이터 가져오기 완료 · 진행 기록: "+e.message);}return;}
+    await restorePending956();toast(newMetadata.length?`${newMetadata.length}개 설정을 원본 품질 그대로 가져왔습니다.${duplicatePresetCount334?` 중복 프리셋 ${duplicatePresetCount334}개는 건너뛰었습니다.`:''}`:`이미 등록된 중복 프리셋 ${duplicatePresetCount334}개를 모두 건너뛰었습니다. 새로 추가된 설정은 없습니다.`);
   };
   const importBackup271=async (file,applyNow=false,discard875=false)=>{
     if(!file)return;
     const MAX_BACKUP_FILE_BYTES291=1024*1024*1024;
     if(!Number.isFinite(file.size)||file.size<16||file.size>MAX_BACKUP_FILE_BYTES291)throw new Error('백업 파일 크기가 올바르지 않습니다. 최대 허용 크기는 1GB입니다.');
+    if(/\.pbprogress$/i.test(file.name)){if(file.size>128*1024*1024)throw Error('진행 기록 파일이 너무 큽니다.');const data=validateProgress954(JSON.parse(await file.text()));if(await chooseExport954(true,false,true)==='progress')await restoreProgress954(data);return;}
     const binaryPackage=await readBinaryBackupPackage333(file);
-    if(binaryPackage){await importBinaryBackup333(binaryPackage,applyNow,discard875);return;}
+    if(binaryPackage){const manifest=binaryPackage.manifest;const hasProgress=!!manifest.progress954;const kind=await chooseExport954(true,true,hasProgress);if(!kind)return;if(kind==='progress'){await restoreProgress954(manifest.progress954);return;}if(kind==='game'){const clean={...manifest};delete clean.progress954;await importBinaryBackup333({...binaryPackage,manifest:clean},applyNow,discard875);return;}await importBinaryBackup333(binaryPackage,applyNow,discard875);return;}
     let freeStorageBytes332=null;
     const backupReader=await createBackupConfigReader271(file);
     if(!validBackupHeader271(backupReader.header))throw new Error('지원하지 않는 백업 파일이거나 파일 형식이 올바르지 않습니다.');
+    if(await chooseExport954(true,true,false)!=='game')return;
     if(typeof migrateLegacyConfigs==='function'){
       const migrated=await migrateLegacyConfigs();if(!migrated&&readConfigs271().some(item=>Array.isArray(item?.stages)))throw new Error('현재 저장 데이터를 안전하게 준비하지 못했습니다. 기존 데이터는 변경하지 않았습니다.');
     }
@@ -28511,7 +28565,7 @@ function fitDesktopPreview384(){
         incomingStoredBytes332+=recordBytes332;
         if(freeStorageBytes332!==null&&Math.ceil(incomingStoredBytes332*1.12+2*1024*1024)>freeStorageBytes332)
           throw new Error(`브라우저 저장 공간이 부족해 가져오기를 중단했습니다. 필요한 예상 공간은 ${formatStorageBytes(Math.ceil(incomingStoredBytes332*1.12))}, 남은 공간은 ${formatStorageBytes(freeStorageBytes332)}입니다. 기존 저장 설정은 유지됩니다.`);
-        await configDBRequest('readwrite','put',record);insertedIds.push(id);
+        checkImport956();await configDBRequest('readwrite','put',record);insertedIds.push(id);checkImport956();
         newMetadata.push({gameMode576:record.gameMode576,id,name,savedAt,savedAtMs:Date.now(),packMode818,stageCount:packMode818?(packDeck818.cards.length+(packDeck818.packs825||[]).reduce((n,d)=>n+d.cards.length,0)):stagesData.length,revealTotal577:countRevealTotal577(stagesData,record.revealSet577),storageVersion:2,hidden:entry.hidden===true,favorite:false,lastUsedAt:0,contentHash334,difficulty533:storedRating533(stagesData,probabilitySettings435,entry.difficulty533)});
       }
       if(processedPresetCount334<1)throw new Error('백업 파일에 저장 설정이 없습니다.');
@@ -28527,7 +28581,7 @@ function fitDesktopPreview384(){
       const selectedRecord394=selected394?await configDBRequest('readonly','get',selected394.id):null;
       if(selected394&&!Array.isArray(selectedRecord394?.stages))throw new Error('선택한 프리셋을 읽지 못했습니다.');
       const restored394=selectedRecord394?await unpackConfigImages(selectedRecord394.stages):null;
-      commitImportedPresetMetadata334(oldMetadata,newMetadata);
+      checkImport956();importCommit956=true;commitImportedPresetMetadata334(oldMetadata,newMetadata);
       if(selected394)await applyPreset394(restored394,selectedRecord394.globalTierTheme294,{approved:true,discard875,loadedSetTitle:selectedRecord394.setTitle403,loadedSetRatio:selectedRecord394.setRatio410,loadedProbability:selectedRecord394.probabilitySettings435,loadedPresetName:selected394.name,loadedPresetId539:String(selected394.id),loadedBgm442:await unpackConfigImages(selectedRecord394.presetBgm442),loadedMode576:selectedRecord394.gameMode576,loadedReveal577:selectedRecord394.revealSet577,loadedGameSelections627:selectedRecord394.gameSelections627,loadedPack818:selectedRecord394.packDeck818,loadedPackMode818:selectedRecord394.packMode818,loadedModes859:selectedRecord394});
       // 294: imported presets/backups never replace this device's personal palette or environment preferences.
       // Legacy settings fields are intentionally ignored.
@@ -28542,11 +28596,11 @@ function fitDesktopPreview384(){
   };
   async function runImport440(file,applyNow){
     if(!file||importBusy440)return;
-    importBusy440=true;
+    importBusy440=true;importCancelled956=false;importCommit956=false;
     try{const decision875=applyNow||challengeActive394()?await confirmPresetReplacement875(null):{proceed:true};if(!decision875.proceed)return;
-      taskProgress520('backup-import','설정 불러오기',null,null,'백업 데이터를 확인하고 있습니다.');await importBackup271(file,applyNow,decision875.discard===true);}
+      await importBackup271(file,applyNow,decision875.discard===true);}
     catch(error){console.error('설정 가져오기 실패',error);toast(error?.message||'백업 파일을 가져오지 못했습니다.');}
-    finally{endTaskProgress520('backup-import');importBusy440=false;}
+    finally{endTaskProgress520('backup-import');importBusy440=false;importCancelled956=false;importCommit956=false;}
   }
   importInput?.addEventListener('change',async event=>{
     const file=event.target.files?.[0],applyNow=importMode440;importMode440=false;event.target.value='';
@@ -31923,13 +31977,20 @@ function endPresetSaveProgress750(id){
 }
 function startExportProgress741(id){if(exportProgress741)return false;const dialog=document.createElement('dialog');dialog.id='presetExportProgress741';dialog.setAttribute('aria-label','프리셋 내보내는 중…');dialog.innerHTML='<h2>프리셋 내보내는 중…</h2>'+progressMarkup520();dialog.addEventListener('cancel',e=>e.preventDefault());document.body.append(dialog);try{dialog.showModal();}catch(e){dialog.remove();throw e;}exportProgress741={id,dialog};updateProgress520(dialog,'백업 준비 중',null,null,'원본 미디어와 설정을 확인하고 있습니다.');return true;}
 
+let importDialog956=null,importCancelled956=false,importCommit956=false;
+function checkImport956(){if(importCancelled956)throw new DOMException('불러오기를 취소했습니다.','AbortError');}
 function taskProgress520(id,label,done,total,detail=''){
+  if(id==='backup-import'){
+    checkImport956();
+    if(!importDialog956){const d=document.createElement('dialog');d.id='presetLoadProgress690';d.innerHTML=progressMarkup520()+'<div class="modal-actions"><button type="button" style="width:100%">취소</button></div>';const b=d.querySelector('button');const cancel=()=>{if(importCommit956)return;importCancelled956=true;b.disabled=true;b.textContent='취소 중…';};b.onclick=cancel;d.addEventListener('cancel',e=>{e.preventDefault();cancel();});document.body.append(d);d.showModal();importDialog956=d;}
+    importDialog956.querySelector('button').disabled=importCommit956;updateProgress520(importDialog956,label,done,total,detail);return;
+  }
   if(exportProgress741?.id===id){updateProgress520(exportProgress741.dialog,label,done,total,detail);return;}
   let host=$('taskProgress520');if(!host){host=document.createElement('div');host.id='taskProgress520';host.setAttribute('aria-live','polite');document.body.append(host);}
   let root=tasks520.get(id);if(!root){root=document.createElement('div');root.innerHTML=progressMarkup520();tasks520.set(id,root);host.append(root);}
   updateProgress520(root,label,done,total,detail);
 }
-function endTaskProgress520(id){if(exportProgress741?.id===id){exportProgress741.dialog.close();exportProgress741.dialog.remove();exportProgress741=null;}tasks520.get(id)?.remove();tasks520.delete(id);}
+function endTaskProgress520(id){if(id==='backup-import'&&importDialog956){importDialog956.close();importDialog956.remove();importDialog956=null;}if(exportProgress741?.id===id){exportProgress741.dialog.close();exportProgress741.dialog.remove();exportProgress741=null;}tasks520.get(id)?.remove();tasks520.delete(id);}
 function progressBytes883(done,total){return `${(done/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB`;}
 function progressPaint520(){return new Promise(resolve=>{if(document.hidden)setTimeout(resolve,0);else requestAnimationFrame(()=>setTimeout(resolve,0));});}
 async function waitForPresetMedia690(pending){
